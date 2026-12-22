@@ -155,6 +155,19 @@ extern u8 D_80115D9A_messy_memory;
 void func_8000BC88_main(u16, s32);
 void func_8000BE5C_main(u16, f32, f32);
 void func_801063FC_messy_memory(omObjData *obj);
+extern u8 D_80115D80_messy_memory[];
+extern CoconutConkWork D_801134E8_messy_memory[];
+extern CoconutConkWork D_80113884_messy_memory[];
+extern f32 D_80111600_messy_memory;
+extern s32 D_80111634_messy_memory;
+extern s32 D_8011163C_messy_memory;
+void func_8010F3DC_messy_memory(omObjData *obj);
+
+void func_8010F19C_messy_memory(omObjData *obj);
+
+extern f32 D_80111234_messy_memory[][4];
+void func_80088800_main(f32 *, f32, f32, f32);
+void func_8010E654_messy_memory(omObjData *obj);
 
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
@@ -359,7 +372,6 @@ extern s16 D_8011133A_messy_memory;
 extern s32 D_80111640_messy_memory[];
 extern u8 D_80111670_messy_memory[];
 extern u8 D_80115D72_messy_memory[];
-extern u8 D_80115D80_messy_memory[];
 
 void func_80106C60_messy_memory(omObjData *obj) {
     MessyMemoryObjSlot *cur;
@@ -1933,7 +1945,39 @@ void func_8010DA64_messy_memory(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E29C_messy_memory);
+void func_8010E29C_messy_memory(omObjData *obj) {
+    s32 slotNo = obj->work[1] * 10 + 86;
+    MessyMemoryObjSlot *slot = &D_80111700_messy_memory[slotNo + obj->work[0]];
+    s32 cardNo = obj->work[1] * 10 + 8;
+    MessyMemoryObjSlot *card = &D_80111700_messy_memory[cardNo + obj->work[0]];
+    s16 i;
+
+    if (obj->work[0] == 0 && obj->work[1] == 0) {
+        D_80111634_messy_memory = func_8000B838_main(0x3E0003);
+    }
+    slot->unk42 = InitEspriteSlot(D_80111634_messy_memory, 0, 0);
+    if (obj->work[1] == 4) {
+        slot->unk60 = slot->unk5C = 1.0f;
+    } else {
+        slot->unk60 = slot->unk5C = 0.5f;
+    }
+    func_8000BB94_main(slot->unk42);
+    func_8000BCC8_main(slot->unk42, 0xEEEE);
+    if (obj->work[1] == 4) {
+        for (i = 0; i < 21; i++) {
+            if (card->x == D_80110FF4_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && card->y == D_80110FF4_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                slot->x = card->x;
+                slot->y = card->y;
+                func_8000BCC8_main(slot->unk42, 0x4444);
+                func_8000BB54_main(slot->unk42);
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y + 2.0f);
+            }
+        }
+    }
+    func_8000BC48_main(slot->unk42, 0x5000);
+    func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+    obj->func = func_8010DA64_messy_memory;
+}
 
 void func_8010E29C_messy_memory(omObjData *);
 
@@ -1963,9 +2007,53 @@ void func_8010E500_messy_memory(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E654_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EBB0_messy_memory);
+void func_8010EBB0_messy_memory(omObjData *obj) {
+    s32 no = obj->work[0];
+    omObjData *player = D_801134E8_messy_memory[0].obj;
+    u8 i;
 
-extern CoconutConkWork D_801134E8_messy_memory[];
+    if (no == 0) {
+        obj->model[0] = func_8000B108_main(0xA0000, 0xB9);
+        D_8011163C_messy_memory = obj->model[0];
+        func_8000B460_main(obj, 0, 0xA0001);
+        func_8000B460_main(obj, 1, 0xA0002);
+        func_8000B460_main(obj, 2, 0xA0006);
+        func_8000B460_main(obj, 3, 0xA0007);
+        func_8000B460_main(obj, 4, 0xA0009);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8011163C_messy_memory);
+    }
+    obj->model[1] = func_8000B0A0_main(0, 0xA9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 15.0f, 0.0f);
+    func_8001C5B4_main(obj->model[0], player->motion[2]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    for (i = 0; i < 7; i++) {
+        if (i == obj->work[0]) {
+            obj->trans.z = i * 80 + 120.0f;
+        }
+    }
+    obj->rot.x = 0.0f;
+    obj->rot.y = D_80111234_messy_memory[obj->work[0]][0];
+    obj->rot.z = 0.0f;
+    obj->scale.x = 0.8f;
+    obj->scale.y = 0.8f;
+    obj->scale.z = 0.8f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->func = func_8010E654_messy_memory;
+}
+
 void func_8010EBB0_messy_memory(omObjData *obj);
 
 void func_8010EE6C_messy_memory(void) {
@@ -2044,12 +2132,87 @@ void func_8010F15C_messy_memory(void) {
     D_80113A94_messy_memory[0].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19C_messy_memory);
+void func_8010F19C_messy_memory(omObjData *obj) {
+    CoconutConkWork *work = &D_80113884_messy_memory[obj->work[0]];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F3DC_messy_memory);
+    switch (D_80115D8C_messy_memory) {
+        case 9:
+            switch (D_80115D80_messy_memory[obj->work[0]]) {
+                case 2:
+                    if (HmfModelData[obj->model[0]].unk40 == D_80111600_messy_memory) {
+                        func_8001C814_main(obj->model[0], 4, 4);
+                    }
+                    if (HmfModelData[obj->model[0]].unk40 == 0.0f) {
+                        D_80115D80_messy_memory[obj->work[0]] = 0;
+                    }
+                    break;
+                case 1:
+                    if (HmfModelData[obj->model[0]].unk40 == 0.0f) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+                        func_8001C814_main(obj->model[0], 2, 0);
+                    }
+                    break;
+            }
+            break;
+        case 11:
+            if (D_80115D80_messy_memory[obj->work[0]] == 1 || HmfModelData[obj->model[0]].unk40 == D_80111600_messy_memory) {
+                func_8001C814_main(obj->model[0], 4, 4);
+                D_80115D80_messy_memory[obj->work[0]] = 0;
+            }
+            if (obj->work[0] == 3) {
+                work->unk_04++;
+                if (work->unk_04 > 50) {
+                    D_80115D9A_messy_memory = 11;
+                    work->unk_04 = 0;
+                }
+            }
+            break;
+    }
+}
 
-extern CoconutConkWork D_80113884_messy_memory[];
-void func_8010F3DC_messy_memory(omObjData *obj);
+void func_8010F3DC_messy_memory(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x3E001A, 0xB9);
+    func_8000B460_main(obj, 0, 0x3E001B);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    D_80111600_messy_memory = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
+    func_8001C814_main(obj->model[0], 2, 1);
+    switch (obj->work[0]) {
+        case 0:
+            obj->trans.x = -106.0f;
+            obj->trans.y = 265.0f;
+            obj->trans.z = -87.5f;
+            obj->scale.y = 1.05f;
+            break;
+        case 1:
+            obj->trans.x = 106.0f;
+            obj->trans.y = 265.0f;
+            obj->trans.z = -87.5f;
+            obj->scale.y = 1.05f;
+            break;
+        case 2:
+            obj->trans.x = -106.0f;
+            obj->trans.y = 115.0f;
+            obj->trans.z = -30.0f;
+            obj->scale.y = 1.0f;
+            break;
+        case 3:
+            obj->trans.x = 106.0f;
+            obj->trans.y = 115.0f;
+            obj->trans.z = -30.0f;
+            obj->scale.y = 1.0f;
+            break;
+    }
+    obj->rot.x = 0.0f;
+    obj->rot.y = 0.0f;
+    obj->rot.z = 0.0f;
+    obj->scale.x = 1.0f;
+    obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010F19C_messy_memory;
+}
 
 void func_8010F644_messy_memory(void) {
     s16 i;
@@ -2463,10 +2626,7 @@ void func_8010FDF0_messy_memory(omObjData *arg0) {
     }
 }
 
-extern s32 D_80111600_messy_memory;
 extern s32 D_80111608_messy_memory[];
-extern s32 D_80111634_messy_memory;
-extern s32 D_8011163C_messy_memory;
 
 void func_801109BC_messy_memory(omObjData *obj) {
     u8 i;
@@ -2505,7 +2665,7 @@ void func_801109BC_messy_memory(omObjData *obj) {
     for (i = 0; i < 4; i++) {
         D_80115D80_messy_memory[i] = 0;
     }
-    D_80111600_messy_memory = 0;
+    D_80111600_messy_memory = 0.0f;
     for (i = 0; i < 4; i++) {
         D_80111630_messy_memory[i] = 0;
     }
