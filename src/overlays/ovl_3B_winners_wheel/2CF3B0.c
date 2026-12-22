@@ -1211,7 +1211,36 @@ void func_80109388_winners_wheel(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109454_winners_wheel);
+void func_801095E4_winners_wheel(omObjData *obj);
+
+void func_80109454_winners_wheel(void) {
+    /* model attribute kept in a local: with the constant inline the function does not match */
+    s32 attr = 0x63D;
+    omObjData *obj = omAddObj(0xFF, 6, 0, -1, func_801095E4_winners_wheel);
+    WwPlateWork *work;
+    WwWheelWork *wheel;
+    s32 i;
+
+    D_8010A4A4_winners_wheel = obj;
+    work = obj->data = HuMemAllocTag(sizeof(WwPlateWork), 31000);
+    wheel = D_8010A49C_winners_wheel->data;
+    work->flags = 0;
+    for (i = 0; i < 6; i++) {
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0x5C0003, attr);
+            omSetTra(obj, 0.0f, 0.0f, 6.0f);
+            omSetSca(obj, wheel->scale, wheel->scale, 1.0f);
+        } else {
+            obj->model[i] = Hu3DModelLink(obj->model[0]);
+            Hu3DModelPosSet(obj->model[i], 0.0f, 0.0f, 6.0f);
+            Hu3DModelScaleSet(obj->model[i], wheel->scale, wheel->scale, 1.0f);
+        }
+        work->unk04[i] = 0.0f;
+        work->unk1C[i] = 0.0f;
+        work->rotX[i] = 0.0f;
+        work->angle[i] = i * 60.0f;
+    }
+}
 
 void func_801095E4_winners_wheel(omObjData *obj) {
     WwPlateWork *work = obj->data;
