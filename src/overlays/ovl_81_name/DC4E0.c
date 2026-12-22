@@ -288,7 +288,33 @@ void func_800F6220_name_81(void) {
     HuSprKill(sprites[5]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F628C_name_81);
+void func_800F4710_name_81(s32 playerNo);
+
+void func_800F628C_name_81(s32 playerNo) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+    s32 i;
+
+    panel->flags = 0;
+    panel->prevCoins = -1;
+    panel->prevStars = -1;
+    func_800F55FC_name_81(playerNo);
+    func_800F6550_name_81(playerNo, D_801014E8_name_81[playerNo].x, D_801014E8_name_81[playerNo].y);
+    func_800F52B8_name_81(playerNo);
+    func_800F53C4_name_81(playerNo);
+    func_800F54A4_name_81(playerNo);
+    func_800F56C0_name_81(playerNo);
+    for (i = 0; i < 11; i++) {
+        panel->unk3A[i] = -1;
+        panel->unk50[i] = -1;
+    }
+    panel->unk6A = -1;
+    panel->unk6B = -1;
+    func_800F5BB4_name_81(playerNo);
+    func_800F5EB0_name_81(playerNo);
+    func_800F4710_name_81(playerNo);
+    D_80105444_name_81[playerNo] = NULL;
+    panel->unk2C = NULL;
+}
 
 void func_800F6390_name_81(void) {
     s32 i;

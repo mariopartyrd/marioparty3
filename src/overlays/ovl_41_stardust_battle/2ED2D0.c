@@ -332,8 +332,11 @@ typedef struct StardustScroll {
     /* 0x0C */ f32 v0;
     /* 0x10 */ f32 u1;
     /* 0x14 */ f32 v1;
-    /* 0x18 */ char unk18[0x18];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ char unk20[0x10];
     /* 0x30 */ void (*func)(omObjData *);
+    /* 0x34 */ void (*exit)(omObjData *);
 } StardustScroll;
 
 typedef struct StardustReflect {
@@ -406,7 +409,7 @@ typedef struct StardustNear {
 extern StardustNear D_80114940_stardust_battle[32];
 
 void func_8010F0E8_stardust_battle(omObjData *);
-void func_8010F400_stardust_battle(s32, s32);
+void func_8010F400_stardust_battle(s16, s32);
 extern s16 D_80113CE0_stardust_battle[];
 extern s16 D_80113CF0_stardust_battle[];
 extern s32 D_80113ED0_stardust_battle[];
@@ -1277,7 +1280,36 @@ void func_80108B34_stardust_battle(void) {
     func_800E1490_minigame(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108C14_stardust_battle);
+void func_80109128_stardust_battle(s16);
+void func_80108D84_stardust_battle(omObjData *obj);
+
+void func_80108C14_stardust_battle(omObjData *obj) {
+    StardustScroll *work = (StardustScroll *)func_80111FEC_stardust_battle(obj);
+    u8 *cam;
+    HmfData *hmf;
+
+    cam = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = cam;
+    memset(cam, 0, 0xB4);
+    cam[3] = 1;
+    cam[4] = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 1.0f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E1370_minigame(obj, 2, 0);
+    func_80109128_stardust_battle(0);
+    obj->model[2] = func_8000B108_main(0x62000A, 0x19);
+    Hu3DModelScaleSet(obj->model[2], 1.75f, 1.5f, 1.5f);
+    Hu3DModelPosSet(obj->model[2], 0.0f, -200.0f, 0.0f);
+    func_8001C954_main(obj->model[2]);
+    hmf = HmfModelData[obj->model[2]].hmf;
+    work->tex0 = func_8002C834_main(hmf, "stardast-cyl10");
+    work->tex1 = func_8002C834_main(hmf, "stardast-cyl5_1");
+    work->u0 = work->v0 = 0.0f;
+    work->u1 = work->v1 = 0.0f;
+    work->unk18 = work->unk1C = 0.0f;
+    obj->func = func_80108D84_stardust_battle;
+}
 
 void func_80108D84_stardust_battle(omObjData *obj) {
     StardustScroll *work = (StardustScroll *)func_80111FEC_stardust_battle(obj);
@@ -1351,7 +1383,43 @@ void func_80108EC4_stardust_battle(s16 index, f32 du, f32 dv, s32 w, s32 h, s32 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109128_stardust_battle);
+extern s32 D_80113E54_stardust_battle[];
+extern s32 D_80113E60_stardust_battle[];
+extern s32 D_80113E6C_stardust_battle[];
+extern void (*D_80113E78_stardust_battle[])(omObjData *);
+extern void (*D_80113E84_stardust_battle[])(omObjData *);
+
+void func_80109128_stardust_battle(s16 mode) {
+    omObjData *obj;
+    StardustScroll *work;
+
+    if (D_800EBE28_minigame == 0 || D_800EC280_minigame == 0) {
+        return;
+    }
+    obj = D_800EC1C0_minigame[D_800EBE28_minigame - 1];
+    work = (StardustScroll *)func_80111FEC_stardust_battle(obj);
+    if (work->unk00 != mode) {
+        func_80107DCC_stardust_battle(D_800EC598_minigame[0], mode);
+        if (work->exit != NULL) {
+            work->exit(obj);
+            work->exit = NULL;
+        }
+        work->unk00 = mode;
+        work->func = D_80113E78_stardust_battle[mode];
+        work->exit = D_80113E84_stardust_battle[mode];
+        if (obj->model[0] != -1) {
+            func_8001ACDC_main(obj->model[0]);
+        }
+        if (obj->model[1] != -1) {
+            func_8001ACDC_main(obj->model[1]);
+        }
+        obj->model[0] = func_8000B108_main(D_80113E60_stardust_battle[mode] | 0x620000, 0x699);
+        obj->model[1] = func_8000B108_main(D_80113E54_stardust_battle[mode] | 0x620000, D_80113E6C_stardust_battle[mode] | 0x299);
+        if (work->func != NULL) {
+            work->func(obj);
+        }
+    }
+}
 
 s16 func_8010929C_stardust_battle(void) {
     if (D_800EBE28_minigame == 0) {
@@ -2199,7 +2267,6 @@ Vec *func_8010CA48_stardust_battle(s16 index) {
     return &slot->pos;
 }
 
-
 void func_8010CB34_stardust_battle(void) {
     StardustEffectList *list;
     StardustEffect *effect;
@@ -2808,7 +2875,37 @@ void func_8010F0E8_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F400_stardust_battle);
+void func_8010F400_stardust_battle(s16 index, s32 frames) {
+    s32 time[3];
+    u8 *digits = D_80114B38_stardust_battle[index];
+
+    time[0] = time[1] = time[2] = 0;
+    digits[0] = digits[1] = digits[2] = digits[3] = digits[4] = digits[5] = 0;
+    while (frames >= 1800) {
+        frames -= 1800;
+        time[0]++;
+    }
+    while (frames >= 30) {
+        frames -= 30;
+        time[1]++;
+    }
+    time[2] = frames * (1.0f / 30.0f) * 99.0f;
+    while (time[0] >= 10) {
+        time[0] -= 10;
+        digits[0]++;
+    }
+    digits[1] = time[0];
+    while (time[1] >= 10) {
+        time[1] -= 10;
+        digits[2]++;
+    }
+    digits[3] = time[1];
+    while (time[2] >= 10) {
+        time[2] -= 10;
+        digits[4]++;
+    }
+    digits[5] = time[2];
+}
 
 void func_8010F580_stardust_battle(s16 index) {
     D_80114B44_stardust_battle[index].unk_04 = 1;
@@ -2963,7 +3060,25 @@ void func_8010FA60_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FBCC_stardust_battle);
+void func_8010FBCC_stardust_battle(omObjData *obj) {
+    s32 count = 8;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        HmfModel *model = &HmfModelData[obj->model[i]];
+
+        if (!(model->unk18 & 4)) {
+            if (D_800CCF58_main[model->unk02].unk02 <= model->unk40) {
+                func_8001C258_main(obj->model[i], 4, 4);
+                model->unk40 = 0;
+                model->unk44 = 0;
+                if (model->hmf->unk98 != NULL) {
+                    model->hmf->unk98->unk08 = 0;
+                }
+            }
+        }
+    }
+}
 
 s32 func_8010FCBC_stardust_battle(Vec *pos, Vec *rot, f32 scale, s16 index) {
     omObjData *obj = D_80114B50_stardust_battle;

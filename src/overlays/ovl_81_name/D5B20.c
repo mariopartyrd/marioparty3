@@ -329,7 +329,6 @@ s32 func_800EEC40_name_81(Vec *pos) {
     return D_801011F0_name_81;
 }
 
-
 s32 func_800EED24_name_81(void) {
     return (s32)D_801011F0_name_81;
 }
@@ -753,7 +752,6 @@ s32 func_800EFEC8_name_81(s32 arg0, Vec *target, f32 speed, s32 arg3) {
     return 1;
 }
 
-
 typedef struct Name81Alloc {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ u16 unk04;
@@ -786,7 +784,45 @@ s32 func_800F001C_name_81(Name81Alloc *p) {
     return TRUE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F008C_name_81);
+void func_800EB708_name_81(Vec *, Vec *, Vec *);
+f32 func_800D76D0_name_81(Vec *);
+
+s32 func_800F008C_name_81(Object *obj, Vec *target, f32 speed) {
+    Vec dir;
+    f32 goal;
+    f32 angle;
+    f32 diff;
+
+    speed *= 1.2f;
+    func_800EB708_name_81(&obj->coords, target, &dir);
+    goal = func_800D76D0_name_81(&dir);
+    angle = func_800D76D0_name_81(&obj->rot);
+    diff = goal - angle;
+    if (fabs(diff) > speed) {
+        if (diff < 0.0f) {
+            diff += 360.0f;
+        }
+        if (diff < 180.0f) {
+            if (speed < diff) {
+                angle += speed;
+            } else {
+                angle += diff;
+            }
+        } else {
+            if (speed < 360.0f - diff) {
+                angle -= speed;
+            } else {
+                angle -= 360.0f - diff;
+            }
+        }
+    } else {
+        angle = goal;
+    }
+    dir.x = sindf(angle);
+    dir.z = cosdf(angle);
+    obj->rot = dir;
+    return angle == goal;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0208_name_81);
 

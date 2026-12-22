@@ -2067,7 +2067,45 @@ void func_8010C3E8_three_door_monty(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010C8C0_three_door_monty);
+extern s16 D_8010EC40_three_door_monty;
+
+void func_8010C8C0_three_door_monty(omObjData *obj) {
+    s16 i;
+
+    WipeCreateIn(0xFF, 16);
+    func_80107344_three_door_monty();
+    func_801090C8_three_door_monty();
+    func_801096FC_three_door_monty();
+    func_801099EC_three_door_monty();
+    func_8010B5A8_three_door_monty();
+    func_801074B4_three_door_monty();
+    func_8010BD88_three_door_monty();
+    func_8010C1B4_three_door_monty();
+    D_8010EC32_three_door_monty = 0;
+    D_8010EC30_three_door_monty = 0;
+    D_8010EC42_three_door_monty = 0;
+    D_8010D254_three_door_monty = 0;
+    D_8010EC3A_three_door_monty = 0;
+    D_8010D250_three_door_monty = -1;
+    D_8010EC38_three_door_monty = 3;
+    D_8010EC3C_three_door_monty = 0;
+    D_8010D230_three_door_monty = 0;
+    D_8010D252_three_door_monty = 0;
+    D_8010EC46_three_door_monty = 0;
+    for (i = 0; i < 3; i++) {
+        D_8010EC4A_three_door_monty[i] = -1;
+    }
+    D_8010EC48_three_door_monty = 0;
+    D_8010EC44_three_door_monty = 0;
+    for (i = 0; i < 4; i++) {
+        D_8010D244_three_door_monty[i] = 0;
+    }
+    D_8010D258_three_door_monty = 0;
+    D_8010EC40_three_door_monty = 0;
+    D_8010EC50_three_door_monty = 0;
+    D_8010D232_three_door_monty = -15;
+    obj->func = func_8010C3E8_three_door_monty;
+}
 
 void func_8010CA40_three_door_monty(void) {
 }
