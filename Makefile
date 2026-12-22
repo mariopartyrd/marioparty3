@@ -353,6 +353,7 @@ NOP_OBJECTS := \
 	build/src/13F90.c.o \
 	build/src/hmfman.c.o \
 	build/src/gamemes.c.o \
+	build/src/wipe.c.o \
 	build/src/overlays/ovl_37_silly_screws/main.c.o \
 	build/src/overlays/staff/543FC0.c.o \
 	build/src/sprput.c.o \

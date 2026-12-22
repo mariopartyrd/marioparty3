@@ -449,7 +449,58 @@ void *func_800635F4_main(s32 arg0) {
     return data;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800636D8_main);
+void func_800636D8_main(s32 arg0, f32 progress, f32 alpha) {
+    Gfx **dl = (Gfx **)arg0;
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+    f32 size;
+    f32 scale;
+
+    if (progress == 0.0f) {
+        func_8006231C_main(dl, 255, D_800A2728_main);
+        return;
+    }
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    gDPSetAlphaCompare((*dl)++, G_AC_THRESHOLD);
+    gDPSetBlendColor((*dl)++, 0, 0, 0, 1);
+    gDPSetScissor((*dl)++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    gDPSetTextureFilter((*dl)++, G_TF_BILERP);
+    gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetCombine((*dl)++, 0xFFB3FF, 0xFF65FEFF);
+    gDPLoadTextureBlock((*dl)++, ((void **)D_800D1F5C_main)[1], G_IM_FMT_I, G_IM_SIZ_8b, D_800D1F5C_main[0],
+                        D_800D1F5C_main[1], 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK,
+                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetPrimColor((*dl)++, 0, 0, D_800CDA74_main, D_800D0598_main, D_800D212E_main, alpha * 255.0f);
+    size = progress * 160.0f;
+    x0 = 160.0f - size;
+    y0 = 120.0f - size;
+    x1 = size + 160.0f;
+    y1 = size + 120.0f;
+    scale = ((f32)x1 - (f32)x0) / D_800D1F5C_main[0];
+    gSPScisTextureRectangle((*dl)++, x0 * 4, y0 * 4, x1 * 4, y1 * 4, G_TX_RENDERTILE, 0, 0, 1.0f / scale * 1024.0f,
+                            1.0f / scale * 1024.0f);
+    gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetCombine((*dl)++, 0xFFFFFF, 0xFFFDF6FB);
+    gDPSetPrimColor((*dl)++, 0, 0, D_800CDA74_main, D_800D0598_main, D_800D212E_main, alpha * 255.0f);
+    if (y0 > 0) {
+        gDPScisFillRectangle((*dl)++, 0, 0, 320, y0);
+    } else {
+        y0 = 0;
+    }
+    if (y1 < 240) {
+        gDPScisFillRectangle((*dl)++, 0, y1, 320, 240);
+    } else {
+        y1 = 240;
+    }
+    if (x0 > 0) {
+        gDPScisFillRectangle((*dl)++, 0, y0, x0, y1);
+    }
+    if (x1 < 320) {
+        gDPScisFillRectangle((*dl)++, x1, y0, 320, y1);
+    }
+}
 
 s32 func_800640EC_main(s32 arg0) {
     if (D_800D0A3C_main == 0.0f) {
