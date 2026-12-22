@@ -2076,7 +2076,55 @@ s32 func_8010BD5C_spotlight_swim(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BDE0_spotlight_swim);
+void func_8010BDE0_spotlight_swim(s32 x, s32 y, u32 r, u32 g, u32 b) {
+    u32 *dst = D_8010D2F8_spotlight_swim[D_8010D2F0_spotlight_swim];
+    s32 endX;
+    s32 endY;
+    s32 i;
+    s32 j;
+    s32 row;
+    s32 u;
+    s32 v;
+    s32 k;
+    s32 a;
+    u32 color;
+    u32 addR;
+    u32 addG;
+    u32 addB;
+    s32 cr;
+    s32 cg;
+    s32 cb;
+    u32 alpha;
+
+    x /= 2;
+    y /= 2;
+    endX = x + 32;
+    endY = y + 32;
+    for (i = y, v = 0; i < endY; i++, v++) {
+        row = i * 160;
+        for (j = x, u = 0; j < endX; j++, u++) {
+            a = D_8010CDC8_spotlight_swim[v][u];
+            if (a != 15) {
+                color = *(dst + j + row);
+                cr = color >> 24;
+                cg = (color >> 16) & 0xFF;
+                k = 256 - a * 16;
+                addR = r * k >> 8;
+                addG = g * k >> 8;
+                addB = b * k >> 8;
+                cr = (cr + addR) & 0xFF;
+                cg = (cg + addG) & 0xFF;
+                cb = addB & 0xFF;
+                if (cr + cg + cb == 765) {
+                    *(dst + j + row) = 0;
+                } else {
+                    alpha = (765 - (cr + cg + cb)) * D_8010D47C_spotlight_swim / 765;
+                    *(dst + j + row) = (cr << 24) + (cg << 16) + (cb << 8) + alpha;
+                }
+            }
+        }
+    }
+}
 
 void func_8010BFD0_spotlight_swim(u32 *buf, s32 w, s32 h) {
     s32 x;
