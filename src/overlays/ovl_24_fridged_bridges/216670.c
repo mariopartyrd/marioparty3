@@ -198,13 +198,12 @@ extern s16 D_8010D366_fridged_bridges;
 
 void func_8010B3EC_fridged_bridges(omObjData *);
 typedef struct FridgedFishPath {
-    /* 0x00 */ FridgedCamPos start;
-    /* 0x08 */ FridgedCamPos end;
+    /* 0x00 */ FridgedCamPos pos[2];
 } FridgedFishPath;
 typedef struct FridgedFishWork {
     /* 0x00 */ u16 state;
-    /* 0x02 */ s16 index;
-    /* 0x04 */ u16 unk04;
+    /* 0x02 */ u16 index;
+    /* 0x04 */ s16 unk04;
     /* 0x06 */ u16 unk06;
     /* 0x08 */ f32 dist;
     /* 0x0C */ f32 unk0C;
@@ -222,6 +221,11 @@ extern u16 D_8010D1F4_fridged_bridges[];
 
 void *HuMemAllocTag(s32, s16);
 void func_8010A360_fridged_bridges(omObjData *);
+
+f32 func_800204F4_main(f32, f32, f32, MinigameVtx16 *, u16 *);
+void func_80021C14_main(s16, u8 *, void *, Vec *);
+u16 *func_80022198_main(u8 *);
+void func_80109D4C_fridged_bridges(s32, s32, s32, s32);
 
 void func_801059A0_fridged_bridges(void) {
     omObjData *obj;
@@ -422,9 +426,8 @@ void func_80106470_fridged_bridges(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010648C_fridged_bridges);
 
 typedef struct FridgedHit {
-    /* 0x00 */ f32 dist[8];
-    /* 0x20 */ f32 unk20;
-    /* 0x24 */ char unk24[0x14];
+    /* 0x00 */ f32 dist[9];
+    /* 0x24 */ u16 type[9];
     /* 0x38 */ Vec pos;
 } FridgedHit;
 extern s8 D_800CBB6E_main[];
@@ -572,7 +575,7 @@ void func_801068F4_fridged_bridges(omObjData *obj) {
     hit.pos.y = obj->trans.y;
     hit.pos.z = obj->trans.z;
     r = func_80109988_fridged_bridges(obj, &hit);
-    if (hit.unk20 != -10000.0f) {
+    if (hit.dist[8] != -10000.0f) {
         r = 0;
     }
     if ((u16)r >= 6) {
@@ -1006,7 +1009,79 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109390_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109988_fridged_bridges);
+s32 func_80109988_fridged_bridges(omObjData *obj, FridgedHit *hit) {
+    Vec pos;
+    FridgedPlayerData *data = obj->data;
+    MinigameVtx16 *verts;
+    u16 *face;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 best;
+    f32 height;
+    f32 angle;
+    s16 model;
+    s32 misses;
+    s32 i;
+    s32 j;
+
+    misses = 0;
+    data->unk1C = -1;
+    for (i = 0; i < 9; i++) {
+        if (i != 8) {
+            angle = i * 45.0f;
+            x = pos.x = sindf(angle) * 55.0f + hit->pos.x;
+            y = pos.y = hit->pos.y;
+            z = pos.z = cosdf(angle) * 55.0f + hit->pos.z;
+        } else {
+            x = pos.x = hit->pos.x;
+            y = pos.y = hit->pos.y;
+            z = pos.z = hit->pos.z;
+        }
+        best = hit->dist[i] = -10000.0f;
+        hit->type[i] = 0xFFFF;
+        model = D_8010DA6C_fridged_bridges->model[data->player];
+        verts = HmfModelData[model].hmf->unk50;
+        func_80021C14_main(model, D_800EBEB0_minigame, func_80109D4C_fridged_bridges, &pos);
+        face = func_80022198_main(D_800EBEB0_minigame);
+        while (face != NULL) {
+            height = func_800204F4_main(x, y, z, verts, face);
+            if (height > best) {
+                best = height;
+                hit->dist[i] = height;
+                hit->type[i] = *face & 0x3F00;
+                if (i == 8) {
+                    data->unk1C = hit->type[8];
+                }
+            }
+            face = func_80022198_main(D_800EBEB0_minigame);
+        }
+        for (j = 0; j < data->unk24; j++) {
+            pos.x = x - D_8010D9A0_fridged_bridges[data->player][j].x;
+            pos.z = z - D_8010D9A0_fridged_bridges[data->player][j].z;
+            model = D_8010DA70_fridged_bridges->model[data->player * 5 + 1 + j];
+            verts = HmfModelData[model].hmf->unk50;
+            func_80021C14_main(model, D_800EBEB0_minigame, func_80109D4C_fridged_bridges, &pos);
+            face = func_80022198_main(D_800EBEB0_minigame);
+            while (face != NULL) {
+                height = func_800204F4_main(x, y, z, verts, face);
+                if (height > best) {
+                    best = height;
+                    hit->dist[i] = height;
+                    hit->type[i] = data->unk1C = *face & 0x3F00;
+                    if (i == 8) {
+                        data->unk1C = hit->type[8];
+                    }
+                }
+                face = func_80022198_main(D_800EBEB0_minigame);
+            }
+        }
+        if (best == -10000.0f) {
+            misses++;
+        }
+    }
+    return misses;
+}
 
 void func_80109D4C_fridged_bridges(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80109D6C_fridged_bridges(arg3, arg1 - 2, arg2);
@@ -1418,18 +1493,18 @@ void func_8010B164_fridged_bridges(void) {
         work->unk04 = 0;
         work->unk06 = 0;
         work->index = i;
-        omSetTra(obj, D_8010D1FC_fridged_bridges[i].start.x, -150.0f, D_8010D1FC_fridged_bridges[i].start.z);
+        omSetTra(obj, D_8010D1FC_fridged_bridges[i].pos[0].x, -150.0f, D_8010D1FC_fridged_bridges[i].pos[0].z);
         omSetSca(obj, 0.5f, 0.5f, 0.5f);
         func_8001C8A8_main(obj->model[0], D_8010CF48_fridged_bridges[i]);
-        angle = atan2df(-(obj->trans.x - D_8010D1FC_fridged_bridges[i].end.x), -(obj->trans.z - D_8010D1FC_fridged_bridges[i].end.z));
+        angle = atan2df(-(obj->trans.x - D_8010D1FC_fridged_bridges[i].pos[1].x), -(obj->trans.z - D_8010D1FC_fridged_bridges[i].pos[1].z));
         if (angle < 0.0f) {
             angle += 360.0f;
         }
         omSetRot(obj, 0.0f, angle, 0.0f);
         func_8001C814_main(obj->model[0], 2, 2);
-        dx = D_8010D1FC_fridged_bridges[i].start.x - D_8010D1FC_fridged_bridges[i].end.x;
+        dx = D_8010D1FC_fridged_bridges[i].pos[0].x - D_8010D1FC_fridged_bridges[i].pos[1].x;
         dx *= dx;
-        dz = D_8010D1FC_fridged_bridges[i].start.z - D_8010D1FC_fridged_bridges[i].end.z;
+        dz = D_8010D1FC_fridged_bridges[i].pos[0].z - D_8010D1FC_fridged_bridges[i].pos[1].z;
         dz *= dz;
         work->dist = HuSqrtf(dx + dz);
         half = work->dist / 2.0f;
@@ -1443,7 +1518,80 @@ void func_8010B164_fridged_bridges(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B3EC_fridged_bridges);
+void func_8010B3EC_fridged_bridges(omObjData *obj) {
+    FridgedFishWork *work = obj->data;
+    FridgedPlayerData *data = D_8010DA64_fridged_bridges[work->index]->data;
+    f32 step;
+    f32 t;
+    f32 diff;
+    f32 angle;
+
+    switch (work->state) {
+        case 0:
+            if (data->state != 2 && data->state != 3 && (func_800E6E8C_minigame() & 0xFF) == 2) {
+                if (work->unk06 == 0) {
+                    work->state = 1;
+                    work->unk10 = 0.0f;
+                } else {
+                    work->unk06--;
+                }
+            }
+            break;
+        case 1:
+            if (work->unk10 > work->dist) {
+                step = work->unk10 - work->dist;
+                work->state = 2;
+            } else {
+                step = work->unk14;
+            }
+            work->unk10 = step + work->unk10;
+            t = work->unk10 - work->dist / 2.0f;
+            diff = obj->trans.y;
+            obj->trans.y = -work->unk0C * t * t + 60.0f;
+            obj->rot.x = atan2df(diff - obj->trans.y, step);
+            obj->trans.x += sindf(obj->rot.y) * step;
+            obj->trans.z += cosdf(obj->rot.y) * step;
+            if (work->state == 2) {
+                func_8010BFD0_fridged_bridges(0, work->index, obj->trans.x, -100.0f, obj->trans.z);
+            }
+            break;
+        case 2:
+            angle = atan2df(-(obj->trans.x - D_8010D1FC_fridged_bridges[work->index].pos[work->unk04].x),
+                            -(obj->trans.z - D_8010D1FC_fridged_bridges[work->index].pos[work->unk04].z));
+            obj->rot.x = 0.0f;
+            if (angle < 0.0f) {
+                angle += 360.0f;
+            }
+            if (angle != obj->rot.y) {
+                diff = angle - obj->rot.y;
+                if (diff < 0.0f) {
+                    diff += 360.0f;
+                }
+                if (diff < 180.0f) {
+                    if (diff > 13.5f) {
+                        obj->rot.y += 13.5f;
+                    } else {
+                        obj->rot.y = angle;
+                    }
+                } else if (360.0f - diff > 13.5f) {
+                    obj->rot.y -= 13.5f;
+                } else {
+                    obj->rot.y = angle;
+                }
+                if (obj->rot.y < 0.0f) {
+                    obj->rot.y += 360.0f;
+                }
+                if (obj->rot.y >= 360.0f) {
+                    obj->rot.y -= 360.0f;
+                }
+            } else if (data->state != 2 && data->state != 3 && (func_800E6E8C_minigame() & 0xFF) == 2) {
+                work->state = 0;
+                work->unk06 = rand8() % 10 * 2 + 20;
+                work->unk04 ^= 1;
+            }
+            break;
+    }
+}
 
 void func_8010B7CC_fridged_bridges(omObjData *obj) {
     FridgedPlayerData *data = obj->data;
