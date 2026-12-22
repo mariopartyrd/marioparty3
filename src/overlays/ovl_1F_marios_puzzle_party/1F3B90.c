@@ -582,7 +582,62 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010961C_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801098A0_marios_puzzle_party);
+typedef struct MpScoreArgs {
+    /* 0x00 */ s32 board;
+    /* 0x04 */ s32 group;
+} MpScoreArgs;
+extern s32 D_80116128_marios_puzzle_party[];
+
+void func_801098A0_marios_puzzle_party(void) {
+    MpScoreArgs *args = HuPrcCurrentGet()->user_data;
+    s32 board = args->board;
+    s32 group = args->group;
+    s32 i;
+    s32 div;
+    s32 digit;
+    s32 shown;
+
+    D_80116128_marios_puzzle_party[board] = 0;
+    for (i = 1; i < 6; i++) {
+        func_80055024_main(group, i, D_801160D0_marios_puzzle_party, 0);
+        if (D_80116158_marios_puzzle_party == 0) {
+            func_80054904_main(group, i, -(i * 8) + 16, 12);
+        } else {
+            func_80054904_main(group, i, -(i * 8) + 24, 12);
+        }
+        HuSprAttrReset(group, i, 0xFFFF);
+        HuSprAttrSet(group, i, 0x4000);
+        HuSprPriSet(group, i, 0x1FE);
+        func_800554C4_main(group, i, 0);
+    }
+    func_80055024_main(group, 8, D_801160D4_marios_puzzle_party, 0);
+    func_80054904_main(group, 8, 0, 12);
+    HuSprAttrReset(group, 8, 0xFFFF);
+    HuSprAttrSet(group, 8, 0x4000);
+    HuSprPriSet(group, 8, 0x1FF);
+    func_800554C4_main(group, 8, 0);
+    while (TRUE) {
+        if (D_80116128_marios_puzzle_party[board] < 0) {
+            D_80116128_marios_puzzle_party[board] = 0;
+        }
+        if (D_80116128_marios_puzzle_party[board] > 99999) {
+            D_80116128_marios_puzzle_party[board] = 99999;
+        }
+        func_80055024_main(group, 1, D_801160D0_marios_puzzle_party, D_80116128_marios_puzzle_party[board] % 10);
+        for (i = 5; i >= 2; i--) {
+            HuSprAttrSet(group, i, 0x8000);
+        }
+        for (i = 5, div = 10000, shown = 0; i >= 2; i--, div /= 10) {
+            digit = D_80116128_marios_puzzle_party[board] / div % 10;
+            if ((digit > 0) | (div == 1) || shown) {
+                shown = 1;
+                HuSprAttrReset(group, i, 0x8000);
+                func_80055024_main(group, i, D_801160D0_marios_puzzle_party, digit);
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80109C04_marios_puzzle_party(s32 board, s32 arg1, s32 arg2, s32 row, s32 col, s32 arg5) {
     MpCellView *cell;

@@ -374,7 +374,67 @@ void func_801070FC_fowl_play(omObjData *obj, f32 dist) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010724C_fowl_play);
+f32 func_8010AE10_fowl_play(Vec *, Vec *, Vec *, Vec *);
+
+u8 func_8010724C_fowl_play(Vec *pos, Vec *target, f32 radius) {
+    Vec hit;
+    Vec unused;
+    Vec out;
+    Vec edge;
+    Vec dir;
+    f32 len;
+    f32 best;
+    f32 t;
+    f32 d;
+    f32 r;
+    s32 i;
+    s32 count;
+
+    count = 0;
+    dir.x = target->x - pos->x;
+    dir.y = 0.0f;
+    dir.z = target->z - pos->z;
+    best = len = sqrtf(dir.x * dir.x + dir.z * dir.z);
+    func_8010A9EC_fowl_play(dir.x, dir.z);
+    radius = radius + 20.0;
+    for (i = 0; i < 8; i++) {
+        edge.x = D_8010E7B4_fowl_play[i].end.x - D_8010E7B4_fowl_play[i].start.x;
+        edge.y = D_8010E7B4_fowl_play[i].end.y - D_8010E7B4_fowl_play[i].start.y;
+        edge.z = D_8010E7B4_fowl_play[i].end.z - D_8010E7B4_fowl_play[i].start.z;
+        d = edge.x * D_8010E7B4_fowl_play[i].start.z - edge.z * D_8010E7B4_fowl_play[i].start.x;
+        if ((-edge.z * pos->x + edge.x * pos->z - d) * (-edge.z * target->x + edge.x * target->z - d) > 0.0f) {
+            continue;
+        }
+        t = func_8010AE10_fowl_play(&D_8010E7B4_fowl_play[i].start, &edge, pos, &dir);
+        if (t > 1.0 || t < 0.0) {
+            continue;
+        }
+        hit.x = t * edge.x + D_8010E7B4_fowl_play[i].start.x;
+        hit.y = 0.0f;
+        hit.z = t * edge.z + D_8010E7B4_fowl_play[i].start.z;
+        r = func_8010AA64_fowl_play(pos, &hit);
+        if (len <= r) {
+            continue;
+        }
+        if (best <= r) {
+            continue;
+        }
+        best = r;
+        func_8010AC88_fowl_play(target, &D_8010E7B4_fowl_play[i].start, &D_8010E7B4_fowl_play[i].end, &hit);
+        edge.x = target->x - hit.x;
+        edge.y = 0.0f;
+        edge.z = target->z - hit.z;
+        func_8010AB40_fowl_play(&edge);
+        out.x = hit.x - radius * edge.x;
+        out.z = hit.z - radius * edge.z;
+        count++;
+    }
+    if ((u8)count) {
+        pos->x = out.x;
+        pos->z = out.z;
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801075B0_fowl_play);
 
@@ -2189,14 +2249,92 @@ void func_8010D81C_fowl_play(void) {
     D_8010F348_fowl_play = D_8010F330_fowl_play[D_8010EB64_fowl_play];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D970_fowl_play);
-
 typedef struct FowlPlayDrawCam {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ Vec pos;
     /* 0x1C */ Vec at;
     /* 0x28 */ Vec up;
-} FowlPlayDrawCam;
+} FowlPlayDrawCam; // sizeof 0x34
+typedef struct FowlPlaySortNode {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ struct FowlPlaySortNode *prev;
+    /* 0x10 */ struct FowlPlaySortNode *next;
+    /* 0x14 */ char unk14[0xC];
+    /* 0x20 */ u16 unk20;
+    /* 0x22 */ char unk22[6];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[0x14];
+    /* 0x40 */ Vec pos;
+    /* 0x4C */ char unk4C[0x18];
+    /* 0x64 */ f32 depth;
+} FowlPlaySortNode; // sizeof 0x68
+extern FowlPlaySortNode D_8010F360_fowl_play;
+extern FowlPlaySortNode D_8010F3C8_fowl_play;
+
+void func_8010D970_fowl_play(FowlPlayDrawCam *cam, void *view) {
+    FowlPlaySortNode tail1;
+    FowlPlaySortNode tail2;
+    u8 pad[0x400];
+    f32 mtx[4][4];
+    FowlPlaySortNode *node;
+    FowlPlaySortNode *p;
+    f32 xmin;
+    f32 xmax;
+    f32 zmin;
+    f32 zmax;
+    f64 z;
+    s32 i;
+
+    xmin = cam->at.x - 1920.0;
+    xmax = cam->at.x + 1920.0;
+    zmin = cam->at.z - 1920.0;
+    zmax = cam->at.z + 1920.0;
+    D_8010F360_fowl_play.depth = 0.0f;
+    D_8010F3C8_fowl_play.depth = 99999.9f;
+    tail1.depth = -99999.9f;
+    tail2.depth = 0.0f;
+    D_8010F3C8_fowl_play.prev = NULL;
+    D_8010F360_fowl_play.prev = NULL;
+    D_8010F360_fowl_play.next = &tail1;
+    D_8010F3C8_fowl_play.next = &tail2;
+    tail1.prev = &D_8010F360_fowl_play;
+    tail2.prev = &D_8010F3C8_fowl_play;
+    tail2.next = NULL;
+    tail1.next = NULL;
+    for (i = 0; i < D_8010F350_fowl_play; i++) {
+        node = (FowlPlaySortNode *)&D_8010F32C_fowl_play[i];
+        if (node->unk08 == NULL || (node->unk28 & 0x8000)) {
+            continue;
+        }
+        if (node->pos.x < xmin || xmax < node->pos.x) {
+            continue;
+        }
+        if (node->pos.z < zmin || zmax < node->pos.z) {
+            continue;
+        }
+        func_8007DFE0_main(mtx, node->pos.x, node->pos.y, node->pos.z);
+        func_8007DE20_main(mtx, view, mtx);
+        node->depth = mtx[3][2];
+        z = node->depth;
+        if (z > 0.0) {
+            continue;
+        }
+        if ((node->unk28 & 0x1000) && node->unk20 < 0x100) {
+            node->depth = -z;
+            p = &D_8010F3C8_fowl_play;
+        } else {
+            p = &D_8010F360_fowl_play;
+        }
+        for (p = p->next; p->depth > node->depth; p = p->next) {
+        }
+        p->prev->next = node;
+        node->prev = p->prev;
+        node->next = p;
+        p->prev = node;
+    }
+    tail1.prev->next = tail2.prev->next = NULL;
+}
 
 typedef struct FowlPlayDrawEntry {
     /* 0x00 */ u32 seg;
