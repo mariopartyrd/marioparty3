@@ -5,16 +5,18 @@ extern s16 D_801168B6_marios_puzzle_party;
 extern omObjData *D_801168C4_marios_puzzle_party;
 
 typedef struct MppPieceEntry {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ s32 unk0C;
-    /* 0x10 */ s16 unk10;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 scaleX;
+    /* 0x0C */ f32 scaleY;
+    /* 0x10 */ s16 active;
     /* 0x12 */ char unk12[2];
 } MppPieceEntry; // sizeof 0x14
 typedef struct MppPieceGroup {
     /* 0x00 */ MppPieceEntry *entries;
-    /* 0x04 */ char unk04[8];
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
 } MppPieceGroup; // sizeof 0xC
 extern MppPieceGroup *D_801168B0_marios_puzzle_party;
 
@@ -45,29 +47,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010F810_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010FEDC_marios_puzzle_party);
+s16 func_8010FEDC_marios_puzzle_party(s16 grp, f32 x, f32 y) {
+    MppPieceGroup *group = &D_801168B0_marios_puzzle_party[grp];
+    MppPieceEntry *entry = group->entries;
+    s16 i;
 
-void func_8010FF78_marios_puzzle_party(s32 id, s32 arg1, s32 arg2) {
-    MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
-    MppPieceEntry *entry = &entries[id & 0x3FF];
-
-    entry->unk00 = arg1;
-    entry->unk04 = arg2;
+    for (i = 0; i < group->count; i++, entry++) {
+        if (entry->active == 0) {
+            entry->active = 1;
+            entry->x = x;
+            entry->y = y;
+            entry->scaleX = entry->scaleY = 1.0f;
+            break;
+        }
+    }
+    return i + (grp << 10);
 }
 
-void func_8010FFBC_marios_puzzle_party(s32 id, s32 arg1, s32 arg2) {
+
+void func_8010FF78_marios_puzzle_party(s32 id, f32 x, f32 y) {
     MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
     MppPieceEntry *entry = &entries[id & 0x3FF];
 
-    entry->unk08 = arg1;
-    entry->unk0C = arg2;
+    entry->x = x;
+    entry->y = y;
+}
+
+void func_8010FFBC_marios_puzzle_party(s32 id, f32 scaleX, f32 scaleY) {
+    MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
+    MppPieceEntry *entry = &entries[id & 0x3FF];
+
+    entry->scaleX = scaleX;
+    entry->scaleY = scaleY;
 }
 
 void func_80110000_marios_puzzle_party(s32 id) {
     MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
     MppPieceEntry *entry = &entries[id & 0x3FF];
 
-    entry->unk10 = 0;
+    entry->active = 0;
 }
 
 void func_80110040_marios_puzzle_party(void) {

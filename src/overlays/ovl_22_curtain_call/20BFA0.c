@@ -435,7 +435,22 @@ void func_80106AB4_curtain_call(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106B78_curtain_call);
+void func_80106B78_curtain_call(omObjData *obj) {
+    if ((D_8010CE88_curtain_call & 0xF) == 0) {
+        switch (func_80105B7C_curtain_call(3)) {
+            case 0:
+                D_800CBB6E_main[obj->work[3]] = 0;
+                break;
+            case 1:
+                D_800CBB6E_main[obj->work[3]] = 10;
+                break;
+            case 2:
+                D_800CBB6E_main[obj->work[3]] = -10;
+                break;
+        }
+    }
+}
+
 
 typedef struct {
     s16 start;

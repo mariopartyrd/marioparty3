@@ -172,7 +172,7 @@ typedef struct StardustWorkF {
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ char unk_26[2];
     /* 0x28 */ f32 unk_28;
-    /* 0x2C */ s32 unk_2C;
+    /* 0x2C */ f32 unk_2C;
     /* 0x30 */ f32 unk_30;
 } StardustWorkF;
 
@@ -491,7 +491,27 @@ s32 func_80107FA4_stardust_battle(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107FE8_stardust_battle);
+typedef struct StardustRushWork {
+    /* 0x00 */ char unk00[0x3A];
+    /* 0x3A */ s16 count;
+    /* 0x3C */ s16 timer;
+    /* 0x3E */ char unk3E[0x2E];
+    /* 0x6C */ void (*func)(void);
+} StardustRushWork;
+
+s32 func_80107FE8_stardust_battle(void) {
+    StardustRushWork *work;
+
+    if (D_800EC280_minigame == 0) {
+        return 0;
+    }
+    work = (StardustRushWork *)func_80111FEC_stardust_battle(D_800EC598_minigame[0]);
+    if (work->func != func_80108120_stardust_battle || work->count < 2 || work->timer < 22.5f) {
+        return 0;
+    }
+    return 1;
+}
+
 
 void func_80108074_stardust_battle(void) {
     if (D_800EC280_minigame != 0) {
@@ -834,7 +854,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010AAC4_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010BFE4_stardust_battle);
+void func_8010BFE4_stardust_battle(f32 y, s16 frames) {
+    StardustWorkF *work;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkF *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        if (frames > 0) {
+            work->unk_24 = frames;
+            work->unk_2C = (y - D_80114B18_stardust_battle->trans.y) / frames;
+        }
+    }
+}
+
 
 void func_8010C06C_stardust_battle(void) {
     StardustWorkF *work;

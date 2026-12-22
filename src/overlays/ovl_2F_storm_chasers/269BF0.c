@@ -214,6 +214,7 @@ typedef struct ScSlotCView {
     omObjData *obj;
 } ScSlotCView;
 void func_80106794_storm_chasers(omObjData *obj);
+extern s32 D_8010C95C_storm_chasers;
 
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EBE28_minigame;
@@ -473,7 +474,18 @@ void func_801066BC_storm_chasers(void) {
     omAddObj(160, 1, 0, -1, func_8010662C_storm_chasers)->work[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801066F4_storm_chasers);
+void func_801066F4_storm_chasers(omObjData *obj) {
+    ScSlotCView *slot = (ScSlotCView *)&D_8010CF38_storm_chasers[obj->work[0]];
+
+    slot->unk0 = 1;
+    slot->obj->trans.x = obj->trans.x;
+    slot->obj->trans.y = 100.0f;
+    slot->obj->trans.z = obj->trans.z + 80.0f;
+    if (D_8010C95C_storm_chasers == -1) {
+        D_8010C95C_storm_chasers = HuAudFXPlay(0x487);
+    }
+}
+
 
 void func_80106794_storm_chasers(omObjData *obj) {
     ScSlotCView *slot = (ScSlotCView *)&D_8010CF38_storm_chasers[obj->work[0]];
