@@ -120,7 +120,7 @@ void func_80109F00_dorrie_dip(void);
 void func_800DDD94_minigame(omObjData *);
 
 extern f32 D_800EB774_minigame;
-extern s16 D_800EBE28_minigame;
+extern u16 D_800EBE28_minigame;
 extern u8 D_800EBEB0_minigame[];
 extern s16 D_800EC280_minigame;
 extern u8 D_8010A040_dorrie_dip[];
@@ -1025,7 +1025,50 @@ void func_8010872C_dorrie_dip(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108800_dorrie_dip);
+
+typedef struct DorrieDipDorrieWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0xA8];
+} DorrieDipDorrieWork; // sizeof 0xB4
+
+extern f32 D_8010A1F0_dorrie_dip;
+extern omObjData *D_800EC1C0_minigame[];
+void func_8010898C_dorrie_dip(omObjData *obj);
+void func_800E1490_minigame(u16);
+void func_800E1370_minigame(omObjData *, s32, f32);
+
+void func_80108800_dorrie_dip(void) {
+    omObjData *obj = omAddObj(0xFF, 4, 0, -1, func_8010898C_dorrie_dip);
+    DorrieDipDorrieWork *work;
+
+    D_8010A224_dorrie_dip = obj;
+    work = HuMemAllocTag(sizeof(DorrieDipDorrieWork), 31000);
+    obj->data = work;
+    obj->model[0] = func_8000B0A0_main(0x5F0000, 0x699);
+    obj->model[1] = func_8000B0A0_main(0x5F0001, 0x699);
+    obj->model[2] = func_8000B0A0_main(0x5F0003, 0x699);
+    obj->model[3] = func_8000B0A0_main(0x5F0004, 0x699);
+    D_8010A1F0_dorrie_dip = 1.0f;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+    memset(obj->data, 0, sizeof(DorrieDipDorrieWork));
+    work->unk03 = 1;
+    work->unk08 = 0.5f;
+    work->unk04 = 0;
+    func_800E1370_minigame(obj, 2, 133.0f);
+    func_8001C814_main(obj->model[1], 8, 8);
+    func_8001C814_main(obj->model[1], 2, 2);
+    omSetTra(obj, 0.0f, 13.0f, 0.0f);
+    D_8010A244_dorrie_dip = 0.0f;
+}
+
 
 void func_8010898C_dorrie_dip(omObjData *obj) {
     D_8010A22C_dorrie_dip = sindf(D_8010A244_dorrie_dip) * 10.0f - 10.0f;

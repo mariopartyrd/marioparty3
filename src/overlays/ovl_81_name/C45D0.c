@@ -5,7 +5,7 @@ extern s32 D_80100E40_name_81;
 extern s16 D_80102B50_name_81;
 extern omObjData *D_80102B54_name_81;
 
-void func_800DD5CC_name_81(s32);
+void func_800DD5CC_name_81(s16);
 
 Process *func_800DCC8C_name_81(s32, Vec *, Vec *, f32, s32, f32);
 
@@ -275,7 +275,31 @@ void func_800DD59C_name_81(s16 model, f32 a, f32 b) {
     work->unk0C = b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD5CC_name_81);
+void func_800DD5CC_name_81(s16 modelId) {
+    HmfModelData_UnkBC_Struct *st;
+    u16 n;
+    HmfData *hmf;
+    HmfModelData_UnkBC_Unk58_Struct *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = HmfModelData[modelId].unkBC;
+    p = st->unk58;
+    n = hmf->unk1A;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->unk08 <= 0.0f) {
+            p->unk18 = (rand8() * 75 >> 6) + 100;
+            p->unk1C = st->unk08;
+            p->unk20 = rand8() * 45 >> 5;
+            p->unk0C = sindf(p->unk20) * p->unk18 / 20.0f + D_80102B58_name_81.x + 142.0f;
+            p->unk10 = D_80102B58_name_81.y;
+            p->unk14 = cosdf(p->unk20) * p->unk18 / 20.0f + D_80102B58_name_81.z;
+            p->unk08 = 0.3f;
+            break;
+        }
+    }
+}
+
 
 void func_800DD75C_name_81(s16 modelId) {
     HmfModelData_UnkBC_Struct *st;
