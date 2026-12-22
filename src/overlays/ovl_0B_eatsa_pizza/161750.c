@@ -770,7 +770,84 @@ void func_801078C4_eatsa_pizza(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80107A64_eatsa_pizza);
+void func_80107A64_eatsa_pizza(omObjData *obj) {
+    PizzaSetupWork *data;
+    PizzaSetupCursor *cur;
+    u8 *mask;
+    f32 best;
+    f32 bx;
+    f32 by;
+    f32 cx;
+    f32 cy;
+    f32 dx;
+    f32 dy;
+    f32 d;
+    s32 hits;
+    s32 ofs;
+    s32 x;
+    s32 y;
+    s16 x0;
+    s16 x1;
+    s16 y0;
+    s16 y1;
+    u8 v;
+
+    best = bx = by = 65535.0f;
+    hits = 0;
+    func_801083A8_eatsa_pizza(obj, (func_800E1BA8_minigame_ObjData **)&data, (s32 *)&cur);
+    mask = func_801090B4_eatsa_pizza(D_8010927E_eatsa_pizza[cur->side], 0);
+    cx = cur->x + 160.0f;
+    cy = cur->y + 120.0f;
+    y0 = cy - 16.0f;
+    if (y0 < 0) {
+        y0 = 0;
+    }
+    y1 = cy + 16.0f;
+    if (y1 > 240) {
+        y1 = 240;
+    }
+    x0 = cx - 16.0f;
+    if (x0 < 0) {
+        x0 = 0;
+    }
+    x1 = cx + 16.0f;
+    if (x1 > 320) {
+        x1 = 320;
+    }
+    if (cur->side == 1) {
+        cx -= 160.0f;
+        x0 -= 160;
+        x1 -= 160;
+    }
+    for (y = y0; y <= y1; y++) {
+        for (x = x0; x <= x1; x++) {
+            v = mask[(y * 160 + x) >> 1];
+            if ((x & 1) ? (v & 0xF0) : (v & 0xF)) {
+                dx = x - cx;
+                dy = y - cy;
+                d = sqrtf(dx * dx + dy * dy);
+                if (!(best < d)) {
+                    best = d;
+                    ofs = cur->side * 160 - 160;
+                    bx = x + ofs;
+                    by = y - 120;
+                    hits++;
+                }
+            }
+        }
+    }
+    if (hits != 0 && best < cur->unk1C) {
+        dx = bx - cur->prevX;
+        dy = by - cur->prevY;
+        d = sqrtf(dx * dx + dy * dy);
+        if (d != 0.0) {
+            dx /= d;
+            dy /= d;
+            cur->x = bx - dx * cur->unk1C;
+            cur->y = by - dy * cur->unk1C;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80107E6C_eatsa_pizza);
 
@@ -848,7 +925,114 @@ void func_801084F8_eatsa_pizza(omObjData *obj) {
     obj->func = (omObjFunc)func_80108C50_eatsa_pizza;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801087DC_eatsa_pizza);
+extern s32 D_80109138_eatsa_pizza;
+extern u16 D_8010913C_eatsa_pizza;
+extern s32 D_80109140_eatsa_pizza;
+extern s16 D_80109144_eatsa_pizza;
+extern s32 D_80109260_eatsa_pizza[];
+extern u16 D_800D530C_main;
+
+void func_801087DC_eatsa_pizza(omObjData *obj) {
+    s32 i;
+
+    switch (D_80109350_eatsa_pizza) {
+        case 0:
+            GMesCreate(5);
+            D_8010913C_eatsa_pizza = 900;
+            D_80109350_eatsa_pizza++;
+        case 1:
+            if (WipeStatGet() == 0) {
+                if (++D_80109144_eatsa_pizza == 1) {
+                    HuAudSeqPlay(0x36);
+                }
+            }
+            if (GMesStatGet() == 0) {
+                D_80109350_eatsa_pizza++;
+                GMesCreate(0x1A, (D_8010913C_eatsa_pizza + 29) / 30, 160, 32);
+                HuAudFXPlay(0xE);
+                for (i = 0; i < 2; i++) {
+                    D_80109260_eatsa_pizza[i] = D_801092B8_eatsa_pizza[i];
+                }
+            }
+            break;
+        case 2:
+            for (i = 0; i < 2; i++) {
+                if (D_801092B8_eatsa_pizza[i] == 0) {
+                    D_80109350_eatsa_pizza = 3;
+                }
+            }
+            D_8010913C_eatsa_pizza--;
+            func_8003F578_main((D_8010913C_eatsa_pizza + 29) / 30);
+            if (D_8010913C_eatsa_pizza == 0) {
+                D_80109350_eatsa_pizza = 3;
+            }
+            break;
+        case 3:
+            for (i = 0; i < 2; i++) {
+                HuSprAttrSet(D_8010928A_eatsa_pizza[i], 0, 0x4000);
+            }
+            if (D_80109260_eatsa_pizza[0] != D_801092B8_eatsa_pizza[0] || D_80109260_eatsa_pizza[1] != D_801092B8_eatsa_pizza[1]) {
+                if (D_801092B8_eatsa_pizza[0] < D_801092B8_eatsa_pizza[1]) {
+                    D_80109268_eatsa_pizza[0][0]->unk34 = 1;
+                    D_80109268_eatsa_pizza[0][1]->unk34 = 1;
+                    D_80109140_eatsa_pizza = 0;
+                } else {
+                    D_80109268_eatsa_pizza[1][0]->unk34 = 1;
+                    D_80109268_eatsa_pizza[1][1]->unk34 = 1;
+                    D_80109140_eatsa_pizza = 1;
+                }
+            } else {
+                D_80109140_eatsa_pizza = -1;
+            }
+            func_8003F5C0_main();
+            GMesCreate(0x10);
+            HuAudSeqFadeOut(120);
+            D_80109138_eatsa_pizza = 15;
+            D_80109350_eatsa_pizza++;
+            break;
+        case 4:
+            if (GMesStatGet() == 0) {
+                if (--D_80109138_eatsa_pizza == 0) {
+                    if (D_80109140_eatsa_pizza == -1) {
+                        GMesCreate(0x20);
+                        HuAudSeqPlay(0x6C);
+                    } else {
+                        GMesCreate(0x1E, GwPlayer[D_80109268_eatsa_pizza[D_80109140_eatsa_pizza][0]->player].chr, GwPlayer[D_80109268_eatsa_pizza[D_80109140_eatsa_pizza][1]->player].chr);
+                        HuAudSeqPlay(0x66);
+                    }
+                    D_80109138_eatsa_pizza = 15;
+                    D_80109350_eatsa_pizza++;
+                }
+            }
+            break;
+        case 5:
+            if (GMesStatGet() == 0) {
+                if (--D_80109138_eatsa_pizza == 0) {
+                    D_80109350_eatsa_pizza++;
+                }
+            }
+            break;
+        case 6:
+            if (D_80109138_eatsa_pizza != 0) {
+                if (--D_80109138_eatsa_pizza == 0) {
+                    D_80109350_eatsa_pizza++;
+                }
+            } else {
+                D_80109138_eatsa_pizza = 16;
+                WipeCreateOut(0, D_80109138_eatsa_pizza);
+                HuAudSeqFadeOut(D_80109138_eatsa_pizza);
+                func_8004AB0C_main(D_80109138_eatsa_pizza);
+            }
+            break;
+        case 7:
+            func_8004A950_main();
+            omOvlReturnEx(1);
+            break;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_80109350_eatsa_pizza = 6;
+    }
+}
 
 extern s16 D_80109298_eatsa_pizza[];
 extern s16 D_8010928E_eatsa_pizza;
