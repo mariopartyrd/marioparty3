@@ -949,6 +949,7 @@ void func_80107CA8_crazy_cogs(f32 *x, f32 *z, f32 delta) {
     *z = dist * cosdf(angle);
 }
 
+
 void func_80107D58_crazy_cogs(omObjData *obj) {
     CogsSlotFull84 *slot = &D_8010C6D4_crazy_cogs[obj->work[1]];
 
