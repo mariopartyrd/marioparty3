@@ -305,7 +305,41 @@ void func_8005B040_main(u8 *buf, s16 w, s16 h) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B238_main);
+void func_8005B238_main(u8 *buf, s32 arg1, s32 arg2) {
+    s16 w = arg1;
+    s16 h = arg2;
+    s16 radius;
+    s16 stride;
+    s16 i;
+    s16 j;
+    s16 x;
+    u8 *botLeft;
+    u8 *topRight;
+    u8 *botRight;
+    u8 pix0;
+    u8 pix1;
+    u8 pix2;
+    u8 pix3;
+
+    radius = (w > h) ? h / 2 : w / 2;
+    stride = w / 2;
+    for (i = 0; i < radius; i++) {
+        for (j = 0; j < radius - i; j++) {
+            pix0 = *(buf + i * stride + j / 2);
+            *(buf + i * stride + j / 2) = (j & 1) ? (pix0 & 0xF0) : (pix0 & 0xF);
+            botLeft = buf + (h - i - 1) * stride + j / 2;
+            pix1 = *botLeft;
+            *botLeft = (j & 1) ? (pix1 & 0xF0) : (pix1 & 0xF);
+            x = stride * 2 - j - 1;
+            topRight = buf + i * stride + x / 2;
+            pix2 = *topRight;
+            *topRight = (x & 1) ? (pix2 & 0xF0) : (pix2 & 0xF);
+            botRight = buf + (h - i - 1) * stride + x / 2;
+            pix3 = *botRight;
+            *botRight = (x & 1) ? (pix3 & 0xF0) : (pix3 & 0xF);
+        }
+    }
+}
 
 s16 func_8005B614_main(s32 arg0);
 void func_8005CF94_main(s16 win);
