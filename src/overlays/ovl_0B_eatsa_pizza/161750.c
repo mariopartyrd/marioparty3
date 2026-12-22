@@ -32,6 +32,9 @@ extern s16 D_801092B8_eatsa_pizza[];
 extern s16 D_8010934C_eatsa_pizza[2];
 void func_80108C50_eatsa_pizza(void);
 
+struct EatsaPizzaTopping;
+s16 func_80108E48_eatsa_pizza(u16 color, struct EatsaPizzaTopping *topping);
+
 void func_801059A0_eatsa_pizza(void) {
     omObjData *obj;
     u8 cam;
@@ -849,7 +852,130 @@ void func_80107A64_eatsa_pizza(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80107E6C_eatsa_pizza);
+s32 func_80107E6C_eatsa_pizza(omObjData *obj) {
+    PizzaSetupWork *data;
+    PizzaSetupCursor *cur;
+    u16 color;
+    u16 *img;
+    u8 *mask;
+    u8 *brush;
+    s16 y0;
+    s16 y1;
+    s16 x0;
+    s16 x1;
+    s16 cx;
+    s16 cy;
+    s32 x;
+    s32 y;
+    s16 ret;
+    s32 bx;
+    s32 by;
+    s32 stat;
+    s32 p;
+    s32 q;
+    s16 n;
+    u8 a;
+    u8 b;
+    u8 v;
+    u8 w;
+
+    // always 0 (stat is not used again), but the test is needed to match
+    stat = obj->stat;
+    ret = (stat & 1) > 1;
+    func_801083A8_eatsa_pizza(obj, (func_800E1BA8_minigame_ObjData **)&data, (s32 *)&cur);
+    img = func_801090B4_eatsa_pizza(D_8010927A_eatsa_pizza[cur->side], 0);
+    mask = func_801090B4_eatsa_pizza(D_8010927E_eatsa_pizza[cur->side], 0);
+    brush = func_801090B4_eatsa_pizza(D_80109282_eatsa_pizza[0], 0);
+    if (cur->side != 0) {
+        cx = cur->x - 2.0 * sindf(data->angle);
+    } else {
+        cx = cur->x + 160.0 - 2.0 * sindf(data->angle);
+    }
+    cy = cur->y + 120.0 - 2.0 * cosdf(data->angle);
+    y0 = cy - 16;
+    if (y0 < 0) {
+        y0 = 0;
+    }
+    y1 = cy + 16;
+    if (y1 > 240) {
+        y1 = 240;
+    }
+    x0 = cx - 16;
+    if (x0 < 0) {
+        x0 = 0;
+    }
+    x1 = cx + 16;
+    if (x1 > 320) {
+        x1 = 320;
+    }
+    if (x0 & 1) {
+        x0++;
+    }
+    for (y = y0, by = 0; y < y1; y++, by++) {
+        for (x = x0, bx = 0; x < x1; x++, bx++) {
+            p = (y * 160 + x) >> 1;
+            if (y & 1) {
+                q = ((y - 1) * 160 + x) >> 1;
+            } else {
+                q = ((y + 1) * 160 + x) >> 1;
+            }
+            if (img[(p << 1) + (x & 1)] & 1) {
+                v = mask[p];
+                if (bx & 1) {
+                    w = brush[(by * 32 + bx) >> 1];
+                    b = w & 0xF;
+                    a = v & 0xF;
+                    if (a != 0 && (w & 0xF) != 0 && !(w & 8)) {
+                        if (a >= 4) {
+                            omVibrate(data->player, 5, 0, 5);
+                            ret |= 0x8000;
+                        }
+                        v -= b;
+                    }
+                } else {
+                    w = brush[(by * 32 + bx) >> 1];
+                    b = w & 0xF0;
+                    a = v & 0xF0;
+                    if (a != 0 && (w & 0xF0) != 0 && !(w & 0x80)) {
+                        if (a >= 0x40) {
+                            omVibrate(data->player, 5, 0, 5);
+                            ret |= 0x8000;
+                        }
+                        v -= b;
+                    }
+                }
+                mask[p] = v;
+                if (mask[p] == 0 && mask[q] == 0) {
+                    ret++;
+                    n = 0;
+                    if (img[p * 2] & 1) {
+                        n++;
+                    }
+                    if (img[p * 2 + 1] & 1) {
+                        n++;
+                    }
+                    if (img[q * 2] & 1) {
+                        n++;
+                    }
+                    if (img[q * 2 + 1] & 1) {
+                        n++;
+                    }
+                    color = img[p * 2] &= 0xFFFE;
+                    img[p * 2 + 1] &= 0xFFFE;
+                    img[q * 2] &= 0xFFFE;
+                    img[q * 2 + 1] &= 0xFFFE;
+                    D_801092B8_eatsa_pizza[cur->side] -= n;
+                    D_801092C0_eatsa_pizza[cur->side][x >> 5][(y - 8) >> 5] -= n;
+                }
+            }
+        }
+    }
+    if (ret != 0) {
+        func_80108E48_eatsa_pizza(color, (struct EatsaPizzaTopping *)cur);
+        ret = (ret & 0x8000) ? 3 : 2;
+    }
+    return ret;
+}
 
 void func_801083A8_eatsa_pizza(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
