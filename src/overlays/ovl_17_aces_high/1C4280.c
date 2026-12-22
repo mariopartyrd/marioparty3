@@ -1276,7 +1276,134 @@ void func_8010BCC4_aces_high(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BD84_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BF3C_aces_high);
+typedef struct AcesHighStatus {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ s32 unk50;
+} AcesHighStatus;
+
+typedef struct AcesHighFireData {
+    /* 0x00 */ u16 state;
+    /* 0x02 */ u16 player;
+    /* 0x04 */ char unk04[0xC];
+    /* 0x10 */ Vec unk10;
+    /* 0x1C */ char unk1C[0x1C];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x18];
+    /* 0x54 */ s16 unk54;
+    /* 0x56 */ s16 unk56;
+    /* 0x58 */ s16 unk58;
+    /* 0x5A */ char unk5A[0x12];
+    /* 0x6C */ omObjData *missile;
+    /* 0x70 */ u16 unk70;
+    /* 0x74 */ char unk74[4];
+    /* 0x78 */ AcesHighStatus *unk78;
+} AcesHighFireData;
+
+typedef struct AcesHighMissileData {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ Vec unk10;
+    /* 0x1C */ omObjData *owner;
+    /* 0x20 */ s16 slot;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ char unk24[2];
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ omObjData *target;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36;
+} AcesHighMissileData;
+
+void func_8010C288_aces_high(omObjData *);
+
+void func_8010BF3C_aces_high(omObjData *obj) {
+    AcesHighFireData *work = obj->data;
+    AcesHighFireData *other;
+    AcesHighMissileData *data;
+    omObjData *missile;
+    omObjData *target;
+    f32 best;
+    f32 dist;
+
+    s32 i;
+
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[2], 4, 4);
+    work->unk58 = 0;
+    if ((func_800E6E8C_minigame() & 0xFF) == 2) {
+        work->unk56 = 0;
+        work->unk54 = 0;
+        missile = omAddObj(0x1C, 1, 0, work->player + 1, func_8010C288_aces_high);
+        work->missile = missile;
+        missile->data = HuMemAllocTag(sizeof(AcesHighMissileData), 0x7918);
+        missile->model[0] = obj->model[1];
+        missile->trans.x = obj->trans.x;
+        missile->trans.y = obj->trans.y;
+        missile->trans.z = obj->trans.z;
+        missile->rot.x = obj->rot.x;
+        missile->rot.y = obj->rot.y;
+        missile->rot.z = obj->rot.z;
+        data = missile->data;
+        data->unk00 = 1;
+        data->unk04 = 52.777775f;
+        data->unk10 = work->unk10;
+        data->owner = obj;
+        data->unk02 = 0;
+        data->unk08 = 7900.0f;
+        data->unk0C = 35.0f;
+        data->unk26 = 0;
+        data->unk2C = work->unk38;
+        data->unk30 = obj->rot.y;
+        if (data->unk2C < 0.0f) {
+            data->unk2C += 360.0f;
+        }
+        data->unk34 = 20;
+        data->unk36 = 0;
+        for (i = 0; i < 20; i++) {
+            if (D_8010DED0_aces_high[i] == 0) {
+                break;
+            }
+        }
+        if (i == 20) {
+            data->slot = -1;
+        } else {
+            data->slot = i;
+            data->unk22 = D_8010DEF8_aces_high[i];
+            D_8010DED0_aces_high[i] = 1;
+        }
+        best = 1000000.0f;
+        data->target = NULL;
+        for (i = 0; i < 4; i++) {
+            if (i == work->player) {
+                continue;
+            }
+            target = D_8010DE68_aces_high[i];
+            other = target->data;
+            if (other->state == 4 || other->state == 5) {
+                continue;
+            }
+            if (other->state == 6) {
+                continue;
+            }
+            dist = HuSqrtf((obj->trans.x - target->trans.x) * (obj->trans.x - target->trans.x) + (obj->trans.y - target->trans.y) * (obj->trans.y - target->trans.y) + (obj->trans.z - target->trans.z) * (obj->trans.z - target->trans.z));
+            if (dist < best) {
+                best = dist;
+                data->target = target;
+            }
+        }
+        if (data->target != NULL) {
+            other = data->target->data;
+            other->unk70++;
+            func_80047E90_main(data->target, 4);
+            other->unk78->unk50 = 1;
+        }
+        omVibrate(work->player, 10, 0, 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C288_aces_high);
 

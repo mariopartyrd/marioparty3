@@ -92,7 +92,10 @@ void func_801062D4_coconut_conk(omObjData *);
 
 typedef struct CoconutConkObjSlot {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
+    /* 0x04 */ s16 state;
+    /* 0x06 */ char unk06[0x10];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char unk18[0x6C];
 } CoconutConkObjSlot; // sizeof 0x84
 extern CoconutConkObjSlot D_8010B508_coconut_conk[];
 void func_801067E0_coconut_conk(omObjData *);
@@ -854,7 +857,101 @@ void func_801095A4_coconut_conk(s32 arg0) {
 void func_801095C0_coconut_conk(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801095C8_coconut_conk);
+typedef struct CoconutPlayerData {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[0xA];
+    /* 0x5C */ s32 unk5C;
+} CoconutPlayerData;
+
+void func_800DDD94_minigame(omObjData *);
+void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, f32);
+
+void func_801095C8_coconut_conk(omObjData *obj) {
+    CoconutConkObjSlot *slot = &D_8010BD48_coconut_conk[obj->work[1]];
+    CoconutPlayerData *data = obj->data;
+    CoconutConkObjSlot *coconut;
+    omObjData *target;
+    f32 best;
+    s32 index;
+    s16 nearest;
+    s16 i;
+
+    if (D_800D20A1_main[obj->work[3]] >= 5) {
+        D_800D20A1_main[obj->work[3]] = 0;
+    }
+    if (D_800D20A1_main[obj->work[3]] < -4) {
+        D_800D20A1_main[obj->work[3]] = 0;
+    }
+    func_800DDD94_minigame(obj);
+    if (HmfModelData[obj->model[7]].unk40 == 0.0f) {
+        func_8001C258_main(obj->model[7], 4, 4);
+    }
+    if (data->unk5C == 0x200) {
+        if (data->unk50 == 0x80 && slot->state == 0) {
+            slot->state = 1;
+            if ((u8)D_8010B1DE_coconut_conk < 3) {
+                D_8010B1DE_coconut_conk++;
+                func_800E4C88_minigame(obj, 7, obj->trans.x, obj->trans.y, obj->trans.z, 0.0f, 0.0f);
+                best = 3000.0f;
+                nearest = 0;
+                for (i = 0; i < 6; i++) {
+                    index = i;
+                    if (best > fabs(obj->trans.x - D_8010AFB8_coconut_conk[index])) {
+                        best = fabs(obj->trans.x - D_8010AFB8_coconut_conk[i]);
+                        nearest = i;
+                    }
+                }
+                coconut = &D_8010B508_coconut_conk[nearest];
+                if (coconut->state == 0) {
+                    coconut->state = 1;
+                    slot->unk16 = 1;
+                }
+                switch (nearest) {
+                    case 0:
+                    case 3:
+                        for (i = 0; i < 3; i++) {
+                            coconut = &D_8010B820_coconut_conk[i];
+                            target = coconut->obj;
+                            if (coconut->state == 0) {
+                                coconut->state = 1;
+                                target->trans.x = obj->trans.x;
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                    case 4:
+                        for (i = 3; i < 6; i++) {
+                            coconut = &D_8010B820_coconut_conk[i];
+                            target = coconut->obj;
+                            if (coconut->state == 0) {
+                                coconut->state = 1;
+                                target->trans.x = obj->trans.x;
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                    case 5:
+                        for (i = 6; i < 9; i++) {
+                            coconut = &D_8010B820_coconut_conk[i];
+                            target = coconut->obj;
+                            if (coconut->state == 0) {
+                                coconut->state = 1;
+                                target->trans.x = obj->trans.x;
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        }
+    }
+    if (data->unk5C != 0x200 && data->unk50 != 0x80 && obj->trans.y <= 512.0f) {
+        slot->state = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80109940_coconut_conk);
 
