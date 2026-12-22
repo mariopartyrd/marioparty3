@@ -2158,7 +2158,50 @@ s32 func_8010CC00_snowball_summit(SnowballSummitBall *ball) {
     return ball->hit;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CD58_snowball_summit);
+void func_8010CD58_snowball_summit(SnowballSummitSlot9C *slot) {
+    SnowballSummitSlot9C *other;
+    Vec dir;
+    f32 push;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (slot->obj->work[0] == i || slot->hits[i] != 1) {
+            continue;
+        }
+        other = &D_8010F9B8_snowball_summit[i];
+        if (other->unk_00 == -1) {
+            continue;
+        }
+        func_80107908_snowball_summit(slot->pos.x, slot->pos.z, other->pos.x, other->pos.z, &dir);
+        if (slot->unk3C != 0) {
+            slot->pos.x = other->obj->trans.x + sindf(dir.z) * (other->radius + slot->radius + 1.0f);
+            slot->pos.z = other->obj->trans.z + cosdf(dir.z) * (other->radius + slot->radius + 1.0f);
+            slot->unk20 = -slot->unk20;
+            slot->unk28 = -slot->unk28;
+            slot->hits[i] = 0;
+            other->hits[slot->obj->work[0]] = 0;
+        } else if (other->unk10 == 0.0f) {
+            slot->pos.x = other->obj->trans.x + sindf(dir.z) * (other->radius + slot->radius + 1.0f);
+            slot->pos.z = other->obj->trans.z + cosdf(dir.z) * (other->radius + slot->radius + 1.0f);
+            slot->unk20 = slot->pos.x - slot->obj->trans.x;
+            slot->unk28 = slot->pos.z - slot->obj->trans.z;
+            slot->hits[i] = 0;
+            other->hits[slot->obj->work[0]] = 0;
+        } else if (slot->unk10 != 0.0f) {
+            push = (other->radius + slot->radius - dir.x) * 0.5;
+            slot->pos.x = sindf(dir.z) * (push + 1.0f) + slot->pos.x;
+            slot->pos.z = cosdf(dir.z) * (push + 1.0f) + slot->pos.z;
+            slot->unk20 = slot->pos.x - slot->obj->trans.x;
+            slot->unk28 = slot->pos.z - slot->obj->trans.z;
+            other->pos.x = sindf(SN_WRAP360(dir.z + 180.0f)) * (push + 1.0f) + other->pos.x;
+            other->pos.z = cosdf(SN_WRAP360(dir.z + 180.0f)) * (push + 1.0f) + other->pos.z;
+            other->unk20 = other->pos.x - other->obj->trans.x;
+            other->unk28 = other->pos.z - other->obj->trans.z;
+            slot->hits[i] = 0;
+            other->hits[slot->obj->work[0]] = 0;
+        }
+    }
+}
 
 void func_8010D108_snowball_summit(SnowballSummitSlot9C *slot) {
     f32 angle;
