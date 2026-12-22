@@ -320,12 +320,28 @@ void func_80105C08_slot_synch(omObjData *obj) {
     D_8010DF4C_slot_synch++;
 }
 
+extern s32 D_8010D8B0_slot_synch;
+extern u16 D_800D530C_main;
+
 void func_80106080_slot_synch(void) {
     func_8004A950_main();
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801060A4_slot_synch);
+void func_801060A4_slot_synch(omObjData *obj) {
+    if (D_8010D8B0_slot_synch != 0) {
+        if (D_8010D8B0_slot_synch == 1) {
+            obj->func = func_80106080_slot_synch;
+        }
+        D_8010D8B0_slot_synch--;
+    } else if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010D8B0_slot_synch = 16;
+        WipeCreateOut(0, D_8010D8B0_slot_synch);
+        HuAudSeqFadeOut(D_8010D8B0_slot_synch);
+        func_8004AB0C_main(D_8010D8B0_slot_synch);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010614C_slot_synch);
 

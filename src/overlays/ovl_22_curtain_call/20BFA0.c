@@ -1050,7 +1050,20 @@ void func_80109AD0_curtain_call(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A734_curtain_call);
+void func_8010A734_curtain_call(void) {
+    u32 i;
+
+    for (i = 0; i < 1; i++) {
+        CZoomM[i] = 1520.0f;
+        CRotM[i].x = 347.14f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 225.0f;
+        CenterM[i].z = -25.0f;
+    }
+}
+
 
 void func_8010A7D8_curtain_call(void) {
     osViBlack(0U);

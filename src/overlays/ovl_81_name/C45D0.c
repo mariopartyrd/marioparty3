@@ -10,6 +10,8 @@ void func_800DD5CC_name_81(s32);
 void func_800DCC8C_name_81(s32, s32, s32, s32, s32, f32);
 
 extern D_800CCF58_main_Struct *D_800CCF58_main;
+void func_800138EC_main(s16, s32, s32);
+void func_80013954_main(s16, s32);
 
 typedef struct NameModelWork {
     /* 0x00 */ char unk00[8];
@@ -82,7 +84,14 @@ void func_800DD2DC_name_81(s16 model, Vec *pos) {
     Hu3DModelPosSet(model, pos->x, pos->y, pos->z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD30C_name_81);
+void func_800DD30C_name_81(s32 mdl) {
+    if (HmfModelData[mdl].unk40 >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02) {
+        func_8001C6A8_main((s16)mdl, 0.0f);
+        func_800138EC_main((s16)mdl, 4, 0);
+        func_80013954_main((s16)mdl, 0);
+    }
+}
+
 
 s32 func_800DD3B4_name_81(s32 model) {
     if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {

@@ -383,8 +383,6 @@ void func_80106AB8_merry_go_chomp(void) {
     D_8010D1E4_merry_go_chomp = omAddObj(600, 5, 1, -1, func_80106920_merry_go_chomp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106AF4_merry_go_chomp);
-
 typedef struct MerryGoChompEntry84 {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk4;
@@ -393,9 +391,25 @@ typedef struct MerryGoChompEntry84 {
     /* 0x0A */ s16 unkA;
     /* 0x0C */ char unk0C[2];
     /* 0x0E */ s16 unkE;
-    /* 0x10 */ char unk10[0x74];
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s16 se;
+    /* 0x16 */ char unk16[0x6E];
 } MerryGoChompEntry84; // sizeof 0x84
 extern MerryGoChompEntry84 D_8010C794_merry_go_chomp[];
+
+void func_80106AF4_merry_go_chomp(omObjData *obj) {
+    MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[obj->work[0]];
+
+    if (obj->work[2] == 0) {
+        if (entry->se != 0) {
+            HuAudFXStop(entry->se);
+        }
+        entry->se = func_8004ACE0_main(0x28, obj->work[0]);
+    }
+    obj->work[2] = (obj->work[2] + 1) % 11;
+}
+
+
 typedef struct MotionCtl {
     omObjData *obj;
     s16 unk4;
