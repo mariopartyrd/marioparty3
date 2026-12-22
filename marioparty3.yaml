@@ -377,7 +377,7 @@ segments:
       - [0x88720, c, libkmc/strcmp]
       - [0x88830, c, libkmc/strcpy]
       - [0x88900, hasm, libkmc/mmuldi3]
-      - [0x88CD0, hasm, libhmath/sqrt]
+      - [0x88CD0, c, libhmath/sqrt]
       - [0x88CE0, c, libhmath/sqrtf]
       - [0x88CF0, c, libhmath/vecmag]
       - [0x88D50, c, libhmath/vecnorm]

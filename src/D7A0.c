@@ -414,12 +414,12 @@ void func_8000D694_main(s16 modelId) {
     u8 *hmfData;
     u8 *modelSetup;
     u8 *entry;
-    u16 count;
-    register s32 five __asm__("$22");
+    s32 five;
     s32 fullTurn;
     s16 frame;
     s16 activeFlag;
     s16 i;
+    u16 count;
     f32 zero;
     f32 angle;
     f32 size;
