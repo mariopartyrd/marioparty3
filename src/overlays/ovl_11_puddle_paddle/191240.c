@@ -13,7 +13,7 @@ typedef struct UnkPuddlePaddle {
 
 void func_801059BC_puddle_paddle(void);
 
-void func_8010BC14_puddle_paddle(s32);
+void func_8010BC14_puddle_paddle(s8 groupId);
 void func_80110714_puddle_paddle(s32);
 
 extern u8 D_800D2008_main;
@@ -1875,7 +1875,23 @@ void func_8010BBB4_puddle_paddle(s8 id) {
     entry->dirty = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BC14_puddle_paddle);
+void func_8010BC14_puddle_paddle(s8 groupId) {
+    FuncGroup *group = &D_8011166C_puddle_paddle[groupId];
+    FuncContext *ctx;
+    s8 orderId;
+
+    if (group->sort) {
+        func_8010BD18_puddle_paddle(group);
+    }
+    orderId = 0;
+    while (group->order[orderId].next != -1) {
+        orderId = group->order[orderId].next;
+        ctx = &group->funcCtx[group->order[orderId].id];
+        if (ctx->set) {
+            ctx->func(group->groupCtx, ctx);
+        }
+    }
+}
 
 void func_8010BD18_puddle_paddle(PuddlePaddleBuf *pb) {
     PuddleSortNode *nodes = pb->nodes;

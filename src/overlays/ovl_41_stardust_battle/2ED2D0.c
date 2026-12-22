@@ -291,7 +291,7 @@ extern StardustSprRef *D_80114B30_stardust_battle;
 
 s32 func_8010EE38_stardust_battle(s32 arg0);
 s32 func_80112980_stardust_battle(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
-s16 func_80113568_stardust_battle(HuSprite_Unk84_Struct *, u16, RGBA *);
+s32 func_80113568_stardust_battle(HuSprite_Unk84_Struct *arg0, u16 modelId, RGBA *arg2);
 void func_8010F73C_stardust_battle(omObjData *obj);
 extern omObjData *D_80114B48_stardust_battle;
 extern RGBA D_80113CF4_stardust_battle;
@@ -1713,7 +1713,35 @@ s32 func_80112980_stardust_battle(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80113568_stardust_battle);
+s32 func_80113568_stardust_battle(HuSprite_Unk84_Struct *arg0, u16 modelId, RGBA *arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *src = model->hmf;
+    HmfData *dst;
+    Gfx *gfx;
+    s32 id;
+    s32 i;
+
+    id = func_8001A894_main(model->unk18, NULL, 4);
+    dst = HmfModelData[id].hmf;
+    dst->unk60->unk50 = src->unk60->unk50;
+    HuMemFree(dst->unk3C);
+    dst->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    dst->unk3C->unk10 = src->unk3C->unk10;
+    dst->unk3C->unk14 = src->unk3C->unk14;
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        gfx = dst->unk3C->unk00[i + 1] = HuMemAllocTag(0x100, dst->unk0E);
+        gDPPipeSync(gfx++);
+        gSPSegment(gfx++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk10));
+        gDPSetPrimColor(gfx++, 0, 0, arg2->r, arg2->g, arg2->b, arg2->a);
+        gDPPipeSync(gfx++);
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk14));
+        gDPPipeSync(gfx++);
+        gSPEndDisplayList(gfx++);
+    }
+    dst->unk3C->unk00[0] = dst->unk3C->unk00[D_800D2008_main + 1];
+    return id;
+}
 
 void func_8011376C_stardust_battle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
     HmfModel *model = &HmfModelData[modelId];

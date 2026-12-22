@@ -418,7 +418,7 @@ extern u8 D_8010D86C_slot_synch[];
 extern f32 D_8010DA20_slot_synch[];
 extern s16 D_8010DA32_slot_synch[][2];
 void func_80106D0C_slot_synch(u8, s32);
-void func_8010AD68_slot_synch(Vec *, Vec *, Vec *, f32, void *);
+s32 func_8010AD68_slot_synch(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
 
 void func_80109754_slot_synch(void) {
     Vec pos;
@@ -747,7 +747,76 @@ void func_8010AC14_slot_synch(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AD68_slot_synch);
+typedef union LogJamColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} LogJamColor;
+typedef struct LogJamFx34 {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ LogJamColor color;
+    /* 0x08 */ f32 frame;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec vel;
+    /* 0x28 */ Vec scale;
+} LogJamFx34; // sizeof 0x34
+
+s32 func_8010AD68_slot_synch(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color) {
+    HuSprite_Unk84_Struct *spr;
+    LogJamFx34 *fx;
+    HmfModel *model;
+    s32 i;
+
+    spr = func_80055194_main(D_8010DF8C_slot_synch->sprite);
+    for (i = 0, fx = D_8010DF98_slot_synch; i < 8; i++, fx++) {
+        if (fx->active != 0) {
+            continue;
+        }
+        fx->active = 1;
+        model = &HmfModelData[fx->model];
+        if (pos != NULL) {
+            fx->pos.x = pos->x;
+            fx->pos.y = pos->y;
+            fx->pos.z = pos->z;
+        } else {
+            fx->pos.x = fx->pos.y = fx->pos.z = 0.0f;
+        }
+        if (vel != NULL) {
+            fx->vel.x = vel->x;
+            fx->vel.y = vel->y;
+            fx->vel.z = vel->z;
+        } else {
+            fx->vel.x = fx->vel.y = fx->vel.z = 0.0f;
+        }
+        if (scale != NULL) {
+            fx->scale.x = scale->x;
+            fx->scale.y = scale->y;
+            fx->scale.z = scale->z;
+        } else {
+            fx->scale.x = fx->scale.y = fx->scale.z = 1.0f;
+        }
+        *(RGBA *)&fx->color = *color;
+        fx->speed = speed;
+        fx->frame = 0.0f;
+        func_8010D2AC_slot_synch(fx->model, spr, 0, (RGBA *)&fx->color);
+        func_8001C258_main(fx->model, 4, 0);
+        model->unk40 = 0.0f;
+        model->pos.x = fx->pos.x;
+        model->pos.y = fx->pos.y;
+        model->pos.z = fx->pos.z;
+        model->scale.x = fx->scale.x;
+        model->scale.y = fx->scale.y;
+        model->scale.z = fx->scale.z;
+        return i;
+    }
+    return -1;
+}
 
 extern s32 D_8010DFE8_slot_synch;
 extern s32 D_8010DFEC_slot_synch;
