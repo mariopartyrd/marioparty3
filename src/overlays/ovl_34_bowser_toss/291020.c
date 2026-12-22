@@ -266,6 +266,11 @@ extern s32 D_8010F3F4_bowser_toss;
 extern s32 D_8010F3F8_bowser_toss;
 extern s32 fontcolor;
 
+extern s16 D_8010F324_bowser_toss[][5];
+extern RGBA D_8010F338_bowser_toss;
+void func_8001C258_main(s16, s32, s32);
+void func_8010AF38_bowser_toss(s16, Vec *, Vec *);
+
 void func_801059A0_bowser_toss(void) {
     omObjData *obj;
     s32 i;
@@ -1780,7 +1785,75 @@ void func_8010A500_bowser_toss(omObjData *obj) {
     obj->func = func_8010A908_bowser_toss;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A908_bowser_toss);
+static inline s32 BowserTossCellGet(f32 x) {
+    return (x - 955.695037841796875) / 704.502487182617188 - 2.0;
+}
+
+static inline void BowserTossTileShow(omObjData *obj, s32 idx, s32 odd, s32 j, s16 cell) {
+    func_8001C258_main(obj->model[idx + D_8010F324_bowser_toss[odd][j]], 4, 0);
+    Hu3DModelPosSet(obj->model[idx + D_8010F324_bowser_toss[odd][j]], cell * 704.502487182617188 + 955.695037841796875, 0.0f, 0.0f);
+}
+void func_8010A908_bowser_toss(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr = func_80055194_main(*D_8010FB98_bowser_toss->unk00);
+    s16 cell;
+    s32 base;
+    s32 k;
+    s32 n;
+    s32 start;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        base = i * 14;
+        k = 0;
+        n = BowserTossCellGet(CenterM[i].x);
+        if (n < 0) {
+            n = 0;
+        }
+        if (n >= 2) {
+            func_8001C258_main(obj->model[base + k], 4, 4);
+        } else {
+            func_8001C258_main(obj->model[base + k], 4, 0);
+        }
+        k++;
+        for (j = 0; j < 5; j++) {
+            s16 odd = (n & 1) ? 1 : 0;
+            cell = n + j;
+
+            if (CenterM[i].x == Center.x) {
+                func_8001C258_main(obj->model[base + k + D_8010F324_bowser_toss[odd][j]], 4, 4);
+            } else {
+                BowserTossTileShow(obj, base + k, odd, j, cell);
+            }
+        }
+        k += 5;
+        start = CenterM[i].x / 500.0 - 1.0;
+        if (start <= 0) {
+            start = 1;
+        }
+        for (j = 0; j < 4; j++) {
+            Hu3DModelPosSet(obj->model[base + k + j], (f32)(start + j) * 500.0, 0.0f, 0.0f);
+        }
+        k += 4;
+        for (j = 0; j < 4; j++) {
+            s32 sign;
+
+            Hu3DModelPosSet(obj->model[base + k + j], (f32)(start + j) * 500.0, 75.0f, -300.0f);
+            sign = start + j - 1;
+            if (sign >= 20) {
+                sign = 19;
+                func_8001C258_main(obj->model[base + k + j], 4, 4);
+            } else if (sign < 0) {
+                sign = 0;
+                func_8001C258_main(obj->model[base + k + j], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[base + k + j], 4, 0);
+            }
+            func_8010EC10_bowser_toss(obj->model[base + k + j], spr, sign, &D_8010F338_bowser_toss);
+        }
+        func_8010AF38_bowser_toss(i, &CenterM[i], &CRotM[i]);
+    }
+}
 
 s32 func_8010AD54_bowser_toss(s32 arg0) {
     s16 temp_s1;
