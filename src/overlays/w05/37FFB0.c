@@ -7455,8 +7455,6 @@ void func_801191C0_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
-
 typedef struct W05MasuEventWork {
     /* 0x00 */ s32 player;
     /* 0x04 */ s32 arg;
@@ -7464,6 +7462,120 @@ typedef struct W05MasuEventWork {
     /* 0x0C */ s32 kind;
     /* 0x10 */ char unk10[0x10];
 } W05MasuEventWork;
+extern Object *D_801207CC_w05;
+Process *func_800ED75C_shared_board(Vec *, Vec *, Vec *, f32);
+Process *func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
+extern Vec2f D_8011EF38_w05[];
+extern u8 D_8011EE48_w05[];
+
+void func_801192AC_w05(void) {
+    Vec pos;
+    W05MasuEventWork *work;
+    Object *target;
+    Object *obj;
+    GW_PLAYER *player;
+    Process *proc;
+    SpaceData *from;
+    SpaceData *to;
+    void *vib;
+    Vec *dst;
+    Vec2f *offset;
+    s32 base;
+    s32 order;
+    s32 type;
+    s32 mess;
+
+    work = HuPrcCurrentGet()->user_data;
+    target = D_801207CC_w05;
+    player = MBPlayerGet(work->player);
+    obj = player->player_obj;
+    base = work->arg;
+    order = work->order;
+    type = work->kind;
+    proc = HuPrcCurrentGet();
+    switch (type) {
+        case 0:
+            mess = 0x92;
+            break;
+        case 1:
+            mess = 0x91;
+            break;
+        case 2:
+            mess = 0x90;
+            break;
+        default:
+            mess = 0x8F;
+            break;
+    }
+    func_800ED20C_shared_board((s16)work->player, 8, mess);
+    while (HuVecDistance(&obj->coords, &target->coords) > order * 20.0f + 30.0f) {
+        HuPrcVSleep();
+    }
+    vib = MBPlayerVibrateObjCreate(work->player, 0, 5);
+    func_8004ACE0_main(0x286, work->player);
+    if (work->player == GwSystem.current_player_index) {
+        MBPlayerMotionSet(-1, 1, 2);
+    } else {
+        MBMotionSet(obj, 1, 2);
+    }
+    switch (type) {
+        case 0:
+            from = MBMasuGet(0x35);
+            to = MBMasuGet(0x36);
+            break;
+        case 1:
+            from = MBMasuGet(0x1A);
+            to = MBMasuGet(0x1B);
+            break;
+        case 2:
+            from = MBMasuGet(0x82);
+            to = MBMasuGet(0x43);
+            break;
+        default:
+            from = MBMasuGet(0x6F);
+            to = MBMasuGet(0x11);
+            break;
+    }
+    HuVecCopy3F(&pos, &from->coords);
+    MBVecDirGet(&obj->coords, &pos, &obj->rot);
+    HuPrcChildLink(proc, func_800ED75C_shared_board(&obj->coords, &pos, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    HuVecCopy3F(&pos, &to->coords);
+    dst = &pos;
+    // Both checks on type have identical arms and compile to nothing. They are needed to match
+    // (func_80119610_w05 picks its offset by type at the same step).
+    if (type == 2) {
+        offset = &D_8011EF38_w05[base + order];
+    } else {
+        offset = &D_8011EF38_w05[base + order];
+    }
+    if (type == 2) {
+        dst->x += offset->x;
+        dst->z += offset->y;
+    } else {
+        dst->x += offset->x;
+        dst->z += offset->y;
+    }
+    MBVecDirGet(&obj->coords, &pos, &obj->rot);
+    HuPrcChildLink(proc, func_800ED5E0_shared_board(&obj->coords, &pos, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    MBPlayerVibrateObjKill(vib);
+    if (work->player == GwSystem.current_player_index) {
+        MBPlayerMotionSet(-1, -1, 2);
+    } else {
+        MBMotionSet(obj, -1, 2);
+    }
+    HuVecCopyXYZ(&pos, 0.0f, 0.0f, 1.0f);
+    func_800ED128_shared_board(&player->player_obj->rot, &pos, &player->player_obj->rot, 5);
+    // Do-nothing check, needed to match: the extra use of proc keeps it in s7.
+    if (proc != NULL) {
+        func_801178B4_w05((u8 *)player, type, D_8011EE48_w05);
+    } else {
+        func_801178B4_w05((u8 *)player, type, D_8011EE48_w05);
+    }
+    omDelPrcObj(NULL);
+}
+
 extern Object *D_801207CC_w05;
 Process *func_800ED75C_shared_board(Vec *, Vec *, Vec *, f32);
 Process *func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
