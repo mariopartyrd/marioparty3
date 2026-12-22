@@ -61,7 +61,7 @@ extern omObjData *D_8010CAD0_mpiq;
 
 typedef struct MpiqWork {
     /* 0x00 */ char unk00[8];
-    /* 0x08 */ s32 unk08;
+    /* 0x08 */ f32 unk08;
     /* 0x0C */ s32 flags;
 } MpiqWork;
 extern omObjData *D_8010CA78_mpiq;
@@ -152,7 +152,12 @@ typedef struct MpiqMarkWork {
     /* 0x08 */ s32 flags;
     /* 0x0C */ f32 scale;
 } MpiqMarkWork;
+extern omObjData *D_8010CAE8_mpiq;
 extern u16 D_8010CAEC_mpiq[3];
+extern s16 D_8010CAF2_mpiq[];
+void func_80108D10_mpiq(void);
+void func_80108E20_mpiq(omObjData *);
+void func_80109018_mpiq(void);
 
 typedef struct MpiqHeights {
     f32 y[3];
@@ -974,7 +979,32 @@ void func_80108688_mpiq(void) {
     work->unk08 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801087F8_mpiq);
+void func_801087F8_mpiq(omObjData *obj) {
+    MpiqWork *work = obj->data;
+
+    omSetRot(obj, 0.0f, work->unk08, 0.0f);
+    if (work->flags & 1) {
+        if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 10, 0);
+            func_8001C814_main(obj->model[0], 2, 2);
+            work->flags &= ~1;
+        }
+    }
+    if (work->flags & 4) {
+        work->unk08 -= 12.0f;
+        if (work->unk08 <= -120.0f) {
+            work->unk08 = -120.0f;
+            work->flags &= ~4;
+        }
+    }
+    if (work->flags & 2) {
+        work->unk08 += 12.0f;
+        if (work->unk08 >= 0.0f) {
+            work->unk08 = 0.0f;
+            work->flags &= ~2;
+        }
+    }
+}
 
 void func_801089A4_mpiq(s32 arg0) {
     MpiqWork *work = D_8010CA78_mpiq->data;
@@ -1014,7 +1044,37 @@ void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f3
     Hu3DCamSetPerspective((s16)D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108B74_mpiq);
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8A8_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8B4_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8E4_mpiq);
+
+void func_80108B74_mpiq(void) {
+    s32 files[3] = { 3, 4, 5 };
+    omObjData *obj;
+    MpiqMarkWork *work;
+    s32 i;
+
+    obj = omAddObj(10, 0, 0, -1, func_80108E20_mpiq);
+    obj->data = work = HuMemAllocTag(sizeof(MpiqMarkWork), 0x7918);
+    D_8010CAE8_mpiq = obj;
+    work->flags = 0;
+    work->scale = 0.0f;
+    work->x = 0.0f;
+    work->y = 0.0f;
+    for (i = 0; i < 3; i++) {
+        D_8010CAF2_mpiq[i] = func_8000B838_main(files[i] | 0x420000);
+        D_8010CAEC_mpiq[i] = InitEspriteSlot(D_8010CAF2_mpiq[i], 0, 1);
+        func_8000BC48_main(D_8010CAEC_mpiq[i], 8);
+        func_8000BBD4_main(D_8010CAEC_mpiq[i], 160, 120);
+        func_8000BB54_main(D_8010CAEC_mpiq[i]);
+        func_8000BE5C_main(D_8010CAEC_mpiq[i], 1.0f, 1.0f);
+        func_8000BCC8_main(D_8010CAEC_mpiq[i], 0xFF);
+    }
+    omAddPrcObj(func_80109018_mpiq, 0x4800, 0, 0);
+    omAddPrcObj(func_80108D10_mpiq, 0x5100, 0, 0);
+}
 
 void func_80108D10_mpiq(void) {
     s32 i;
@@ -1076,14 +1136,6 @@ void func_80108E20_mpiq(omObjData *obj) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109018_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109414_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8A8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8B4_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8E4_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C904_mpiq);
 
 extern s16 D_8010CBB8_mpiq[];
 extern s32 D_8010CBF8_mpiq;
@@ -1511,6 +1563,10 @@ extern s16 D_8010CA38_mpiq[];
 extern u16 D_8010C9DC_mpiq[];
 extern s16 D_800EB934_minigame;
 void func_80106664_mpiq(s32);
+extern char D_8010C964_mpiq[];
+extern u32 D_8010CA50_mpiq[];
+extern s16 D_8010CAFC_mpiq;
+extern u16 D_8010CBA0_mpiq[];
 s16 func_8010BB74_mpiq(void);
 s16 func_8010BD1C_mpiq(void);
 void func_8010C2F0_mpiq(void);

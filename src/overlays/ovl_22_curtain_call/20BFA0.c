@@ -47,7 +47,23 @@ extern CoconutConkWork D_8010B4B0_curtain_call[50];
 extern omObjData *D_8010BA5C_curtain_call;
 void func_80108F28_curtain_call(omObjData *);
 
-extern omObjData *D_8010BB64_curtain_call;
+typedef struct CurtainFade {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 alpha;
+} CurtainFade;
+extern CurtainFade D_8010BB64_curtain_call;
+extern s16 D_8010B208_curtain_call[];
+extern s16 D_8010B210_curtain_call[];
+extern s16 D_8010B21C_curtain_call[];
+extern s8 D_8010B228_curtain_call[];
+extern s8 D_8010B22C_curtain_call[];
+extern s8 D_8010B234_curtain_call[];
+extern s8 D_8010CE8A_curtain_call[];
+extern s16 D_8010B4F0_curtain_call;
+extern u16 D_8010B4F2_curtain_call;
+extern f32 D_8010B4F4_curtain_call;
+extern f32 D_8010B4F8_curtain_call;
+extern f32 D_8010B4FC_curtain_call;
 void func_801092F0_curtain_call(omObjData *obj);
 
 void func_80106500_curtain_call(omObjData *);
@@ -352,7 +368,25 @@ void func_801064A0_curtain_call(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106500_curtain_call);
+void func_80106500_curtain_call(omObjData *obj) {
+    D_8010B4F4_curtain_call = 160.0f;
+    D_8010B4F8_curtain_call = 120.0f;
+    D_8010B4FC_curtain_call = 45.0f;
+    D_8010B4F0_curtain_call = func_8000B838_main(0x430000);
+    D_8010B4F2_curtain_call = InitEspriteSlot(D_8010B4F0_curtain_call, 0, 0);
+    func_8000BC48_main(D_8010B4F2_curtain_call, 0x5000);
+    func_8000BBD4_main(D_8010B4F2_curtain_call, D_8010B4F4_curtain_call, D_8010B4F8_curtain_call);
+    obj->model[0] = func_8000B108_main(0x430001, 0x299);
+    obj->model[1] = func_8000B108_main(0x430002, 0x299);
+    obj->model[2] = func_8000B108_main(0x430003, 0x299);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    func_8001C6A8_main(obj->model[0], 60.0f);
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_8001C8A8_main(obj->model[2], 1);
+    obj->func = func_801064A0_curtain_call;
+}
 
 void func_80106688_curtain_call(void) {
     D_8010B4B0_curtain_call[0].obj = omAddObj(500, 4, 2, -1, func_80106500_curtain_call);
@@ -904,7 +938,38 @@ void func_801090FC_curtain_call(void) {
     D_8010BA5C_curtain_call = omAddObj(600, 3, 2, -1, func_80108F28_curtain_call);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109138_curtain_call);
+void func_80109138_curtain_call(omObjData *obj) {
+    CurtainFade *fade = &D_8010BB64_curtain_call;
+
+    switch (D_8010CEC1_curtain_call) {
+        case 0:
+            func_8001C258_main(obj->model[0], 4, 4);
+            break;
+        case 5:
+            switch (D_8010CEFE_curtain_call) {
+                case 0:
+                    obj->trans.x = (f32)D_8010B208_curtain_call[D_8010CEC0_curtain_call] + (f32)D_8010B228_curtain_call[D_8010CEC0_curtain_call];
+                    break;
+                case 1:
+                    obj->trans.x = (f32)D_8010B210_curtain_call[D_8010CEC0_curtain_call] + (f32)D_8010B22C_curtain_call[D_8010CEC0_curtain_call];
+                    break;
+                case 2:
+                    obj->trans.x = (f32)D_8010B21C_curtain_call[D_8010CEC0_curtain_call] + (f32)D_8010B234_curtain_call[D_8010CEC0_curtain_call];
+                    break;
+            }
+            func_8001C258_main(obj->model[0], 4, 0);
+            break;
+    }
+    if (D_8010CF32_curtain_call >= 3) {
+        if (fade->alpha <= 0) {
+            fade->alpha = 0;
+            func_8001C258_main(obj->model[0], 4, 4);
+        } else {
+            fade->alpha -= 5;
+            func_8001F9E4_main(obj->model[0], fade->alpha);
+        }
+    }
+}
 
 void func_80109138_curtain_call(omObjData *);
 extern s16 D_8010BB68_curtain_call;
@@ -924,7 +989,7 @@ void func_801092F0_curtain_call(omObjData *obj) {
 }
 
 void func_801093C4_curtain_call(void) {
-    D_8010BB64_curtain_call = omAddObj(900, 1, 1, -1, func_801092F0_curtain_call);
+    D_8010BB64_curtain_call.obj = omAddObj(900, 1, 1, -1, func_801092F0_curtain_call);
 }
 
 void func_80109400_curtain_call(void) {
@@ -1031,7 +1096,50 @@ void func_8010982C_curtain_call(void *unused) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109920_curtain_call);
+void func_80109920_curtain_call(void) {
+    s8 chars[8];
+    s8 pick;
+    s8 i;
+
+    for (i = 0; i < 6; i++) {
+        chars[D_8010CEC8_curtain_call[i].id] = D_8010CEC8_curtain_call[i].obj->work[1];
+    }
+    switch (D_8010CEFE_curtain_call) {
+        case 0:
+            pick = func_80105B7C_curtain_call(3);
+            D_8010CEFF_curtain_call = chars[pick];
+            D_8010CEC0_curtain_call = pick;
+            D_8010CE8A_curtain_call[0] = func_80105B7C_curtain_call(2);
+            if (D_8010CE8A_curtain_call[0] != 0) {
+                D_8010CE8A_curtain_call[1] = pick;
+            } else {
+                D_8010CE8B_curtain_call[0] = 2 - pick;
+            }
+            break;
+        case 1:
+            pick = func_80105B7C_curtain_call(5);
+            D_8010CEFF_curtain_call = chars[pick];
+            D_8010CEC0_curtain_call = pick;
+            D_8010CE8A_curtain_call[0] = func_80105B7C_curtain_call(2);
+            if (D_8010CE8A_curtain_call[0] != 0) {
+                D_8010CE8A_curtain_call[1] = pick;
+            } else {
+                D_8010CE8B_curtain_call[0] = 4 - pick;
+            }
+            break;
+        case 2:
+            pick = func_80105B7C_curtain_call(6);
+            D_8010CEFF_curtain_call = chars[pick];
+            D_8010CEC0_curtain_call = pick;
+            D_8010CE8A_curtain_call[0] = func_80105B7C_curtain_call(2);
+            if (D_8010CE8A_curtain_call[0] != 0) {
+                D_8010CE8A_curtain_call[1] = pick;
+            } else {
+                D_8010CE8B_curtain_call[0] = 5 - pick;
+            }
+            break;
+    }
+}
 
 void func_8004AD8C_main(s32);
 void func_80109920_curtain_call(void);

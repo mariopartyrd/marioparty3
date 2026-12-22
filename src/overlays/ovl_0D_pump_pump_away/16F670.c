@@ -395,6 +395,15 @@ extern s32 D_80113528_pump_pump_away;
 extern s32 D_8011352C_pump_pump_away;
 extern Vec D_80110F6C_pump_pump_away[];
 void func_80107A8C_pump_pump_away(omObjData *obj);
+extern Vec D_80110FC4_pump_pump_away[];
+void func_8010628C_pump_pump_away(omObjData *);
+void func_801082AC_pump_pump_away(omObjData *);
+void func_80088800_main(f32 *, f32, f32, f32);
+typedef struct PumpCloud {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ u16 height;
+    /* 0x08 */ s32 hidden;
+} PumpCloud;
 
 Gfx **func_80105B6C_pump_pump_away(Gfx **gfxp, u8 alpha);
 extern u16 D_80110FDC_pump_pump_away[][2];
@@ -672,7 +681,22 @@ void func_8010628C_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010654C_pump_pump_away);
+void func_8010654C_pump_pump_away(omObjData *obj) {
+    s32 i;
+
+    obj->model[0] = func_8000B108_main(0x2E0000, 0x289);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    for (i = 1; i < 3; i++) {
+        obj->model[i] = func_8000B0A0_main(0, 0xC9);
+        func_8001C2FC_main(obj->model[i], 0x80000000, 0);
+        func_8001C448_main(obj->model[i]);
+        func_8001C514_main(obj->model[i]);
+        func_80088800_main(HmfModelData[obj->model[i]].mtx, 0.0f, 1.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i], 3.0f, 3.0f, 3.0f);
+        Hu3DModelPosSet(obj->model[i], D_80110EA0_pump_pump_away[i - 1].x, obj->trans.y + 1.0, D_80110EA0_pump_pump_away[i - 1].z + 0.0f);
+    }
+    obj->func = func_8010628C_pump_pump_away;
+}
 
 void func_801066F0_pump_pump_away(void) {
     omAddObj(200, 3, 0, -1, func_8010654C_pump_pump_away);
@@ -1143,7 +1167,28 @@ void func_80107EB8_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010811C_pump_pump_away);
+void func_8010811C_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayCount *count = &D_801117C0_pump_pump_away[obj->work[0]];
+
+    if (count->unk_04 == 2) {
+        if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 - 2) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            count->unk_04 = 3;
+        }
+    } else if (count->unk_04 != 3) {
+        if (HmfModelData[obj->model[0]].unk40 != 0.0f) {
+            if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 - 2) {
+                func_8001C5B4_main(obj->model[0], obj->motion[1]);
+                func_8001C814_main(obj->model[0], 2, 0);
+                count->unk_04 = 2;
+            }
+        } else {
+            func_8001C5B4_main(obj->model[0], obj->motion[1]);
+            func_8001C814_main(obj->model[0], 2, 0);
+            count->unk_04 = 2;
+        }
+    }
+}
 
 void func_801082AC_pump_pump_away(omObjData *obj) {
     if (D_801117C0_pump_pump_away[obj->work[0]].unk_00 != -1) {
@@ -1165,7 +1210,33 @@ void func_801082AC_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80108358_pump_pump_away);
+void func_80108358_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayCount *count;
+    void *data;
+
+    obj->model[0] = func_8000B108_main(0x2E0009, 0x289);
+    func_8000B460_main(obj, 0, 0x2E000A);
+    func_8000B460_main(obj, 1, 0x2E000B);
+    if (obj->work[0] != 0) {
+        data = DataRead(0x2E000C);
+        obj->work[1] = (s16)HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, "m213_hose_r_DEF");
+        func_80032FC0_main(obj->work[1], 1, 1);
+        HuMemMemoryFreePerm(data);
+        func_8001C448_main(obj->model[0]);
+        func_8001C514_main(obj->model[0]);
+    }
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    obj->trans.x = D_80110FC4_pump_pump_away[obj->work[0]].x;
+    obj->trans.y = D_80110FC4_pump_pump_away[obj->work[0]].y;
+    obj->trans.z = D_80110FC4_pump_pump_away[obj->work[0]].z;
+    obj->func = func_801082AC_pump_pump_away;
+    count = &D_801117C0_pump_pump_away[obj->work[0]];
+    count->unk_00 = 0;
+    count->unk_04 = 0;
+    count->unk_08 = 0;
+    count->unk_0C = 0;
+}
 
 void func_80108504_pump_pump_away(void) {
     s32 i;
@@ -2067,7 +2138,38 @@ void func_8010BC14_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010BD80_pump_pump_away);
+void func_8010BD80_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *slot = &D_80113438_pump_pump_away[obj->work[0]];
+
+    switch (slot->unk_08) {
+        case 0:
+            if (obj->rot.y >= 180.0f) {
+                break;
+            }
+            if (obj->work[0] == 0 && D_80111708_pump_pump_away != 0) {
+                D_80111708_pump_pump_away--;
+            }
+            if (D_80111708_pump_pump_away != 0) {
+                break;
+            }
+            func_8001C5B4_main(obj->model[0], obj->motion[3]);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C814_main(obj->model[0], 2, 2);
+            slot->unk_08 = 3;
+            break;
+        case 3:
+            obj->rot.y += 10.0f;
+            if (!(obj->rot.y >= 180.0f)) {
+                break;
+            }
+            obj->rot.y = 180.0f;
+        case 1:
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 20, 2);
+            slot->unk_08 = 0;
+            slot->unk_0C = 0;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010BF14_pump_pump_away);
 

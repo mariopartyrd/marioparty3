@@ -10,6 +10,7 @@ typedef struct MinigameEntry18 {
     /* 0x16 */ u16 unk16;
 } MinigameEntry18;
 void func_800EA2A8_minigame(s16 index);
+void func_8000BBFC_main(u16, s16);
 extern MinigameEntry18 *D_800EBDF4_minigame;
 extern u16 D_800EBDFC_minigame;
 
@@ -49,7 +50,26 @@ void func_800E9C20_minigame(s16 count, u16 size) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9E28_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9F40_minigame);
+void func_800E9F40_minigame(s16 index, s16 x, s16 y, s16 reverse) {
+    MinigameEntry18 *entry = &D_800EBDF4_minigame[index];
+    s32 i;
+    s32 next;
+
+    switch (reverse) {
+        case 0:
+            for (i = 0; i < D_800EBDFC_minigame; i++) {
+                func_8000BBD4_main(entry->sprA[i], x + (i * 10 + 5U), y + 5);
+                func_8000BBD4_main(entry->sprB[i], x + (i * 10 + 5U), y + 5);
+            }
+            break;
+        case 1:
+            for (i = D_800EBDFC_minigame - 1; i >= 0; i--) {
+                func_8000BBD4_main(entry->sprA[i], x + ((D_800EBDFC_minigame - (next = i + 1)) * 10 + 5U), y + 5);
+                func_8000BBD4_main(entry->sprB[i], x + ((D_800EBDFC_minigame - next) * 10 + 5U), y + 5);
+            }
+            break;
+    }
+}
 
 void func_800EA0FC_minigame(s16 index, f32 min, f32 max) {
     D_800EBDF4_minigame[index].min = min;
@@ -81,7 +101,32 @@ void func_800EA1E4_minigame(s16 index, s32 attr) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA2A8_minigame);
+void func_800EA2A8_minigame(s16 index) {
+    MinigameEntry18 *entry = &D_800EBDF4_minigame[index];
+    s32 full;
+    f32 step;
+    f32 frac;
+    s32 i;
+
+    entry->unk14 &= ~1;
+    if (!(entry->unk14 & 2)) {
+        full = D_800EBDFC_minigame * entry->value;
+        step = 1.0f / D_800EBDFC_minigame;
+        frac = (entry->value - step * full) / step;
+        for (i = 0; i < D_800EBDFC_minigame; i++) {
+            func_8000BB54_main(entry->sprA[i]);
+            if (i < full) {
+                func_8000BB54_main(entry->sprB[i]);
+                func_8000BBFC_main(entry->sprB[i], 0x100);
+            } else if (i == full) {
+                func_8000BB54_main(entry->sprB[i]);
+                func_8000BBFC_main(entry->sprB[i], frac * 256.0f);
+            } else {
+                func_8000BB94_main(entry->sprB[i]);
+            }
+        }
+    }
+}
 
 void func_800EA444_minigame(s16 index) {
     s32 i;

@@ -198,6 +198,13 @@ extern s16 D_8010D9C8_slot_synch[];
 f32 fabsf(f32);
 
 void func_8010A308_slot_synch(s16, s16, f32, f32);
+void func_80107D54_slot_synch(void);
+void func_80106D0C_slot_synch(s32, s32);
+extern f32 D_8010D9D0_slot_synch[];
+typedef struct SlotBodyData {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+} SlotBodyData;
 
 typedef struct SlotSynchData {
     /* 0x00 */ char unk00[3];
@@ -402,7 +409,6 @@ void func_801060A4_slot_synch(omObjData *obj) {
     }
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010614C_slot_synch);
 
 typedef struct SlotPlayerWork {
@@ -502,7 +508,36 @@ s16 func_80106CF0_slot_synch(s16 arg0) {
     return temp->unk_12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106D0C_slot_synch);
+void func_80106D0C_slot_synch(s32 index, s32 kind) {
+    UnkSlotSynch20 *pair = &D_8010DF5C_slot_synch[(s16)index];
+
+    switch ((s16)kind) {
+        case 1:
+            omVibrate(pair->a->player, 5, 0, 5);
+            omVibrate(pair->b->player, 5, 0, 5);
+            break;
+        case 2:
+            omVibrate(pair->a->player, 2, 3, 10);
+            omVibrate(pair->b->player, 2, 3, 10);
+            break;
+        case 3:
+            omVibrate(pair->a->player, 10, 0, 10);
+            omVibrate(pair->b->player, 10, 0, 10);
+            break;
+        case 4:
+            omVibrate(pair->a->player, 2, 2, 20);
+            omVibrate(pair->b->player, 2, 2, 20);
+            break;
+        case 5:
+            omVibrate(pair->a->player, 20, 0, 20);
+            omVibrate(pair->b->player, 20, 0, 20);
+            break;
+        default:
+            omVibrate(pair->a->player, 30, 0, 30);
+            omVibrate(pair->b->player, 30, 0, 30);
+            break;
+    }
+}
 
 void func_80106E8C_slot_synch(omObjData *obj) {
     s16 idle = 1;
@@ -665,8 +700,29 @@ s16 func_80107B00_slot_synch(f32 x, f32 y, u8 arg2, u8 arg3, u16 arg4) {
     return index;
 }
 
+void func_80107BAC_slot_synch(void) {
+    s16 sprites[4];
+    SlotSynchEntry *entry;
+    s16 group;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107BAC_slot_synch);
+    sprites[0] = D_8010DF8C_slot_synch[4] = func_8010A2C4_slot_synch(0x350003);
+    sprites[1] = D_8010DF8C_slot_synch[5] = func_8010A2C4_slot_synch(0x350005);
+    sprites[2] = D_8010DF8C_slot_synch[6] = func_8010A2C4_slot_synch(0x350004);
+    sprites[3] = D_8010DF8C_slot_synch[7] = func_8010A2C4_slot_synch(0x350006);
+    group = D_8010DF70_slot_synch.group = HuSprGrpCreate(D_8010DF70_slot_synch.count, 0);
+    entry = D_8010DF70_slot_synch.data;
+    for (i = 0; i < D_8010DF70_slot_synch.count; i++, entry++) {
+        HuSprScaleSet(group, entry->index, 0.75f, 0.75f);
+        func_80055024_main(group, entry->index, sprites[entry->unk06], 0);
+        func_8010A308_slot_synch(group, entry->index, entry->targetX, entry->targetY);
+        func_800550F4_main(group, entry->index, 0);
+        func_80054FF8_main(group, entry->index, 0);
+        HuSprAttrSet(group, entry->index, 0x4000580C);
+        HuSprPriSet(group, entry->index, entry->unk02);
+    }
+    D_8010DF70_slot_synch.obj->func = (void *)func_80107D54_slot_synch;
+}
 
 void func_80107D54_slot_synch(void) {
     SlotSynchLamp *lamp = D_8010DF70_slot_synch.data;
@@ -799,7 +855,37 @@ void func_80108238_slot_synch(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108428_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108848_slot_synch);
+s16 func_80108848_slot_synch(s16 index) {
+    UnkSlotSynch3C *coin = &D_8010DF7C_slot_synch[index];
+    omObjData *obj;
+    SlotBodyData *body;
+    SlotPlayerWork *work;
+    f32 height;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        obj = D_800EC598_minigame[i];
+        body = obj->data;
+        work = (SlotPlayerWork *)func_8010C428_slot_synch(obj);
+        if (fabs(obj->trans.x - coin->pos.x) > 50.0) {
+            continue;
+        }
+        if (fabs(obj->trans.x - coin->pos.x) > 50.0) {
+            continue;
+        }
+        if (coin->unk_0C == 1 || coin->unk_0C == 2) {
+            height = D_8010D9D0_slot_synch[work->chr];
+        } else {
+            height = D_8010D9D0_slot_synch[work->chr] + 50.0;
+        }
+        if (height + obj->trans.y >= coin->pos.y && height + work->unk10 <= coin->pos.y) {
+            obj->trans.y = coin->pos.y - D_8010D9D0_slot_synch[work->chr] * 1.1;
+            body->unk38 = 0.0f;
+            return i;
+        }
+    }
+    return -1;
+}
 
 typedef struct UnkSlotSynch3CF {
     /* 0x00 */ char unk_00[0xA];
@@ -977,7 +1063,6 @@ extern u8 D_8010D868_slot_synch[];
 extern u8 D_8010D86C_slot_synch[];
 extern f32 D_8010DA20_slot_synch[];
 extern s16 D_8010DA32_slot_synch[][2];
-void func_80106D0C_slot_synch(u8, s32);
 s32 func_8010AD68_slot_synch(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
 
 void func_80109754_slot_synch(void) {

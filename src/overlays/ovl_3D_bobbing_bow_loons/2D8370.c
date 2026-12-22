@@ -38,6 +38,8 @@ extern omObjData *D_80109B1C_bobbing_bow_loons;
 typedef struct BobbingBowLoonsPlayerWork {
     /* 0x00 */ u32 flags;
     /* 0x04 */ Vec pos;
+    /* 0x10 */ f32 scale;
+    /* 0x14 */ f32 angle;
 } BobbingBowLoonsPlayerWork;
 typedef struct BobbingBowLoonsCamWork {
     /* 0x00 */ f32 x;
@@ -53,7 +55,7 @@ typedef struct BobbingBowLoonsShotWork {
     /* 0x14 */ f32 y[5];
     /* 0x28 */ f32 z[5];
     /* 0x3C */ u32 flags[5];
-    /* 0x50 */ s32 unk50;
+    /* 0x50 */ f32 angle;
     /* 0x54 */ f32 ropeX;
     /* 0x58 */ f32 ropeY;
 } BobbingBowLoonsShotWork;
@@ -165,6 +167,16 @@ typedef struct BblShadows {
 } BblShadows;
 extern f32 D_80109748_bobbing_bow_loons[];
 
+typedef struct BblEsprite {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} BblEsprite; // sizeof 0x24
+extern BblEsprite *D_800CD1DC_main;
+void func_8004BCE4_main(void);
+void func_8004B760_main(s32, s16, void *, f32, Vec *, Vec *);
+s16 func_8000B838_main(s32);
+
 void func_8004AE00_main(s16, s16);
 
 void func_80108C18_bobbing_bow_loons(s32);
@@ -235,11 +247,52 @@ void func_80105AE8_bobbing_bow_loons(void) {
     Center.z = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105B64_bobbing_bow_loons);
+void func_80105B64_bobbing_bow_loons(void) {
+    Vec vecA;
+    Vec vecB;
+    omObjData *obj;
+    s16 sprite;
+
+    sprite = InitEspriteSlot(func_8000B838_main(0x5E0000), 0, 1);
+    func_8000BB94_main(sprite);
+    vecA.x = 0.0f;
+    vecA.y = 1.0f;
+    vecA.z = 1500.0f;
+    vecB.x = 0.0f;
+    vecB.y = 0.0f;
+    vecB.z = 0.0f;
+    func_8004B760_main(100, D_800CD1DC_main[sprite].unk04, func_8004BCE4_main, 30.0f, &vecA, &vecB);
+    obj = omAddObj(80, 3, 0, -1, NULL);
+    obj->model[0] = func_8000B108_main(0x5E0003, 0x6D9);
+    obj->model[1] = Hu3DModelLink(obj->model[0]);
+    obj->model[2] = func_8000B108_main(0x5E0004, 0x6D9);
+    omSetTra(obj, -550.0f, -400.0f, 10.0f);
+    omSetSca(obj, 1.5f, 1.5f, 1.5f);
+    Hu3DModelPosSet(obj->model[1], 400.0f, -400.0f, 4.0f);
+    Hu3DModelPosSet(obj->model[2], 340.0f, -50.0f, -100.0f);
+    Hu3DModelScaleSet(obj->model[2], 1.0f, 2.0f, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105D04_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80106260_bobbing_bow_loons);
+void func_80106260_bobbing_bow_loons(omObjData *obj) {
+    BobbingBowLoonsPlayerWork *player = obj->data;
+    f32 scale;
+
+    omSetSca(obj, player->scale, player->scale, player->scale);
+    omSetTra(obj, player->pos.x, player->pos.y - 50.0f, player->pos.z);
+    Hu3DModelPosSet(obj->model[1], player->pos.x + D_80109748_bobbing_bow_loons[GwPlayer[D_80109B0C_bobbing_bow_loons].chr], player->pos.y + 150.0f, player->pos.z + 0.0f);
+    Hu3DModelPosSet(obj->model[3], player->pos.x, player->pos.y - 50.0f, player->pos.z + 2.0f);
+    scale = player->scale * 1.5f;
+    Hu3DModelScaleSet(obj->model[1], scale, scale, scale);
+    if (player->flags & 1) {
+        player->pos.y = sindf(player->angle) * 10.0f;
+        player->angle += 10.0f;
+        if (player->angle >= 360.0f) {
+            player->angle -= 360.0f;
+        }
+    }
+}
 
 void func_801063F8_bobbing_bow_loons(void) {
     u8 chr = GwPlayer[D_80109B0C_bobbing_bow_loons].chr;
@@ -579,13 +632,39 @@ void func_80107368_bobbing_bow_loons(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801074CC_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107830_bobbing_bow_loons);
+void func_80107830_bobbing_bow_loons(omObjData *obj) {
+    BobbingBowLoonsShotWork *shot = obj->data;
+    BblBalloons *balloons = D_80109B2C_bobbing_bow_loons->data;
+    BobbingBowLoonsPlayerWork *player = D_80109B1C_bobbing_bow_loons->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        if (shot->flags[i] & 1) {
+            shot->y[i] = balloons->y[i] + 50.0f;
+        }
+        if (shot->flags[i] & 2) {
+            shot->x[i] = shot->ropeX;
+            shot->y[i] = sindf(shot->angle) * 20.0f + shot->ropeY;
+            shot->z[i] = player->pos.z + 2.0f;
+            shot->angle += 10.0f;
+            if (shot->angle >= 360.0f) {
+                shot->angle -= 360.0f;
+            }
+            func_8000CFA4_main(D_80109B08_bobbing_bow_loons, shot->x[i], shot->y[i], shot->z[i]);
+        }
+        if (i == 0) {
+            omSetTra(obj, shot->x[i], shot->y[i], shot->z[i]);
+        } else {
+            Hu3DModelPosSet(obj->model[i], shot->x[i], shot->y[i], shot->z[i]);
+        }
+    }
+}
 
 void func_801079E8_bobbing_bow_loons(s32 index) {
     BobbingBowLoonsShotWork *work = D_80109B38_bobbing_bow_loons->data;
 
     work->flags[index] |= 2;
-    work->unk50 = 0;
+    work->angle = 0.0f;
     work->ropeX = 0.0f;
     work->ropeY = 0.0f;
     D_80109B54_bobbing_bow_loons = index;

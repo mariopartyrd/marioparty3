@@ -8,7 +8,27 @@ extern s16 D_8010DE96_aces_high;
 typedef struct AcesHighPlaneData {
     /* 0x00 */ char unk00[2];
     /* 0x02 */ u16 camera;
+    /* 0x04 */ char unk04[0x20];
+    /* 0x24 */ u16 shotsLeft;
+    /* 0x26 */ char unk26[0x12];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char unk40[4];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ char unk48[4];
+    /* 0x4C */ u16 lod;
+    /* 0x4E */ char unk4E[0x42];
+    /* 0x90 */ u16 visible;
 } AcesHighPlaneData;
+extern u8 D_8010DB58_aces_high;
+typedef struct AcesHighEndWork {
+    /* 0x00 */ u16 stopped;
+    /* 0x02 */ u16 delay;
+} AcesHighEndWork;
+extern AcesHighEndWork D_8010DCB0_aces_high;
+void func_8010AD4C_aces_high(omObjData *);
+void func_8010CFF8_aces_high(void);
+u16 func_8010D1D8_aces_high(u16);
 extern Vec D_8010DEA8_aces_high;
 extern Vec D_8010DEB4_aces_high;
 extern Vec D_8010DEC0_aces_high;
@@ -187,7 +207,7 @@ typedef struct AcesHighShot {
     /* 0x1C */ omObjData *owner;
     /* 0x20 */ s16 slot;
     /* 0x22 */ u16 model;
-    /* 0x24 */ char unk24[2];
+    /* 0x24 */ u16 timer;
     /* 0x26 */ s16 unk26;
     /* 0x28 */ char unk28[0x10];
 } AcesHighShot;
@@ -380,7 +400,45 @@ void func_801068F4_aces_high(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106B70_aces_high);
+void func_80106B70_aces_high(omObjData *obj) {
+    AcesHighPlaneData *data = obj->data;
+    s16 model;
+
+    switch (data->lod) {
+        case 0:
+            model = obj->model[4];
+            func_8001C258_main(obj->model[5], 4, 4);
+            func_8001C258_main(obj->model[6], 4, 4);
+            break;
+        case 1:
+            model = obj->model[5];
+            func_8001C258_main(obj->model[4], 4, 4);
+            func_8001C258_main(obj->model[6], 4, 4);
+            break;
+        case 2:
+            model = obj->model[6];
+            func_8001C258_main(obj->model[4], 4, 4);
+            func_8001C258_main(obj->model[5], 4, 4);
+            break;
+        case 3:
+            model = -1;
+            func_8001C258_main(obj->model[4], 4, 4);
+            func_8001C258_main(obj->model[5], 4, 4);
+            func_8001C258_main(obj->model[6], 4, 4);
+            break;
+    }
+    if (model >= 0) {
+        func_8001C258_main(model, 4, 0);
+        Hu3DModelPosSet(model, obj->trans.x, obj->trans.y, obj->trans.z);
+        func_80088910_main(HmfModelData[model].mtx, data->unk38, 0.0f, data->unk3C + data->unk44);
+        Hu3DModelRotSet(model, 0.0f, obj->rot.y, 0.0f);
+    }
+    if (data->visible == 0) {
+        func_8001C258_main(obj->model[4], 4, 4);
+        func_8001C258_main(obj->model[5], 4, 4);
+        func_8001C258_main(obj->model[6], 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106D2C_aces_high);
 
@@ -1290,7 +1348,47 @@ void func_8010BCC4_aces_high(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BD84_aces_high);
+void func_8010BD84_aces_high(omObjData *obj) {
+    AcesHighShot *shot = obj->data;
+    AcesHighPlaneData *owner;
+    u32 flags = obj->unk10;
+
+    obj->unk10 = 0;
+    if (flags & 1) {
+        shot->unk02 = 1;
+        func_8001C258_main(shot->model, 4, 0);
+        func_8001C814_main(shot->model, 3, 0);
+        func_8001C6A8_main(shot->model, 0.0f);
+        Hu3DModelPosSet(shot->model, obj->trans.x, obj->trans.y, obj->trans.z);
+        func_8001ACDC_main(obj->model[0]);
+        shot->timer = 30;
+        shot->radius = 50.0f;
+    }
+    switch (shot->unk02) {
+        case 0:
+            obj->trans.x += shot->dir.x * shot->speed;
+            obj->trans.y += shot->dir.y * shot->speed;
+            obj->trans.z += shot->dir.z * shot->speed;
+            shot->range -= shot->speed;
+            if (shot->range < 0.0f) {
+                owner = shot->owner->data;
+                func_8004AC5C_main(0x3AE, owner->camera);
+                func_80047E90_main(obj, 1);
+            }
+            break;
+        case 1:
+            if (shot->timer == 0) {
+                func_8001C258_main(shot->model, 4, 4);
+                D_8010DED0_aces_high[shot->slot] = 0;
+                owner = shot->owner->data;
+                owner->shotsLeft++;
+                omDelObj(obj);
+            } else {
+                shot->timer--;
+            }
+            break;
+    }
+}
 
 typedef struct AcesHighStatus {
     /* 0x00 */ char unk00[0x50];
