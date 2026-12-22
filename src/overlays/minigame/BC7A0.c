@@ -17,7 +17,7 @@ extern u16 D_800EBDFC_minigame;
 extern s16 D_800EBDF0_minigame;
 extern s16 D_800EBDF8_minigame;
 extern s16 D_800EBDFA_minigame;
-void func_800E9F40_minigame(s16, s32, s32, s32);
+void func_800E9F40_minigame(s16, s16, s16, s16);
 void func_800EA0FC_minigame(s16 index, f32 min, f32 max);
 void func_800EA178_minigame(s16 index, f32 value);
 void func_800EA1E4_minigame(s16 index, s32 attr);
