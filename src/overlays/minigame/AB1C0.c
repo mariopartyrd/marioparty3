@@ -164,10 +164,38 @@ f32 func_800D8778_minigame(omObjData *obj, MinigamePushWork *work, f32 y, f32 fl
     return y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8818_minigame);
+f32 func_800D8818_minigame(f32 x, f32 y, f32 z, MinigameVtx16 *verts, s16 *indices, Vec *dir, f32 *out) {
+    Vec normal;
+    MinigameVtx16 *vtx = &verts[indices[1]];
+    f32 px = vtx->x;
+    f32 py = vtx->y;
+    f32 pz = vtx->z;
+    f32 dx = dir->x;
+    f32 dy = dir->y;
+    f32 dz = dir->z;
+    f32 t;
+    f32 denom;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+
+    func_8002038C_main(vtx, &verts[indices[2]], &verts[indices[3]], &normal);
+    nx = normal.x;
+    ny = normal.y;
+    nz = normal.z;
+    denom = nx * dx + ny * dy + nz * dz;
+    t = (nx * (px - x) + ny * (py - y) + nz * (pz - z)) / denom;
+    x += dx * t;
+    out[0] = x;
+    y += dy * t;
+    out[1] = y;
+    z += dz * t;
+    out[2] = z;
+    return y;
+}
 
 f32 func_800D8640_minigame(omObjData *, MinigamePushWork *, f32);
-void func_800D8818_minigame(f32, f32, f32, MinigameVtx16 *, s16 *, Vec *, f32 *);
+f32 func_800D8818_minigame(f32, f32, f32, MinigameVtx16 *, s16 *, Vec *, f32 *);
 
 f32 func_800D89CC_minigame(omObjData *obj, f32 x, f32 y, f32 z, Vec *normal) {
     f32 local[4];
@@ -612,7 +640,50 @@ f32 func_800D9F10_minigame(omObjData *obj, f32 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9F3C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA054_minigame);
+s32 func_800DA054_minigame(ball, indices, verts)
+MinigameSphere *ball;
+s16 *indices;
+MinigameVtx16 *verts;
+{
+    Vec normal;
+    MinigameVtx16 *vtx;
+    s32 side = -1;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    f32 push;
+    s32 type;
+
+    type = (u16)indices[0] & 0x3F00;
+    if (type > 0x200) {
+        func_8002038C_main(&verts[indices[1]], &verts[indices[2]], &verts[indices[3]], &normal);
+        vtx = &verts[indices[1]];
+        px = vtx->x;
+        py = vtx->y;
+        pz = vtx->z;
+        dx = px - ball->pos.x;
+        dy = py - ball->pos.y;
+        dz = pz - ball->pos.z;
+        dist = dx * normal.x + dy * normal.y + dz * normal.z;
+        if (dist >= 0.0f) {
+            side = 1;
+        }
+        dist = fabsf(dist);
+        if (ball->radius < dist) {
+            return 0;
+        }
+        push = dx * normal.x + dy * normal.y + dz * normal.z;
+        ball->pos.x += push * normal.x;
+        ball->pos.y += push * normal.y;
+        ball->pos.z += push * normal.z;
+        return side;
+    }
+    return 0;
+}
 
 f32 func_800DA204_minigame(f32 x, f32 y, f32 z, MinigameVtx16 *a, MinigameVtx16 *b, Vec *normal) {
     f32 ax = a->x - x;
@@ -982,7 +1053,6 @@ s32 func_8000DC24_main(Vec *, Vec *, f32, Vec *);
 s32 func_8000E19C_main(Vec *, Vec *, f32, Vec *);
 void func_8002038C_main(MinigameVtx16 *, MinigameVtx16 *, MinigameVtx16 *, Vec *);
 s32 func_800D9F3C_minigame(Vec *, s16 *, MinigameVtx16 *);
-s32 func_800DA054_minigame(Vec *, s16 *);
 void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
 void func_800E048C_minigame(f32 x, f32 y, f32 z);
 
@@ -1005,7 +1075,7 @@ s32 func_800DB724_minigame(omObjData *obj, s16 *indices, MinigameVtx16 *verts, M
     center.pos.z = start.pos.z = ball->pos.z + D_800EC5D8_minigame;
     start.radius = ball->radius;
     face = indices - 1;
-    side = func_800DA054_minigame(&start.pos, face);
+    side = func_800DA054_minigame(&start, face);
     if (side == 0) {
         return 0;
     }
@@ -1064,7 +1134,6 @@ s32 func_8000DC24_main(Vec *, Vec *, f32, Vec *);
 s32 func_8000E19C_main(Vec *, Vec *, f32, Vec *);
 void func_8002038C_main(MinigameVtx16 *, MinigameVtx16 *, MinigameVtx16 *, Vec *);
 s32 func_800D9F3C_minigame(Vec *, s16 *, MinigameVtx16 *);
-s32 func_800DA054_minigame(Vec *, s16 *);
 void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
 void func_800E048C_minigame(f32 x, f32 y, f32 z);
 
@@ -1091,7 +1160,7 @@ s32 func_800DBCF4_minigame(omObjData *obj, s16 *indices, MinigameVtx16 *verts, M
     center.pos.z = start.pos.z = path->pos.z + D_800EC5D8_minigame;
     start.radius = center.radius = path->radius;
     face = indices - 1;
-    side = func_800DA054_minigame(&start.pos, face);
+    side = func_800DA054_minigame(&start, face);
     if (side == 0) {
         return 0;
     }

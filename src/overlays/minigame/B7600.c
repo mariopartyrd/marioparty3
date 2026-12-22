@@ -22,7 +22,8 @@ typedef struct MinigameE5848Work {
     /* 0x59 */ s8 player;
     /* 0x5A */ u8 unk5A;
     /* 0x5B */ u8 unk5B;
-    /* 0x5C */ char unk5C[0x30];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ char unk60[0x2C];
     /* 0x8C */ f32 floorY;
     /* 0x90 */ char unk90[0x18];
     /* 0xA8 */ u16 squashTime;
@@ -60,7 +61,100 @@ s32 func_800E4A80_minigame(omObjData *arg0) {
     return temp_data->unkDA & 0x3FFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4A90_minigame);
+s32 func_800E4A90_minigame(omObjData *obj) {
+    MinigameE5848Work *work = obj->data;
+    s32 ret;
+    u16 id;
+
+    if (work->unkD0 == 0xFFFF) {
+        return 1;
+    }
+    id = func_800E4A80_minigame(obj);
+    switch (id) {
+        case 0:
+        case 11:
+        case 24:
+            ret = 2;
+            break;
+        case 16:
+            ret = 0x20000;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            ret = 4;
+            break;
+        case 25:
+        case 27:
+            ret = 8;
+            break;
+        case 26:
+            ret = 0x10;
+            break;
+        case 6:
+            ret = 0x20;
+            break;
+        case 20:
+            ret = 0x80;
+            break;
+        case 5:
+            ret = 0x40;
+            break;
+        case 7:
+            ret = 0x100;
+            break;
+        case 8:
+            ret = 0x200;
+            break;
+        case 21:
+            ret = 0x10000;
+            break;
+        case 18:
+        case 19:
+        case 28:
+        case 30:
+        case 31:
+        case 33:
+        case 34:
+            ret = 0x8000;
+            break;
+        case 9:
+        case 12:
+        case 29:
+            ret = 0x400;
+            break;
+        case 10:
+        case 23:
+            ret = 0x800;
+            break;
+        case 13:
+        case 14:
+        case 15:
+            ret = 0x1000;
+            break;
+        case 17:
+            ret = 0x2000;
+            break;
+        case 32:
+            ret = 0x4000;
+            break;
+        case 35:
+            ret = 0x40000;
+            break;
+        case 36:
+            ret = 0x80000;
+            break;
+        case 37:
+            ret = 0x100000;
+            break;
+        default:
+            ret = id >= 38 ? 0x200000 : 0;
+            break;
+    }
+    work->unk5C = ret;
+    return ret;
+}
 
 void func_800E4BA4_minigame(u8 mdl) {
     f32 frame;
