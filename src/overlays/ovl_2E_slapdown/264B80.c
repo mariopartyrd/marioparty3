@@ -1385,7 +1385,83 @@ void func_80109640_slapdown(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_slapdown);
+void func_801096E4_slapdown(void) {
+    SlapdownWork *wk[4];
+    omObjData *ob[4];
+    s16 i;
+    s16 j;
+    s16 rank;
+    s16 min;
+    s16 found;
+    s16 scored = 0;
+    s16 missed = 0;
+
+    for (i = 0; i < 4; i++) {
+        wk[i] = &D_8010B05C_slapdown[i];
+        ob[i] = wk[i]->obj;
+        wk[i]->unk_16 = -1;
+        /* No effect, but needed to match: found is reset before it is used. */
+        if (wk[i]->unk_0A == -1) {
+            found = 1;
+        }
+        if (wk[i]->unk_0A == -2) {
+            missed++;
+        }
+        if (wk[i]->unk_0A >= 0) {
+            scored++;
+        }
+    }
+    if (scored == 0) {
+        if (missed == 1) {
+            for (i = 0; i < 4; i++) {
+                if (wk[i]->unk_0A == -1) {
+                    wk[i]->unk_16 = 1;
+                } else {
+                    wk[i]->unk_16 = 0;
+                }
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                wk[i]->unk_16 = 3;
+            }
+        }
+    } else {
+        rank = 3;
+        found = 0;
+        for (i = 0; i < 4; i++) {
+            if (wk[i]->unk_0A == -1) {
+                wk[i]->unk_16 = rank;
+                found = 1;
+            }
+        }
+        min = 9999;
+        for (i = 0; i < 4; i++) {
+            if (wk[i]->unk_0A == -2) {
+                wk[i]->unk_16 = rank;
+                found = 1;
+            }
+        }
+        if (found) {
+            rank--;
+        }
+        for (j = 0; j < 4; j++) {
+            for (i = 0; i < 4; i++) {
+                if (wk[i]->unk_16 == -1) {
+                    if (wk[i]->unk_0A < min) {
+                        min = wk[i]->unk_0A;
+                    }
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                if (wk[i]->unk_16 == -1 && wk[i]->unk_0A == min) {
+                    wk[i]->unk_16 = rank;
+                    rank--;
+                }
+            }
+            min = 9999;
+        }
+    }
+}
 
 void func_801099C0_slapdown(void) {
     SlapdownWork *wk[4];
