@@ -428,6 +428,9 @@ extern s32 D_8011352C_pump_pump_away;
 extern Vec D_80110F6C_pump_pump_away[];
 void func_80107A8C_pump_pump_away(omObjData *obj);
 
+extern Vec D_80110E70_pump_pump_away[];
+void func_80088800_main(f32 *, f32, f32, f32);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -2450,7 +2453,90 @@ void func_8010C4D0_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C6E4_pump_pump_away);
+void func_8010C6E4_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *slot;
+    u16 chr = GwPlayer[obj->work[0]].chr;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][1], 0x2B9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x14));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x13));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x37));
+    func_8001C5B4_main(obj->model[0], obj->motion[1]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 5.0f, 0.0f);
+    if (obj->work[1] == 0) {
+        obj->trans.x = D_80110E70_pump_pump_away[obj->work[1] + D_80111700_pump_pump_away].x;
+        obj->trans.y = D_80110E70_pump_pump_away[obj->work[1] + D_80111700_pump_pump_away].y;
+        obj->trans.z = D_80110E70_pump_pump_away[obj->work[1] + D_80111700_pump_pump_away].z;
+        obj->work[3] = obj->work[1] + D_80111700_pump_pump_away;
+        D_80111700_pump_pump_away++;
+    } else {
+        obj->trans.x = D_80110E70_pump_pump_away[obj->work[1] + D_80111704_pump_pump_away + 1].x;
+        obj->trans.y = D_80110E70_pump_pump_away[obj->work[1] + D_80111704_pump_pump_away + 1].y;
+        obj->trans.z = D_80110E70_pump_pump_away[obj->work[1] + D_80111704_pump_pump_away + 1].z;
+        obj->work[3] = obj->work[1] + D_80111704_pump_pump_away + 1;
+        D_80111704_pump_pump_away++;
+    }
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y + 2.0, obj->trans.z + 30.0f);
+    switch (chr) {
+        case 0:
+            obj->trans.z -= 10.0f;
+        case 2:
+        case 7:
+            obj->trans.z -= 20.0f;
+            break;
+        case 3:
+            obj->trans.z -= 10.0f;
+            break;
+        case 4:
+            obj->trans.z -= 20.0f;
+            obj->rot.x = 350.0f;
+            break;
+        case 5:
+            obj->trans.z -= 45.0f;
+            break;
+        case 1:
+        case 6:
+            break;
+    }
+    obj->func = func_8010C4D0_pump_pump_away;
+    slot = &D_80113438_pump_pump_away[obj->work[0]];
+    slot->unk_00 = 0;
+    slot->unk_04 = obj;
+    slot->unk_08 = 1;
+    slot->unk_0C = 0;
+    slot->unk_18 = 1;
+    slot->unk_10 = 0;
+    slot->unk_14 = 0.0f;
+    slot->unk_1C = 0;
+    slot->unk_20 = GwPlayer[obj->work[0]].stat & 1;
+    slot->unk_24 = GwPlayer[obj->work[0]].cpu_difficulty;
+    slot->unk_28 = 0;
+    slot->unk_2C = 0.0f;
+    slot->unk_34 = (u8)rand8() % 5;
+    switch (slot->unk_24) {
+        case 0:
+            slot->unk_30 = 20;
+            break;
+        case 1:
+            slot->unk_30 = 15;
+            break;
+        case 2:
+            slot->unk_30 = 10;
+            break;
+        default:
+            slot->unk_30 = 5;
+            break;
+    }
+}
 
 void func_8010C6E4_pump_pump_away(omObjData *);
 
