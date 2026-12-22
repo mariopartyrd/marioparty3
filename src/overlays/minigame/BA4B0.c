@@ -61,7 +61,8 @@ extern u8 D_800EBAF4_minigame[];
 extern s16 D_800D6B62_main;
 
 void func_800E7930_minigame(s16, s16, s16, s16, s16, s16);
-void func_800E7E08_minigame(s16, MgBoardWork *);
+s16 func_800E7E08_minigame(s16, MgBoardWork *);
+extern s32 D_800EBABC_minigame[];
 s16 func_800E905C_minigame(s16 player);
 void func_8005BF70_main(s16, s16);
 
@@ -186,7 +187,42 @@ s16 func_800E7BCC_minigame(MgBoardWork *w) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7E08_minigame);
+s16 func_800E7E08_minigame(s16 page, MgBoardWork *w) {
+    s16 second;
+    MgBoardSpr *spr;
+    MgBoardSpr *rankSpr;
+    u8 *marks;
+
+    func_8005D294_main(w->win[4]);
+    func_8005B43C_main(w->win[4], D_800EBABC_minigame[page], -2, -1);
+    w->winFade[4] = 1;
+    if (page < 2) {
+        second = 0;
+        spr = &w->spr[2];
+        if (page == 1) {
+            second = 1;
+            spr = &w->spr[8];
+        }
+        if (w->unk118 < 0) {
+            marks = GwStory.unk3;
+        } else {
+            marks = GwStory.unk10[w->unk118];
+        }
+        rankSpr = &w->spr[16];
+        return func_800E7A2C_minigame(marks, second, 0, 6, spr, rankSpr, w);
+    }
+    if (page == 2) {
+        if (w->unk118 < 0) {
+            marks = &GwStory.unkF;
+        } else {
+            marks = &GwStory.unk58[w->unk118];
+        }
+        spr = &w->spr[14];
+        rankSpr = &w->spr[22];
+        return func_800E7A2C_minigame(marks, 0, 6, 7, spr, rankSpr, w);
+    }
+    return func_800E7BCC_minigame(w);
+}
 
 void func_800E7F60_minigame(void) {
     s16 col[3];

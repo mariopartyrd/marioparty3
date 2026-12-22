@@ -520,7 +520,23 @@ void func_80106D44_swinging_with_sharks(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80107044_swinging_with_sharks);
+void func_801071A8_swinging_with_sharks(omObjData *);
+
+void func_80107044_swinging_with_sharks(omObjData *obj) {
+    s16 model = D_8010B8E0_swinging_with_sharks[32];
+    HmfModel *target;
+
+    if (HmfModelData[model].unk02 == D_8010B948_swinging_with_sharks[37] && HmfModelData[model].unk40 >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        func_8001C624_main(model, D_8010B948_swinging_with_sharks[32], 0, 16, 2);
+    }
+    target = &HmfModelData[D_8010B8E0_swinging_with_sharks[D_8010B9DE_swinging_with_sharks + 3]];
+    Hu3DModelPosSet(model, D_8010B9C4_swinging_with_sharks.x, target->pos.y + 80.0f, D_8010B9C4_swinging_with_sharks.z);
+    if (++obj->work[0] > 20) {
+        obj->work[0] = 0;
+        func_8001C624_main(D_8010B8E0_swinging_with_sharks[47], D_8010B948_swinging_with_sharks[49], 0, 4, 0);
+        obj->func = func_801071A8_swinging_with_sharks;
+    }
+}
 
 void func_801071A8_swinging_with_sharks(omObjData *obj) {
     s16 model = D_8010B8E0_swinging_with_sharks[32];

@@ -1528,7 +1528,29 @@ void func_801097EC_crazy_cogs(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109A44_crazy_cogs);
+s8 func_80109A44_crazy_cogs(omObjData *obj) {
+    switch (obj->work[0]) {
+        case 4:
+        case 5:
+        case 6:
+            if (obj->trans.x > -600.0f && obj->trans.x < 600.0f && obj->trans.z > -350.0f && obj->trans.z < 600.0f) {
+                return FALSE;
+            }
+            if (obj->trans.x > -350.0f && obj->trans.x < 600.0f && obj->trans.z > -600.0f && obj->trans.z < -350.0f) {
+                return FALSE;
+            }
+            return TRUE;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            if (obj->trans.z > -350.0f && obj->trans.z < 500.0f) {
+                return FALSE;
+            }
+            return TRUE;
+    }
+    return TRUE;
+}
 
 void func_80109B88_crazy_cogs(omObjData *obj, s32 arg1) {
     CogsWobble *wobble;

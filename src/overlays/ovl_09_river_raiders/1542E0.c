@@ -213,7 +213,6 @@ void func_80105BA4_river_raiders(omObjData *obj) {
     }
 }
 
-
 extern f32 D_8010D888_river_raiders[][2];
 
 void func_80105D1C_river_raiders(omObjData *obj) {
@@ -245,7 +244,6 @@ void func_80105D1C_river_raiders(omObjData *obj) {
     func_8000BBD4_main(slot->sprite, slot->pos.x, slot->pos.y);
     obj->func = func_80105BA4_river_raiders;
 }
-
 
 void func_80105D1C_river_raiders(omObjData *);
 
@@ -322,7 +320,24 @@ void func_801061A0_river_raiders(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106244_river_raiders);
+typedef struct RRWater {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x14];
+    /* 0x18 */ f32 scroll;
+} RRWater;
+
+extern u8 D_800D6A90_main;
+void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
+
+void func_80106244_river_raiders(omObjData *obj) {
+    RRWater *water = (RRWater *)&D_8010EE90_river_raiders;
+
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        water->scroll += 1.5f;
+    }
+    func_8001E888_main(obj->model[0], 0, water->scroll, ((u16 *)D_80110D88_river_raiders)[0], ((u16 *)D_80110D88_river_raiders)[1], "suki-m209_04_1_3", 0);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+}
 
 void func_80106300_river_raiders(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x2A0004, 0x2A8);
