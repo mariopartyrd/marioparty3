@@ -6,13 +6,14 @@ extern u16 D_800EB914_minigame;
 extern u16 D_800EB916_minigame;
 extern u16 D_800EB918_minigame;
 extern s16 D_800EB92A_minigame;
+extern u16 D_800EBDE8_minigame[];
 extern s16 D_800EB92E_minigame;
 extern s16 D_800EB930_minigame;
 extern s16 D_800EB932_minigame;
 extern s16 D_800EB934_minigame;
 extern s32 D_800EB93C_minigame;
 extern s32 D_800EB940_minigame;
-void func_800E6670_minigame(s32, s16);
+void func_800E6670_minigame(s16, s16);
 void func_800E6968_minigame(s16, s16);
 void func_800EA178_minigame(s32, s32);
 void func_800EA518_minigame(void);
@@ -144,9 +145,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6300_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E64B8_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6670_minigame);
+void func_800E6670_minigame(s16 index, s16 time) {
+    s16 grp = D_800EBDE8_minigame[index];
+    s16 digit;
+    s16 rem;
 
-extern u16 D_800EBDE8_minigame[];
+    HuSprAttrReset(grp, 0, 0x8000);
+    digit = time / 3600;
+    func_80055140_main(grp, 0, digit, 0);
+    func_800550F4_main(grp, 0, 1);
+    time = time - digit * 3600;
+    HuSprAttrReset(grp, 1, 0x8000);
+    func_80055140_main(grp, 1, 10, 0);
+    func_800550F4_main(grp, 1, 1);
+    HuSprAttrReset(grp, 2, 0x8000);
+    digit = time / 600;
+    func_80055140_main(grp, 2, digit, 0);
+    func_800550F4_main(grp, 2, 1);
+    time -= digit * 600;
+    digit = time / 60;
+    rem = digit;
+    HuSprAttrReset(grp, 3, 0x8000);
+    func_80055140_main(grp, 3, rem, 0);
+    func_800550F4_main(grp, 3, 1);
+    rem = time * 100 / 60 - digit * 100;
+    HuSprAttrReset(grp, 4, 0x8000);
+    func_80055140_main(grp, 4, 11, 0);
+    func_800550F4_main(grp, 4, 1);
+    HuSprAttrReset(grp, 5, 0x8000);
+    digit = rem / 10;
+    func_80055140_main(grp, 5, digit, 0);
+    func_800550F4_main(grp, 5, 1);
+    digit = rem % 10;
+    HuSprAttrReset(grp, 6, 0x8000);
+    func_80055140_main(grp, 6, digit, 0);
+    func_800550F4_main(grp, 6, 1);
+}
+
 extern f32 D_800EB938_minigame;
 
 void func_800E6968_minigame(s16 index, s16 time) {

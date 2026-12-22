@@ -482,6 +482,10 @@ extern Object *D_8011E118_w04[];
 extern s16 D_8011C998_w04[];
 extern s16 D_8011C99C_w04[];
 
+extern s32 D_8011BF6C_w04[];
+extern s32 D_8011BF9C_w04[];
+void func_80119FCC_w04(s32, s32);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6903,7 +6907,72 @@ void func_8011A4E0_w04(s32 index) {
     MBCameraFocusModeSet(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A5DC_w04);
+void func_8011A5DC_w04(void) {
+    SpaceData *masu = MBMasuGet(D_8011B9BC_w04[0]);
+    s32 cur = MBMasuCurGet();
+    GW_SYSTEM *system = &GwSystem;
+    s32 *tree;
+    s32 sel;
+
+    if (cur == 0x73) {
+        tree = D_8011BF6C_w04;
+        cur = 0x7F;
+    } else {
+        tree = D_8011BF9C_w04;
+        cur = 0x80;
+    }
+    func_800DBEC0_shared_board(system->current_player_index);
+    MBPlayerMotionSet(-1, -1, 2);
+    func_800ED20C_shared_board(-1, 8, cur);
+    HuPrcSleep(8);
+    if (GwPlayer[system->current_player_index].coin < 5) {
+        MBDlgWinExec(0x3D, 0xB01);
+    } else {
+    choiceLoop:
+        MBDlgWinInsertCreate(0x3D, 0xB00, 0, 0, 0, 0, 0);
+        sel = func_80109CD4_w04((s32)tree, 0);
+        MBDlgWinClose();
+        MBDlgWinKill();
+        switch (sel) {
+            case 0:
+                MBCoinChangeCreate(system->current_player_index, -5);
+                MBCoinTakeCreate(system->current_player_index, -5);
+                HuPrcSleep(30);
+                MBDlgWinExec(0x3D, 0xB02);
+                WipeCreateOut(11, 16);
+                while (WipeStatGet() != 0) {
+                    HuPrcVSleep();
+                }
+                MBCameraFocusModeSet(0);
+                func_800E9AF0_shared_board(&masu->coords, 0);
+                HuPrcSleep(5);
+                WipeCreateIn(11, 16);
+                while (WipeStatGet() != 0) {
+                    HuPrcVSleep();
+                }
+                func_80119FCC_w04(-1, 0);
+                WipeCreateOut(11, 16);
+                while (WipeStatGet() != 0) {
+                    HuPrcVSleep();
+                }
+                MBCameraFocusModeSet(1);
+                HuPrcSleep(5);
+                WipeCreateIn(11, 16);
+                while (WipeStatGet() != 0) {
+                    HuPrcVSleep();
+                }
+                break;
+            case 1:
+                MBDlgWinExec(0x3D, 0xB04);
+                break;
+            default:
+                func_80106AB0_w04();
+                goto choiceLoop;
+        }
+    }
+    func_800DB884_shared_board(system->current_player_index);
+    HuPrcSleep(10);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DE80_w04);
 

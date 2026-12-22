@@ -7,13 +7,45 @@ typedef struct MinigameEntry18 {
     /* 0x0C */ f32 max;
     /* 0x10 */ f32 value;
     /* 0x14 */ u16 unk14;
-    /* 0x16 */ char unk16[2];
+    /* 0x16 */ u16 unk16;
 } MinigameEntry18;
 void func_800EA2A8_minigame(s16 index);
 extern MinigameEntry18 *D_800EBDF4_minigame;
 extern u16 D_800EBDFC_minigame;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9C20_minigame);
+extern s16 D_800EBDF0_minigame;
+extern s16 D_800EBDF8_minigame;
+extern s16 D_800EBDFA_minigame;
+void func_800E9F40_minigame(s16, s32, s32, s32);
+void func_800EA0FC_minigame(s16 index, f32 min, f32 max);
+void func_800EA178_minigame(s16 index, f32 value);
+void func_800EA1E4_minigame(s16 index, s32 attr);
+void func_800EA444_minigame(s16 index);
+
+void func_800E9C20_minigame(s16 count, u16 size) {
+    s32 i;
+    s32 j;
+
+    D_800EBDF0_minigame = count;
+    D_800EBDFC_minigame = size;
+    D_800EBDF4_minigame = HuMemAllocTag(count * sizeof(MinigameEntry18), 0x7918);
+    D_800EBDF8_minigame = func_8000B838_main(0x210018);
+    D_800EBDFA_minigame = func_8000B838_main(0x210019);
+    for (i = 0; i < count; i++) {
+        D_800EBDF4_minigame[i].sprA = HuMemAllocTag(size * sizeof(u16), 0x7918);
+        D_800EBDF4_minigame[i].sprB = HuMemAllocTag(size * sizeof(u16), 0x7918);
+        D_800EBDF4_minigame[i].unk14 = D_800EBDF4_minigame[i].unk16 = 0;
+        for (j = 0; j < size; j++) {
+            D_800EBDF4_minigame[i].sprA[j] = InitEspriteSlot(D_800EBDF8_minigame, 0, 0);
+            D_800EBDF4_minigame[i].sprB[j] = InitEspriteSlot(D_800EBDFA_minigame, 0, 0);
+        }
+        func_800E9F40_minigame(i, 0x18, 0x10, 0);
+        func_800EA0FC_minigame(i, 0.0f, 100.0f);
+        func_800EA178_minigame(i, 0.0f);
+        func_800EA1E4_minigame(i, 0x8000);
+        func_800EA444_minigame(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9E28_minigame);
 
@@ -31,7 +63,6 @@ void func_800EA128_minigame(s16 index, f32 value) {
     }
 }
 
-
 void func_800EA178_minigame(s16 index, f32 value) {
     f32 range = D_800EBDF4_minigame[index].max - D_800EBDF4_minigame[index].min;
 
@@ -41,7 +72,6 @@ void func_800EA178_minigame(s16 index, f32 value) {
     }
 }
 
-
 void func_800EA1E4_minigame(s16 index, s32 attr) {
     s32 i;
 
@@ -50,7 +80,6 @@ void func_800EA1E4_minigame(s16 index, s32 attr) {
         func_8000BCC8_main(D_800EBDF4_minigame[index].sprB[i], (u16)attr);
     }
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA2A8_minigame);
 
@@ -63,6 +92,5 @@ void func_800EA444_minigame(s16 index) {
         func_8000BB94_main(D_800EBDF4_minigame[index].sprB[i]);
     }
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA518_minigame);
