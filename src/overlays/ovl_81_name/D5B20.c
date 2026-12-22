@@ -111,7 +111,7 @@ typedef struct ObjBobArgs {
     /* 0x0C */ f32 base;
 } ObjBobArgs;
 
-void func_800EFEC8_name_81(s32, s32, s32, s32);
+s32 func_800EFEC8_name_81(s32, Vec *, f32, s32);
 
 typedef struct Name81Slot {
     /* 0x00 */ s32 unk00;
@@ -622,11 +622,11 @@ s32 func_800EFE20_name_81(f32 arg0) { // 800EEF80 in party mode
     return scaledRandom;
 }
 
-void func_800EFE8C_name_81(s32 arg0, s32 arg1, s32 arg2) {
-    func_800EFEC8_name_81(arg0, arg1, arg2, arg0 + 0x18);
+s32 func_800EFE8C_name_81(s32 arg0, Vec *arg1, f32 arg2) {
+    return func_800EFEC8_name_81(arg0, arg1, arg2, arg0 + 0x18);
 }
 
-void func_800EFEAC_name_81(s32 arg0, s32 arg1, s32 arg2) {
+void func_800EFEAC_name_81(s32 arg0, Vec *arg1, f32 arg2) {
     s32 buf[4];
 
     func_800EFEC8_name_81(arg0, arg1, arg2, (s32)buf);
@@ -636,13 +636,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEC8_name_81
 
 typedef struct Name81Alloc {
     /* 0x00 */ s32 unk00;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
     /* 0x08 */ f32 unk08;
-    /* 0x0C */ s32 unk0C;
+    /* 0x0C */ Vec *unk0C;
 } Name81Alloc; // sizeof 0x10
 
-Name81Alloc *func_800EFFBC_name_81(s32 arg0, f32 arg1, s16 arg2, s32 arg3) {
+Name81Alloc *func_800EFFBC_name_81(s32 arg0, f32 arg1, s16 arg2, Vec *arg3) {
     Name81Alloc *p = HuMemMemoryAllocPerm(sizeof(Name81Alloc));
 
     p->unk00 = arg0;
@@ -654,7 +654,19 @@ Name81Alloc *func_800EFFBC_name_81(s32 arg0, f32 arg1, s16 arg2, s32 arg3) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F001C_name_81);
+s32 func_800F001C_name_81(Name81Alloc *p) {
+    u16 prev;
+
+    if (func_800EFE8C_name_81(p->unk00, &p->unk0C[p->unk06], p->unk08) == 0) {
+        return FALSE;
+    }
+    prev = p->unk06;
+    if (++p->unk06 >= p->unk04) {
+        p->unk06 = prev;
+    }
+    return TRUE;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F008C_name_81);
 
@@ -669,7 +681,17 @@ void func_800F03C8_name_81(s16 arg0) {
     func_8001C258_main(arg0, 0x4000, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F03F0_name_81);
+s16 func_800F03F0_name_81(s16 x, s16 y, s16 w, s16 h) {
+    s16 win = func_8005A968_main(x, y, w, h, 0, 0);
+    s32 id = win;
+
+    func_8005BEE0_main(id, 200);
+    func_80060144_main(win);
+    func_8005B63C_main(id, 64, 64);
+    func_8005BDFC_main(id, 0);
+    return win;
+}
+
 
 void func_800F0480_name_81(Object *arg0, s16 arg1, s16 arg2, s32 arg3) {
     arg0->omObj1->work[0] = (u8)func_80017790_main(arg0->omObj1->model[0], arg1, arg2, arg3);

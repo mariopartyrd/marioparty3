@@ -509,7 +509,25 @@ void func_80105C50_w03(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105D20_w03);
+s32 func_80105D20_w03(s16 space) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (space == D_8011C140_w03[i]) {
+            if (i == system->star_spawn_indices[system->current_star_spawn]) {
+                system->unk_0E = D_8011C130_w03[i];
+                return 1;
+            }
+            if (i == GwSystem.boardData.halfWordBytes[0]) {
+                return 2;
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
 
 void func_80105DB0_w03(void) {
     SpaceData *space = HuPrcCurrentGet()->user_data;

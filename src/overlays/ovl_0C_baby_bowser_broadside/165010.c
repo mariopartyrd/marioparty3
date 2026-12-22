@@ -45,10 +45,21 @@ typedef struct BroadsideCannon {
 } BroadsideCannon;
 extern BroadsideCannon *D_80110008_baby_bowser_broadside;
 
+typedef struct BroadsideShot {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+} BroadsideShot;
+
 typedef struct BroadsideSlot30 {
     /* 0x00 */ s16 used;
-    /* 0x02 */ char unk02[0x2E];
+    /* 0x02 */ s16 model;
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ char unk2A[2];
+    /* 0x2C */ BroadsideShot *shot;
 } BroadsideSlot30;
+s32 func_8010AADC_baby_bowser_broadside(s16 model);
+void func_8010AB80_baby_bowser_broadside(s16, f32, f32, f32, s32, s32, s32, f32, f32);
 
 typedef struct BroadsideExitWork {
     /* 0x00 */ char unk00[4];
@@ -98,7 +109,8 @@ typedef struct BroadsideTurnCtx {
     /* 0x04 */ s8 started;
     /* 0x05 */ char unk05[0x17];
     /* 0x1C */ s16 timer;
-    /* 0x1E */ char unk1E[0xE];
+    /* 0x1E */ s16 unk1E;
+    /* 0x20 */ char unk20[0xC];
     /* 0x2C */ f32 startRot;
     /* 0x30 */ f32 endRot;
     /* 0x34 */ char unk34[8];
@@ -232,7 +244,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107854_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107A00_baby_bowser_broadside);
+void func_80107A00_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    if (ctx->started == 0) {
+        ctx->timer = 0;
+        ctx->unk1E = 0;
+        ctx->started = 1;
+    }
+    if (++ctx->timer >= 16) {
+        ctx->timer = 15;
+        func_8004AB0C_main(15);
+        func_8010A158_baby_bowser_broadside((s8)group->object->work[1], ctx);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107A80_baby_bowser_broadside);
 
@@ -301,7 +325,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801096E8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801098F8_baby_bowser_broadside);
+void func_801098F8_baby_bowser_broadside(BroadsideSlot30 *slot) {
+    func_8010AB80_baby_bowser_broadside(func_8010AADC_baby_bowser_broadside(slot->unk28), slot->shot->pos.x,
+                                        slot->shot->pos.y, slot->shot->pos.z, 0, 0, 0, 1.0f, 0.0f);
+    func_8001C258_main(slot->model, 4, 4);
+    slot->used = 0;
+}
+
 
 s32 func_80109970_baby_bowser_broadside(omObjData *obj) {
     s16 i;
