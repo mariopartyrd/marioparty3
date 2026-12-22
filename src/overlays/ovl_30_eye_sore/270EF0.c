@@ -183,6 +183,11 @@ void func_801098F8_eye_sore(omObjData *);
 void func_801063E8_eye_sore(omObjData *, s8);
 void func_80106328_eye_sore(omObjData *, s8);
 
+extern s16 D_8010AFB0_eye_sore;
+extern u16 D_8010AFB2_eye_sore;
+extern f32 D_8010AFB4_eye_sore;
+extern f32 D_8010AFB8_eye_sore;
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -345,7 +350,24 @@ s32 func_80105F40_eye_sore(omObjData *obj, f32 target) {
 void func_80106054_eye_sore(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010605C_eye_sore);
+void func_8010605C_eye_sore(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x510000, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x510001, 0x2B9);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8010AFB4_eye_sore = 160.0f;
+    D_8010AFB8_eye_sore = 120.0f;
+    D_8010AFB0_eye_sore = func_8000B838_main(0x510004);
+    D_8010AFB2_eye_sore = InitEspriteSlot(D_8010AFB0_eye_sore, 0, 0);
+    func_8000BC48_main(D_8010AFB2_eye_sore, 0x1000);
+    func_8000BBD4_main(D_8010AFB2_eye_sore, D_8010AFB4_eye_sore, D_8010AFB8_eye_sore);
+    D_8010AFB4_eye_sore = 160.0f;
+    D_8010AFB8_eye_sore = 120.0f;
+    D_8010AFB0_eye_sore = func_8000B838_main(0x510005);
+    D_8010AFB2_eye_sore = InitEspriteSlot(D_8010AFB0_eye_sore, 0, 0);
+    func_8000BC48_main(D_8010AFB2_eye_sore, 0x1000);
+    func_8000BBD4_main(D_8010AFB2_eye_sore, D_8010AFB4_eye_sore, D_8010AFB8_eye_sore);
+    obj->func = (void (*)(omObjData *))func_80106054_eye_sore;
+}
 
 void func_80106210_eye_sore(void) {
     omObjData *obj = omAddObj(500, 3, 3, -1, func_8010605C_eye_sore);

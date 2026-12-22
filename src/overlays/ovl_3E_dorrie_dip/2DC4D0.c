@@ -154,6 +154,14 @@ void func_800E6F0C_minigame(s32);
 
 void func_8000CFA4_main(s16, f32, f32, f32);
 
+typedef struct DorrieDipState {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+} DorrieDipState;
+extern u16 D_800A11DC_main[];
+extern DorrieDipState D_8010A254_dorrie_dip;
+
 void func_801059A0_dorrie_dip(void) {
     omObjData *obj;
 
@@ -941,7 +949,6 @@ void func_8010872C_dorrie_dip(void) {
     omDelPrcObj(NULL);
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108800_dorrie_dip);
 
 void func_8010898C_dorrie_dip(omObjData *obj) {
@@ -1233,7 +1240,56 @@ void func_80109738_dorrie_dip(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109978_dorrie_dip);
+void func_80109978_dorrie_dip(void) {
+    s32 roll;
+    s32 kind;
+    s32 total;
+    s32 i;
+    s32 slot;
+
+    roll = (u8)((rand8() & 0xFF) % 100);
+    for (kind = 0, total = 0; kind < 5; kind++) {
+        if (roll >= total && roll < total + D_800A11DC_main[kind]) {
+            break;
+        }
+        total += D_800A11DC_main[kind];
+    }
+    if (kind == 5) {
+        kind = 4;
+    }
+    slot = 0;
+    for (i = 0; i < 6; i++) {
+        if (D_8010A208_dorrie_dip[i] == kind) {
+            slot = i;
+        }
+    }
+    roll = (u8)((rand8() & 0xFF) % 100);
+    switch (GwPlayer[D_8010A1FC_dorrie_dip].cpu_difficulty) {
+        case 0:
+            if (roll < 20) {
+                slot = D_8010A200_dorrie_dip;
+            }
+            break;
+        case 1:
+            if (roll < 15) {
+                slot = D_8010A200_dorrie_dip;
+            }
+            break;
+        case 2:
+            if (roll < 10) {
+                slot = D_8010A200_dorrie_dip;
+            }
+            break;
+        case 3:
+            if (roll < 5) {
+                slot = D_8010A200_dorrie_dip;
+            }
+            break;
+    }
+    D_8010A254_dorrie_dip.unk0 = 8;
+    D_8010A254_dorrie_dip.unk4 = slot;
+    D_8010A254_dorrie_dip.unk8 = 0;
+}
 
 void func_80109C14_dorrie_dip(omObjData *);
 void func_80109B28_dorrie_dip(void) {
