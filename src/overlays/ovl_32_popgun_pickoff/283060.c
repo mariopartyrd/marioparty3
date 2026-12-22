@@ -4,6 +4,7 @@ void func_800E18D8_minigame(void);
 extern u16 D_800EC280_minigame;
 extern s16 D_8010CBD4_popgun_pickoff[];
 s16 func_80109108_popgun_pickoff(s32 arg0);
+extern char D_8010CB10_popgun_pickoff[];
 void func_80107B20_popgun_pickoff(omObjData *);
 
 typedef struct PopShot {
@@ -36,6 +37,12 @@ typedef struct PopPlayerUnk158 {
     /* 0x00 */ char pad00[0x28];
     /* 0x28 */ u8 no;
     /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 player;
+    /* 0x2B */ u8 level;
+    /* 0x2C */ char pad2C[2];
+    /* 0x2E */ u8 state;
+    /* 0x2F */ char pad2F[5];
+    /* 0x34 */ s16 target;
 } PopPlayerUnk158;
 typedef struct PopPlayerWork {
     /* 0x000 */ char pad000[0x158];
@@ -149,6 +156,8 @@ void func_80105AFC_popgun_pickoff(omObjData *);
 void func_80106068_popgun_pickoff(void);
 void func_80109260_popgun_pickoff(u16);
 void func_80107A54_popgun_pickoff(void);
+
+void func_80108FE4_popgun_pickoff(s16 model, char *name, s32 arg2, Vec *out);
 
 void func_801059A0_popgun_pickoff(void) {
     omObjData *obj;
@@ -675,7 +684,6 @@ extern f32 D_8010C5D0_popgun_pickoff[];
 extern PopColTbl D_8010CA78_popgun_pickoff;
 extern PopIdx8 D_8010CAA8_popgun_pickoff;
 extern PopMot3 D_8010CAB0_popgun_pickoff;
-extern char D_8010CB10_popgun_pickoff[];
 void func_801080DC_popgun_pickoff(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr);
 void func_80108398_popgun_pickoff(omObjData *);
 s16 func_80109150_popgun_pickoff(s16 sprite, s16 count);
@@ -847,11 +855,87 @@ void func_801080DC_popgun_pickoff(omObjData *obj, u32 dataNum, u32 dataNum2, u16
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108398_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010880C_popgun_pickoff);
+u16 func_8010880C_popgun_pickoff(omObjData *obj) {
+    s16 list[9] = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+    u8 count = 0;
+    PopPlayerUnk158 *player = ((PopPlayerWork *)obj->data)->unk158;
+    PopTarget *target;
+    s32 button = 0;
+    s32 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CB78_popgun_pickoff);
+    switch (player->state) {
+        case 0:
+            for (i = 0; i < 9; i++) {
+                target = &D_8010CC28_popgun_pickoff[i];
+                if (target->state != 0) {
+                    list[count] = i;
+                    count++;
+                }
+            }
+            if (count != 0) {
+                player->target = list[(s32)func_80108E1C_popgun_pickoff() % count];
+                player->state++;
+            }
+            break;
+        case 1:
+            target = &D_8010CC28_popgun_pickoff[player->target];
+            if (target->kind == 0 || (s32)func_80108E1C_popgun_pickoff() % (player->level + 2) == 0) {
+                if ((s32)func_80108E1C_popgun_pickoff() % (8 - player->level) == 0) {
+                    button = 0x8000;
+                }
+                if (target->state != 2 && (s32)func_80108E1C_popgun_pickoff() % (player->level + 2) != 0) {
+                    player->state = 0;
+                }
+            } else {
+                player->state = 0;
+            }
+            break;
+    }
+    return button;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108A78_popgun_pickoff);
+s32 func_80108A78_popgun_pickoff(omObjData *obj, s32 index) {
+    Vec pos;
+    f32 unused[4][4];
+    f64 delta[3];
+    f64 fall = 0.0;
+    PopPlayerUnk158 *player = ((PopPlayerWork *)obj->data)->unk158;
+    PopTarget *target = &D_8010CC28_popgun_pickoff[index];
+    PopShot *shot;
+    s32 time;
+    s32 i;
+
+    for (i = 0; i < 128; i++) {
+        if (D_8010CD50_popgun_pickoff[i].state == 0) {
+            break;
+        }
+    }
+    if (i == 128) {
+        return 0;
+    }
+    shot = &D_8010CD50_popgun_pickoff[i];
+    func_80108FE4_popgun_pickoff(obj->model[0], D_8010CB10_popgun_pickoff, (s16)HmfModelData[obj->model[0]].unk40, &pos);
+    shot->pos.x = pos.x;
+    shot->pos.y = pos.y;
+    shot->pos.z = pos.z - 20.0f;
+    delta[0] = target->pos.x - shot->pos.x;
+    delta[1] = target->pos.y - shot->pos.y;
+    delta[2] = target->pos.z - shot->pos.z;
+    time = sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]) / 60.0;
+    for (i = 1; i <= time; i++) {
+        fall += i * -2.0f;
+    }
+    shot->vx = delta[0] / time;
+    shot->vy = (delta[1] - fall) / time;
+    shot->vz = delta[2] / time;
+    shot->target = index;
+    shot->player = player->player;
+    shot->state = 1;
+    shot->entity = func_8010A024_popgun_pickoff(D_8010CBD4_popgun_pickoff[1], 0x10001808);
+    func_8010AC34_popgun_pickoff(shot->entity, player->unk29);
+    func_8010AE0C_popgun_pickoff(shot->entity, 1.8f, 1.8f, 1.0f);
+    return 1;
+}
 
 extern s16 D_8010CC00_popgun_pickoff[16];
 

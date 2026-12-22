@@ -97,6 +97,48 @@ void func_80107B0C_boulder_ball(omObjData *);
 void func_80107C08_boulder_ball(omObjData *);
 void func_80108A08_boulder_ball(omObjData *);
 
+typedef struct BoulderPoseWork {
+    /* 0x00 */ char pad00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char pad38[4];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char pad4C[4];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ s8 unk52;
+    /* 0x53 */ char pad53[1];
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char pad55[1];
+    /* 0x56 */ u16 index;
+    /* 0x58 */ char pad58[0x1C];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char pad80[4];
+    /* 0x84 */ s32 unk84[9];
+    /* 0xA8 */ char padA8[4];
+} BoulderPoseWork; // sizeof 0xAC
+
+extern f32 D_800EB724_minigame;
+extern f32 D_800EB748_minigame;
+extern f32 D_800EB774_minigame;
+extern s32 D_801097CC_boulder_ball;
+extern s32 D_801097D0_boulder_ball;
+void func_80088700_main(f32 *, f32, f32, f32);
+void func_800D6B70_minigame(omObjData *);
+void func_800D861C_minigame(void *, s32, void *);
+void func_800E3584_minigame(s16);
+s32 func_800E4A90_minigame(omObjData *);
+void func_800E4E30_minigame(omObjData *);
+s32 func_800E5690_minigame(omObjData *, u16);
+s32 func_80108CF4_boulder_ball(void);
+s32 func_80108E5C_boulder_ball();
+void func_801093B8_boulder_ball(omObjData *obj);
+s32 func_80109410_boulder_ball();
+s32 func_801095A0_boulder_ball(omObjData *obj);
+
 void func_801059A0_boulder_ball(void) {
     u8 cam;
 
@@ -160,7 +202,43 @@ void func_80105E74_boulder_ball(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80105EA0_boulder_ball);
+void func_80105EA0_boulder_ball(void) {
+    f32 minY = 2000.0f;
+    f32 maxZ = 0.0f;
+    s32 i;
+
+    for (i = 0; i < (u16)D_800EC280_minigame; i++) {
+        if (D_800EC598_minigame[i]->trans.z > maxZ) {
+            maxZ = D_800EC598_minigame[i]->trans.z;
+        }
+        if (D_800EC598_minigame[i]->trans.y < minY) {
+            minY = D_800EC598_minigame[i]->trans.y;
+        }
+    }
+    Center.x = 0.0f;
+    Center.y = minY + 200.0f;
+    Center.z = maxZ;
+    if (Center.z > 890.0f) {
+        Center.z = 890.0f;
+    }
+    if (Center.y < 325.0f) {
+        Center.y = 325.0f;
+    }
+    if (Center.y > 550.0f) {
+        Center.y = 550.0f;
+    }
+    CRot.x = 362.0f - (Center.z - 600.0f) / 60.0f;
+    CZoom = 1500.0f - (Center.y - 325.0f);
+    if (CRot.x > 370.0f) {
+        CRot.x = 370.0f;
+    }
+    if (CRot.x < 358.0f) {
+        CRot.x = 358.0f;
+    }
+    if (CZoom < 1300.0f) {
+        CZoom = 1300.0f;
+    }
+}
 
 typedef struct BoulderBallGateWork {
     /* 0x00 */ char unk00[0x50];
@@ -421,9 +499,96 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", D_8010984
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801083D8_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108798_boulder_ball);
+void func_80108798_boulder_ball(omObjData *obj) {
+    BoulderBallWork *work;
+    f32 speed;
+    f32 y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108A08_boulder_ball);
+    if (func_800E4A90_minigame(obj) & 0x20) {
+        work = obj->data;
+        speed = work->unk38;
+        y = obj->trans.y;
+        if (speed > D_800EB774_minigame) {
+            speed = D_800EB774_minigame;
+        }
+        y += speed * speed * (work->unk38 >= 0.0f ? -35.0f : 35.0f);
+        work->unk38 += D_800EB748_minigame;
+        if (y < 700.0f) {
+            func_800E5690_minigame(obj, 0);
+            y = 700.0f;
+        }
+        obj->trans.y = y;
+    }
+    switch (D_801097CC_boulder_ball) {
+        case 1:
+            Hu3DModelPosSet(obj->model[2], obj->trans.x - 10.0f, obj->trans.y + 20.0f, obj->trans.z + 30.0f);
+            func_8001C6A8_main(obj->model[2], 0.0f);
+            func_8001C258_main(obj->model[2], 4, 0);
+            break;
+        case 4:
+            Hu3DModelPosSet(obj->model[3], obj->trans.x + 10.0f, obj->trans.y + 40.0f, obj->trans.z + 30.0f);
+            func_8001C6A8_main(obj->model[3], 0.0f);
+            func_8001C258_main(obj->model[3], 4, 0);
+            break;
+        case 6:
+            Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y + 30.0f, obj->trans.z + 30.0f);
+            func_8001C6A8_main(obj->model[4], 0.0f);
+            func_8001C258_main(obj->model[4], 4, 0);
+            break;
+    }
+    func_800E4E30_minigame(obj);
+    D_801097CC_boulder_ball++;
+}
+
+void func_80108A08_boulder_ball(omObjData *obj) {
+    BoulderPoseWork *work;
+    s32 i;
+
+    obj->data = HuMemAllocTag(sizeof(BoulderPoseWork), 0x7918);
+    memset(obj->data, 0, sizeof(BoulderPoseWork));
+    work = obj->data;
+    obj->model[0] = func_8000B0A0_main(0x250002, 0xAD9);
+    obj->model[1] = func_8000B0D4_main(9, 0xAD9);
+    func_800E3584_minigame(obj->model[1]);
+    obj->model[2] = func_8000B108_main(4, 0x89D);
+    obj->model[3] = func_8000B108_main(4, 0x89D);
+    obj->model[4] = func_8000B108_main(4, 0x89D);
+    obj->model[5] = func_8000B108_main(4, 0x89D);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[3], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[4], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[5], 2.0f, 2.0f, 2.0f);
+    obj->func = func_800D6B70_minigame;
+    work->unk44 = 0.3f;
+    work->unk48 = 70.0f;
+    work->unk34 = 180.0f;
+    work->unk3C = 0.0f;
+    work->unk78 = 0;
+    work->unk52 = 7;
+    work->unk7C = 0;
+    work->unk50 = 0;
+    work->unk40 = 0;
+    work->unk74 = 0.5f;
+    work->index = D_801097D0_boulder_ball;
+    work->unk54 = 1;
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+    func_800E149C_minigame(obj, 0, 1);
+    func_800E149C_minigame(obj, 1, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 700.0f;
+    obj->trans.z = -600.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    func_80088700_main(HmfModelData[obj->model[1]].mtx, 2.0f, 2.0f, 2.0f);
+    D_801097D0_boulder_ball++;
+    func_800D861C_minigame(work, 2, func_80108CF4_boulder_ball);
+    func_800D861C_minigame(work, 0, func_80108E5C_boulder_ball);
+    func_800D861C_minigame(work, 1, func_801093B8_boulder_ball);
+    func_800D861C_minigame(work, 4, func_80109410_boulder_ball);
+    func_800D861C_minigame(work, 5, func_801095A0_boulder_ball);
+    D_800EB724_minigame = 35.0f;
+}
 
 s32 func_80108CF4_boulder_ball(void) {
     return 1;
