@@ -1982,7 +1982,77 @@ void func_8010BD98_etch_n_catch(void) {
     func_8000BBD4_main(D_801113A8_etch_n_catch[1], D_8010C6A4_etch_n_catch[1][0], D_8010C6A4_etch_n_catch[1][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BE84_etch_n_catch);
+void func_800E1370_minigame(omObjData *, s32, f32);
+extern s16 D_8010C842_etch_n_catch;
+extern s16 D_8010C844_etch_n_catch;
+extern s16 D_8010C848_etch_n_catch;
+
+void func_8010BE84_etch_n_catch(omObjData *obj) {
+    HuSprite *sprite;
+    EtchWorkB4 *work;
+    u16 *palette;
+    u8 *pixel;
+    s16 anim;
+    s16 anim2;
+    s32 i;
+
+    anim = func_8000B838_main(0x330003);
+    D_8010C842_etch_n_catch = HuSprGrpCreate(1, 0);
+    func_80055024_main(D_8010C842_etch_n_catch, 0, anim, 0);
+    HuSprAttrReset(D_8010C842_etch_n_catch, 0, 0xFFFF);
+    HuSprAttrSet(D_8010C842_etch_n_catch, 0, 0x5000);
+    func_80054904_main(D_8010C842_etch_n_catch, 0, 160, 120);
+    anim2 = func_8000B838_main(0x330004);
+    D_8010C844_etch_n_catch = HuSprGrpCreate(1, 0);
+    func_80055024_main(D_8010C844_etch_n_catch, 0, anim2, 0);
+    HuSprAttrReset(D_8010C844_etch_n_catch, 0, 0xFFFF);
+    HuSprAttrSet(D_8010C844_etch_n_catch, 0, 0x5000);
+    func_80054904_main(D_8010C844_etch_n_catch, 0, 160, 120);
+    D_8010C878_etch_n_catch = HuMemAlloc(0xE100);
+    D_8010C87C_etch_n_catch[0] = HuMemAlloc(4000);
+    D_8010C87C_etch_n_catch[1] = HuMemAlloc(4000);
+    sprite = HuSprGet(D_8010C844_etch_n_catch, 0);
+    pixel = *(u8 **)sprite->unk_84->unk00;
+    D_8010C84C_etch_n_catch = (s32)pixel;
+    palette = (u16 *)sprite->unk_84->unk0C;
+    D_8010C846_etch_n_catch = sprite->unk_84->unk14;
+    D_8010C848_etch_n_catch = sprite->unk_84->unk16;
+    palette[0] = 0;
+    palette[1] = 0xF801;
+    palette[2] = 0xFC21;
+    palette[4] = 0xFE31;
+    palette[8] = 0x3F;
+    palette[16] = 0x843F;
+    palette[32] = 0xC63F;
+    palette[33] = 0x400;
+    palette[34] = 0xFFFE;
+    for (i = 0; i < D_8010C846_etch_n_catch * D_8010C848_etch_n_catch; i++) {
+        if (i > D_8010C846_etch_n_catch * 50 && i < D_8010C846_etch_n_catch * 51) {
+            *pixel++ = 0x22;
+        } else if (i > D_8010C846_etch_n_catch * 200 && i < D_8010C846_etch_n_catch * 201) {
+            *pixel++ = 0x22;
+        } else {
+            *pixel++ = 0;
+        }
+    }
+    pixel = (u8 *)D_8010C84C_etch_n_catch;
+    for (i = 30; i < D_8010C846_etch_n_catch * D_8010C848_etch_n_catch; i += D_8010C846_etch_n_catch) {
+        pixel[i] = 0x22;
+    }
+    for (i = 160; i < D_8010C846_etch_n_catch * D_8010C848_etch_n_catch; i += D_8010C846_etch_n_catch) {
+        pixel[i] = 0x22;
+    }
+    for (i = 290; i < D_8010C846_etch_n_catch * D_8010C848_etch_n_catch; i += D_8010C846_etch_n_catch) {
+        pixel[i] = 0x22;
+    }
+    obj->func = NULL;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    work = obj->data = HuMemAllocTag(sizeof(EtchWorkB4), 0x7918);
+    memset(work, 0, sizeof(EtchWorkB4));
+    work->unk03 = 1;
+    work->unk08 = 0.5f;
+    func_800E1370_minigame(obj, 2, 0.0f);
+}
 
 void func_8010C2F4_etch_n_catch(void) {
     s32 i;
