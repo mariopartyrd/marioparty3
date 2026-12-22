@@ -91,7 +91,16 @@ void func_80105A78_game_guys_roulette(void) {
     Center.z = -505.55f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105BD8_game_guys_roulette);
+extern u16 D_8010AADE_game_guys_roulette;
+
+void func_80105BD8_game_guys_roulette(void) {
+    func_8005A6B0_main();
+    D_8010AADE_game_guys_roulette = func_80060880_main(0x82, 0x6E, 9);
+    func_8005B63C_main(D_8010AADE_game_guys_roulette, 2, 2);
+    func_80061100_main(D_8010AADE_game_guys_roulette, 1);
+    func_80060EA8_main(D_8010AADE_game_guys_roulette, 1);
+}
+
 
 void func_80105C40_game_guys_roulette(void) {
     Hu3DAnimInit(32);

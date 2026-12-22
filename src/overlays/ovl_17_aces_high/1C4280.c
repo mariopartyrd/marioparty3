@@ -547,7 +547,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DDA8_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AADC_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010ACE0_aces_high);
+void func_8010ACE0_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AhCamWork *work = plane->data;
+
+    CenterM[work->cam].y = 0.0f;
+    CZoomM[work->cam] = 2700.0f;
+    CRotM[work->cam].x = 90.0f;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AD4C_aces_high);
 
