@@ -542,7 +542,22 @@ void func_800EFB00_name_81(s32 arg0) {
     } while (!(func_800D92A8_name_81(arg0) & 1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFB3C_name_81);
+s32 func_800EFB3C_name_81(s32 player) {
+    s32 scores[2];
+    s32 i;
+    s32 rank;
+
+    for (i = 0; i < 2; i++) {
+        scores[i] = GwPlayer[i].star * 1000 + GwPlayer[i].coin;
+    }
+    for (i = 0, rank = 0; i < 2; i++) {
+        if (i != player) {
+            rank += scores[player] < scores[i];
+        }
+    }
+    return rank;
+}
+
 
 s32 func_800EFBE8_name_81(s32 arg0) {
     return GwPlayer[arg0].star * 1000 + GwPlayer[arg0].coin;
@@ -699,7 +714,18 @@ void func_800F0480_name_81(Object *arg0, s16 arg1, s16 arg2, s32 arg3) {
     arg0->omObj1->work[2] = (u8)arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F04FC_name_81);
+void func_800F04FC_name_81(GW_PLAYER *player, s16 arg1, s16 arg2) {
+    s16 chr = player->chr;
+    Object *obj = player->player_obj;
+    s32 r = func_80017B6C_main(chr, arg1, arg2);
+
+    if (r != -1) {
+        obj->omObj1->work[0] = (u8)func_80017790_main(obj->omObj1->model[0], arg1, chr, r);
+        obj->omObj1->work[1] = (u8)arg1;
+        obj->omObj1->work[2] = (u8)chr;
+    }
+}
+
 
 void func_800F05AC_name_81(void) {
 }

@@ -5210,7 +5210,29 @@ void func_80118D14_duel04(void) {
     func_800DADA0_name_81(index);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80119840_duel04);
+void func_80119840_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 dest;
+
+    switch (MBDMasuLinkMasuIdGet(player->blink, player->bidx)) {
+        case 7:
+            dest = 19;
+            break;
+        case 25:
+            dest = 13;
+            break;
+        case 19:
+            dest = 7;
+            break;
+        case 13:
+            dest = 25;
+            break;
+        default:
+            return;
+    }
+    func_800E9F4C_name_81(dest, &player->nlink, &player->nidx);
+}
+
 
 void func_801198EC_duel04(void) {
     func_80118D14_duel04();
