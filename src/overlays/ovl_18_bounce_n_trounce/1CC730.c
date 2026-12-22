@@ -10,7 +10,9 @@ typedef struct BounceRibbonPoint {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
-    /* 0x24 */ char unk24[0xC];
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
 } BounceRibbonPoint;
 typedef struct BounceRibbonBC {
     /* 0x00 */ char unk00[0x1C];
@@ -111,12 +113,13 @@ extern s16 D_8010AECC_bounce_n_trounce;
 void func_80105CBC_bounce_n_trounce(omObjData *);
 
 typedef struct BounceNTrounceWork {
-    /* 0x00 */ char unk00[0xE];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 state;
+    /* 0x04 */ u16 kind;
+    /* 0x06 */ char unk06[8];
     /* 0x0E */ s16 unk0E[4];
     /* 0x16 */ char unk16[0x42];
-    /* 0x58 */ f32 targetX;
-    /* 0x5C */ f32 targetY;
-    /* 0x60 */ f32 targetZ;
+    /* 0x58 */ Vec target;
 } BounceNTrounceWork;
 extern omObjData **D_8010AEDC_bounce_n_trounce;
 
@@ -168,6 +171,10 @@ extern omObjData *D_8010AED4_bounce_n_trounce;
 extern omObjData **D_8010AEDC_bounce_n_trounce;
 extern s16 D_8010AEE4_bounce_n_trounce[4];
 extern u8 D_8010ABB0_bounce_n_trounce[];
+
+extern Vec D_8010AD4C_bounce_n_trounce[];
+extern u16 D_8010AD7C_bounce_n_trounce[];
+void func_80108C18_bounce_n_trounce(omObjData *obj);
 
 void func_801059A0_bounce_n_trounce(void) {
     omObjData *obj;
@@ -1134,7 +1141,55 @@ void func_80108940_bounce_n_trounce(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108994_bounce_n_trounce);
+s32 func_80108994_bounce_n_trounce(void) {
+    f32 dist[4];
+    u16 order[4];
+    BounceNTrounceWork *work;
+    s32 count = 0;
+    s32 i;
+    s32 j;
+    s32 k;
+    f32 swapDist;
+    u16 swap;
+
+    for (i = 0; i < 4; i++) {
+        work = D_8010AEDC_bounce_n_trounce[i]->data;
+        count += work->state == 3;
+        if ((work->kind == 2) | (work->kind == 4)) {
+            if (work->state != 4) {
+                D_8010AEDC_bounce_n_trounce[i]->func = func_80108C18_bounce_n_trounce;
+                for (j = 0; j < 4; j++) {
+                    dist[j] = func_8010AAE0_bounce_n_trounce(D_8010AD4C_bounce_n_trounce[j].x, D_8010AD4C_bounce_n_trounce[j].z,
+                                                             D_8010AEDC_bounce_n_trounce[i]->trans.x,
+                                                             D_8010AEDC_bounce_n_trounce[i]->trans.z);
+                    order[j] = j;
+                }
+                for (j = 0; j < 3; j++) {
+                    for (k = j + 1; k < 4; k++) {
+                        if (dist[order[j]] > dist[order[k]]) {
+                            swapDist = dist[order[j]];
+                            swap = order[j];
+                            dist[order[j]] = dist[order[k]];
+                            order[j] = order[k];
+                            dist[order[k]] = swapDist;
+                            order[k] = swap;
+                        }
+                    }
+                }
+                for (j = 0; j < 4; j++) {
+                    if (D_8010AD7C_bounce_n_trounce[order[j]] != 1) {
+                        work->target = D_8010AD4C_bounce_n_trounce[order[j]];
+                        D_8010AD7C_bounce_n_trounce[order[j]] = 1;
+                        break;
+                    }
+                }
+            } else {
+                count += D_8010AEDC_bounce_n_trounce[i]->work[0] == 0;
+            }
+        }
+    }
+    return count == 4;
+}
 
 void func_80108C18_bounce_n_trounce(omObjData *obj) {
     BounceTrounceWork48 *work = obj->data;
@@ -1172,9 +1227,9 @@ void func_80108D28_bounce_n_trounce(omObjData *obj) {
             knock->velX = sindf(angle) * 6.0f;
             knock->velZ = cosdf(angle) * 6.0f;
             knock->friction = 0.9f;
-            dist = func_8010AAE0_bounce_n_trounce(work->targetX, work->targetZ, obj->trans.x, obj->trans.z);
+            dist = func_8010AAE0_bounce_n_trounce(work->target.x, work->target.z, obj->trans.x, obj->trans.z);
             step = (dist < 50.0f) ? dist : 50.0f;
-            angle = atan2df(work->targetX - obj->trans.x, work->targetZ - obj->trans.z);
+            angle = atan2df(work->target.x - obj->trans.x, work->target.z - obj->trans.z);
             obj->trans.x += sindf(angle) * step;
             obj->trans.z += cosdf(angle) * step;
             Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
@@ -1659,7 +1714,57 @@ void func_8010A740_bounce_n_trounce(s16 model) {
     sys->time++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A8F0_bounce_n_trounce);
+void func_8010A8F0_bounce_n_trounce(omObjData *obj) {
+    omObjData *player = (omObjData *)obj->work[1];
+    BounceWork *playerWork = player->data;
+    BounceArrowData *work;
+    HmfData *hmf;
+    BounceRibbonBC *bc;
+    BounceRibbonPoint *pt;
+    f32 angle;
+    f32 speed;
+    s32 i;
+
+    if (obj->work[0] == 0) {
+        return;
+    }
+    if (obj->work[2] != 0) {
+        obj->work[2]--;
+        return;
+    }
+    work = obj->data;
+    bc = (BounceRibbonBC *)HmfModelData[player->model[5]].unkBC;
+    hmf = HmfModelData[player->model[5]].hmf;
+    pt = bc->unk58;
+    for (i = 0; i < hmf->unk1A; i++, pt++) {
+        if (pt->unk08 <= 0.0f) {
+            break;
+        }
+    }
+    if (i != hmf->unk1A) {
+        obj->work[2] = (u16)work->unk00;
+        angle = work->unk04;
+        work->unk04 += work->unk08;
+        if (work->unk04 >= 360.0f) {
+            work->unk04 -= 360.0f;
+        }
+        pt->unk0C = player->trans.x;
+        pt->unk10 = player->trans.y + 120.0f;
+        pt->unk14 = player->trans.z;
+        speed = playerWork->unk44 / 7.0f;
+        if (speed < 10.0f) {
+            speed = 10.0f;
+        }
+        pt->unk18 = sindf(angle) * speed;
+        pt->unk20 = cosdf(angle) * speed;
+        pt->unk1C = -10.0f;
+        pt->unk24 = 0.95f;
+        pt->unk2C = 0.95f;
+        pt->unk28 = 1.05f;
+        pt->unk04 = -0.22f;
+        pt->unk08 = 10.0f;
+    }
+}
 
 f32 func_8010AAE0_bounce_n_trounce(f32 x1, f32 z1, f32 x2, f32 z2) {
     return HuSqrtf((x1 - x2) * (x1 - x2) + (z1 - z2) * (z1 - z2));

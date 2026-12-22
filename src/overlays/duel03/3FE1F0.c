@@ -405,6 +405,9 @@ void func_800ECD88_name_81(s32, s32, s32);
 extern u8 D_80117A8C_duel03[];
 extern u8 D_80117A04_duel03[];
 
+extern u8 D_80117654_duel03[];
+extern u8 D_80117664_duel03[];
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;

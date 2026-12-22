@@ -73,6 +73,13 @@ void func_8010BE28_inst(void);
 InstWindowObj *func_8005BA28_main(s16 window);
 void func_8000BD94_main(u16, u16, u16);
 
+extern s32 D_8010D5B4_inst;
+extern s32 D_8010D5B8_inst;
+
+extern s32 D_8010D5B4_inst;
+extern s32 D_8010D5B8_inst;
+s32 func_80060DEC_main(s16);
+
 void func_8010B990_inst(void) {
     omObjData *obj;
     s32 digits[3];
@@ -149,7 +156,53 @@ void func_8010BE28_inst(void) {
 void func_8010BE70_inst(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E4B50", func_8010BE78_inst);
+void func_8010BE78_inst(void) {
+    s32 i;
+    s32 value;
+
+    if (D_8010D408_inst == 0) {
+        func_8000BBD4_main(D_8010DCC0_inst[0], 0xA0, D_8010D5B8_inst);
+        func_8010CED0_inst(0xA0, (s16)D_8010D5B8_inst);
+        if (D_8010D40A_inst == 3) {
+            func_8000BBD4_main(D_8010DCC0_inst[1], 0xA0, D_8010D5B8_inst + 0x16);
+            for (i = 0; i < 3; i++) {
+                func_8000BBD4_main(D_8010DCC4_inst[i], D_8010DAF8_inst[i], D_8010D5B8_inst + 0x16);
+            }
+        }
+        value = D_8010D5B4_inst;
+        value++;
+        D_8010D5B4_inst = value;
+        D_8010D5B8_inst = sindf(value * 6) * 96.0f + -64.0f;
+        if (D_8010D5B4_inst >= 15) {
+            D_8010D5B4_inst = 0;
+            D_8010D5B8_inst = -0x40;
+            func_8000BBD4_main(D_8010DCC0_inst[0], 0xA0, 0x20);
+            func_8010CED0_inst(0xA0, 0x20);
+            if (D_8010D40A_inst == 3) {
+                func_8000BBD4_main(D_8010DCC0_inst[1], 0xA0, 0x36);
+                for (i = 0; i < 3; i++) {
+                    func_8000BBD4_main(D_8010DCC4_inst[i], D_8010DAF8_inst[i], 0x36);
+                }
+            }
+            func_8010D044_inst();
+            D_8010DCA4_inst = func_8010C124_inst;
+        }
+    } else {
+        func_8000BBD4_main(D_8010DCC0_inst[0], 0xA0, 0x20);
+        func_8010CED0_inst(0xA0, 0x20);
+        if (D_8010D40A_inst == 3) {
+            func_8000BBD4_main(D_8010DCC0_inst[1], 0xA0, 0x36);
+            for (i = 0; i < 3; i++) {
+                func_8000BBD4_main(D_8010DCC4_inst[i], D_8010DAF8_inst[i], 0x36);
+            }
+        }
+        func_80060DEC_main(D_8010DCA8_inst.window);
+        value = 1;
+        D_8010D440_inst = value;
+        func_8010D044_inst();
+        D_8010DCA4_inst = func_8010C124_inst;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DAF8_inst);
 

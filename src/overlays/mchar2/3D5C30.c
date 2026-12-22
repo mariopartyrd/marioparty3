@@ -15,6 +15,15 @@ extern s16 D_800A1786_main;
 extern u16 D_80106DC4_mchar2[];
 extern u8 D_80106EC0_mchar2;
 
+extern s32 D_80106DF8_mchar2[][2];
+
+extern s32 D_80106DF8_mchar2[][2];
+extern s32 D_80106DFC_mchar2[][2];
+
+static inline u16 LoadCharModel(s32 *file, s32 tag) {
+    return func_8000B108_main(*file, tag);
+}
+
 void func_801059A0_mchar2(void) {
     s16 i;
 
