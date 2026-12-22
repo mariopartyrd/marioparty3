@@ -685,7 +685,57 @@ void func_80108D84_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108EC4_stardust_battle);
+typedef struct StardustHmfPart {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ s16 vtxStart;
+    /* 0x2A */ s16 vtxCount;
+    /* 0x2C */ char unk2C[0x3C];
+} StardustHmfPart; // sizeof 0x68
+
+void func_80108EC4_stardust_battle(s16 index, f32 du, f32 dv, s32 w, s32 h, s32 partNo) {
+    HmfData *hmf = HmfModelData[index].hmf;
+    StardustHmfPart *parts;
+    s32 idx;
+    Vtx_t *src;
+    Vtx_t *dst;
+    u16 u;
+    u16 v;
+    u16 ws;
+    u16 hs;
+    s16 i;
+    s16 n;
+
+    if (hmf == NULL) {
+        return;
+    }
+    idx = (s16)partNo;
+    parts = (StardustHmfPart *)hmf->unk60;
+    n = parts[idx].vtxCount;
+    src = &((Vtx_t *)hmf->unk40)[parts[idx].vtxStart];
+    dst = &hmf->unk44[D_800D2008_main][parts[idx].vtxStart].v;
+    ws = w << 5;
+    hs = h << 5;
+    u = du * 32.0f;
+    v = dv * 32.0f;
+    if (du < 0.0f) {
+        du = -du;
+    }
+    if (dv < 0.0f) {
+        dv = -dv;
+    }
+    if (du * 32.0f > ws) {
+        u %= ws;
+    }
+    if (dv * 32.0f > hs) {
+        v %= hs;
+    }
+    for (i = 0; i < n; i++) {
+        dst->tc[0] = u + src->tc[0];
+        dst->tc[1] = v + src->tc[1];
+        src++;
+        dst++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109128_stardust_battle);
 
