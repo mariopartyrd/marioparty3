@@ -81,6 +81,13 @@ void func_801090C0_cosmic_coaster(omObjData *obj);
 extern s16 D_8010C058_cosmic_coaster;
 extern u8 D_8010BB30_cosmic_coaster[];
 
+typedef struct CcAiNode {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ f32 unk20;
+} CcAiNode;
+extern CcAiNode *D_8010C3B8_cosmic_coaster;
+u32 func_8010B97C_cosmic_coaster(omObjData *, s32, s32);
+
 void func_801059A0_cosmic_coaster(void) {
     omObjData *obj;
     s32 i;
@@ -351,7 +358,6 @@ void func_80106530_cosmic_coaster(s16 lane) {
     }
 }
 
-
 void func_80106720_cosmic_coaster(s32 arg0) {
     func_80106758_cosmic_coaster(arg0, 0);
 }
@@ -377,7 +383,7 @@ typedef struct CosmicCoasterRaceData {
     /* 0x34 */ f32 unk34[2];
     /* 0x3C */ f32 unk3C[2];
     /* 0x44 */ s32 unk44[2];
-    /* 0x4C */ s16 unk4C[2];
+    /* 0x4C */ u16 unk4C[2];
     /* 0x50 */ s16 unk50;
     /* 0x52 */ s16 unk52;
 } CosmicCoasterRaceData;
@@ -640,7 +646,6 @@ void func_80106D10_cosmic_coaster(omObjData *obj) {
     func_80108C9C_cosmic_coaster(obj);
 }
 
-
 extern s32 D_800A178C_main[][6];
 extern f32 D_8010C010_cosmic_coaster[2];
 extern f32 D_8010C018_cosmic_coaster[2];
@@ -791,7 +796,57 @@ void func_801080C8_cosmic_coaster(omObjData *obj) {
 void func_80108124_cosmic_coaster(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010812C_cosmic_coaster);
+void func_8010812C_cosmic_coaster(omObjData *obj) {
+    u8 lanes[3];
+    u8 open[3];
+    f32 lanePos[3] = { -160.0f, 0.0f, 160.0f };
+    f32 offset[2] = { -100.0f, 100.0f };
+    s32 nodes[2];
+    CosmicCoasterRaceData *data = obj->data;
+    f32 ahead;
+    s32 node;
+    u32 bits;
+    s32 i;
+    s32 j;
+    u8 count;
+
+    ahead = D_8010BB38_cosmic_coaster[data->unk0] / 1.08f * 15.0f;
+    nodes[0] = nodes[1] = 0;
+    func_8010B644_cosmic_coaster(nodes, data, ahead + data->unk8, data->unk8, 0);
+    for (i = 0; i < 2; i++) {
+        if (data->unk4C[i] == 0) {
+            node = nodes[i];
+            if (node != 0) {
+                data->unk44[i] = node;
+                bits = func_8010B97C_cosmic_coaster(obj, i, node);
+                data->unk4C[i] = 1;
+                lanes[0] = (bits & 0x30) >> 4;
+                lanes[1] = (bits & 0xC) >> 2;
+                lanes[2] = bits & 3;
+                count = 0;
+                for (j = 0; j < 3; j++) {
+                    if (lanes[j] < 2) {
+                        open[count++] = j;
+                    }
+                }
+                if (data->unk3C[i] == 100000.0f) {
+                    if (count == 1) {
+                        data->unk3C[i] = lanePos[open[0]];
+                    } else {
+                        data->unk3C[i] = lanePos[open[(u8)(rand8() % count)]];
+                    }
+                }
+            }
+        } else {
+            D_8010C3B8_cosmic_coaster = (CcAiNode *)data->unk44[i];
+            if (data->unk8 - offset[i] - 30.0f > ((CcAiNode *)data->unk44[i])->unk20) {
+                data->unk44[i] = 0;
+                data->unk3C[i] = 100000.0f;
+                data->unk4C[i] = 0;
+            }
+        }
+    }
+}
 
 typedef struct CcAiWork {
     /* 0x00 */ s16 unk00;
@@ -1107,5 +1162,3 @@ void func_801096A8_cosmic_coaster(omObjData *obj) {
             break;
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", D_8010BFE4_cosmic_coaster);
