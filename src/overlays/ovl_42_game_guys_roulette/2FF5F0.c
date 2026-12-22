@@ -439,6 +439,4 @@ void func_8010A3F4_game_guys_roulette(s16 x0, s16 y0, s16 x1, s16 y1) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", D_8010A7F0_game_guys_roulette);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", D_8010A800_game_guys_roulette);
