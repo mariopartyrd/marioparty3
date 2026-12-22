@@ -399,9 +399,105 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105EC0_parasol_plummet);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", D_8010AA8C_parasol_plummet);
+typedef struct ParasolBodyWork {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 flags;
+    /* 0x18 */ s32 timer;
+    /* 0x1C */ char unk1C[0xC];
+    /* 0x28 */ f32 speedY;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ char unk34[0x18];
+    /* 0x4C */ s32 rank;
+} ParasolBodyWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106418_parasol_plummet);
+void func_801069E4_parasol_plummet(omObjData *);
+void func_80106AB4_parasol_plummet(omObjData *);
+void func_80106CDC_parasol_plummet(omObjData *);
+void func_80106DB0_parasol_plummet(omObjData *);
+void func_80106E14_parasol_plummet(omObjData *);
+void func_801071B4_parasol_plummet(omObjData *);
+void func_80107A44_parasol_plummet(omObjData *);
+void func_80107B78_parasol_plummet(omObjData *);
+void func_80107C94_parasol_plummet(omObjData *);
+void func_80107CD4_parasol_plummet(omObjData *);
+
+void func_80106418_parasol_plummet(omObjData *obj) {
+    Vec2f screen;
+    Vec world;
+    f32 startX[4] = { -450.0f, -150.0f, 150.0f, 450.0f };
+    ParasolBodyWork *work = obj->data;
+    f32 dx;
+    f32 dy;
+    s32 flags;
+    s32 y;
+
+    dx = -sindf(work->angle) * 80.0f;
+    dy = cosdf(work->angle) * 80.0f;
+    omSetTra(obj, work->pos.x - dx, work->pos.y - dy, work->pos.z);
+    omSetRot(obj, 0.0f, 0.0f, work->angle);
+    Hu3DModelPosSet(obj->model[1], work->pos.x - dx, work->pos.y - dy, work->pos.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, work->angle);
+    func_80106AB4_parasol_plummet(obj);
+    func_80107A44_parasol_plummet(obj);
+    work->speedY = 12.0f;
+    if (work->flags & 0x16) {
+        work->speedY = -24.0f;
+    }
+    if (work->flags & 0x10) {
+        work->speedY += work->unk2C;
+        work->unk2C -= 5.0f;
+        if (work->unk2C == 0.0f) {
+            work->flags &= ~0x10;
+            work->pos.x = startX[work->rank];
+            func_8010687C_parasol_plummet(obj);
+            func_8001C258_main(obj->model[1], 4, 0);
+        }
+    }
+    if ((work->flags & 0x60) == 0x40) {
+        work->speedY += work->unk30;
+        work->unk30 -= 2.0f;
+        work->angle = 0.0f;
+    }
+    work->pos.y += work->speedY;
+    world.x = work->pos.x;
+    world.y = work->pos.y;
+    world.z = work->pos.z;
+    Hu3DCam3DToScreen(0, &world, &screen);
+    y = screen.y;
+    if (y <= 20) {
+        func_8010687C_parasol_plummet(obj);
+        func_80107C94_parasol_plummet(obj);
+    }
+    if (y >= 240) {
+        work->pos.y -= -24.0f;
+        if (work->flags & 0x40) {
+            if (((ParasolBodyWork *)D_8010ABCC_parasol_plummet->data)->pos.y >= work->pos.y) {
+                flags = work->flags;
+                flags |= 0x20;
+                flags &= ~4;
+                flags &= ~0x80;
+                flags &= ~2;
+                flags &= ~1;
+                work->flags = flags;
+                work->timer = 0;
+                work->angle = 0.0f;
+                func_8001C258_main(obj->model[1], 4, 4);
+            }
+        } else if (!(work->flags & 2)) {
+            func_80106788_parasol_plummet(obj);
+        }
+    }
+    func_801071B4_parasol_plummet(obj);
+    func_801069E4_parasol_plummet(obj);
+    func_80107B78_parasol_plummet(obj);
+    func_80106CDC_parasol_plummet(obj);
+    func_80106E14_parasol_plummet(obj);
+    func_80106DB0_parasol_plummet(obj);
+    func_80107CD4_parasol_plummet(obj);
+}
 
 void func_80106788_parasol_plummet(omObjData *obj) {
     ParasolChute28 *work = obj->data;
@@ -446,7 +542,6 @@ void func_8010693C_parasol_plummet(omObjData *obj) {
         omVibrate(work->player, 2, 2, 20);
     }
 }
-
 
 void func_801069E4_parasol_plummet(omObjData *obj) {
     ParasolSpin5C *work = obj->data;
@@ -1098,7 +1193,6 @@ void func_80108FFC_parasol_plummet(void) {
     }
     omDelPrcObj(NULL);
 }
-
 
 void func_801090A8_parasol_plummet(s32 index) {
     omObjData *obj = D_8010AC80_parasol_plummet[index];

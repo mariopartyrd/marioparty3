@@ -47,7 +47,7 @@ typedef struct MinigameD9F10Work {
 typedef struct MinigameE048CEntry {
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
-    /* 0x08 */ s32 value;
+    /* 0x08 */ f32 z;
 } MinigameE048CEntry;
 extern MinigameE048CEntry D_800EBEB8_minigame[];
 
@@ -98,7 +98,6 @@ f32 func_800D8778_minigame(omObjData *obj, MinigameD8778Work *work, f32 y, f32 f
     return y;
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8818_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D89CC_minigame);
@@ -131,7 +130,6 @@ f32 func_800DA204_minigame(f32 x, f32 y, f32 z, MinigameVtx16 *a, MinigameVtx16 
 
     return (ay * bz - az * by) * normal->x + (az * bx - ax * bz) * normal->y + (ax * by - ay * bx) * normal->z;
 }
-
 
 s32 func_800DA2E0_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts, Vec *normal) {
     f32 x = pos->x;
@@ -217,14 +215,12 @@ void func_800DB628_minigame(omObjData *obj) {
     f32 max = work->unk48;
     f32 rot;
 
-    if (HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame) > max
-        || fabs(D_800EBE2C_minigame) > max || fabs(D_800EC5D8_minigame) > max) {
+    if (HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame) > max || fabs(D_800EBE2C_minigame) > max || fabs(D_800EC5D8_minigame) > max) {
         rot = work->rot;
         D_800EBE2C_minigame = -sindf(rot) * work->unk40;
         D_800EC5D8_minigame = -cosdf(rot) * work->unk40;
     }
 }
-
 
 void func_800DB704_minigame(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800DA540_minigame((Vec *)arg3, (s16 *)(arg1 - 2), (MinigameVtx16 *)arg2);
@@ -234,7 +230,85 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DB724_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DBCF4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC354_minigame);
+typedef struct MinigameBoxWork {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 top;
+    /* 0x18 */ char unk18[0x80];
+    /* 0x98 */ f32 height;
+    /* 0x9C */ char unk9C[4];
+    /* 0xA0 */ f32 x0;
+    /* 0xA4 */ f32 z0;
+    /* 0xA8 */ f32 x1;
+    /* 0xAC */ f32 z1;
+} MinigameBoxWork;
+
+extern f32 D_800EC240_minigame[];
+void func_800E048C_minigame(f32 x, f32 y, f32 z);
+void func_800E0430_minigame(f32 x, f32 y, f32 z);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
+void func_800E2BD4_minigame(f32 *, MinigameE048CEntry *);
+
+void func_800DC354_minigame(omObjData *obj, f32 *pos, f32 *world) {
+    s32 i = D_800EB736_minigame;
+    MinigameBoxWork *work = obj->data;
+    f32 x = work->x0 + pos[3];
+    f32 z = work->z0 + pos[3];
+    f32 minX = work->x1 - pos[3];
+    f32 minZ = work->z1 - pos[3];
+    f32 half;
+
+    if (pos[0] <= x) {
+        func_800E048C_minigame(work->x0, pos[1], pos[2]);
+        func_800E0430_minigame(1.0f, 0.0f, 0.0f);
+        D_800EB736_minigame++;
+    }
+    if (pos[0] >= minX) {
+        func_800E048C_minigame(work->x1, pos[1], pos[2]);
+        func_800E0430_minigame(-1.0f, 0.0f, 0.0f);
+        D_800EB736_minigame++;
+    }
+    if (pos[2] <= z) {
+        func_800E048C_minigame(pos[0], pos[1], work->z0);
+        func_800E0430_minigame(0.0f, 0.0f, 1.0f);
+        D_800EB736_minigame++;
+    }
+    if (pos[2] >= minZ) {
+        func_800E048C_minigame(pos[0], pos[1], work->z1);
+        func_800E0430_minigame(0.0f, 0.0f, -1.0f);
+        D_800EB736_minigame++;
+    }
+    if (i == D_800EB736_minigame) {
+        half = pos[3] * 0.5f;
+        if (pos[0] <= x - half) {
+            func_800E048C_minigame(work->x0, pos[1], pos[2]);
+            func_800E0430_minigame(1.0f, 0.0f, 0.0f);
+            D_800EB736_minigame++;
+        }
+        if (pos[0] >= minX + half) {
+            func_800E048C_minigame(work->x1, pos[1], pos[2]);
+            func_800E0430_minigame(-1.0f, 0.0f, 0.0f);
+            D_800EB736_minigame++;
+        }
+        if (pos[2] <= z - half) {
+            func_800E048C_minigame(pos[0], pos[1], work->z0);
+            func_800E0430_minigame(0.0f, 0.0f, 1.0f);
+            D_800EB736_minigame++;
+        }
+        if (pos[2] >= minZ + half) {
+            func_800E048C_minigame(pos[0], pos[1], work->z1);
+            func_800E0430_minigame(0.0f, 0.0f, -1.0f);
+            D_800EB736_minigame++;
+        }
+    }
+    for (; i < D_800EB736_minigame; i++) {
+        x = D_800EBEB8_minigame[i].x - pos[0];
+        z = D_800EBEB8_minigame[i].z - pos[2];
+        func_800DFCDC_minigame(-x, -z, pos[3] - HuSqrtf(x * x + z * z));
+        if (obj->trans.x != 0.0f || obj->trans.y != 0.0f || obj->trans.z != 0.0f || obj->rot.x != 0.0f || obj->rot.y != 0.0f || obj->rot.z != 0.0f) {
+            func_800E2BD4_minigame(D_800EC240_minigame, &D_800EBEB8_minigame[i]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC7D8_minigame);
 
@@ -242,9 +316,168 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC8E4_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DCA34_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DCCB0_minigame);
+extern f32 D_800EC240_minigame[];
+void func_800E048C_minigame(f32 x, f32 y, f32 z);
+void func_800E0430_minigame(f32 x, f32 y, f32 z);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
+void func_800E2BD4_minigame(f32 *, MinigameE048CEntry *);
+s32 func_800DCA34_minigame(f32 *, MinigameBoxWork *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DD1F4_minigame);
+void func_800DCCB0_minigame(omObjData *obj, f32 *pos, f32 *world, f32 height) {
+    s32 i = D_800EB736_minigame;
+    MinigameBoxWork *work = obj->data;
+    f32 x = pos[0];
+    f32 z = pos[2];
+    f32 minX;
+    f32 minZ;
+    f32 maxX;
+    f32 maxZ;
+    f32 edgeX;
+    f32 edgeZ;
+
+    if (pos[1] < height + work->top && work->top - work->height - height < pos[1]) {
+        minX = work->x0 - pos[3];
+        minZ = work->z0 - pos[3];
+        maxX = work->x1 + pos[3];
+        maxZ = work->z1 + pos[3];
+        if ((minX <= x && x < maxX) && (minZ < z && z < maxZ)) {
+            if (func_800DCA34_minigame(pos, work) == 1) {
+                if (minX <= x && x <= work->x0) {
+                    if (work->z0 <= pos[2] && pos[2] <= work->z1) {
+                        edgeX = work->x0;
+                        if (edgeX == pos[0]) {
+                            edgeX += 1.0f;
+                        }
+                        func_800E048C_minigame(edgeX, pos[1], pos[2]);
+                        func_800E0430_minigame(-1.0f, 0.0f, 0.0f);
+                        D_800EB736_minigame++;
+                    }
+                } else if (x <= maxX && x >= work->x1) {
+                    if (work->z0 <= pos[2] && pos[2] <= work->z1) {
+                        edgeX = work->x1;
+                        if (edgeX == pos[0]) {
+                            edgeX -= 1.0f;
+                        }
+                        func_800E048C_minigame(edgeX, pos[1], pos[2]);
+                        func_800E0430_minigame(1.0f, 0.0f, 0.0f);
+                        D_800EB736_minigame++;
+                    }
+                } else if (minZ <= z && z <= work->z0) {
+                    if (work->x0 <= pos[0] && pos[0] <= work->x1) {
+                        edgeZ = work->z0;
+                        if (edgeZ == pos[2]) {
+                            edgeZ += 1.0f;
+                        }
+                        func_800E048C_minigame(pos[0], pos[1], edgeZ);
+                        func_800E0430_minigame(0.0f, 0.0f, -1.0f);
+                        D_800EB736_minigame++;
+                    }
+                } else if (z <= maxZ && z >= work->z1) {
+                    if (work->x0 <= pos[0] && pos[0] <= work->x1) {
+                        edgeZ = work->z1;
+                        if (edgeZ == pos[2]) {
+                            edgeZ -= 1.0f;
+                        }
+                        func_800E048C_minigame(pos[0], pos[1], edgeZ);
+                        func_800E0430_minigame(0.0f, 0.0f, 1.0f);
+                        D_800EB736_minigame++;
+                    }
+                }
+            }
+            for (; i < D_800EB736_minigame; i++) {
+                if (obj->trans.x != 0.0f || obj->trans.y != 0.0f || obj->trans.z != 0.0f || obj->rot.x != 0.0f || obj->rot.y != 0.0f || obj->rot.z != 0.0f) {
+                    func_800E2BD4_minigame(D_800EC240_minigame, &D_800EBEB8_minigame[i]);
+                }
+                minX = D_800EBEB8_minigame[i].x - world[0];
+                minZ = D_800EBEB8_minigame[i].z - world[2];
+                func_800DFCDC_minigame(minX, minZ, HuSqrtf(minX * minX + minZ * minZ) - pos[3]);
+            }
+        }
+    }
+}
+
+typedef struct MinigamePushWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ f32 speed;
+    /* 0x44 */ char unk44[8];
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ char unk53[6];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x5A];
+    /* 0xB4 */ f32 unkB4;
+} MinigamePushWork;
+
+void func_800E19FC_minigame(MinigamePushWork *, s32);
+f32 func_800E2ED4_minigame(f32, f32, f32, f32);
+s32 func_800E5690_minigame(omObjData *, u16);
+
+void func_800DD1F4_minigame(omObjData *obj, Vec *pos, f32 speed) {
+    MinigamePushWork *work;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 vx;
+    f32 vz;
+    f32 power;
+    f32 cur;
+    f32 limit;
+    f32 rate;
+    s32 i;
+
+    if (D_800EB736_minigame != 0) {
+        work = obj->data;
+        if (work->unk52 == 0) {
+            cur = work->speed;
+            rate = work->unkB4;
+            if (work->flags & 6) {
+                power = cur * 0.6f * rate;
+            } else {
+                power = cur * rate;
+            }
+        } else {
+            power = work->speed;
+        }
+        if (work->unk38 != 1000.0f) {
+            power *= work->unk4C;
+        }
+        for (i = 0; i < D_800EB736_minigame; i++) {
+            dx = D_800EBEB8_minigame[i].x - pos->x;
+            dy = D_800EBEB8_minigame[i].y - pos->y;
+            dz = D_800EBEB8_minigame[i].z - pos->z;
+            HuSqrtf(dx * dx + dy * dy + dz * dz);
+            vx = sindf(work->angle) * power + D_800EBE2C_minigame;
+            vz = cosdf(work->angle) * power + D_800EC5D8_minigame;
+            if (func_800E2ED4_minigame(vx, vz, dx, dz) > 0.9f && work->unk38 != 1000.0f && work->speed > D_800EB764_minigame) {
+                limit = work->speed;
+                if (work->flags & 6) {
+                    limit *= 0.6f;
+                }
+                limit *= work->unk4C * work->unkB4 * 0.98f;
+                if (HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame) < limit) {
+                    if (work->flags & 8) {
+                        work->speed = -D_800EB760_minigame;
+                    } else {
+                        work->speed = -D_800EB76C_minigame;
+                    }
+                    func_800E5690_minigame(obj, 0x1E);
+                    func_800E19FC_minigame(work, 7);
+                    omVibrate(work->player, 5, 0, 5);
+                    return;
+                }
+            }
+            if (speed != 0.0f) {
+                work->speed = speed;
+                func_800E19FC_minigame(work, 7);
+                omVibrate(work->player, 2, 3, 10);
+                return;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DD530_minigame);
 
@@ -301,7 +534,6 @@ void func_800DFD9C_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     func_800E1810_minigame();
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFE44_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFF3C_minigame);
@@ -313,10 +545,10 @@ void func_800E0430_minigame(f32 x, f32 y, f32 z) {
     func_800202FC_main(&D_800EC298_minigame[D_800EB736_minigame]);
 }
 
-void func_800E048C_minigame(f32 x, f32 y, s32 value) {
+void func_800E048C_minigame(f32 x, f32 y, f32 z) {
     D_800EBEB8_minigame[D_800EB736_minigame].x = x;
     D_800EBEB8_minigame[D_800EB736_minigame].y = y;
-    D_800EBEB8_minigame[D_800EB736_minigame].value = value;
+    D_800EBEB8_minigame[D_800EB736_minigame].z = z;
 }
 
 void func_800E04C8_minigame(omObjData *obj, s32 player) {

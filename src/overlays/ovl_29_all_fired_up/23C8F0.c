@@ -560,7 +560,80 @@ void func_80106F04_all_fired_up(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106FAC_all_fired_up);
+typedef struct AllFiredUpFormation {
+    /* 0x00 */ s8 index;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x14];
+    /* 0x2C */ Vec target;
+} AllFiredUpFormation;
+
+void func_80106FAC_all_fired_up(void) {
+    AllFiredUpFormation *work;
+    f32 step;
+    s32 half;
+    s32 i;
+
+    switch (D_80109C54_all_fired_up) {
+        case 0:
+            step = 360.0f / D_801099C9_all_fired_up;
+            for (i = 0; i < D_801099C9_all_fired_up; i++) {
+                work = D_80109B00_all_fired_up[i]->data;
+                work->angle = step * work->index;
+                work->target.x = sindf(work->angle) * 400.0f;
+                work->target.y = 0.0f;
+                work->target.z = cosdf(work->angle) * 400.0f;
+            }
+            break;
+        case 1:
+            half = D_801099C9_all_fired_up / 2;
+            if (D_801099C9_all_fired_up % 2 != 0) {
+                step = 1400.0f / half;
+            } else {
+                step = 1400.0f / (half - 1);
+            }
+            for (i = 0; i < half; i++) {
+                work = D_80109B00_all_fired_up[i]->data;
+                if (D_801099C9_all_fired_up & 1) {
+                    work->target.x = step * work->index + -700.0f + step / 2.0f;
+                } else {
+                    work->target.x = step * work->index + -700.0f;
+                }
+                work->target.y = 0.0f;
+                work->target.z = 0.0f;
+                work->angle = atan2df(work->target.x, work->target.z);
+                work->unk14 = work->target.x > 0.0f ? work->target.x : 0.0f - work->target.x;
+            }
+            for (i = half; i < D_801099C9_all_fired_up; i++) {
+                work = D_80109B00_all_fired_up[i]->data;
+                work->target.x = 0.0f;
+                work->target.y = 0.0f;
+                work->target.z = step * (work->index - half) + -700.0f;
+                work->angle = atan2df(work->target.x, work->target.z);
+                work->unk14 = work->target.z > 0.0f ? work->target.z : 0.0f - work->target.z;
+            }
+            break;
+        case 2:
+            step = 1400.0f / (D_801099C9_all_fired_up - 1);
+            for (i = 0; i < D_801099C9_all_fired_up; i++) {
+                work = D_80109B00_all_fired_up[i]->data;
+                work->target.x = step * work->index + -700.0f;
+                work->unk10 = 360.0f / (D_801099C9_all_fired_up - 1) * work->index;
+                if (work->unk10 >= 180.0f) {
+                    work->unk10 -= 180.0f;
+                }
+                work->target.y = sindf(work->unk10) * 350.0f + 0.0f;
+                work->target.z = 0.0f;
+                work->angle = atan2df(work->target.x, work->target.z);
+                work->unk14 = work->target.x > 0.0f ? work->target.x : 0.0f - work->target.x;
+                work->scale = 1.0f - sindf(work->unk10) * 0.4f;
+            }
+            break;
+    }
+}
 
 typedef struct AllFiredUpDrift {
     /* 0x00 */ s8 count;
