@@ -522,6 +522,7 @@ NOP_OBJECTS := \
 	build/src/overlays/msetup/506F20.c.o \
 	build/src/overlays/msetup/508D50.c.o \
 	build/src/overlays/msetup/5092C0.c.o \
+	build/src/overlays/msetup/50B740.c.o \
 	build/src/overlays/opening/523FD0.c.o \
 	build/src/overlays/opening/524000.c.o \
 	build/src/overlays/opening/524820.c.o \
