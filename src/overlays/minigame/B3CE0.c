@@ -91,7 +91,9 @@ void func_800202FC_main(Vec *);
 f32 HuVecDot3F(Vec *, Vec *);
 
 typedef struct MinigameE23E0Work {
-    /* 0x00 */ char unk00[0x74];
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ u8 index;
+    /* 0x59 */ char unk59[0x1B];
     /* 0x74 */ s32 unk74[6];
 } MinigameE23E0Work;
 
@@ -152,6 +154,13 @@ f32 func_800E2ED4_minigame(f32, f32, f32, f32);
 extern s32 D_800EB800_minigame[];
 s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
 void func_80017954_main(s16, s16, s16, s16);
+
+typedef struct MinigameE1510Work {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 player;
+    /* 0x05 */ char unk05[1];
+    /* 0x06 */ u16 flags;
+} MinigameE1510Work;
 
 void func_800E1160_minigame(omObjData *obj, u16 index, u16 player, s32 dataNum, s32 attr, f32 speed) {
     s32 base = D_800EB800_minigame[GwPlayer[player].chr];
@@ -338,7 +347,24 @@ void func_800E14B0_minigame(omObjData *obj, u8 index, u8 loop) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1510_minigame);
+s32 func_800E1510_minigame(s8 player) {
+    MinigameE1510Work *work;
+    s32 i;
+
+    if (player < 0) {
+        return FALSE;
+    }
+    for (i = 0; i < (u16)D_800EBE28_minigame; i++) {
+        work = D_800EC1C0_minigame[i]->data;
+        if (work->player == player) {
+            if (work->flags & 0x200) {
+                return FALSE;
+            }
+            break;
+        }
+    }
+    return TRUE;
+}
 
 typedef struct MinigameSprModel {
     /* 0x00 */ u16 model;
@@ -617,7 +643,28 @@ void func_800E21B8_minigame(omObjData *obj, s32 player, s32 index) {
     work->unkF2[index] = func_80017AD8_main(D_800EB820_minigame[GwPlayer[player].chr][index] | D_800A178C_main[GwPlayer[0].chr][0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2250_minigame);
+s32 func_800E2250_minigame(omObjData *obj, s16 x, s16 z) {
+    MinigameE23E0Work *work = obj->data;
+    s32 sumX;
+    s16 sumZ;
+    u8 i;
+
+    sumX = (x << 16) | (z & 0xFFFF);
+    work->unk74[work->index++] = sumX;
+    if (work->index >= 6) {
+        work->index = 0;
+    }
+    sumZ = 0;
+    sumX = 0;
+    for (i = 0; i < 6; i++) {
+        sumX += work->unk74[i] >> 16;
+        sumZ += work->unk74[i];
+    }
+    sumX <<= 16;
+    x = (sumX >> 16) / 6;
+    sumZ /= 6;
+    return (x << 16) | (sumZ & 0xFFFF);
+}
 
 void func_800E2308_minigame(s16 *stickX, s16 *stickY) {
     f32 x = *stickX;

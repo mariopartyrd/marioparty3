@@ -372,6 +372,11 @@ extern u8 D_80119EDC_duel04[];
 extern u8 D_80119F0C_duel04[];
 s32 func_800EFE20_name_81(f32);
 
+extern s32 D_8011AB30_duel04[];
+extern s32 D_8011AB54_duel04[];
+extern s32 D_8011AB78_duel04[];
+extern s32 D_8011ADDC_duel04[];
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -6379,4 +6384,68 @@ void func_80119910_duel04(void) {
     func_800E27D4_name_81(player, &cam.center, &cam.at, &cam.pos);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80119A30_duel04);
+void func_80119A30_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 cur = MBDGetCurrentPlayerIndex();
+    s32 h;
+    s32 res;
+    s32 i;
+    s32 n;
+    Process *p;
+
+    if (player->nnlink == -2 && player->nnidx == -2) {
+        player->nnlink = -1;
+        player->nnidx = -1;
+        func_800F38DC_name_81(-1, -1, 2);
+        HuPrcVSleep();
+        func_80105A58_duel04();
+        h = func_800D76A0_name_81(GwSystem.current_player_index, D_8011ADDC_duel04);
+        func_800D742C_name_81(h, GwSystem.current_player_index, 0);
+        n = func_800F37B8_name_81(-1);
+        if (n != 0) {
+            if (func_800D97B0_name_81(D_8011AB30_duel04) == 0) {
+                n = 0;
+            } else if (func_800D97B0_name_81(D_8011AB54_duel04) == 0) {
+                n = 1;
+            } else {
+                n = 2;
+                if (func_800D97B0_name_81(D_8011AB78_duel04)) {
+                    n |= 1;
+                }
+            }
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(h, -2);
+            }
+            func_800D7250_name_81(h, -4);
+        }
+        res = func_800D7518_name_81(h);
+        func_800D6CA0_name_81(h);
+        func_80105B10_duel04();
+        switch (res) {
+            case 0:
+                break;
+            case 1:
+                func_800E9F4C_name_81(13, &player->nlink, &player->nidx);
+                func_800E9F4C_name_81(19, &player->blink, &player->bidx);
+                p = func_800ED70C_name_81(cur, 1);
+                if (p != NULL) {
+                    HuPrcChildLink(HuPrcCurrentGet(), p);
+                }
+                p = func_800EDC6C_name_81(cur, 0);
+                if (p != NULL) {
+                    HuPrcChildLink(HuPrcCurrentGet(), p);
+                }
+                HuPrcChildWait();
+                break;
+            case 2:
+                func_800E9F4C_name_81(7, &player->nlink, &player->nidx);
+                func_800ED788_name_81(cur);
+                break;
+            case 3:
+                func_800E9F4C_name_81(25, &player->nlink, &player->nidx);
+                func_800ED788_name_81(cur);
+                break;
+        }
+        func_800ECDE8_name_81();
+    }
+}
