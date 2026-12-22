@@ -1799,7 +1799,52 @@ void func_8010B5A8_three_door_monty(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B7B8_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010BC08_three_door_monty);
+typedef struct ThreeDoorMontyMarkPos {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} ThreeDoorMontyMarkPos; // sizeof 0x04
+
+typedef struct ThreeDoorMontyMarkRow {
+    /* 0x00 */ ThreeDoorMontyMarkPos pos[4];
+} ThreeDoorMontyMarkRow; // sizeof 0x10
+
+void func_8000BD50_main(u16, s16);
+extern ThreeDoorMontyMarkRow D_8010CD64_three_door_monty[];
+void func_8010B7B8_three_door_monty(omObjData *);
+
+void func_8010BC08_three_door_monty(omObjData *obj) {
+    s32 slot = obj->work[0] * 4;
+    s32 column = obj->work[1] + 13;
+    CoconutConkWork *mark;
+    ThreeDoorMontyMarkPos *pos;
+    ThreeDoorMontyMarkRow *row;
+    s32 kind;
+    ThreeDoorMontyPlayer *players[4];
+    omObjData *objs[4];
+    u8 i;
+
+    slot += column;
+    mark = &D_8010D260_three_door_monty[slot];
+    for (i = 0; i < 4; i++) {
+        players[i] = &D_8010D2E4_three_door_monty[i];
+        objs[i] = players[i]->obj;
+    }
+    mark->unk_40 = func_8000B838_main(0x31);
+    mark->unk_42 = InitEspriteSlot(mark->unk_40, 0, 0);
+    if (obj->work[1] == 1) {
+        mark->unk_04 = 11;
+        func_8000BD50_main(mark->unk_42, mark->unk_04);
+    } else {
+        mark->unk_04 = (u8)rand8() % 10;
+        func_8000BD50_main(mark->unk_42, mark->unk_04);
+    }
+    kind = (s16)objs[obj->work[0]]->work[1];
+    row = D_8010CD64_three_door_monty;
+    pos = row[kind].pos;
+    func_8000BBD4_main(mark->unk_42, pos[obj->work[1]].y, 0x8C);
+    func_8000BB94_main(mark->unk_42);
+    obj->func = func_8010B7B8_three_door_monty;
+}
 
 void func_8010BD88_three_door_monty(void) {
     u8 i;

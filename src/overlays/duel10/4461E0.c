@@ -4700,7 +4700,33 @@ void func_80113840_duel10(s32 player, s32 space, s32 arg2) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80113970_duel10);
+void func_80113970_duel10(s32 player) {
+    Vec pos;
+    Duel10Vec3 dirs;
+    Object *partner;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        partner = MBDGetPlayerPartnerRef(player, i);
+        if (partner != NULL) {
+            HuVecCopy3F(&pos, &partner->coords);
+            pos.y += 2.0f;
+            dirs = D_80114C80_duel10;
+            for (j = 0; j < 3; j++) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800DCE40_name_81(0x4E, &pos, &dirs.v[j], 3.0f));
+            }
+            func_800D8F0C_name_81(partner);
+        }
+    }
+    HuAudFXPlay(0x1CB);
+    HuPrcChildWait();
+    func_800F85A4_name_81(player, 0);
+    func_800F85A4_name_81(player, 1);
+    func_800F82EC_name_81(player);
+    func_800F57B0_name_81(player);
+    func_800F5E2C_name_81(player);
+}
 
 void func_800FAE98_name_81(Object *, s16, s16, s16, s32);
 void func_8008A120_main(f32 *, f32);

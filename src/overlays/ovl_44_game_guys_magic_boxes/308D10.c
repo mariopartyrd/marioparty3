@@ -526,7 +526,66 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801071B8_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107834_game_guys_magic_boxes);
+extern u16 D_8010C1F8_game_guys_magic_boxes;
+extern s16 D_8010C7FE_game_guys_magic_boxes;
+extern s16 D_8010C81E_game_guys_magic_boxes;
+
+void func_80107834_game_guys_magic_boxes(void) {
+    switch (D_8010C1F8_game_guys_magic_boxes) {
+        case 10:
+            HuAudFXPlay(0x532);
+            break;
+        case 18:
+            D_8010C9D8_game_guys_magic_boxes = 1;
+            break;
+        case 30:
+            if (D_8010C9DB_game_guys_magic_boxes[D_8010C9E7_game_guys_magic_boxes][0] == 1) {
+                D_8010C9B0_game_guys_magic_boxes[0].x = -150.0f;
+                D_8010C9B0_game_guys_magic_boxes[1].x = 150.0f;
+            } else {
+                D_8010C9B0_game_guys_magic_boxes[0].x = 150.0f;
+                D_8010C9B0_game_guys_magic_boxes[1].x = -150.0f;
+            }
+            break;
+        case 27:
+            HuAudFXPlay(0x52D);
+            break;
+        case 43:
+            D_8010C9CA_game_guys_magic_boxes = 2;
+            break;
+        case 45:
+            func_8001C92C_main(D_8010C760_game_guys_magic_boxes->model[0], 0.0f);
+            break;
+        case 48:
+            func_8001C92C_main(D_8010C760_game_guys_magic_boxes->model[0], 1.0f);
+            break;
+        case 91:
+            D_8010C9CA_game_guys_magic_boxes = 1;
+            break;
+        case 94:
+            HuAudFXPlay(0x52D);
+            func_8001C6A8_main(D_8010C760_game_guys_magic_boxes->model[0], 90.0f);
+            func_8001C92C_main(D_8010C760_game_guys_magic_boxes->model[0], -1.0f);
+            break;
+        case 100:
+            break;
+        case 122:
+            HuAudFXPlay(0x533);
+            D_8010C9D8_game_guys_magic_boxes = 2;
+            break;
+        case 138:
+            D_8010C9CA_game_guys_magic_boxes = 0;
+            break;
+        case 140:
+            func_8001C92C_main(D_8010C760_game_guys_magic_boxes->model[0], 1.0f);
+            D_8010C7FE_game_guys_magic_boxes = -58;
+            D_8010C81E_game_guys_magic_boxes = 250;
+            D_8010C1F8_game_guys_magic_boxes = 0;
+            D_8010C9E8_game_guys_magic_boxes = 5;
+            break;
+    }
+    D_8010C1F8_game_guys_magic_boxes++;
+}
 
 s16 func_8010A4EC_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2);
 void func_8010A560_game_guys_magic_boxes(s16 win, s16 pad, s16 mode);

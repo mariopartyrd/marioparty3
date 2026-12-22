@@ -613,7 +613,6 @@ void func_801076DC_swinging_with_sharks(omObjData *obj) {
     }
 }
 
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C8_swinging_with_sharks);
@@ -646,7 +645,29 @@ void func_801077C4_swinging_with_sharks(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80107954_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108474_swinging_with_sharks);
+extern s32 D_8010B430_swinging_with_sharks[];
+s16 SprModelRead(s32, s32, s32);
+void func_80014850_main(s16);
+void func_801085F4_swinging_with_sharks(omObjData *obj);
+
+void func_80108474_swinging_with_sharks(omObjData *obj) {
+    HmfModel *model = &HmfModelData[D_8010B8E6_swinging_with_sharks[D_8010B9DE_swinging_with_sharks]];
+    s16 id;
+
+    D_8010BAE4_swinging_with_sharks = SprModelRead(D_8010B430_swinging_with_sharks[D_800A11D0_main[D_8010B9DE_swinging_with_sharks]], 0xA4, 0x10);
+    id = D_800CBB60_main[D_8010BAE4_swinging_with_sharks].model;
+    Hu3DModelScaleSet(id, 5.0f, 5.0f, 5.0f);
+    Hu3DModelPosSet(id, model->pos.x, 200.0f, model->pos.z - 80.0f);
+    func_80014850_main(D_8010BAE4_swinging_with_sharks);
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    func_800138EC_main(D_8010BAE6_swinging_with_sharks, 1, 1);
+    func_8000CD00_main(D_8010BAE6_swinging_with_sharks, 8.0f, 20.0f, 10.0f);
+    func_8000D018_main(D_8010BAE6_swinging_with_sharks, 150.0f);
+    func_8000CFA4_main(D_8010BAE6_swinging_with_sharks, model->pos.x, 200.0f, model->pos.z - 80.0f);
+    HuAudFXPlay(0x4EE);
+    obj->func = func_801085F4_swinging_with_sharks;
+}
 
 void func_801085F4_swinging_with_sharks(omObjData *obj) {
     HmfModel *target = &HmfModelData[D_8010B8E0_swinging_with_sharks[D_8010B9DE_swinging_with_sharks + 3]];

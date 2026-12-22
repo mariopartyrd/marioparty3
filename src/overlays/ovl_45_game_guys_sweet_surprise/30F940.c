@@ -1086,7 +1086,6 @@ void func_8010878C_game_guys_sweet_surprise(omObjData *obj) {
     obj->func = func_80108878_game_guys_sweet_surprise;
 }
 
-
 void func_80108878_game_guys_sweet_surprise(omObjData *obj) {
     s32 state;
 
@@ -1128,7 +1127,6 @@ void func_80108878_game_guys_sweet_surprise(omObjData *obj) {
         obj->rot.y += 10.0f;
     }
 }
-
 
 void func_80108AC4_game_guys_sweet_surprise(omObjData *obj) {
     s16 i = 0;
@@ -1522,7 +1520,29 @@ void func_80109DE4_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010A604_game_guys_sweet_surprise);
+void func_8010A784_game_guys_sweet_surprise(omObjData *obj);
+void func_8010A820_game_guys_sweet_surprise(omObjData *obj);
+
+void func_8010A604_game_guys_sweet_surprise(omObjData *obj) {
+    s16 i = 0;
+    s32 attr = 0x2A9;
+    s32 models[2] = { 0x66000D, 9 };
+
+    for (; i < 2; i++) {
+        obj->model[i] = func_8000B108_main(models[i], attr);
+    }
+    omSetTra(obj, 125.0f, 200.0f, -430.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 0.0f, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[1], 1.0f, 1.0f, 1.0f);
+    omAddObj(100, 10, 10, -1, func_8010A784_game_guys_sweet_surprise);
+    func_8001C8A8_main(obj->model[0], 0);
+    func_8001C8A8_main(obj->model[1], 0);
+    D_8010CFFA_game_guys_sweet_surprise = 0;
+    obj->func = func_8010A820_game_guys_sweet_surprise;
+}
 
 void func_8010A784_game_guys_sweet_surprise(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0xB0006, 0x2A9);

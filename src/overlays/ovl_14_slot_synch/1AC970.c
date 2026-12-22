@@ -597,7 +597,48 @@ void func_80106E8C_slot_synch(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107108_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801075D4_slot_synch);
+typedef struct SlotSynchPoint {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ u8 unk05;
+} SlotSynchPoint; // sizeof 0x06
+
+extern SlotSynchPoint D_8010D938_slot_synch[];
+extern SlotSynchPoint D_8010D980_slot_synch[];
+void func_80108D3C_slot_synch(void);
+s16 func_80107B00_slot_synch(f32 x, f32 y, u8 arg2, u8 arg3, u16 arg4);
+void func_80107794_slot_synch(omObjData *obj);
+
+void func_801075D4_slot_synch(void) {
+    s16 i;
+    s16 count;
+    u16 id = 0xFFFF;
+
+    func_80107A88_slot_synch();
+    func_80108238_slot_synch();
+    func_80108D3C_slot_synch();
+    D_8010DF66_slot_synch[0] = id;
+    id--;
+    D_8010DF66_slot_synch[1] = id;
+    id--;
+    count = 12;
+    for (i = 0; i < count; i++) {
+        func_80107B00_slot_synch(D_8010D938_slot_synch[i].x, D_8010D938_slot_synch[i].y, D_8010D938_slot_synch[i].unk05, 0, id);
+        id--;
+    }
+    count = 12;
+    for (i = 0; i < count; i++) {
+        func_80107B00_slot_synch(D_8010D980_slot_synch[i].x, D_8010D980_slot_synch[i].y, D_8010D980_slot_synch[i].unk05, 1, id);
+        id--;
+    }
+    D_8010DF66_slot_synch[2] = id;
+    id--;
+    D_8010DF66_slot_synch[3] = id;
+    func_80107BAC_slot_synch();
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(29, 16, 0, -1, func_80107794_slot_synch);
+    func_800E1490_minigame(0);
+}
 
 void func_80107794_slot_synch(omObjData *obj) {
     SlotSynchData *data;

@@ -68,7 +68,6 @@ void func_800E9E28_minigame(void) {
     HuSprKill(D_800EBDFA_minigame);
 }
 
-
 void func_800E9F40_minigame(s16 index, s16 x, s16 y, s16 reverse) {
     MinigameEntry18 *entry = &D_800EBDF4_minigame[index];
     s32 i;
@@ -157,4 +156,33 @@ void func_800EA444_minigame(s16 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA518_minigame);
+void func_800EA518_minigame(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < D_800EBDF0_minigame; i++) {
+        MinigameEntry18 *entry = &D_800EBDF4_minigame[i];
+
+        if (!(entry->unk14 & 1)) {
+            if (entry->value >= 1.0f) {
+                if (!(entry->unk14 & 2)) {
+                    entry->unk14 |= 2;
+                    entry->unk16 = 0;
+                }
+                if (entry->unk16 < 2) {
+                    for (j = 0; j < D_800EBDFC_minigame; j++) {
+                        func_8000BB94_main(entry->sprB[j]);
+                    }
+                } else {
+                    for (j = 0; j < D_800EBDFC_minigame; j++) {
+                        func_8000BB54_main(entry->sprB[j]);
+                    }
+                }
+                entry->unk16 = (entry->unk16 + 1) & 3;
+            } else if (entry->unk14 & 2) {
+                entry->unk14 &= ~2;
+                func_800EA2A8_minigame(i);
+            }
+        }
+    }
+}

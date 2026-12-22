@@ -23,12 +23,12 @@ typedef struct BonkersEntry {
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ s16 unk0A;
-    /* 0x0C */ char unk0C[2];
+    /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ s32 unk18;
+    /* 0x18 */ f32 unk18;
     /* 0x1C */ char unk1C[0x10];
     /* 0x2C */ void (*func)();
 } BonkersEntry;
@@ -480,11 +480,47 @@ void func_801089CC_baby_bowser_bonkers(BonkersEntry *entry) {
     entry->unk06 = 0;
     entry->unk04 = 0;
     entry->unk08 = -1;
-    entry->unk18 = 0;
+    entry->unk18 = 0.0f;
     model->unk18 |= 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108A0C_baby_bowser_bonkers);
+void func_80108B84_baby_bowser_bonkers(BonkersEntry *entry);
+
+void func_80108A0C_baby_bowser_bonkers(BonkersEntry *entry) {
+    HmfModel *model = &HmfModelData[entry->model];
+    f32 t;
+    f32 scale;
+
+    entry->unk06 = 1;
+    if (entry->unk0C != 0) {
+        t = (f32)entry->unk0A / (f32)entry->unk0C;
+    } else {
+        t = 1.0f;
+    }
+    entry->unk18 = t * 110.0f;
+    scale = t * 0.8f + 0.2f;
+    model->scale.x = scale;
+    model->scale.y = scale;
+    model->scale.z = scale;
+    if (t > 0.3f) {
+        entry->unk04 = 0;
+    } else {
+        entry->unk04 = 1;
+    }
+    if (entry->unk10 != 0 && entry->unk0A >= 7 && model->unk44 == 0.0f) {
+        entry->unk10--;
+        if (entry->unk10 <= 0) {
+            model->unk44 = 1.0f;
+            model->unk40 = 0.0f;
+        } else {
+            entry->unk0A--;
+        }
+    }
+    if (t >= 1.0f) {
+        entry->unk0A = 0;
+        entry->func = func_80108B84_baby_bowser_bonkers;
+    }
+}
 
 void func_80108B84_baby_bowser_bonkers(BonkersEntry *entry) {
     HmfModel *model = &HmfModelData[entry->model];
