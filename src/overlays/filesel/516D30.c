@@ -226,6 +226,42 @@ typedef struct FileselColorPair {
 } FileselColorPair;
 extern FileselColorPair D_801129A4_filesel[];
 
+extern u8 D_80112A68_filesel[];
+extern char D_80112A64_filesel[];
+extern s16 D_80114188_filesel;
+extern s8 D_800D09A9_main;
+extern u8 D_800CE20A_main;
+extern u16 D_800D5558_main[];
+void func_800465DC_main(s32);
+void func_800465F4_main(s32);
+void func_80050CFC_main(void);
+void func_8010F12C_filesel(void);
+void func_80106A48_filesel(s32 fileId);
+void func_8010F168_filesel(void);
+void func_801083AC_filesel(void);
+void func_80110C84_filesel(void);
+void func_80108C34_filesel(void);
+void func_801088DC_filesel(void);
+s32 func_80108EB8_filesel(void);
+void func_80108440_filesel(void);
+void func_8010D13C_filesel(s32);
+void func_8010D660_filesel(s32);
+void func_8010F874_filesel(s32);
+omObjData *func_80110B7C_filesel(s32 index, f32 x, f32 y, f32 z, s32 dur);
+void func_8010F844_filesel(s32);
+void func_8010DDC0_filesel(s32 file);
+void func_8010DFF4_filesel(s32 file);
+s32 func_8010CCA8_filesel(s32 file);
+void func_8010DEEC_filesel(void);
+void func_8010E1B4_filesel(void);
+void func_8010DD54_filesel(void);
+void func_8010DF58_filesel(void);
+void func_8010F10C_filesel(void);
+omObjData *func_80111944_filesel(u32 dur);
+void func_80112684_filesel(void);
+void func_8010F5C8_filesel(void);
+void func_80112758_filesel(void);
+
 void func_80105BF0_filesel(void) {
     func_80105C1C_filesel();
     func_801061D4_filesel();
@@ -842,7 +878,198 @@ void func_80107C84_filesel(void) {
     D_8011446C_filesel = omAddObj(6, 0, 0, -1, func_80107C50_filesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80107CF8_filesel);
+void func_80107CF8_filesel(void) {
+    Vec pos;
+    Vec2f screen;
+    f32 x;
+    f32 y;
+    f32 z;
+    omOvlHisData *his;
+    omOvlHisData *his2;
+    s8 *slot;
+    s32 chapter;
+    f32 oldY;
+    f32 cx;
+    f32 cy;
+    f32 ofs;
+    s32 result;
+    s32 sel;
+    s32 file;
+
+    func_8001F38C_main(0, 0x40, 0x40);
+    func_8010F12C_filesel();
+    func_80106A48_filesel(0x1F0000);
+    HuPrcSleep(1);
+    func_8010F168_filesel();
+    HuAudSeqPlay(3);
+    WipeCreateIn(0xB, 0x10);
+    HuPrcSleep(0x10);
+    cy = 120.0f;
+    cx = 0.0f;
+    ofs = 31.0f;
+    while (TRUE) {
+        func_8010F65C_filesel();
+        func_8010F678_filesel(0);
+        func_801083AC_filesel();
+        func_80110C84_filesel();
+        func_8010FBE0_filesel(0, 0x18);
+        func_8010FBE0_filesel(1, 0x18);
+        func_8010FBE0_filesel(2, 0x18);
+        HuAudFXPlay(0x2F3);
+        HuPrcSleep(0x18);
+        func_801076D0_filesel(4, (u32)D_80112A64_filesel);
+        func_80108C34_filesel();
+        func_801088DC_filesel();
+        func_801076D0_filesel(4, 0x2A00);
+        do {
+            sel = func_80108EB8_filesel();
+            HuPrcVSleep();
+        } while (sel < 0);
+        file = sel;
+        func_80108440_filesel();
+        func_8010F65C_filesel();
+        func_8010F678_filesel(1);
+        func_8010D13C_filesel(file);
+        func_8010D660_filesel(file);
+        HuPrcSleep(3);
+        func_801065B8_filesel(file, &x, &y, &z);
+        oldY = y;
+        z = cx;
+        if (oldY < cy) {
+            x = cx;
+            y = cy;
+            func_8010F874_filesel(file);
+            func_80110B7C_filesel(file, x, y, z, 0x10);
+            HuAudFXPlay(0x2F0);
+            HuPrcSleep(0x10);
+        } else {
+            x = cx;
+            y = cy;
+            func_8010F874_filesel(file);
+            func_80110B7C_filesel(file, x, y, z, 0x20);
+            HuAudFXPlay(0x2F0);
+            HuPrcSleep(0x20);
+        }
+        func_801064DC_filesel(file, x, y, z);
+        func_801064DC_filesel(file + 3, x, y, z);
+        func_8010F844_filesel(file);
+        HuVecCopyXYZ(&pos, x, y, z);
+        Hu3DCam3DToScreen(0, &pos, &screen);
+        func_8005BA90_main(func_80107810_filesel(file + 1), screen.x - ofs, screen.y);
+        func_80105FBC_filesel(file + 0xD, screen.x, screen.y + 9.0f);
+        func_801066DC_filesel(file);
+        func_801066DC_filesel(file + 3);
+        func_8010F844_filesel(file);
+        func_801076D0_filesel(4, (u32)D_80112A64_filesel);
+        func_80108C34_filesel();
+        func_801076D0_filesel(4, 0x2A0C);
+        func_8010DDC0_filesel(file);
+        func_8010DFF4_filesel(file);
+        while (TRUE) {
+            if (D_800D5558_main[0] & 0x8000) {
+                break;
+            }
+            if (D_800D5558_main[0] & 0x4000) {
+                break;
+            }
+            HuPrcVSleep();
+        }
+        func_8005D294_main(D_80114188_filesel);
+        HuAudFXPlay(0x138);
+        result = func_8010CCA8_filesel(sel);
+        if (result != -1) {
+            break;
+        }
+        func_8010DEEC_filesel();
+        func_8010E1B4_filesel();
+        func_8010F874_filesel(file);
+        func_80110B7C_filesel(file, -1000.0f, 1000.0f, 0.0f, 0x1E);
+        HuAudFXPlay(0x2F0);
+        HuPrcSleep(0x1E);
+        func_8010669C_filesel(0);
+        func_8010669C_filesel(3);
+        func_8010669C_filesel(1);
+        func_8010669C_filesel(4);
+        func_8010669C_filesel(2);
+        func_8010669C_filesel(5);
+        func_8010F874_filesel(0);
+        func_8010F874_filesel(1);
+        func_8010F874_filesel(2);
+        func_8010DD54_filesel();
+        func_8010DF58_filesel();
+        HuPrcVSleep();
+    }
+    slot = &D_800D09A9_main;
+    *slot = sel;
+    func_800465F4_main(0);
+    *slot = sel;
+    func_80050CFC_main();
+    HuAudFXPlay(0x155);
+    func_8010F10C_filesel();
+    func_8010F874_filesel(sel);
+    func_80111944_filesel(0x28);
+    func_80105F54_filesel(0xC);
+    func_8010684C_filesel(sel, 0);
+    func_801067D0_filesel(sel, 7);
+    HuPrcSleep(0x14);
+    WipeColorSet(0xFF, 0xFF, 0xFF);
+    func_80112684_filesel();
+    WipeCreateOut(0xB, 0x14);
+    HuAudSeqFadeOut(0x14);
+    HuPrcSleep(0x14);
+    func_8010F5C8_filesel();
+    func_80106AAC_filesel();
+    func_80107574_filesel();
+    func_8005F524_main();
+    omOvlKill();
+    switch (result) {
+        case 0:
+            func_800465DC_main(1);
+            omOvlCallEx(0x77, 1, 0x91);
+            func_80112758_filesel();
+            break;
+        case 1:
+            func_800465DC_main(0);
+            func_80112758_filesel();
+            if (_CheckFlag(0x28) != 0) {
+                omOvlCallEx(0x77, 0, 0x81);
+                omOvlHisChg(1, 0x7A, 0, 0x81);
+                break;
+            }
+            chapter = GwStory.unk0;
+            if (D_80112A68_filesel[chapter] != 0xFF) {
+                his = &omovlhis[++omovlhisidx];
+                his->overlayID = 0x7A;
+                his->event = 0;
+                his->stat = 0x82;
+                D_800CE20A_main = D_80112A68_filesel[chapter];
+                omOvlCallEx(0x75, 0, 0x81);
+                omOvlHisChg(1, 0x77, 0, 0x81);
+            } else {
+                omOvlCallEx(0x77, 0, 0x81);
+                omOvlHisChg(1, 0x77, 0, 0x81);
+            }
+            break;
+        case 2:
+            func_80112758_filesel();
+            func_800465DC_main(0);
+            his2 = &omovlhis[++omovlhisidx];
+            his2->overlayID = 0x7A;
+            his2->event = 0;
+            his2->stat = 0x82;
+            omOvlCallEx(0x78, 4, 0x81);
+            omOvlHisChg(1, 0x77, 0, 0x81);
+            break;
+        default:
+            while (TRUE) {
+                HuPrcVSleep();
+            }
+    }
+    omDelPrcObj(D_80114468_filesel);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801083AC_filesel(void) {
     func_80105E48_filesel(1, 0x1F000D);
@@ -2876,7 +3103,7 @@ typedef struct FileSelPts {
 extern FileSelPts D_80112DF8_filesel;
 extern char D_80112A64_filesel[];
 
-s32 func_8010CCA8_filesel(void) {
+s32 func_8010CCA8_filesel(s32 file) {
     FileSelPts pts;
     s32 x;
     s32 y;
