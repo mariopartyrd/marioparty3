@@ -236,6 +236,8 @@ s32 func_80108A7C_slot_synch(s16);
 extern s32 D_8010D870_slot_synch[];
 extern s32 D_8010D890_slot_synch[];
 
+s16 func_80108C88_slot_synch(s16, s16);
+
 void func_801059A0_slot_synch(void) {
     s32 camIndex;
 
@@ -1371,7 +1373,20 @@ s32 func_80108A7C_slot_synch(s16 index) {
     return slot->unk_0C == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108AA8_slot_synch);
+s16 func_80108AA8_slot_synch(s16 index) {
+    UnkSlotSynch3C *reel = &D_8010DF7C_slot_synch[index];
+    f32 angle = reel->rot.x;
+    s16 face;
+
+    angle += 45.0f;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    } else if (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    face = angle / 90.0f;
+    return func_80108C88_slot_synch(index, face);
+}
 
 typedef struct SsReelAngle {
     char pad0[0x14];

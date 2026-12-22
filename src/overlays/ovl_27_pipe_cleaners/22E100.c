@@ -181,6 +181,8 @@ s32 func_80106540_pipe_cleaners(omObjData *obj, u32 mode);
 
 void func_80108A4C_pipe_cleaners(omObjData *obj);
 
+void func_8000BBFC_main(u16, s16);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -304,7 +306,6 @@ void func_80105F00_pipe_cleaners(omObjData *obj) {
     obj->func = func_80105EF8_pipe_cleaners;
 }
 
-
 void func_80106078_pipe_cleaners(void) {
     s32 i;
 
@@ -363,7 +364,6 @@ void func_80106204_pipe_cleaners(omObjData *obj) {
     func_8001C8A8_main(obj->model[0], 1 << (obj->work[0] >> 2));
     obj->func = func_801060FC_pipe_cleaners;
 }
-
 
 void func_8010638C_pipe_cleaners(void) {
     s32 i;
@@ -716,7 +716,6 @@ void func_8010742C_pipe_cleaners(omObjData *obj) {
     }
 }
 
-
 extern s32 D_800A1794_main[][6];
 extern s32 D_80109EC0_pipe_cleaners[][3];
 extern u16 D_80109F30_pipe_cleaners[][3];
@@ -854,7 +853,6 @@ void func_80107C08_pipe_cleaners(omObjData *obj) {
     }
     slot->unk14++;
 }
-
 
 void func_80107D84_pipe_cleaners(omObjData *obj) {
     PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
@@ -1130,7 +1128,23 @@ void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
     func_8000BE5C_main(p->sprite.half.id, p->unk8, p->unk8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108964_pipe_cleaners);
+void func_80108964_pipe_cleaners(PipeCleanersFade *p, s32 mode) {
+    if (mode != 0) {
+        p->unk8 -= 0.1;
+    } else {
+        p->unk8 -= 0.1;
+    }
+    if (p->unk8 <= 0.1) {
+        p->unk8 = 0.1f;
+    }
+    func_8000BE5C_main(p->sprite.half.id, p->unk8, p->unk8);
+    if (p->unk0C > 20.0f) {
+        p->unk0C -= 25.5;
+    } else {
+        p->unk0C = 1.0f;
+    }
+    func_8000BBFC_main(p->sprite.half.id, p->unk0C);
+}
 
 extern s16 D_8010A030_pipe_cleaners;
 extern s32 D_8010A82C_pipe_cleaners;
@@ -1334,7 +1348,6 @@ void func_80109218_pipe_cleaners(void) {
         }
     }
 }
-
 
 void func_801093A4_pipe_cleaners(void) {
     s32 winners[4];

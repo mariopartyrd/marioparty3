@@ -895,7 +895,6 @@ u16 func_80107C5C_crowd_cover(omObjData *obj) {
     return ret;
 }
 
-
 extern s16 D_8010CFB8_crowd_cover[16];
 
 s16 func_80107CE0_crowd_cover(s16 id, s16 x, s16 y, f32 scale) {
@@ -1888,7 +1887,30 @@ void *func_8010B0FC_crowd_cover(s16 id) {
     return work->unk_04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B140_crowd_cover);
+s32 func_8010B140_crowd_cover(s16 id, s32 x, s32 y) {
+    MgEntityWork *work;
+    Vtx *vtx;
+    s32 s;
+    s32 t;
+
+    if (id == -1) {
+        return 0;
+    }
+    work = &D_8010D8EC_crowd_cover[id];
+    if (work->unk_18 != 3) {
+        return 0;
+    }
+    work->unk_28 |= 0x80000000;
+    vtx = &work->unk_04[4];
+    vtx->v.ob[0] = x;
+    vtx->v.ob[1] = -y;
+    vtx->v.ob[2] = 0;
+    s = (s16)x << 6;
+    vtx->v.tc[0] = s;
+    t = (s16)y << 6;
+    vtx->v.tc[1] = t;
+    return 1;
+}
 
 void func_8010B1DC_crowd_cover(s16 id, s32 r, s32 g, s32 b, u16 a) {
     MgEntityWork *work;

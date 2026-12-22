@@ -262,7 +262,33 @@ u16 func_80105E88_marios_puzzle_party(s32 player) {
     return btn;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105FCC_marios_puzzle_party);
+typedef struct PuzzleCpuWork {
+    /* 0x00 */ s32 height[4];
+    /* 0x10 */ s32 match[2][4];
+    /* 0x30 */ s32 mode;
+    /* 0x34 */ s32 row;
+    /* 0x38 */ s32 swap;
+    /* 0x3C */ s32 wait;
+    /* 0x40 */ u16 btn;
+    /* 0x42 */ u16 btnDown;
+} PuzzleCpuWork; // sizeof 0x44
+extern PuzzleCpuWork D_80114DE0_marios_puzzle_party[];
+
+u16 func_80105FCC_marios_puzzle_party(s32 player, u16 mask) {
+    PuzzleCpuWork *cpu;
+    u16 btn;
+
+    if (!(GwPlayer[player].stat & 1)) {
+        btn = D_800D5558_main[GwPlayer[player].pad];
+        btn &= mask;
+    } else {
+        cpu = &D_80114DE0_marios_puzzle_party[player];
+        btn = cpu->btnDown;
+        btn &= mask;
+        cpu->btnDown &= ~mask;
+    }
+    return btn;
+}
 
 typedef struct MarioPuzzlePair {
     /* 0x00 */ s32 a;
@@ -1603,17 +1629,6 @@ void func_8010A958_marios_puzzle_party(void) {
     }
 }
 
-typedef struct PuzzleCpuWork {
-    /* 0x00 */ s32 height[4];
-    /* 0x10 */ s32 match[2][4];
-    /* 0x30 */ s32 mode;
-    /* 0x34 */ s32 row;
-    /* 0x38 */ s32 swap;
-    /* 0x3C */ s32 wait;
-    /* 0x40 */ u16 btn;
-    /* 0x42 */ u16 btnDown;
-} PuzzleCpuWork; // sizeof 0x44
-extern PuzzleCpuWork D_80114DE0_marios_puzzle_party[];
 extern s32 D_801160F0_marios_puzzle_party[];
 extern s32 D_801161D8_marios_puzzle_party[];
 extern s32 D_801161E8_marios_puzzle_party[];
@@ -1622,7 +1637,6 @@ extern s32 D_80116208_marios_puzzle_party[];
 extern s32 D_80116218_marios_puzzle_party[];
 void func_8000BD94_main(u16, s32, s32);
 void func_8000BDDC_main(u16, s32);
-u16 func_80105FCC_marios_puzzle_party(s32, s32);
 s32 func_80108A50_marios_puzzle_party(s32, s32, s32, s32, s32);
 s32 func_8010A4B4_marios_puzzle_party(s32, s32, s32);
 void func_8010A958_marios_puzzle_party(void);

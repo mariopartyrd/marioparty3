@@ -603,7 +603,6 @@ void func_80106D2C_aces_high(omObjData *obj) {
     func_80106B70_aces_high(obj);
 }
 
-
 void func_80106EC0_aces_high(omObjData *obj) {
     AcesHighAIWork *work = obj->data;
 
@@ -1870,7 +1869,26 @@ void func_8010AE30_aces_high(omObjData *obj) {
     CZoomM[work->player] = zoom;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B0E8_aces_high);
+void func_8010B0E8_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AhCamWork *work = plane->data;
+    f32 ry = plane->rot.y;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 zoom;
+
+    CRotM[work->cam].y = ry;
+    CRotM[work->cam].x = -10.0f;
+    x = plane->trans.x + sindf(plane->rot.y) * 30.0f;
+    z = plane->trans.z + cosdf(plane->rot.y) * 30.0f;
+    y = plane->trans.y + 100.0f;
+    CenterM[work->cam].x = x;
+    CenterM[work->cam].y = y;
+    CenterM[work->cam].z = z;
+    zoom = 750.0f;
+    CZoomM[work->cam] = zoom;
+}
 
 void func_8010B224_aces_high(omObjData *obj) {
     Hu3DCamSetPositionOrientation((s16)obj->work[0], &D_8010DEA8_aces_high, &D_8010DEB4_aces_high, &D_8010DEC0_aces_high);
@@ -2649,4 +2667,3 @@ void func_8010D994_aces_high(omObjData *obj) {
     }
     func_8000BB54_main(work->unk30);
 }
-
