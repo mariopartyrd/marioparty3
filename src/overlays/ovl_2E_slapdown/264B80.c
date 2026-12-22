@@ -348,7 +348,56 @@ void func_80106338_slapdown(omObjData *obj, s16 motion, s16 attr, s16 flag, s16 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801063D4_slapdown);
+void func_801063D4_slapdown(f32 x, f32 z, f32 goalX, f32 goalZ, f32 *outX, f32 *outZ, f32 speed) {
+    f32 dx = goalX - x;
+    f32 dz = goalZ - z;
+    f32 absX;
+    f32 absZ;
+    f32 n;
+    f32 d;
+    f32 m;
+
+    // does nothing, but this test of both values is needed to match
+    if (dx == 0.0f && dz == 0.0f) {
+    }
+    absX = fabsf(dx);
+    absZ = fabsf(dz);
+    if (absX >= absZ) {
+        if (dx >= 0.0f) {
+            *outX = -speed;
+        } else {
+            *outX = speed;
+        }
+        n = dz;
+        d = speed;
+        m = absX;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        d = m / d;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        *outZ = -(n / d);
+    } else {
+        if (dz >= 0.0f) {
+            *outZ = -speed;
+        } else {
+            *outZ = speed;
+        }
+        n = dx;
+        d = speed;
+        m = absZ;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        d = m / d;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        *outX = -(n / d);
+    }
+}
 
 f32 func_80106534_slapdown(f32 cur, f32 target, f32 step) {
     f32 diff = target - cur;

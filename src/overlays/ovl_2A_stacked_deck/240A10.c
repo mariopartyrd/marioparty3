@@ -346,7 +346,56 @@ void func_80106354_stacked_deck(omObjData *obj, u8 anim) {
     D_80111150_stacked_deck[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010F708_stacked_deck[anim], 0, D_8010F42C_stacked_deck);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801063F4_stacked_deck);
+void func_801063F4_stacked_deck(f32 x, f32 z, f32 goalX, f32 goalZ, f32 *outX, f32 *outZ, f32 speed) {
+    f32 dx = goalX - x;
+    f32 dz = goalZ - z;
+    f32 absX;
+    f32 absZ;
+    f32 n;
+    f32 d;
+    f32 m;
+
+    // does nothing, but this test of both values is needed to match
+    if (dx == 0.0f && dz == 0.0f) {
+    }
+    absX = fabsf(dx);
+    absZ = fabsf(dz);
+    if (absX >= absZ) {
+        if (dx >= 0.0f) {
+            *outX = -speed;
+        } else {
+            *outX = speed;
+        }
+        n = dz;
+        d = speed;
+        m = absX;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        d = m / d;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        *outZ = -(n / d);
+    } else {
+        if (dz >= 0.0f) {
+            *outZ = -speed;
+        } else {
+            *outZ = speed;
+        }
+        n = dx;
+        d = speed;
+        m = absZ;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        d = m / d;
+        if (d == 0.0f) {
+            d = 1.0f;
+        }
+        *outX = -(n / d);
+    }
+}
 
 void func_80106554_stacked_deck(void) {
 }
