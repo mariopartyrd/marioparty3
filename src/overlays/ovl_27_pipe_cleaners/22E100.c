@@ -122,7 +122,8 @@ typedef struct PipeCleanersFade {
     } sprite;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ f32 unk8;
-    /* 0x0C */ char unk0C[8];
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ s32 unk10;
 } PipeCleanersFade; // sizeof 0x14
 extern PipeCleanersFade D_8010AC18_pipe_cleaners[][4];
 extern s32 D_8010A010_pipe_cleaners[][2];
@@ -834,7 +835,6 @@ void func_801080F4_pipe_cleaners(omObjData *obj) {
     }
 }
 
-
 void func_80108194_pipe_cleaners(omObjData *obj) {
     PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
     void *data;
@@ -957,7 +957,133 @@ void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108964_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108A4C_pipe_cleaners);
+extern s16 D_8010A030_pipe_cleaners;
+extern s32 D_8010A82C_pipe_cleaners;
+extern s32 D_8010AD58_pipe_cleaners;
+void func_8000BB54_main(u16);
+void func_8000BB94_main(u16);
+void func_8000BD50_main(u16, s16);
+
+void func_80108A4C_pipe_cleaners(omObjData *obj) {
+    PipeCleanersActor *actor;
+    PipeCleanersFade *fade;
+    s32 i;
+
+    if (D_8010A2F0_pipe_cleaners != 5) {
+        for (i = 0; i < 16; i++) {
+            fade = &D_8010AC18_pipe_cleaners[0][i];
+            func_8000BB94_main(fade->sprite.half.id);
+            fade->unk4 = 0;
+        }
+        D_8010AD58_pipe_cleaners = 16;
+        D_8010A82C_pipe_cleaners = 0;
+        return;
+    }
+    for (i = 0; i < 16; i++) {
+        fade = &D_8010AC18_pipe_cleaners[0][i];
+        if (fade->unk4 == 0) {
+            fade->unk4 = 1;
+            fade->unk8 = 0.0f;
+            fade->unk0C = 255.0f;
+            fade->unk10 = 0;
+        }
+    }
+    if (D_8010AD58_pipe_cleaners > 0) {
+        D_8010AD58_pipe_cleaners--;
+        if (D_8010A82C_pipe_cleaners == 2 && D_8010A030_pipe_cleaners == -1) {
+            D_8010A030_pipe_cleaners = HuAudFXPlay(0x3EC);
+        }
+    } else {
+        D_8010A82C_pipe_cleaners++;
+        switch (D_8010A82C_pipe_cleaners) {
+            case 1:
+                D_8010AD58_pipe_cleaners = 15;
+                break;
+            case 2:
+                if (D_8010A030_pipe_cleaners == -1) {
+                    D_8010A030_pipe_cleaners = HuAudFXPlay(0x3EC);
+                }
+                D_8010AD58_pipe_cleaners = 60;
+                break;
+            case 3:
+                HuAudFXPlay(0x3ED);
+                D_8010AD58_pipe_cleaners = 30;
+                break;
+            case 4:
+                D_8010AD58_pipe_cleaners = 16;
+                break;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        actor = &D_8010AB30_pipe_cleaners[i];
+        fade = &D_8010AC18_pipe_cleaners[i][0];
+        func_8000BB54_main(fade->sprite.half.id);
+        switch (D_8010A82C_pipe_cleaners) {
+            case 0:
+                func_801088AC_pipe_cleaners(fade, 1);
+                break;
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+                func_80108964_pipe_cleaners(fade, 1);
+                break;
+        }
+        fade = &D_8010AC18_pipe_cleaners[i][1];
+        func_8000BB54_main(fade->sprite.half.id);
+        switch (D_8010A82C_pipe_cleaners) {
+            case 0:
+                func_801088AC_pipe_cleaners(fade, 0);
+                break;
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+                func_80108964_pipe_cleaners(fade, 0);
+                break;
+        }
+        fade = &D_8010AC18_pipe_cleaners[i][2];
+        func_8000BD50_main(fade->sprite.half.id, fade->unk10 / 10);
+        func_8000BB54_main(fade->sprite.half.id);
+        switch (D_8010A82C_pipe_cleaners) {
+            case 0:
+                func_801088AC_pipe_cleaners(fade, 0);
+                break;
+            case 1:
+                break;
+            case 2:
+                fade->unk10 = (u8)(rand8() % 100);
+                break;
+            case 3:
+                fade->unk10 = actor->score;
+                break;
+            case 4:
+                func_80108964_pipe_cleaners(fade, 0);
+                break;
+        }
+        fade = &D_8010AC18_pipe_cleaners[i][3];
+        func_8000BD50_main(fade->sprite.half.id, fade->unk10 % 10);
+        func_8000BB54_main(fade->sprite.half.id);
+        switch (D_8010A82C_pipe_cleaners) {
+            case 0:
+                func_801088AC_pipe_cleaners(fade, 0);
+                break;
+            case 1:
+                break;
+            case 2:
+                fade->unk10 = (u8)(rand8() % 100);
+                break;
+            case 3:
+                fade->unk10 = actor->score;
+                break;
+            case 4:
+                func_80108964_pipe_cleaners(fade, 0);
+                break;
+        }
+    }
+}
 
 void func_80108F18_pipe_cleaners(omObjData *obj) {
     PipeCleanersFade *fade;

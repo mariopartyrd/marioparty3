@@ -961,7 +961,57 @@ void func_8010A0B0_snowball_summit(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010A384_snowball_summit);
+void func_8010A384_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    SnowballTurn turn;
+
+    switch (slot->unk_04) {
+        case 2:
+            if (slot->unk40 <= 0) {
+                if (slot->unk_48 != 0) {
+                    func_80107D30_snowball_summit(obj, 3, 12, 10);
+                    func_8001C6A8_main(obj->model[0], 12.0f);
+                    func_8001C814_main(obj->model[0], 2, 0);
+                    func_8001C814_main(obj->model[0], 1, 1);
+                } else {
+                    func_80107D30_snowball_summit(obj, 0, 0, 10);
+                }
+            }
+            break;
+        case 3:
+        case 4:
+            if (slot->ball == -1) {
+                func_80107D30_snowball_summit(obj, 0, 0, 10);
+            } else {
+                if (slot->unk_04 == 3 && D_8010FC30_snowball_summit[slot->ball].size >= 1.7) {
+                    func_80107D30_snowball_summit(obj, 4, 12, 3);
+                }
+                func_8001C6A8_main(obj->model[0], 12.0f);
+                func_8001C814_main(obj->model[0], 2, 0);
+                func_8001C814_main(obj->model[0], 1, 1);
+            }
+            break;
+        case 5:
+        case 6:
+            if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 - 2) {
+                func_80107CA4_snowball_summit(obj, 0);
+            }
+            break;
+        case 1:
+            func_80107CA4_snowball_summit(obj, 0);
+            break;
+    }
+    slot->unk10 = 0.0f;
+    slot->unk20 = slot->unk28 = slot->unk10;
+    if ((D_800CBB6E_main[GwPlayer[obj->work[0]].pad] < 0 ? -D_800CBB6E_main[GwPlayer[obj->work[0]].pad] : D_800CBB6E_main[GwPlayer[obj->work[0]].pad]) > 10 || (D_800D20A1_main[GwPlayer[obj->work[0]].pad] < 0 ? -D_800D20A1_main[GwPlayer[obj->work[0]].pad] : D_800D20A1_main[GwPlayer[obj->work[0]].pad]) > 10) {
+        func_80107908_snowball_summit(D_800CBB6E_main[GwPlayer[obj->work[0]].pad], -D_800D20A1_main[GwPlayer[obj->work[0]].pad], 0.0f, 0.0f, (Vec *)&turn);
+        if (slot->ball == -1) {
+            func_80107A18_snowball_summit(obj, turn, 30.0f);
+        } else {
+            func_80107A18_snowball_summit(obj, turn, 1.0f / (D_8010FC30_snowball_summit[slot->ball].size * D_8010FC30_snowball_summit[slot->ball].size) * 30.0f);
+        }
+    }
+}
 
 void func_8010A71C_snowball_summit(omObjData *obj) {
     SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];

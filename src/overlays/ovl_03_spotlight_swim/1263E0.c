@@ -522,7 +522,91 @@ void func_80106BC8_spotlight_swim(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106EB0_spotlight_swim);
+typedef struct SpotSwimTarget {
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+} SpotSwimTarget;
+extern SpotSwimTarget D_8010D350_spotlight_swim;
+extern s8 D_8010D32C_spotlight_swim;
+
+void func_80106EB0_spotlight_swim(omObjData *obj) {
+    f32 y;
+
+    switch (D_8010D350_spotlight_swim.unk0) {
+        case 0:
+            if (D_8010D478_spotlight_swim != 0) {
+                D_8010D350_spotlight_swim.unk1 = 0;
+                D_8010D350_spotlight_swim.unk0 = 1;
+                D_8010D478_spotlight_swim = 0;
+            }
+            break;
+        case 1:
+            if (D_8010D350_spotlight_swim.unk1 == 0) {
+                func_8001C6A8_main(obj->model[6], 0.0f);
+                func_8001C258_main(obj->model[6], 4, 0);
+                if (obj->work[1] != 5) {
+                    D_8010D350_spotlight_swim.unk4 = obj->trans.x;
+                    D_8010D350_spotlight_swim.unkC = obj->trans.z;
+                } else {
+                    D_8010D350_spotlight_swim.unk4 = obj->trans.x - sindf(obj->rot.y) * 50.0f;
+                    D_8010D350_spotlight_swim.unkC = obj->trans.z - cosdf(obj->rot.y) * 50.0f;
+                }
+                D_8010D350_spotlight_swim.unk2 = 0xFF;
+                func_8001F9E4_main(obj->model[6], D_8010D350_spotlight_swim.unk2);
+            } else if (D_8010D350_spotlight_swim.unk1 >= 5) {
+                if (D_8010D350_spotlight_swim.unk2 > 35) {
+                    D_8010D350_spotlight_swim.unk2 -= 20;
+                } else {
+                    func_8001C258_main(obj->model[6], 4, 4);
+                    D_8010D350_spotlight_swim.unk2 = 0;
+                }
+                func_8001F9E4_main(obj->model[6], D_8010D350_spotlight_swim.unk2);
+            }
+            if (D_8010D350_spotlight_swim.unk1 == 8) {
+                func_8001C6A8_main(obj->model[7], 0.0f);
+                func_8001C258_main(obj->model[7], 4, 0);
+                if (obj->work[1] != 5) {
+                    D_8010D350_spotlight_swim.unk8 = obj->trans.x;
+                    D_8010D350_spotlight_swim.unk10 = obj->trans.z;
+                } else {
+                    D_8010D350_spotlight_swim.unk4 = obj->trans.x - sindf(obj->rot.y) * 50.0f;
+                    D_8010D350_spotlight_swim.unkC = obj->trans.z - cosdf(obj->rot.y) * 50.0f;
+                }
+                D_8010D350_spotlight_swim.unk3 = 0xFF;
+                func_8001F9E4_main(obj->model[7], D_8010D350_spotlight_swim.unk3);
+            } else if (D_8010D350_spotlight_swim.unk1 >= 10) {
+                if (D_8010D350_spotlight_swim.unk3 > 35) {
+                    D_8010D350_spotlight_swim.unk3 -= 20;
+                } else {
+                    func_8001C258_main(obj->model[7], 4, 4);
+                    D_8010D350_spotlight_swim.unk3 = 0;
+                    D_8010D350_spotlight_swim.unk0 = 0;
+                }
+                func_8001F9E4_main(obj->model[7], D_8010D350_spotlight_swim.unk3);
+            }
+            D_8010D350_spotlight_swim.unk1++;
+            break;
+    }
+    if (D_8010EE48_spotlight_swim == 3 && D_8010D32C_spotlight_swim != 1) {
+        Hu3DModelScaleSet(obj->model[6], 2.5f, 2.5f, 2.5f);
+        Hu3DModelScaleSet(obj->model[7], 2.5f, 2.5f, 2.5f);
+    } else if (obj->work[1] != 5) {
+        Hu3DModelScaleSet(obj->model[6], 1.5f, 1.5f, 1.5f);
+        Hu3DModelScaleSet(obj->model[7], 1.5f, 1.5f, 1.5f);
+    } else {
+        Hu3DModelScaleSet(obj->model[6], 1.7f, 1.7f, 1.78f);
+        Hu3DModelScaleSet(obj->model[7], 1.7f, 1.7f, 1.7f);
+    }
+    y = D_8010D338_spotlight_swim[0] + -200.0f + 3.0f;
+    Hu3DModelPosSet(obj->model[6], D_8010D350_spotlight_swim.unk4, y, D_8010D350_spotlight_swim.unkC);
+    Hu3DModelPosSet(obj->model[7], D_8010D350_spotlight_swim.unk8, y, D_8010D350_spotlight_swim.unk10);
+}
 
 void func_801072C4_spotlight_swim(omObjData *obj) {
     SpotlightSwimObjSlot84 *slot = (SpotlightSwimObjSlot84 *)&D_8010D588_spotlight_swim;
@@ -888,18 +972,6 @@ extern s8 D_8010D2F4_spotlight_swim;
 void func_8010846C_spotlight_swim(omObjData *);
 void func_8010881C_spotlight_swim(omObjData *);
 
-typedef struct SpotSwimTarget {
-    /* 0x00 */ s8 unk0;
-    /* 0x01 */ s8 unk1;
-    /* 0x02 */ u8 unk2;
-    /* 0x03 */ u8 unk3;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
-} SpotSwimTarget;
-extern SpotSwimTarget D_8010D350_spotlight_swim;
-
 void func_80108AD8_spotlight_swim(omObjData *obj) {
     s32 chr;
 
@@ -1238,7 +1310,79 @@ void func_80109E08_spotlight_swim(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109F60_spotlight_swim);
+typedef struct SpotlightSwimPlayerSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 index;
+    /* 0x06 */ char pad06[0x10];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char pad18[0x2C];
+    /* 0x44 */ Vec headPos;
+    /* 0x50 */ char pad50[0x34];
+} SpotlightSwimPlayerSlot; // sizeof 0x84
+extern SpotlightSwimPlayerSlot D_8010D798_spotlight_swim[];
+extern s8 D_8010D323_spotlight_swim[];
+extern f32 D_8010D3A0_spotlight_swim[];
+
+void func_80109F60_spotlight_swim(omObjData *obj) {
+    s8 chr = GwPlayer[obj->work[0]].chr;
+    SpotlightSwimPlayerSlot *slot = &D_8010D798_spotlight_swim[obj->work[1]];
+    f32 angle;
+
+    switch (D_8010EE48_spotlight_swim) {
+        case 0:
+        case 1:
+        case 2:
+            angle = func_801059BC_spotlight_swim(obj->rot.y, 180.0f);
+            slot->headPos.x = sindf(angle) * 80.0f + obj->trans.x;
+            slot->headPos.z = cosdf(angle) * 80.0f + obj->trans.z;
+            Hu3DModelPosSet(obj->model[1], slot->headPos.x, obj->trans.y, slot->headPos.z);
+            break;
+        case 3:
+        case 4:
+            if (D_8010D323_spotlight_swim[obj->work[1]] == 0) {
+                func_80105CE0_spotlight_swim(obj, 5, 2);
+                func_8001C92C_main(obj->model[0], 1.0f);
+                angle = func_801059BC_spotlight_swim(obj->rot.y, 180.0f);
+                obj->trans.x = sindf(angle) * 80.0f + obj->trans.x;
+                obj->trans.z = cosdf(angle) * 80.0f + obj->trans.z;
+                Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+                if (D_8010D2F4_spotlight_swim == 7) {
+                    D_8010D323_spotlight_swim[obj->work[1]] = 1;
+                } else {
+                    D_8010D323_spotlight_swim[obj->work[1]] = 2;
+                }
+            }
+            Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+            if (obj->trans.x > D_8010D3A0_spotlight_swim[obj->work[1]] + 3.0f) {
+                obj->trans.x -= 4.0f;
+            } else if (obj->trans.x < D_8010D3A0_spotlight_swim[obj->work[1]] - 3.0f) {
+                obj->trans.x += 4.0f;
+            }
+            if (obj->trans.z < 690.0f) {
+                obj->trans.z += 4.0f;
+            }
+            if (func_80105DC8_spotlight_swim(obj) == 0 && slot->unk16 == 0) {
+                func_80105CE0_spotlight_swim(obj, 6, 2);
+                slot->unk16 = 1;
+            }
+            break;
+        case 6:
+            if (D_8010EE48_spotlight_swim == 6 && D_8010D323_spotlight_swim[obj->work[1]] == 1) {
+                func_80105CE0_spotlight_swim(obj, 3, 0);
+                func_80045ED0_main((D_8010CCD4_spotlight_swim[chr] << 16) | 0x2F);
+                D_8010D323_spotlight_swim[obj->work[1]] = 10;
+            }
+            break;
+        case 5:
+            if (D_8010D323_spotlight_swim[obj->work[1]] == 2) {
+                func_80105CE0_spotlight_swim(obj, 4, 0);
+                D_8010D323_spotlight_swim[obj->work[1]] = 10;
+            }
+            break;
+        case 7:
+            break;
+    }
+}
 
 extern s32 D_800A178C_main[][6];
 extern s32 D_800A1790_main[][6];
@@ -1297,11 +1441,6 @@ void func_8010A328_spotlight_swim(omObjData *obj) {
     obj->func = func_80109F60_spotlight_swim;
 }
 
-typedef struct SpotlightSwimPlayerSlot {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ s16 index;
-    /* 0x06 */ char pad06[0x7E];
-} SpotlightSwimPlayerSlot;
 extern SpotlightSwimPlayerSlot D_8010D798_spotlight_swim[];
 
 void func_8010A670_spotlight_swim(void) {
