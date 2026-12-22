@@ -868,7 +868,45 @@ void func_80107E1C_puddle_paddle(PuddleObjModelRef *ref, PuddleTurnWork *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108178_puddle_paddle);
+typedef struct PuddleIdleWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 init;
+    /* 0x05 */ char unk05[0x17];
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ s16 wait;
+} PuddleIdleWork;
+
+void func_80108178_puddle_paddle(PuddleObjModelRef *ref, PuddleIdleWork *work) {
+    omObjData *obj = ref->obj;
+    f32 frame;
+
+    if (!(D_80111658_puddle_paddle->state & 2)) {
+        work->timer = 0;
+    }
+    if (work->init == 0) {
+        work->timer = 0;
+        work->wait = 10;
+        D_80111658_puddle_paddle->unk40 = 0;
+        work->init = 1;
+    }
+    if (D_80111658_puddle_paddle->unk40 != 0) {
+        return;
+    }
+    if (++work->timer > work->wait) {
+        func_8001C5B4_main(*ref->model, obj->motion[1]);
+        func_8001C92C_main(*ref->model, 2.0f);
+        func_8001C6A8_main(obj->model[0], 0.0f);
+        D_80111658_puddle_paddle->unk40 = 1;
+        work->timer = 0;
+        /* the target converts the random wait through a float */
+        work->wait = (f32)(((rand8() << 8) | rand8()) % 61 + 40);
+    }
+    frame = HmfModelData[obj->model[0]].unk40;
+    if (frame >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+        func_8001C5B4_main(*ref->model, obj->motion[0]);
+        func_8001C92C_main(*ref->model, 1.0f);
+    }
+}
 
 extern s16 D_80111234_puddle_paddle;
 void func_80108E2C_puddle_paddle(s16 index, s16 type, f32 angle, f32 pitch, s16 model);

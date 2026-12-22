@@ -344,7 +344,14 @@ Gfx **func_80106704_messy_memory(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801067D0_messy_memory);
+Gfx **func_801067D0_messy_memory(Gfx **gfx, u8 alpha) {
+    Gfx *g = *gfx;
+
+    gDPSetPrimColor(g++, 0, 0, 255, 255, 255, alpha);
+    *gfx = g;
+    return gfx;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106800_messy_memory);
 
