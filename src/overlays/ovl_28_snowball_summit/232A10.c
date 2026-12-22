@@ -708,7 +708,38 @@ void func_8010705C_snowball_summit(omObjData *obj, s32 type, f32 speed, f32 angl
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801070F4_snowball_summit);
+void func_801070F4_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot18 *slot = &D_80110048_snowball_summit[obj->work[0]];
+
+    if (slot->unk_00 == -1) {
+        return;
+    }
+    switch (slot->unk_00) {
+        case 0:
+            break;
+        case 1:
+            func_8001C258_main(obj->model[0], 4, 0);
+            slot->unk_00 = 2;
+            break;
+        case 2:
+            slot->unk_04 -= slot->type;
+            if (slot->unk_04 > 0) {
+                func_8001F9E4_main(obj->model[0], slot->unk_04);
+                obj->scale.x += slot->speed;
+                obj->scale.y += slot->speed;
+                obj->scale.z += slot->speed;
+            } else {
+                func_8001C258_main(obj->model[0], 4, 4);
+                slot->unk_00 = 0;
+                slot->unk_04 = 255;
+                slot->type = 0;
+                slot->speed = 0.0f;
+                obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+                func_8001F9E4_main(obj->model[0], 255);
+            }
+            break;
+    }
+}
 
 void func_80107230_snowball_summit(omObjData *obj) {
     SnowBall18 *ball;

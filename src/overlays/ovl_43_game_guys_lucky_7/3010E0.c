@@ -416,7 +416,43 @@ void func_80105F70_game_guys_lucky_7(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80106248_game_guys_lucky_7);
+extern s16 D_8010D1B4_game_guys_lucky_7;
+extern s16 D_8010D1B6_game_guys_lucky_7;
+extern Process *D_8010D6D4_game_guys_lucky_7;
+void func_80106370_game_guys_lucky_7(void);
+void func_80106500_game_guys_lucky_7(omObjData *);
+s16 func_8010BB88_game_guys_lucky_7(void);
+void func_80106248_game_guys_lucky_7(omObjData *obj) {
+    switch (D_8010D1B4_game_guys_lucky_7) {
+        case 0:
+            D_8010D1B4_game_guys_lucky_7 = func_8010BB88_game_guys_lucky_7();
+            if (D_8010D1B6_game_guys_lucky_7++ >= 115) {
+                D_8010D1B4_game_guys_lucky_7++;
+            }
+            break;
+        case 1:
+            D_8010D77C_game_guys_lucky_7 = 0;
+            D_8010D6D4_game_guys_lucky_7 = omAddPrcObj(func_80106370_game_guys_lucky_7, 0x3F00, 0x800, 0);
+            D_8010D1B4_game_guys_lucky_7++;
+            break;
+        case 2:
+            if (D_8010D77C_game_guys_lucky_7 != 0) {
+                HuPrcKill(D_8010D6D4_game_guys_lucky_7);
+                D_8010D77C_game_guys_lucky_7 = 0;
+                D_8010D1B4_game_guys_lucky_7++;
+            }
+            break;
+        case 3:
+            obj->func = func_80106500_game_guys_lucky_7;
+            D_8010D1B4_game_guys_lucky_7++;
+            break;
+        case 4:
+            obj->func = func_80105F70_game_guys_lucky_7;
+            break;
+        case 999:
+            break;
+    }
+}
 
 void func_80106370_game_guys_lucky_7(void) {
     s16 done = 0;

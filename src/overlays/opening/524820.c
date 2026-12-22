@@ -20,7 +20,11 @@ typedef struct {
 
 extern OpUnkTask D_80117338_opening;
 extern s32 D_80114EA4_opening;
-extern s16 D_801155B0_opening[];
+typedef struct OpeningSprite {
+    /* 0x00 */ s16 id;
+} OpeningSprite;
+
+extern OpeningSprite D_801155B0_opening[];
 extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
@@ -45,7 +49,9 @@ typedef struct UnkOpening1C {
     /* 0x08 */ s32 y;
     /* 0x0C */ f32 scaleX;
     /* 0x10 */ f32 scaleY;
-    /* 0x14 */ char unk_14[8];
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ u8 alpha;
+    /* 0x19 */ char unk_19[3];
 } UnkOpening1C; // sizeof 0x1C
 
 extern UnkOpening0C D_801171B8_opening[];
@@ -306,10 +312,21 @@ void func_801061F0_opening(void) {
     func_80107A4C_opening();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8010621C_opening);
+void func_8010621C_opening(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_801155B0_opening[i].id = -1;
+        D_80114EB0_opening[i].unk_00 = -1;
+        D_80114EB0_opening[i].x = D_80114EB0_opening[i].y = 0;
+        D_80114EB0_opening[i].scaleX = D_80114EB0_opening[i].scaleY = 0.0f;
+        D_80114EB0_opening[i].unk_14 = 0.0f;
+        D_80114EB0_opening[i].alpha = 255;
+    }
+}
 
 s16 opAnimIdGet(s32 arg0) {
-    return D_801155B0_opening[arg0];
+    return D_801155B0_opening[arg0].id;
 }
 
 s16 opEspIdGet(s32 arg0) {
@@ -317,18 +334,18 @@ s16 opEspIdGet(s32 arg0) {
 }
 
 void opAnimCreate(s32 arg0, s32 arg1) {
-    D_801155B0_opening[arg0] = func_8000B838_main(arg1);
+    D_801155B0_opening[arg0].id = func_8000B838_main(arg1);
 }
 
 void opAnimKill(s32 index) {
-    if (D_801155B0_opening[index] != -1) {
-        HuSprKill(D_801155B0_opening[index]);
+    if (D_801155B0_opening[index].id != -1) {
+        HuSprKill(D_801155B0_opening[index].id);
     }
-    D_801155B0_opening[index] = -1;
+    D_801155B0_opening[index].id = -1;
 }
 
 void opEspCreate(s32 index, s16 sprite) {
-    D_80114EB0_opening[index].unk_00 = InitEspriteSlot(D_801155B0_opening[sprite], 0, 0);
+    D_80114EB0_opening[index].unk_00 = InitEspriteSlot(D_801155B0_opening[sprite].id, 0, 0);
     opSprPosSet(index, 160, 120);
 }
 

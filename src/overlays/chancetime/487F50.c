@@ -883,7 +883,51 @@ void func_8010F44C_chancetime(s32 result, s32 total, s32 taken) {
     D_80110084_chancetime = func_8010E1E0_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F984_chancetime);
+typedef struct ChanceTimeTrade {
+    /* 0x00 */ s16 coins;
+    /* 0x02 */ s16 stars;
+} ChanceTimeTrade;
+
+extern ChanceTimeTrade D_8010FE3C_chancetime[];
+void func_8010F984_chancetime(omObjData *obj) {
+    s32 players[4];
+    s32 i;
+    s32 j;
+    s16 coins;
+    s32 needCoins;
+    s32 needStars;
+    s16 stars;
+    u16 useStars;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 4; j++) {
+            if (D_801100DD_chancetime[i] == GwPlayer[D_801100D0_chancetime[j]].chr) {
+                players[i] = D_801100D0_chancetime[j];
+                break;
+            }
+        }
+    }
+    coins = D_8010FE3C_chancetime[D_801100DF_chancetime].coins;
+    needCoins = D_8010FE3C_chancetime[D_801100DF_chancetime].coins;
+    needStars = D_8010FE3C_chancetime[D_801100DF_chancetime].stars;
+    stars = needStars;
+    if (needCoins > 0) {
+        if (GwPlayer[players[0]].coin < needCoins) {
+            coins = GwPlayer[players[0]].coin;
+        }
+        useStars = FALSE;
+    } else {
+        if (stars > GwPlayer[players[0]].star) {
+            stars = GwPlayer[players[0]].star;
+        }
+        useStars = TRUE;
+    }
+    if (!useStars) {
+        func_8010F44C_chancetime(D_801100DF_chancetime, needCoins, coins);
+    } else {
+        func_8010F44C_chancetime(D_801100DF_chancetime, needStars, stars);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD20_chancetime);
 
