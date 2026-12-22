@@ -154,6 +154,10 @@ s32 func_80017BB8_main(s16, s16);
 u16 func_8000B108_main(s32, s32);
 void func_80106AA4_baby_bowser_bonkers(omObjData *);
 
+s32 func_800E5798_minigame(omObjData *, u16);
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, f32, f32);
+extern f32 D_800EB760_minigame;
+
 void func_801059A0_baby_bowser_bonkers(void) {
     s32 camIndex;
 
@@ -851,7 +855,6 @@ void func_801081C0_baby_bowser_bonkers(omObjData *obj) {
     }
 }
 
-
 s16 func_80108454_baby_bowser_bonkers();
 void func_80108E90_baby_bowser_bonkers();
 typedef struct BonkersUpd {
@@ -900,7 +903,105 @@ void func_8010831C_baby_bowser_bonkers(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108454_baby_bowser_bonkers);
+s16 func_80108454_baby_bowser_bonkers(BonkersUpd *block) {
+    s16 order[12];
+    HmfModel *model;
+    omObjData *obj;
+    BonkersCharWork *work;
+    BonkersPlayer50 *entry;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    f32 reach;
+    s16 stickX;
+    s16 stickY;
+    s16 i;
+    s8 rawX;
+    s8 rawY;
+    s16 pad;
+
+    if (D_8010BC40_baby_bowser_bonkers & 1) {
+        for (i = 0; i < D_800EC280_minigame; i++) {
+            order[i] = i;
+        }
+    } else {
+        for (i = 0; i < D_800EC280_minigame; i++) {
+            order[i] = D_800EC280_minigame - i - 1;
+        }
+    }
+    model = &HmfModelData[block->model];
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        obj = D_800EC598_minigame[order[i]];
+        work = obj->data;
+        entry = (BonkersPlayer50 *)func_8010B3AC_baby_bowser_bonkers(obj);
+        dx = obj->trans.x - model->pos.x;
+        dz = obj->trans.z - model->pos.z;
+        dist = sqrtf(dx * dx + dz * dz);
+        reach = work->unk48 + block->radius;
+        if (obj->trans.y + work->unk34 < model->pos.y) {
+            continue;
+        }
+        if (block->height * model->scale.y + model->pos.y < obj->trans.y) {
+            continue;
+        }
+        if (dist < reach) {
+            if (work->unk38 == 1000.0f) {
+                obj->trans.y = block->height * 1.2f + model->pos.y;
+                func_800E5798_minigame(obj, 6);
+                work->unk38 = -D_800EB744_minigame;
+                work->unk50 &= ~0x80;
+                work->unk40 = 0.0f;
+                func_800E4C88_minigame(obj, entry->unk4C + 7, obj->trans.x, obj->trans.y, obj->trans.z, 0.0f, 0.0f);
+                omVibrate(entry->player, 10, 0, 10);
+                entry->unk4C++;
+                if (entry->unk4C >= 3) {
+                    entry->unk4C = 0;
+                }
+                func_801075F4_baby_bowser_bonkers(obj, model->pos.x, model->pos.z);
+                return order[i];
+            } else {
+                obj->trans.y = block->height * 1.2f + model->pos.y;
+                pad = GwPlayer[order[i]].pad;
+                rawX = D_800CBB6E_main[pad];
+                stickX = rawX;
+                stickX = abs(rawX) < 9 ? 0 : stickX;
+                rawY = D_800D20A1_main[pad];
+                stickY = rawY;
+                stickY = abs(rawY) < 9 ? 0 : stickY;
+                if (stickX != 0 || stickY != 0) {
+                    if (stickX > 60) {
+                        stickX = 60;
+                    } else if (stickX < -60) {
+                        stickX = -60;
+                    }
+                    if (stickY > 60) {
+                        stickY = 60;
+                    } else if (stickY < -60) {
+                        stickY = -60;
+                    }
+                    work->rotY = atan2df(stickX, -stickY) + work->unk60;
+                    work->unk40 = D_800EB760_minigame * 0.5f * (sqrtf(stickX * stickX + stickY * stickY) / 60.0f);
+                }
+                func_800E5798_minigame(obj, 6);
+                work->unk50 &= ~0x80;
+                if ((u16)D_800CDA7C_main[pad] & 0x8000) {
+                    work->unk38 = -D_800EB744_minigame;
+                } else {
+                    work->unk38 = -D_800EB744_minigame * 0.75f;
+                }
+                func_800E4C88_minigame(obj, entry->unk4C + 7, obj->trans.x, obj->trans.y, obj->trans.z, 0.0f, 0.0f);
+                omVibrate(entry->player, 10, 0, 10);
+                entry->unk4C++;
+                if (entry->unk4C >= 3) {
+                    entry->unk4C = 0;
+                }
+                func_801075F4_baby_bowser_bonkers(obj, model->pos.x, model->pos.z);
+                return order[i];
+            }
+        }
+    }
+    return -1;
+}
 
 void func_801089CC_baby_bowser_bonkers(BonkersEntry *entry) {
     HmfModel *model = &HmfModelData[entry->model];
