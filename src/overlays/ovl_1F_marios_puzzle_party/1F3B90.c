@@ -478,7 +478,16 @@ void func_8010604C_marios_puzzle_party(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106A44_marios_puzzle_party);
+void func_8010FFBC_marios_puzzle_party(s32 id, f32 scaleX, f32 scaleY);
+
+s32 func_80106A44_marios_puzzle_party(s32 board, s32 col, s32 state, s32 x, s32 y) {
+    s32 sprite = func_8010FEDC_marios_puzzle_party((s16)(board * 7 + col), x, y);
+
+    if (state != 1) {
+        func_8010FFBC_marios_puzzle_party(sprite, 1.0f, 0.5f);
+    }
+    return sprite;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106ACC_marios_puzzle_party);
 
