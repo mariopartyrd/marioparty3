@@ -2310,7 +2310,109 @@ void func_8010D9AC_marios_puzzle_party(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010DB98_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010E12C_marios_puzzle_party);
+u16 GWMgRecordGet(s16);
+
+void func_8010E12C_marios_puzzle_party(void) {
+    s32 group = HuSprGrpCreate(6, 5);
+    s32 record;
+    s32 started;
+    s32 digit;
+    s32 num;
+    s32 i;
+    f32 angle;
+    s32 ofs;
+    s32 newDigit;
+    s32 newOfs;
+    s32 width;
+    s32 unused[8];
+
+    func_80055024_main(group, 0, D_801160A0_marios_puzzle_party, 0);
+    HuSprAttrReset(group, 0, 0xFFFF);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_800554C4_main(group, 0, -1);
+    HuSprPriSet(group, 0, 0x100);
+    record = GWMgRecordGet(8);
+    for (i = 1, num = 1000, started = FALSE; i < 5; i++, num /= 10) {
+        func_80055024_main(group, i, D_801160A0_marios_puzzle_party, digit = record / num - record / num / 10 * 10);
+        func_800550F4_main(group, i, 1);
+        HuSprAttrReset(group, i, 0xFFFF);
+        HuSprAttrSet(group, i, 8);
+        if (!started) {
+            if (digit == 0 && i != 4) {
+                HuSprAttrSet(group, i, 0x8000);
+            } else {
+                started = TRUE;
+            }
+        }
+        HuSprPriSet(group, i, 0x100);
+        func_800554C4_main(group, i, 0);
+    }
+    for (num = 4, i = 1000; num >= 2; num--, i /= 10) {
+        if (record / i != 0) {
+            break;
+        }
+    }
+    ofs = 58;
+    num = num * 12 + 10;
+    for (i = 1; i < 5; i++) {
+        func_80054904_main(group, i, i * 12 - ofs + (num >> 1), 0);
+    }
+    func_80054904_main(group, 5, 65 - ofs + (num >> 1), 0);
+    func_80054904_main(group, 0, 90 - (num >> 1), 30);
+    func_80055024_main(group, 5, D_801160A4_marios_puzzle_party, 0);
+    func_800550F4_main(group, 5, 0);
+    HuSprAttrReset(group, 5, 0xFFFF);
+    HuSprAttrSet(group, 5, 8);
+    HuSprPriSet(group, 5, 0x100);
+    func_800554C4_main(group, 5, 0);
+    while (D_80110140_marios_puzzle_party[0] != 4) {
+        HuPrcVSleep();
+    }
+    if (D_801160E4_marios_puzzle_party != -1 && record < D_80116128_marios_puzzle_party[0]) {
+        record = D_80116128_marios_puzzle_party[0];
+        for (i = 1, num = 1000, started = FALSE; i < 5; i++, num /= 10) {
+            func_80055024_main(group, i, D_801160A0_marios_puzzle_party, newDigit = record / num - record / num / 10 * 10);
+            func_800550F4_main(group, i, 1);
+            HuSprAttrReset(group, i, 0xFFFF);
+            HuSprAttrSet(group, i, 8);
+            if (!started) {
+                if (newDigit == 0 && i != 4) {
+                    HuSprAttrSet(group, i, 0x8000);
+                } else {
+                    started = TRUE;
+                }
+            }
+            HuSprPriSet(group, i, 0x100);
+            func_800554C4_main(group, i, 0);
+        }
+        for (num = 4, i = 1000; num >= 2; num--, i /= 10) {
+            if (record / i != 0) {
+                break;
+            }
+        }
+        newOfs = 58;
+        width = num * 12 + 10;
+        for (i = 1; i < 5; i++) {
+            func_80054904_main(group, i, i * 12 - newOfs + (width >> 1), 0);
+        }
+        func_80054904_main(group, 5, 65 - newOfs + (width >> 1), 0);
+        func_80054904_main(group, 0, 90 - (width >> 1), 30);
+        angle = 0.0f;
+        do {
+            for (i = 0; i < 6; i++) {
+                HuSprScaleSet(group, i, sindf(angle) + 1.0f, sindf(angle) + 1.0f);
+            }
+            HuPrcVSleep();
+            angle += 9.0f;
+        } while (angle < 180.0f);
+        for (i = 0; i < 6; i++) {
+            HuSprScaleSet(group, i, 1.0f, 1.0f);
+        }
+    }
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010E868_marios_puzzle_party(s32 group, s32 time) {
     s32 minutes;
@@ -2427,4 +2529,182 @@ void func_8010EEB0_marios_puzzle_party(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010EF30_marios_puzzle_party);
+extern s16 D_800EB932_minigame;
+extern u16 D_800D530C_main;
+extern s16 D_80110164_marios_puzzle_party;
+void func_800E6E4C_minigame(s32);
+u16 func_800E6E9C_minigame(void);
+void func_800E6F1C_minigame(void);
+u8 func_800E6F40_minigame(void);
+u16 GWMgRecordGet(s16);
+
+void func_8010EF30_marios_puzzle_party(void) {
+    s32 tie = FALSE;
+    s32 timer = 0;
+    u8 *result;
+    Process *process;
+    s32 running;
+    s32 winner;
+    s32 best;
+    s32 count;
+    s32 pick;
+    s32 i;
+
+    D_801160E4_marios_puzzle_party = -1;
+    result = D_80110140_marios_puzzle_party;
+    func_800E6E4C_minigame(0);
+    D_800EB932_minigame = 60;
+    for (count = 0; count < 4; count++) {
+        D_801161C8_marios_puzzle_party[count] = 240;
+    }
+    if (D_80116158_marios_puzzle_party == 2) {
+        count = 4;
+        process = omAddPrcObj(func_8010A0D8_marios_puzzle_party, 0x4001, 0x800, 0);
+        HuPrcChildLink(HuPrcCurrentGet(), process);
+        process->user_data = (void *)count;
+    } else {
+        for (count = 0; count < 4; count++) {
+            process = omAddPrcObj(func_8010A0D8_marios_puzzle_party, 0x4001, 0x800, 0);
+            HuPrcChildLink(HuPrcCurrentGet(), process);
+            process->user_data = (void *)count;
+        }
+    }
+    HuPrcChildWait();
+    while (D_801161C8_marios_puzzle_party[0] > 0) {
+        for (count = 0; count < 4; count++) {
+            D_801161C8_marios_puzzle_party[count] -= 5;
+        }
+        HuPrcVSleep();
+    }
+    for (count = 0; count < 4; count++) {
+        D_801161C8_marios_puzzle_party[count] = 0;
+    }
+    running = TRUE;
+    while (running) {
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                func_800E6F1C_minigame();
+                break;
+            case 1:
+                break;
+            case 2:
+                for (i = 0, best = 0, winner = 0, tie = FALSE; i < D_80116100_marios_puzzle_party; i++) {
+                    if (D_80116128_marios_puzzle_party[i] >= D_8011615C_marios_puzzle_party) {
+                        if (best < D_80116128_marios_puzzle_party[i]) {
+                            best = D_80116128_marios_puzzle_party[i];
+                            winner = i;
+                            tie = FALSE;
+                        } else if (best == D_80116128_marios_puzzle_party[i]) {
+                            tie = TRUE;
+                        }
+                    }
+                }
+                if (best != 0) {
+                    if (!tie) {
+                        D_801160E4_marios_puzzle_party = winner;
+                        func_8010EEB0_marios_puzzle_party();
+                        func_800E6F1C_minigame();
+                    } else {
+                        for (i = 0, count = 0; i < 4; i++) {
+                            count += D_80116128_marios_puzzle_party[i] == best;
+                        }
+                        pick = rand8() * (1.0f / 256.0f) * count;
+                        for (i = 0, count = 0; i < 4; i++) {
+                            if (D_80116128_marios_puzzle_party[i] == best) {
+                                if (pick == count) {
+                                    D_801160E4_marios_puzzle_party = i;
+                                    func_8010EEB0_marios_puzzle_party();
+                                    func_800E6F1C_minigame();
+                                    break;
+                                }
+                                count++;
+                            }
+                        }
+                    }
+                }
+                if (D_80116158_marios_puzzle_party != 2) {
+                    for (i = 0, count = 0; i < D_80116100_marios_puzzle_party; i++) {
+                        if (D_80116168_marios_puzzle_party[i] == 0) {
+                            winner = i;
+                            count++;
+                        }
+                    }
+                    if (count == 1) {
+                        D_801160E4_marios_puzzle_party = winner;
+                        func_8010EEB0_marios_puzzle_party();
+                        func_800E6F1C_minigame();
+                    }
+                }
+                for (i = 0; i < D_80116100_marios_puzzle_party; i++) {
+                    if (D_80116168_marios_puzzle_party[i] == 0) {
+                        break;
+                    }
+                }
+                if (i >= D_80116100_marios_puzzle_party) {
+                    func_8010EEB0_marios_puzzle_party();
+                    func_800E6F1C_minigame();
+                }
+                if (D_80116158_marios_puzzle_party == 2 && D_80116160_marios_puzzle_party == 0) {
+                    D_801160E4_marios_puzzle_party = 0;
+                    func_8010EEB0_marios_puzzle_party();
+                    func_800E6F1C_minigame();
+                }
+                break;
+            case 3:
+                if (func_800E6E9C_minigame() == 1) {
+                    if (D_80116158_marios_puzzle_party == 2) {
+                        if (D_80116128_marios_puzzle_party[0] > D_8011615C_marios_puzzle_party) {
+                            D_80116128_marios_puzzle_party[0] = D_8011615C_marios_puzzle_party;
+                        }
+                        if (D_801160E4_marios_puzzle_party != -1) {
+                            if (GWMgRecordGet(8) < D_80116128_marios_puzzle_party[0]) {
+                                tie = TRUE;
+                                result[4] = 1;
+                                GWMgRecordSet(8, D_80116128_marios_puzzle_party[0]);
+                                timer = 0;
+                                D_80110164_marios_puzzle_party = 0x73;
+                            } else {
+                                tie = FALSE;
+                                timer = 0;
+                                D_80110164_marios_puzzle_party = 0x64;
+                            }
+                        } else {
+                            timer = 0;
+                            D_80110164_marios_puzzle_party = 0x6B;
+                        }
+                        result[6] = 9;
+                    } else if (D_801160E4_marios_puzzle_party != -1) {
+                        D_80110164_marios_puzzle_party = 0x96;
+                        result[6] = 0;
+                        result[0x18] = D_801160E4_marios_puzzle_party;
+                        GwPlayer[D_801160E4_marios_puzzle_party].bonusCoin += 10;
+                    } else {
+                        D_80110164_marios_puzzle_party = 0xA0;
+                        result[6] = 4;
+                    }
+                }
+                break;
+            case 4:
+                if (D_80116158_marios_puzzle_party == 2 && --timer == -1) {
+                    if (D_801160E4_marios_puzzle_party != -1) {
+                        if (tie) {
+                            HuAudSeqPlay(0x6A);
+                        } else {
+                            HuAudSeqPlay(0x65);
+                        }
+                    } else {
+                        HuAudSeqPlay(0x6B);
+                    }
+                }
+                break;
+            case 5:
+                running = FALSE;
+                break;
+        }
+        HuPrcVSleep();
+    }
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
