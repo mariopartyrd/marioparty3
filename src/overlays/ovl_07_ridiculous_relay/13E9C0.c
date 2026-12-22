@@ -462,18 +462,6 @@ void func_80106D28_ridiculous_relay(void) {
     func_80049F98_main();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110F34_ridiculous_relay);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110F40_ridiculous_relay);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110F7C_ridiculous_relay);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110F84_ridiculous_relay);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110F8C_ridiculous_relay);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80106D4C_ridiculous_relay);
-
 typedef struct {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s16 unk04;
@@ -491,6 +479,218 @@ extern u8 D_80110D68_ridiculous_relay;
         _g->words.w0 = (a);     \
         _g->words.w1 = (b);     \
     }
+
+void func_80106D4C_ridiculous_relay(void) {
+    f32 scales[3] = { 0.25f, 0.5f, 0.8f };
+    s32 tbl[15] = { 3, 2, 3, 4, 3, 4, 3, 4, 3, 4, 3, 4, 3, 2, 3 };
+    u8 flags[6] = { 1, 1, 1, 1, 1, 1 };
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *tex;
+    f32 x0;
+    f32 x1;
+    f32 y0;
+    f32 y1;
+    f32 scroll;
+    s32 xl;
+    s32 yl;
+    s32 xh;
+    s32 yh;
+    s32 k;
+    s32 j;
+    s32 i;
+    s32 m;
+    s32 n;
+    s32 sel;
+    s16 *slots = D_80111A58_ridiculous_relay;
+    s32 num;
+    s32 ofs;
+
+    gSPDisplayList(gMainGfxPos++, D_80110CD8_ridiculous_relay);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    gDPSetRenderMode(gMainGfxPos++, 0x553048, 0);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+    gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xE0);
+    sel = 0;
+    spr = HuSprGet(D_800CD1DC_main[slots[0]].unk04, 0);
+    tex = &spr->unk_84->unk00[spr->unk_90];
+    for (k = 0; k < 3; k++) {
+        if (k == 0) {
+            sel = 0;
+            spr = HuSprGet(D_800CD1DC_main[slots[0]].unk04, 0);
+            tex = &spr->unk_84->unk00[spr->unk_90];
+            if (flags[0] != 0) {
+                gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+            } else {
+                gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+            }
+        }
+        if (k == 1) {
+            for (j = 0; j < 2; j++) {
+                for (i = 0; i < 15; i++) {
+                    ofs = -D_8011199C_ridiculous_relay[j] * scales[k] + (i - 1) * 320;
+                    if (ofs <= -320 || ofs > 320) {
+                        continue;
+                    }
+                    for (m = 0; m < 6; m++) {
+                        y0 = (m % 3) * 40;
+                        if ((m % 3) < 2) {
+                            y1 = y0 + 41.0f;
+                        } else {
+                            y1 = y0 + 32.0f;
+                        }
+                        for (n = 0; n < 3; n++) {
+                            if (j == 0) {
+                                x0 = n * 40 + 31;
+                            } else {
+                                x0 = n * 40 + 120;
+                            }
+                            if (n == 2) {
+                                x1 = x0 + (j == 0 ? 9.0f : 27.0f);
+                            } else {
+                                x1 = x0 + 41.0f;
+                            }
+                            xl = ((m < 3 ? y0 + 13.0f : y0 + 197.0f) + ofs) * 4.0f;
+                            yl = x0 * 4.0f;
+                            xh = ((m < 3 ? y1 + 13.0f : y1 + 197.0f) + ofs) * 4.0f;
+                            yh = (s32)(x1 * 4.0f) - (j == 1 && n == 2) * 3;
+                            if (xl >= 0x500 || yl >= 0x3C0 || xh < 0 || yh < 0) {
+                                continue;
+                            }
+                            sel = (m < 3) ? 1 : 5;
+                            spr = HuSprGet(D_800CD1DC_main[slots[sel]].unk04, 0);
+                            tex = &spr->unk_84->unk00[spr->unk_90];
+                            gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+                            gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 112, 0, (s32)y0, (s32)(x0 - 31.0f), (s32)y1, (s32)(x1 - 31.0f), 0,
+                                               G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                            gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, 0, y0 * 32.0f, (x0 - 31.0f) * 32.0f, 1024, 1024);
+                        }
+                    }
+                }
+            }
+        } else {
+            for (j = 0; j < 2; j++) {
+                for (i = 0; i < 15; i++) {
+                    ofs = -D_8011199C_ridiculous_relay[j] * scales[k] + (i - 1) * 320;
+                    if (ofs <= -320 || ofs > 320) {
+                        continue;
+                    }
+                    if (k != 0 && k != 1) {
+                        if (k == 2) {
+                            sel = tbl[i];
+                        } else {
+                            sel = 0;
+                        }
+                        spr = HuSprGet(D_800CD1DC_main[slots[sel]].unk04, 0);
+                        tex = &spr->unk_84->unk00[spr->unk_90];
+                        if (flags[sel] != 0) {
+                            gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+                        } else {
+                            gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+                        }
+                    }
+                    for (m = 0; m < 8; m++) {
+                        y0 = m * 40;
+                        y1 = y0 + 40.0f + (f32)(m < 7 ? 1 : 0);
+                        for (n = 0; n < 3; n++) {
+                            x0 = (n + j * 3) * 40 + (k == 2 && n == 0 && j == 0) * 34;
+                            x1 = x0 + 40.0f + (n == 2 ? (j == 0 ? 0.0 : -0.75) : 1.0);
+                            xl = (y0 + ofs) * 4.0f;
+                            yl = x0 * 4.0f;
+                            xh = (y1 + ofs) * 4.0f;
+                            yh = x1 * 4.0f;
+                            if (xl >= 0x500 || yl >= 0x3C0 || xh < 0 || yh < 0) {
+                                continue;
+                            }
+                            if (k == 2) {
+                                x0 -= 34.0f;
+                                x1 -= 34.0f;
+                                gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, (s32)y0, (s32)x0, (s32)y1, (s32)x1, 0,
+                                                   G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                            } else if (flags[sel] != 0) {
+                                gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, (s32)y0, (s32)x0, (s32)y1, (s32)x1, 0,
+                                                   G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                            } else {
+                                gDPLoadTextureTile_4b(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, 320, 0, (s32)y0, (s32)x0, (s32)y1, (s32)x1, 0,
+                                                      G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                            }
+                            gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, 0, y0 * 32.0f, x0 * 32.0f, 1024, 1024);
+                        }
+                    }
+                    if (k == 2) {
+                        num = (i - 1) * 50;
+                        if (num >= 50 && num <= 550) {
+                            for (m = 0; m < 3; m++) {
+                                s16 xs[4] = { 0x9F, 0x9F, 0x87, 0x87 };
+                                s16 ys[4] = { 0x2F, 0x93, 0x2F, 0x93 };
+                                s16 x;
+                                s16 y;
+
+                                if (num == 50 && m == 0) {
+                                    continue;
+                                }
+                                spr = HuSprGet(D_800CD1DC_main[D_80111A58_ridiculous_relay[(m == 0) ? num / 100 + 17 : (m == 1) ? num / 10 % 10 + 17
+                                                                                                                                : 17]]
+                                                   .unk04,
+                                               0);
+                                tex = &spr->unk_84->unk00[spr->unk_90];
+                                gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+                                gDPLoadTextureTile_4b(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, 10, 0, 0, 0, 10, 14, 0,
+                                                      G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                                x = xs[(num / 100 * 100 == num - 50) ? j + 2 : j];
+                                y = ys[(num / 100 * 100 == num - 50) ? j + 2 : j];
+                                xl = (x + ofs + m * 8 - ((num == 50) ? 4 : 0)) * 4;
+                                yl = y * 4;
+                                xh = (x + 10 + ofs + m * 8 - ((num == 50) ? 4 : 0)) * 4;
+                                yh = (y + 14) * 4;
+                                gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, 0, 0, 0, 1024, 1024);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (j = 0; j < 1; j++) {
+        gDPPipeSync(gMainGfxPos++);
+        if (j == 0) {
+            gDPSetRenderMode(gMainGfxPos++, 0x553048, 0);
+            gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+            gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0x80);
+        } else {
+            gDPSetRenderMode(gMainGfxPos++, 0x5041C8, 0);
+            gDPSetAlphaCompare(gMainGfxPos++, G_AC_NONE);
+            gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xE0);
+            gDPSetPrimColor(gMainGfxPos++, 0, 0, 0x00, 0x00, 0x00, 0xA0);
+            RR_RAW(gMainGfxPos++, 0xFCFF97FF, 0xFF2CFE7F);
+        }
+        spr = HuSprGet(D_800CD1DC_main[D_80111A58_ridiculous_relay[(j == 0) ? 6 : 7]].unk04, 0);
+        tex = &spr->unk_84->unk00[spr->unk_90];
+        gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+        for (i = 0; i < 2; i++) {
+            scroll = D_8011199C_ridiculous_relay[j] + D_80111A50_ridiculous_relay + 640.0f;
+            ofs = -(scroll - (s32)(scroll / 320.0f) * 320) + i * 320;
+            for (m = 0; m < 8; m++) {
+                f32 v;
+
+                y0 = m * 40;
+                y1 = y0 + 40.0f + (m < 7 ? 1.0f : 0.0f);
+                x1 = j * 10 + 26;
+                v = 0.0f;
+                xl = (y0 + ofs) * 4.0f;
+                yl = (j * 125 + 115 - (j * 10 + 26)) * 4;
+                xh = (y1 + ofs) * 4.0f - 1.0f;
+                yh = (j * 125 + 115) * 4;
+                if (xl >= 0x500 || xh < 0) {
+                    continue;
+                }
+                gDPLoadTextureTile_4b(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, 320, 0, (s32)y0, 0, (s32)y1, (s32)x1, 0,
+                                      G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, 0, y0 * 32.0f, v * 32.0f, 1024, 1024);
+            }
+        }
+    }
+}
+
 void func_80108DE8_ridiculous_relay(Gfx **arg0, s32 arg1, s32 arg2) {
     HuSprite *spr;
     HuSprite_Unk84_Unk00_Struct *tex;
