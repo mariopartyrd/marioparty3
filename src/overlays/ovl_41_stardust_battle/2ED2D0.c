@@ -1498,7 +1498,123 @@ void func_801107E4_stardust_battle(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_801146FC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110914_stardust_battle);
+typedef struct LogJamCamTest {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ char unk1C[8];
+} LogJamCamTest;
+extern LogJamCamTest D_801146FC_stardust_battle;
+extern s32 D_80113F08_stardust_battle;
+extern s32 D_80113F0C_stardust_battle;
+extern s32 D_80113F10_stardust_battle;
+extern s32 fontcolor;
+void func_801117E4_stardust_battle(f32, f32, f32, f32, f32, f32, f32, s32);
+
+void func_80110914_stardust_battle(void) {
+    LogJamCamTest cam = D_801146FC_stardust_battle;
+    f32 speed = 1.0f;
+
+    switch (D_80113F08_stardust_battle) {
+        case 1:
+            if ((u16)D_800CDA7C_main[0] & 0x8000) {
+                speed = 8.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x4000) {
+                speed = 0.5f;
+            }
+            if (D_800D5558_main[0] & 0x1000) {
+                Center.x = 0.0f;
+                Center.y = 191.2f;
+                Center.z = 0.2f;
+                CRot.x = -14.5f;
+                CRot.y = 0.0f;
+                CRot.z = 0.0f;
+                CZoom = 1069.0f;
+            } else {
+                cam.rot.x = (f32)D_800D20A1_main[0] * 0.125 * speed;
+                cam.rot.y = (f32)D_800CBB6E_main[0] * 0.125 * speed;
+                if (D_800CDA7C_main[0] & 0x200) {
+                    cam.pos.x = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x100) {
+                    cam.pos.x = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x800) {
+                    cam.pos.z = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x400) {
+                    cam.pos.z = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x8) {
+                    cam.pos.y = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x4) {
+                    cam.pos.y = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x1) {
+                    cam.zoom = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x2) {
+                    cam.zoom = -(speed * 2.0);
+                }
+                cam.pos.x += Center.x;
+                cam.pos.y += Center.y;
+                cam.pos.z += Center.z;
+                cam.rot.x += CRot.x;
+                cam.rot.y += CRot.y;
+                cam.rot.z += CRot.z;
+                cam.zoom += CZoom;
+                func_801117E4_stardust_battle(cam.pos.x, cam.pos.y, cam.pos.z, cam.rot.x, cam.rot.y, cam.rot.z, cam.zoom, 1);
+            }
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE");
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 104, D_800D5218_main);
+            break;
+        case 2:
+            if ((D_800CDA7C_main[0] & 0x100) || (D_800CDA7C_main[0] & 0x1)) {
+                D_80113F0C_stardust_battle++;
+            }
+            if (D_800CDA7C_main[0] & 0x202) {
+                D_80113F0C_stardust_battle--;
+            }
+            if (D_800CDA7C_main[0] & 0x404) {
+                D_80113F10_stardust_battle++;
+            }
+            if (D_800CDA7C_main[0] & 0x808) {
+                D_80113F10_stardust_battle--;
+            }
+            fontcolor = 8;
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE ");
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_80113F0C_stardust_battle + 20, D_80113F10_stardust_battle + 104, D_800D5218_main);
+            break;
+        case 3:
+            D_80113F08_stardust_battle = 0;
+            break;
+    }
+    if (D_800D5558_main[0] & 0x10) {
+        if (D_80113F08_stardust_battle == 1) {
+            osSyncPrintf("CAMERA TEST_MODE \n");
+            osSyncPrintf(" CENTER X>%3.3f Y>%3.3f Z>%3.3f \n", Center.x, Center.y, Center.z);
+            osSyncPrintf(" ROT    X>%3.3f Y>%3.3f Z>%3.3f \n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf(" ZOOM   %3.3f \n\n", CZoom);
+        }
+        if (D_80113F08_stardust_battle++ > 3) {
+            D_80113F08_stardust_battle = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111004_stardust_battle);
 
