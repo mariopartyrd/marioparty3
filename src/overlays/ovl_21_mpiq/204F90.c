@@ -1312,7 +1312,100 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A010_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A184_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AB44_mpiq);
+extern s32 D_8010CA50_mpiq[];
+extern s32 D_8010CB00_mpiq[][4];
+extern s32 D_8010CBCC_mpiq;
+extern s32 D_8010D010_mpiq;
+s32 func_8010AEDC_mpiq(s32 index);
+s32 func_8010AFAC_mpiq(s32 index, s32 count, s32 offset, s32 step);
+
+s16 func_8010AB44_mpiq(s32 index, s32 slot) {
+    s32 value = 0;
+    s32 used;
+    s32 pick;
+    s32 i;
+
+    if (slot == 0) {
+        value = D_8010D010_mpiq;
+    } else {
+        switch (D_8010CA50_mpiq[index]) {
+            case 0x5300:
+            case 0x540C:
+                value = func_8010AFAC_mpiq(index, 11, -5, 1);
+                break;
+            case 0x5302:
+                do {
+                    pick = rand8() & 3;
+                    used = 0;
+                    if (D_8010C9F8_mpiq != 0) {
+                        return pick + 0x5337;
+                    }
+                    for (i = 0; i < 3; i++) {
+                        value = pick + 0x5337;
+                        if (value == D_8010CB00_mpiq[index][i]) {
+                            used++;
+                            break;
+                        }
+                        if (value == D_8010D010_mpiq || value < 0) {
+                            used++;
+                            break;
+                        }
+                    }
+                } while (used != 0);
+                break;
+            case 0x5304:
+                value = func_8010AFAC_mpiq(index, 16, -5, 10);
+                break;
+            case 0x5306:
+            case 0x530A:
+            case 0x530C:
+            case 0x530E:
+            case 0x5310:
+                value = func_8010AFAC_mpiq(index, 9, -3, 60);
+                break;
+            case 0x5308:
+                value = func_8010AFAC_mpiq(index, 16, -5, 100);
+                break;
+            case 0x5312:
+                value = D_8010CBFC_mpiq[D_8010CBCC_mpiq] + 0x532B;
+                D_8010CBCC_mpiq++;
+                break;
+            case 0x5314:
+                value = D_8010CBFC_mpiq[D_8010CBCC_mpiq] + 0x5331;
+                D_8010CBCC_mpiq++;
+                break;
+            case 0x5316:
+            case 0x5318:
+            case 0x540E:
+            case 0x541C:
+                value = func_8010AFAC_mpiq(index, 4, -1, 1);
+                break;
+            case 0x5400:
+                value = func_8010AFAC_mpiq(index, 5, -2, 1);
+                break;
+            case 0x5402:
+            case 0x541A:
+                value = func_8010AFAC_mpiq(index, 21, -10, 1);
+                break;
+            case 0x5404:
+            case 0x5412:
+            case 0x5414:
+            case 0x5416:
+            case 0x5418:
+                value = func_8010AEDC_mpiq(index);
+                break;
+            case 0x5406:
+            case 0x5408:
+            case 0x540A:
+                value = func_8010AFAC_mpiq(index, 7, -3, 1);
+                break;
+            case 0x5410:
+                value = func_8010AFAC_mpiq(index, 9, -3, 1);
+                break;
+        }
+    }
+    return value;
+}
 
 extern s32 D_8010CB00_mpiq[][4];
 
@@ -1344,7 +1437,6 @@ s32 func_8010AEDC_mpiq(s32 index) {
     } while (done == 0);
     return value;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AFAC_mpiq);
 
