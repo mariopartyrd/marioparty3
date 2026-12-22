@@ -12,7 +12,10 @@ typedef struct SlapdownWork {
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
     /* 0x18 */ f32 unk_18;
-} SlapdownWork;
+    /* 0x1C */ char unk_1C[0x26];
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ char unk_44[0x40];
+} SlapdownWork; // sizeof 0x84
 
 typedef struct SlapdownStep {
     f32 x;
@@ -108,11 +111,7 @@ extern void *D_8010AA78_slapdown[];
 extern s16 D_8010AA38_slapdown[];
 
 void func_8010924C_slapdown(omObjData *);
-typedef struct SlapdownObjSlot84 {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
-} SlapdownObjSlot84; // sizeof 0x84
-extern SlapdownObjSlot84 D_8010B26C_slapdown[];
+extern SlapdownWork D_8010B26C_slapdown[];
 
 f32 func_801059BC_slapdown(f32, f32);
 
@@ -151,6 +150,12 @@ typedef struct MgCamDef {
     /* 0x28 */ f32 fov;
 } MgCamDef; // sizeof 0x2C
 extern MgCamDef D_8010A88C_slapdown[];
+
+extern f32 D_8010A7F0_slapdown[];
+extern f32 D_8010A814_slapdown[];
+void func_801084BC_slapdown(omObjData *);
+
+void func_8000BE5C_main(u16, f32, f32);
 
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
@@ -701,17 +706,13 @@ void func_80106900_slapdown(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_slapdown);
 
-typedef struct SlapdownPlayer {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
-} SlapdownPlayer; // sizeof 0x84
-extern SlapdownPlayer D_8010B05C_slapdown[];
+extern SlapdownWork D_8010B05C_slapdown[];
 void func_80107858_slapdown(omObjData *);
 
 void func_80107DCC_slapdown(void) {
     s16 order[4];
     omObjData *obj;
-    SlapdownPlayer *slot;
+    SlapdownWork *slot;
     s32 player;
     s16 i;
     s16 j;
@@ -865,14 +866,54 @@ void func_80108420_slapdown(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801084BC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108BAC_slapdown);
+extern SlapdownWork D_8010ABB8_slapdown[];
 
-extern SlapdownObjSlot84 D_8010ABB8_slapdown[];
+void func_80108BAC_slapdown(omObjData *obj) {
+    SlapdownWork *wk[9];
+    omObjData *ob[9];
+    s16 i;
+    s16 n;
+
+    for (i = 0; i < 9; i++) {
+        wk[i] = &D_8010ABB8_slapdown[i];
+        ob[i] = wk[i]->obj;
+    }
+    obj->model[0] = func_8000B108_main(0x4F0016, 0x2A9);
+    obj->trans.x = D_8010A7F0_slapdown[obj->work[1]];
+    obj->trans.y = 35.7455f;
+    obj->trans.z = D_8010A814_slapdown[obj->work[1]];
+    obj->rot.x = 0.0f;
+    obj->rot.y = 0.0f;
+    obj->rot.z = 0.0f;
+    if (obj->work[0] == 8) {
+        D_8010AA78_slapdown[0] = DataRead(0x4F0001);
+        D_8010AA78_slapdown[1] = DataRead(0x4F0002);
+        D_8010AA78_slapdown[2] = DataRead(0x4F0003);
+        D_8010AA78_slapdown[3] = DataRead(0x4F0004);
+        D_8010AA78_slapdown[4] = DataRead(0x4F0005);
+        D_8010AA78_slapdown[5] = DataRead(0x4F0006);
+        wk[0]->unk_06 = D_8010AA72_slapdown;
+        n = 1;
+        for (i = 0; i < 5; i++) {
+            if (i != D_8010AA72_slapdown) {
+                wk[n]->unk_06 = i;
+                wk[n + 1]->unk_06 = i;
+                n += 2;
+            }
+        }
+        for (i = 0; i < 9; i++) {
+            D_8010AA38_slapdown[ob[i]->work[0]] = HmfAnimCreate(HmfModelData[ob[i]->model[0]].hmf, D_8010AA78_slapdown[5], 0, D_8010A984_slapdown);
+            func_8001C448_main(ob[i]->model[0]);
+            func_8001C514_main(ob[i]->model[0]);
+        }
+    }
+    obj->func = func_801084BC_slapdown;
+}
 void func_80108BAC_slapdown(omObjData *);
 
 void func_80108E44_slapdown(void) {
     s16 pool[9];
-    SlapdownObjSlot84 *entry;
+    SlapdownWork *entry;
     omObjData *obj;
     s16 i;
     s16 j;
@@ -898,13 +939,67 @@ void func_80108E44_slapdown(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108FE4_slapdown);
+void func_80108FE4_slapdown(omObjData *obj) {
+    SlapdownWork *wk[4];
+    omObjData *ob[4];
+    SlapdownWork *slot = &D_8010B26C_slapdown[obj->work[0]];
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        wk[i] = &D_8010B05C_slapdown[i];
+        ob[i] = wk[i]->obj;
+    }
+    switch (D_8010AA6E_slapdown) {
+        case 7:
+        case 8:
+        case 9:
+            switch (slot->unk_04) {
+                case 0:
+                    for (i = 0; i < 4; i++) {
+                        if (ob[i]->work[1] == obj->work[0] && wk[i]->unk_0A != -1 && wk[i]->unk_0A != -2) {
+                            func_8000BB54_main(slot->unk_42);
+                            switch (wk[i]->unk_16) {
+                                case 0:
+                                    func_8000BB54_main(slot->unk_06);
+                                    break;
+                                case 1:
+                                    func_8000BB54_main(slot->unk_08);
+                                    break;
+                                case 2:
+                                    func_8000BB54_main(slot->unk_0A);
+                                    break;
+                                case 3:
+                                    func_8000BB54_main(slot->unk_0C);
+                                    break;
+                            }
+                            slot->unk_04 = 1;
+                        }
+                    }
+                    break;
+                case 1:
+                    if (slot->unk_18 < 1.0f) {
+                        slot->unk_18 += 0.05f;
+                    } else {
+                        slot->unk_04 = 2;
+                    }
+                    break;
+                case 2:
+                    break;
+            }
+            break;
+    }
+    func_8000BE5C_main(slot->unk_42, slot->unk_18, slot->unk_18);
+    func_8000BE5C_main(slot->unk_06, slot->unk_18, slot->unk_18);
+    func_8000BE5C_main(slot->unk_08, slot->unk_18, slot->unk_18);
+    func_8000BE5C_main(slot->unk_0A, slot->unk_18, slot->unk_18);
+    func_8000BE5C_main(slot->unk_0C, slot->unk_18, slot->unk_18);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010924C_slapdown);
 
 void func_80109640_slapdown(void) {
     s16 i;
-    SlapdownObjSlot84 *slot;
+    SlapdownWork *slot;
     omObjData *obj;
 
     for (i = 0; i < 4; i++) {
