@@ -84,6 +84,7 @@ typedef struct CheepChaseList {
 void func_8001CF1C_main(HmfData *, HmfData *, f32, s16, s16, s32);
 
 void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *);
+extern omObjData *D_800EC598_minigame[];
 s16 func_8010D6F4_cheep_cheep_chase(s8 index, s8 bucket, s16 model, s8 unk01, s32 unk04, void (*func)(CheepChaseWork40 *), u8 keep, u8 call);
 
 typedef struct CheepRoadSlot10 {
@@ -546,7 +547,19 @@ void func_80107698_cheep_cheep_chase(void) {
     func_8010D8FC_cheep_cheep_chase(3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801076B4_cheep_cheep_chase);
+void func_801076B4_cheep_cheep_chase(CheepChaseWork40 *work) {
+    if (work->unk01 == 0) {
+        Center.x = -26.0f;
+        Center.y = 327.0f;
+        Center.z = -485.0f;
+        CRot.x = 320.0f;
+        CRot.y = 180.0f;
+        CRot.z = 0.0f;
+        CZoom = 1670.0f;
+        func_8010D7F4_cheep_cheep_chase(0, work);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107760_cheep_cheep_chase);
 
@@ -620,7 +633,29 @@ void func_80107E3C_cheep_cheep_chase(CheepChaseWork40 *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801080C8_cheep_cheep_chase);
+void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *work) {
+    s16 i;
+    f32 z;
+
+    switch (work->unk01) {
+        case 0:
+            work->endFrame = Center.z;
+            work->unk01 = 1;
+            break;
+        case 1:
+            for (i = 0; i < 4; i++) {
+                z = D_800EC598_minigame[i]->trans.z + 255.0f;
+                if (z < work->endFrame) {
+                    work->endFrame = z;
+                }
+            }
+            Center.z = work->endFrame;
+            break;
+        case 2: // empty case needed to match
+            break;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80108170_cheep_cheep_chase);
 

@@ -462,7 +462,52 @@ void func_80107A88_slot_synch(void) {
     D_8010DF70_slot_synch.obj = omAddObj(0x1C, 0, 0, -1, NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107B00_slot_synch);
+typedef struct SlotSynchEntry {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ u16 unk02;
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ u8 unk06;
+    /* 0x07 */ u8 unk07;
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ u8 unk0A;
+    /* 0x0B */ u8 unk0B;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ f32 x;
+    /* 0x18 */ f32 y;
+    /* 0x1C */ f32 startX;
+    /* 0x20 */ f32 startY;
+    /* 0x24 */ f32 targetX;
+    /* 0x28 */ f32 targetY;
+} SlotSynchEntry; // sizeof 0x2C
+
+s16 func_80107B00_slot_synch(f32 x, f32 y, u8 arg2, u8 arg3, u16 arg4) {
+    SlotSynchEntry *entry;
+    s16 index;
+
+    if (D_8010DF70_slot_synch.obj->func != NULL || (u16)D_8010DF70_slot_synch.count >= 24) {
+        return -1;
+    }
+    index = D_8010DF70_slot_synch.count;
+    entry = &((SlotSynchEntry *)D_8010DF70_slot_synch.data)[index];
+    entry->index = index;
+    entry->unk06 = arg2;
+    entry->unk07 = arg3;
+    entry->unk02 = arg4;
+    entry->startX = entry->x = entry->targetX = x;
+    entry->startY = entry->y = entry->targetY = y;
+    entry->unk08 = 0;
+    entry->unk0A = 0;
+    entry->unk09 = 0;
+    entry->unk0B = 0;
+    entry->unk0C = 0;
+    entry->unk10 = 0;
+    D_8010DF70_slot_synch.count++;
+    return index;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107BAC_slot_synch);
 

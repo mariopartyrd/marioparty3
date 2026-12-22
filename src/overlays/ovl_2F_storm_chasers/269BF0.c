@@ -182,12 +182,15 @@ typedef struct StormPlayerC {
 } StormPlayerC;
 
 typedef struct StormLink28 {
-    char pad0[4];
+    s32 state;
     s32 active;
     char pad8[0x1C];
     omObjData *obj;
 } StormLink28;
 void func_801066F4_storm_chasers(omObjData *);
+extern char D_8010CC30_storm_chasers[];
+void func_8001EF6C_main(s16, s16, char *);
+void func_8001EED8_main(s16, s16, s32);
 extern f32 D_8010C8E0_storm_chasers[][5];
 
 void func_800335BC_main(char *, void *);
@@ -771,7 +774,18 @@ void func_80108F88_storm_chasers(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80108FF8_storm_chasers);
+void func_80108FF8_storm_chasers(omObjData *obj) {
+    StormLink28 *link = (StormLink28 *)&D_8010CCE0_storm_chasers[obj->work[0]];
+
+    if (link->state != -1) {
+        func_8001C258_main(link->obj->model[0], 0x4000, 0x4000);
+        func_8001EF6C_main(link->obj->model[0], obj->model[0], D_8010CC30_storm_chasers);
+        func_8001EED8_main(obj->model[0], obj->motion[22], 1);
+        obj->work[1] = 1;
+        link->active = 1;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801090A4_storm_chasers);
 
@@ -1211,7 +1225,29 @@ void func_8010BDF4_storm_chasers(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BE8C_storm_chasers);
+void func_8010BE8C_storm_chasers(omObjData *obj) {
+    StormChasersSlot58 *slot;
+    s32 i;
+
+    if (D_8010CCAC_storm_chasers > 0) {
+        D_8010CCAC_storm_chasers--;
+    } else {
+        for (i = 0; i < 4; i++) {
+            slot = &D_8010CD80_storm_chasers[i];
+            if (slot->unk_00 != -1 && slot->unk08 != 1) {
+                break;
+            }
+        }
+        if (i >= 4) {
+            D_8010CCA4_storm_chasers = 1;
+            obj->func = func_8010BDF4_storm_chasers;
+        }
+    }
+    if (D_8010C958_storm_chasers > 0) {
+        D_8010C958_storm_chasers--;
+    }
+}
+
 
 void func_8010BF3C_storm_chasers(omObjData *obj) {
     GMesCreate(0x12);
