@@ -18,16 +18,39 @@ extern u8 D_800D2008_main;
 
 typedef struct RacewayEntry2C {
     /* 0x00 */ f32 unk00;
-    /* 0x04 */ char unk04[8];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
     /* 0x0C */ f32 unk0C;
-    /* 0x10 */ char unk10[0x14];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ Vec scale;
     /* 0x24 */ f32 unk24;
     /* 0x28 */ f32 unk28;
 } RacewayEntry2C; // sizeof 0x2C
+typedef struct RacewayCourseSave {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 time;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ Vec scale;
+} RacewayCourseSave; // sizeof 0x30
+typedef struct RacewayModelSave {
+    u16 unk0;
+    u16 unk2;
+    s32 unk4;
+    f32 unk8;
+    f32 unkC;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RacewayModelSave;
 typedef struct RacewayEntry644 {
-    /* 0x000 */ char unk000[0x14];
+    /* 0x000 */ s32 time;
+    /* 0x004 */ s32 order[4];
     /* 0x014 */ RacewayEntry2C unk014[4];
-    /* 0x0C4 */ char unk0C4[0x580];
+    /* 0x0C4 */ RacewayCourseSave course[12];
+    /* 0x304 */ RacewayModelSave spark[16];
 } RacewayEntry644; // sizeof 0x644
 
 extern RacewayEntry644 *D_80111C50_rockin_raceway;
@@ -133,16 +156,6 @@ typedef struct RacewayFocus {
 } RacewayFocus;
 extern RacewayFocus D_80111C38_rockin_raceway;
 
-typedef struct RacewayModelSave {
-    u16 unk0;
-    u16 unk2;
-    s32 unk4;
-    f32 unk8;
-    f32 unkC;
-    Vec pos;
-    Vec rot;
-    Vec scale;
-} RacewayModelSave;
 typedef struct RacewayModelRef {
     u16 unk0;
     s16 model;
@@ -173,7 +186,7 @@ typedef struct RrRacer70 {
     /* 0x02 */ u16 unk02;
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
-    /* 0x08 */ char unk08[2];
+    /* 0x08 */ u16 unk08;
     /* 0x0A */ u16 unk0A;
     /* 0x0C */ u16 unk0C;
     /* 0x0E */ s16 unk0E;
@@ -186,20 +199,24 @@ typedef struct RrRacer70 {
     /* 0x1C */ u16 unk1C;
     /* 0x1E */ u16 unk1E;
     /* 0x20 */ u16 unk20;
-    /* 0x22 */ char unk22[6];
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ f32 unk24;
     /* 0x28 */ f32 unk28;
     /* 0x2C */ char unk2C[2];
     /* 0x2E */ u16 unk2E;
     /* 0x30 */ f32 unk30;
     /* 0x34 */ u32 unk34;
     /* 0x38 */ f32 unk38;
-    /* 0x3C */ char unk3C[8];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
     /* 0x44 */ f32 unk44;
     /* 0x48 */ f32 unk48;
     /* 0x4C */ u16 unk4C;
-    /* 0x4E */ char unk4E[0xA];
+    /* 0x4E */ char unk4E[2];
+    /* 0x50 */ f32 unk50;
+    /* 0x54 */ f32 unk54;
     /* 0x58 */ Vec unk58;
-    /* 0x64 */ char unk64[0xC];
+    /* 0x64 */ Vec unk64;
 } RrRacer70;
 void func_8010AAAC_rockin_raceway(s16, s16, u16);
 extern s32 D_80111AD0_rockin_raceway;
@@ -948,7 +965,6 @@ void func_80107958_rockin_raceway(RacewayPlayer *player) {
     }
 }
 
-
 void func_80107A38_rockin_raceway(RrRacer70 *racer) {
     if (racer->unk28 <= 0.0f && D_80111AD8_rockin_raceway == 2) {
         racer->unk02 = 1;
@@ -1035,7 +1051,73 @@ void func_80107E78_rockin_raceway(s32 slot, s32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010803C_rockin_raceway);
+typedef struct RacewayRank {
+    /* 0x00 */ s32 no;
+    /* 0x04 */ s32 lap;
+    /* 0x08 */ s32 course;
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} RacewayRank;
+
+void func_8010803C_rockin_raceway(s32 *order) {
+    RacewayRank rank[4];
+    RacewayRank temp;
+    RrRacer70 *racer;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 swap;
+
+    for (i = 0; i < 4; i++) {
+        racer = (RrRacer70 *)func_8010EC38_rockin_raceway(D_800EC598_minigame[i]);
+        rank[i].no = i;
+        rank[i].lap = racer->unk4C;
+        rank[i].course = racer->unk2E;
+        rank[i].x = D_800EC598_minigame[i]->trans.x + racer->unk54;
+        rank[i].unk10 = racer->unk50;
+        rank[i].unk14 = racer->unk48;
+    }
+    for (i = 0; i < 64; i++) {
+        j = rand8() & 3;
+        k = rand8() & 3;
+        temp = rank[j];
+        rank[j] = rank[k];
+        rank[k] = temp;
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = i + 1; j < 4; j++) {
+            swap = 0;
+            if (rank[i].lap >= D_801112C0_rockin_raceway[rank[i].course] - 1 && rank[j].lap >= D_801112C0_rockin_raceway[rank[j].course] - 1 && rank[i].x < rank[j].x) {
+                swap = 1;
+            } else if (rank[i].lap < rank[j].lap) {
+                swap = 1;
+            } else if (rank[i].lap == rank[j].lap && rank[i].unk10 < rank[j].unk10) {
+                swap = 1;
+            }
+            if (swap) {
+                temp = rank[i];
+                rank[i] = rank[j];
+                rank[j] = temp;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        racer = (RrRacer70 *)func_8010EC38_rockin_raceway(D_800EC598_minigame[i]);
+        for (j = 0; j < 4; j++) {
+            if (rank[j].no == i) {
+                break;
+            }
+        }
+        if (j >= 4) {
+            j = 3;
+        }
+        racer->unk1C = j;
+    }
+    for (i = 0; i < 4; i++) {
+        order[i] = ((RrRacer70 *)func_8010EC38_rockin_raceway(D_800EC598_minigame[rank[i].no]))->unk0A;
+    }
+}
 
 s32 func_80108464_rockin_raceway(void) {
     RacewayRacer *racer;
@@ -1387,7 +1469,6 @@ void func_80109134_rockin_raceway(void) {
     }
 }
 
-
 void func_80109208_rockin_raceway(void) {
     HuSprite_Unk84_Struct *spr;
     HmfModel *hmf;
@@ -1735,7 +1816,6 @@ void func_8010A504_rockin_raceway(void) {
     func_80054FF8_main(group, 0, 0);
     HuSprAttrSet(group, 0, 0x9000);
 }
-
 
 typedef struct RockinRacewayGaugePos {
     /* 0x00 */ s16 x;
@@ -2380,7 +2460,80 @@ void func_8010D5B8_rockin_raceway(void) {
     D_80111C58_rockin_raceway = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D600_rockin_raceway);
+void func_8010D600_rockin_raceway(void) {
+    RacewayEntry644 *entry = &D_80111C50_rockin_raceway[D_80111C58_rockin_raceway];
+    RacewayEntry2C *car;
+    RacewayCourseSave *course;
+    RacewayModelSave *save;
+    RacewayModelRef *spark;
+    RrRacer70 *racer;
+    HmfModel *model;
+    s32 i;
+
+    entry->time = D_80111AE4_rockin_raceway;
+    for (i = 0; i < 4; i++) {
+        entry->order[i] = D_80111AF0_rockin_raceway[i];
+    }
+    for (i = 0; i < 4; i++) {
+        racer = (RrRacer70 *)func_8010EC38_rockin_raceway(D_800EC598_minigame[i]);
+        car = &entry->unk014[i];
+        car->unk00 = D_800EC598_minigame[i]->trans.x;
+        car->unk04 = D_800EC598_minigame[i]->trans.y;
+        car->unk08 = D_800EC598_minigame[i]->trans.z;
+        car->unk0C = D_800EC598_minigame[i]->rot.x;
+        car->unk10 = D_800EC598_minigame[i]->rot.y;
+        car->unk14 = D_800EC598_minigame[i]->rot.z;
+        car->scale.x = D_800EC598_minigame[i]->scale.x;
+        car->scale.y = D_800EC598_minigame[i]->scale.y;
+        car->scale.z = D_800EC598_minigame[i]->scale.z;
+        car->unk24 = racer->unk38;
+        car->unk28 = racer->unk24;
+    }
+    course = entry->course;
+    for (i = 1; i < 13; i++, course++) {
+        if (D_80111B4C_rockin_raceway->model[i] != -1) {
+            model = &HmfModelData[D_80111B4C_rockin_raceway->model[i]];
+            course->unk00 = model->unk18;
+            course->time = model->unk40;
+            course->unk08 = 0;
+            course->pos.x = model->pos.x;
+            course->pos.y = model->pos.y;
+            course->pos.z = model->pos.z;
+            course->rot.x = model->rot.x;
+            course->rot.y = model->rot.y;
+            course->rot.z = model->rot.z;
+            course->scale.x = model->scale.x;
+            course->scale.y = model->scale.y;
+            course->scale.z = model->scale.z;
+        }
+    }
+    save = entry->spark;
+    spark = D_80111B5C_rockin_raceway;
+    for (i = 0; i < 16; i++, save++, spark++) {
+        if (spark->model != -1) {
+            model = &HmfModelData[spark->model];
+            save->unk0 = spark->unk0;
+            save->unk2 = (u32)model->unk40;
+            save->unk4 = model->unk18;
+            save->unk8 = spark->unk4;
+            save->unkC = spark->unk8;
+            save->pos.x = model->pos.x;
+            save->pos.y = model->pos.y;
+            save->pos.z = model->pos.z;
+            save->rot.x = model->rot.x;
+            save->rot.y = model->rot.y;
+            save->rot.z = model->rot.z;
+            save->scale.x = model->scale.x;
+            save->scale.y = model->scale.y;
+            save->scale.z = model->scale.z;
+        }
+    }
+    D_80111C54_rockin_raceway++;
+    D_80111C58_rockin_raceway++;
+    if (D_80111C58_rockin_raceway >= 30) {
+        D_80111C58_rockin_raceway -= 30;
+    }
+}
 
 RacewayEntry644 *func_8010D944_rockin_raceway(s32 index) {
     if (index >= D_80111C54_rockin_raceway || index >= 30) {

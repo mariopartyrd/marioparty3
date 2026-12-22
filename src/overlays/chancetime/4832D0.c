@@ -227,7 +227,40 @@ s32 func_8010872C_chancetime(void) {
     return D_8010FB04_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108738_chancetime);
+void func_80014714_main(s16, s32);
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+extern char D_8010FC8C_chancetime[];
+extern s16 D_8010FE80_chancetime[];
+
+void func_80108738_chancetime(omObjData *obj) {
+    f32 mtx[4][4];
+    Vec pos;
+    f32 angle;
+    f32 time;
+
+    time = HmfModelData[obj->model[1]].unk40;
+    func_80016B00_main(obj->model[1], time, D_8010FC8C_chancetime, mtx);
+    angle = -HmfModelData[obj->model[1]].rot.y;
+    pos.x = cosdf(angle) * mtx[3][0] - sindf(angle) * mtx[3][2];
+    pos.y = mtx[3][1];
+    pos.z = sindf(angle) * mtx[3][0] + cosdf(angle) * mtx[3][2];
+    Hu3DModelPosSet(obj->model[7], HmfModelData[obj->model[1]].pos.x + pos.x, HmfModelData[obj->model[1]].pos.y + pos.y - 100.0f, HmfModelData[obj->model[1]].pos.z + pos.z + 80.0f);
+    func_8001C258_main(obj->model[7], 4, 0);
+    func_8001C814_main(obj->model[7], 2, 0);
+    func_8001C814_main(obj->model[7], 1, 0);
+    func_80014714_main(D_8010FE80_chancetime[0], 0);
+    time = HmfModelData[obj->model[3]].unk40;
+    func_80016B00_main(obj->model[3], time, D_8010FC8C_chancetime, mtx);
+    angle = -HmfModelData[obj->model[3]].rot.y;
+    pos.x = cosdf(angle) * mtx[3][0] - sindf(angle) * mtx[3][2];
+    pos.y = mtx[3][1];
+    pos.z = sindf(angle) * mtx[3][0] + cosdf(angle) * mtx[3][2];
+    Hu3DModelPosSet(obj->model[8], HmfModelData[obj->model[3]].pos.x + pos.x, HmfModelData[obj->model[3]].pos.y + pos.y - 100.0f, HmfModelData[obj->model[3]].pos.z + pos.z + 80.0f);
+    func_8001C258_main(obj->model[8], 4, 0);
+    func_8001C814_main(obj->model[8], 2, 0);
+    func_8001C814_main(obj->model[8], 1, 0);
+    func_80014714_main(D_8010FE80_chancetime[1], 0);
+}
 
 extern s32 D_8010FB08_chancetime;
 
@@ -950,7 +983,6 @@ void func_8010BC88_chancetime(omObjData *obj, f32 x, f32 y, f32 z, s32 time) {
     func_8010BC10_chancetime(obj, 0.0f, func_8010BC3C_chancetime(&from, &to), 0.0f, 10);
     func_8010B818_chancetime(obj, &to, time);
 }
-
 
 void func_8010BD40_chancetime(void) {
     f32 scale = 0.0f;

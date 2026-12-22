@@ -1136,10 +1136,13 @@ void func_80109370_etch_n_catch(struct EtchNode *node, u8 color) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801097B4_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109A54_etch_n_catch);
-
 typedef struct EtchFishWork {
-    /* 0x00 */ char unk000[0x15C];
+    /* 0x00 */ char unk000[0x5A];
+    /* 0x5a */ u8 unk5A;
+    /* 0x5b */ u8 unk5B;
+    /* 0x5c */ char unk5C[0x8C];
+    /* 0xe8 */ void *unkE8;
+    /* 0xec */ char unkEC[0x70];
     /* 0x15c */ s32 timer;
     /* 0x160 */ u8 sprite;
     /* 0x161 */ u8 swingDir;
@@ -1152,6 +1155,92 @@ typedef struct EtchFishWork {
     /* 0x178 */ Vec splash[5];
     /* 0x1b4 */ f32 splashDist;
 } EtchFishWork;
+void func_80109EB8_etch_n_catch(omObjData *);
+void func_8000BBFC_main(u16, s32);
+void func_8000BC48_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+extern s8 D_8010C6A0_etch_n_catch;
+extern s16 D_8010C83C_etch_n_catch;
+extern s16 D_8010C83E_etch_n_catch;
+extern u16 D_801113E8_etch_n_catch[];
+
+void func_80109A54_etch_n_catch(omObjData *obj) {
+    EtchFishWork *work;
+    s32 file = 0xA0000;
+    s32 i;
+
+    if (D_8010C6A0_etch_n_catch == 0) {
+        D_8010C83C_etch_n_catch = obj->model[0] = func_8000B108_main(file, 0x8BD);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010C83C_etch_n_catch);
+    }
+    func_8001C258_main(obj->model[0], 4, 0);
+    obj->data = HuMemAllocTag(sizeof(EtchFishWork), 0x7918);
+    memset(obj->data, 0, sizeof(EtchFishWork));
+    work = obj->data;
+    work->unkE8 = HuMemAllocTag(obj->mtncnt * 12, 0x7918);
+    work->unk5A = obj->model[0];
+    work->unk5B = 0;
+    work->sprite = D_8010C6A0_etch_n_catch % 2;
+    work->unk168 = 0.0f;
+    func_8000B460_main(obj, 2, file | 8);
+    func_8000B460_main(obj, 3, file);
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+    switch (work->sprite) {
+        case 0:
+            obj->trans.x = D_8010C6B0_etch_n_catch[0].x;
+            break;
+        case 1:
+            obj->trans.x = -D_8010C6B0_etch_n_catch[0].x;
+            break;
+    }
+    obj->trans.y = D_8010C6B0_etch_n_catch[0].y;
+    obj->trans.z = D_8010C6B0_etch_n_catch[0].z;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->work[0] = 10;
+    obj->work[1] = 0;
+    work->timer = 0;
+    work->scale = 0.5f;
+    work->angle = work->baseAngle = 0.0f;
+    work->swingDir = 0;
+    if (D_8010C6A0_etch_n_catch == 0) {
+        D_8010C83E_etch_n_catch = obj->model[6] = func_8000B108_main(9, 0x8BD);
+    } else {
+        obj->model[6] = Hu3DModelLink(D_8010C83E_etch_n_catch);
+    }
+    Hu3DModelPosSet(obj->model[6], obj->trans.x, 0.0f, obj->trans.z);
+    for (i = 0; i < 5; i++) {
+        if (i == 0) {
+            obj->model[1] = func_8000B108_main(0x330006, 0x8AD);
+        } else {
+            obj->model[i + 1] = Hu3DModelLink(obj->model[1]);
+        }
+        func_8001C814_main(obj->model[i + 1], 2, 2);
+        func_8001FA68_main(obj->model[i + 1]);
+        work->splashDist = 0.0f;
+        work->splash[i].y = 1.0f;
+    }
+    work->splash[0].x = 0.8660254f;
+    work->splash[0].z = -0.5f;
+    work->splash[1].x = 0.8660254f;
+    work->splash[1].z = 0.5f;
+    work->splash[2].x = 0.0f;
+    work->splash[2].z = 1.0f;
+    work->splash[3].x = -0.8660254f;
+    work->splash[3].z = 0.5f;
+    work->splash[4].x = -0.8660254f;
+    work->splash[4].z = -0.5f;
+    D_801113E8_etch_n_catch[work->sprite] = InitEspriteSlot(func_8000B838_main(0x330005), 0, 1);
+    func_8000BC48_main(D_801113E8_etch_n_catch[work->sprite], 0x5000);
+    func_8000BBD4_main(D_801113E8_etch_n_catch[work->sprite], 0, 0);
+    func_8000BE5C_main(D_801113E8_etch_n_catch[work->sprite], 0.5f, 0.5f);
+    func_8000BBFC_main(D_801113E8_etch_n_catch[work->sprite], 0xCC);
+    func_8000BB94_main(D_801113E8_etch_n_catch[work->sprite]);
+    obj->func = func_80109EB8_etch_n_catch;
+    D_8010C6A0_etch_n_catch++;
+}
+
 typedef struct EtchPlayerWork {
     /* 0x000 */ char unk000[0x15C];
     /* 0x15C */ s32 unk15C;

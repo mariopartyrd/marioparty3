@@ -115,7 +115,8 @@ typedef struct StaffSprEntry {
     /* 0x08 */ void *unk08;
     /* 0x0C */ s16 group;
     /* 0x0E */ s16 sprite;
-    /* 0x10 */ char unk10[4];
+    /* 0x10 */ s16 count;
+    /* 0x12 */ char unk12[2];
 } StaffSprEntry; // sizeof 0x14
 
 typedef struct StaffResultWork {
@@ -140,7 +141,85 @@ extern Vec D_80110FA0_staff[];
 s32 func_8010601C_staff(void);
 u32 func_80106044_staff(u32 arg0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80107740_staff);
+typedef struct StaffSparkPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+} StaffSparkPos;
+void *HuMemAllocTag(s32, s16);
+extern s32 D_8011058C_staff[];
+extern u8 D_8011059C_staff[];
+extern u16 D_801105A0_staff[];
+extern f32 D_801105A8_staff[];
+
+StaffSprEntry *func_80107740_staff(void) {
+    StaffSprEntry *entries;
+    StaffSprEntry *entry;
+    StaffSparkPos *pos;
+    f32 *speed;
+    f32 *baseSpeed;
+    f32 fall;
+    f32 step;
+    s16 i;
+    s16 group;
+    s16 sprite;
+    u16 prio;
+    s16 count;
+    s16 j;
+    s32 x;
+    s32 y;
+    u8 r;
+    u8 g;
+    u8 b;
+    u32 rand;
+
+    entries = HuMemAllocTag(sizeof(StaffSprEntry) * 4, 0x7918);
+    memset(entries, 0, sizeof(StaffSprEntry) * 4);
+    for (i = 0, entry = entries; i < 4; i++, entry++) {
+        count = D_8011059C_staff[i];
+        pos = HuMemAllocTag(count * sizeof(StaffSparkPos), 0x7918);
+        speed = HuMemAllocTag(count * sizeof(f32), 0x7918);
+        baseSpeed = HuMemAllocTag(count * sizeof(f32), 0x7918);
+        group = HuSprGrpCreate(count, 0);
+        sprite = func_8000B838_main(D_8011058C_staff[i]);
+        prio = D_801105A0_staff[i];
+        entry->unk00 = pos;
+        entry->group = group;
+        entry->sprite = sprite;
+        entry->unk04 = speed;
+        entry->unk08 = baseSpeed;
+        entry->count = count;
+        fall = D_801105A8_staff[i];
+        for (j = 0; j < count; j++, pos++, speed++, baseSpeed++) {
+            func_80055458_main(group, j, 0x100);
+            HuSprAttrReset(group, j, 0xFFFF);
+            HuSprAttrSet(group, j, 0x5000);
+            HuSprScaleSet(group, j, 1.0f, 1.0f);
+            func_800550F4_main(group, j, 0);
+            func_80055024_main(group, j, sprite, 0);
+            HuSprPriSet(group, j, prio);
+            rand = func_8010601C_staff();
+            r = rand | 0xC0;
+            rand >>= 7;
+            g = rand | 0xC0;
+            rand >>= 7;
+            b = rand | 0xC0;
+            func_80055420_main(group, j, r, g, b);
+            rand = func_8010601C_staff() & 0x7FFFFFFF;
+            x = rand % 320;
+            rand >>= 6;
+            y = rand % 304 - 64;
+            pos->x = x;
+            pos->y = y;
+            func_80054904_main(group, j, x, y);
+            *speed = 0.0f;
+            step = fall / 16.0f;
+            rand >>= 6;
+            x = (rand & 3) - 1;
+            *baseSpeed = fall + step * x;
+        }
+    }
+    return entries;
+}
 
 void func_80107A9C_staff(StaffSprEntry *entries) {
     StaffSprEntry *entry;
@@ -180,11 +259,6 @@ void func_80107B1C_staff(StaffScale14 *entry, f32 scale) {
         }
     }
 }
-
-typedef struct StaffSparkPos {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-} StaffSparkPos;
 
 typedef struct StaffSprRow {
     /* 0x00 */ StaffSparkPos *pos;

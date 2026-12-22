@@ -1224,7 +1224,8 @@ typedef struct ThreeDoorMontyPlayer {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 motion;
     /* 0x06 */ s16 door;
-    /* 0x08 */ char unk08[0xA];
+    /* 0x08 */ s16 state;
+    /* 0x0A */ char unk0A[8];
     /* 0x12 */ s16 time;
     /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 score;
@@ -1272,7 +1273,71 @@ void func_80109F0C_three_door_monty(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010A27C_three_door_monty);
+extern s16 D_8010EC38_three_door_monty;
+
+void func_8010A27C_three_door_monty(void) {
+    ThreeDoorMontyPlayer *player[4];
+    omObjData *playerObj[4];
+    f32 best;
+    s16 out;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        player[i] = &D_8010D2E4_three_door_monty[i];
+        playerObj[i] = player[i]->obj;
+    }
+    out = 0;
+    for (i = 0; i < 4; i++) {
+        if (player[i]->unk14 == 1 && player[i]->door == -1) {
+            player[i]->score = D_8010EC38_three_door_monty;
+            player[i]->unk14 = 0;
+            player[i]->state = 1;
+            D_8010D230_three_door_monty++;
+            out = 1;
+        }
+        if (player[i]->unk14 == 1 && D_8010EC4A_three_door_monty[player[i]->door] != D_8010D250_three_door_monty) {
+            player[i]->score = D_8010EC38_three_door_monty;
+            player[i]->unk14 = 0;
+            player[i]->state = 2;
+            D_8010D230_three_door_monty++;
+            out = 1;
+        }
+    }
+    if (out == 1) {
+        D_8010EC38_three_door_monty--;
+    }
+    if (D_8010D230_three_door_monty < 3) {
+        for (j = 0; j < 4; j++) {
+            for (i = 0; i < 4; i++) {
+                if (player[i]->unk14 == 1) {
+                    best = -100.0f;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                if (player[i]->unk14 == 1 && best <= (s16)(player[i]->time / 10)) {
+                    best = (s16)(player[i]->time / 10);
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                if (player[i]->unk14 == 1 && (s16)(player[i]->time / 10) == best) {
+                    player[i]->score = D_8010EC38_three_door_monty;
+                    player[i]->unk14 = 0;
+                    player[i]->state = 3;
+                    D_8010D230_three_door_monty++;
+                }
+            }
+            D_8010EC38_three_door_monty--;
+        }
+        for (i = 0; i < 4; i++) {
+            if (player[i]->state == 3 && (s16)(player[i]->time / 10) == best) {
+                player[i]->unk14 = 1;
+                player[i]->state = 0;
+                D_8010D230_three_door_monty--;
+            }
+        }
+    }
+}
 
 void func_8010A678_three_door_monty(omObjData *obj) {
     ThreeDoorMontyWork *work;
