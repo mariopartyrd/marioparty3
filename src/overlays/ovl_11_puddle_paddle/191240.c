@@ -1849,7 +1849,7 @@ typedef struct PuddleBufEntry {
     /* 0x01 */ char unk01;
     /* 0x02 */ s16 index;
     /* 0x04 */ s8 unk04;
-    /* 0x05 */ u8 unk05;
+    /* 0x05 */ s8 unk05;
     /* 0x06 */ char unk06[2];
     /* 0x08 */ s32 unk08;
     /* 0x0C */ char unk0C[0x30];
@@ -1884,7 +1884,18 @@ void func_8010BAA8_puddle_paddle(s8 id, void *entry) {
     D_8011166C_puddle_paddle[id].dirty = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BB00_puddle_paddle);
+void func_8010BB00_puddle_paddle(s8 id, s8 type) {
+    PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];
+    PuddleBufEntry *buf = entry->buf;
+    s16 i;
+
+    for (i = 0; i < entry->count; i++, buf++) {
+        if (buf->unk05 == type) {
+            func_8010BAA8_puddle_paddle(id, buf);
+        }
+    }
+}
+
 
 void func_8010BBB4_puddle_paddle(s8 id) {
     PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];

@@ -1095,7 +1095,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A184_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AB44_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AEDC_mpiq);
+extern s32 D_8010CB00_mpiq[][4];
+
+s32 func_8010AEDC_mpiq(s32 index) {
+    s32 value = 0;
+    s32 done;
+    s32 chr;
+    s32 i;
+
+    do {
+        done = 0;
+        chr = rand8() & 7;
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].chr == chr) {
+                break;
+            }
+        }
+        if (i == 4) {
+            value = chr + 0x1C60;
+            for (i = 0; i < 3; i++) {
+                if (value == D_8010CB00_mpiq[index][i]) {
+                    break;
+                }
+            }
+            if (i == 3) {
+                done++;
+            }
+        }
+    } while (done == 0);
+    return value;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AFAC_mpiq);
 
