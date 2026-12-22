@@ -158,6 +158,14 @@ s32 func_800E5798_minigame(omObjData *, u16);
 void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, f32, f32);
 extern f32 D_800EB760_minigame;
 
+extern BonkersEntry *D_8010BC00_baby_bowser_bonkers[];
+BonkersEntry *func_8010919C_baby_bowser_bonkers(s32);
+void func_801091D4_baby_bowser_bonkers(f32, f32, BonkersEntry **);
+s32 func_801093D4_baby_bowser_bonkers(s32);
+s32 func_8010943C_baby_bowser_bonkers(BonkersEntry **, s32, s32);
+s32 func_8010958C_baby_bowser_bonkers(BonkersEntry **, s32, s32);
+s32 func_80107648_baby_bowser_bonkers(omObjData *);
+
 void func_801059A0_baby_bowser_bonkers(void) {
     s32 camIndex;
 
@@ -580,7 +588,149 @@ void func_80106AA4_baby_bowser_bonkers(omObjData *obj) {
     func_80088910_main(HmfModelData[obj->model[0]].mtx, 0.0f, work->rotY, 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80106CEC_baby_bowser_bonkers);
+void func_80106CEC_baby_bowser_bonkers(omObjData *obj) {
+    BonkersPlayer50 *entry = (BonkersPlayer50 *)func_8010B3AC_baby_bowser_bonkers(obj);
+    BonkersCharWork *work = obj->data;
+    BonkersEntry *block;
+    HmfModel *model;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    f32 speed;
+    s32 ready;
+    s32 max;
+    s32 i;
+
+    D_800CDA7C_main[entry->pad] = D_800D5558_main[entry->pad] = 0;
+    D_800CBB6E_main[entry->pad] = 0;
+    D_800D20A1_main[entry->pad] = 0;
+    if (D_8010BC48_baby_bowser_bonkers >= 450) {
+        ready = entry->unk3C / 2 <= entry->unk02;
+    } else {
+        ready = entry->unk3C <= entry->unk02;
+    }
+    if (work->unk38 != 1000.0f) {
+        entry->unk42 = entry->unk02;
+    }
+    if (entry->unk42 < entry->unk02 && (ready || entry->level == 0)) {
+        dx = entry->unk44 - obj->trans.x;
+        dz = entry->unk44 - obj->trans.z;
+        dist = sqrtf(dx * dx + dz * dz);
+        if (dist != 0.0f) {
+            dx /= dist;
+            dz /= dist;
+        } else {
+            dx = dz = 0.0f;
+        }
+        speed = dist / 100.0;
+        if (speed >= 1.0f) {
+            speed = 1.0f;
+        }
+        D_800CBB6E_main[entry->pad] = dx * 64.0f * speed;
+        D_800D20A1_main[entry->pad] = -(dz * 64.0f * speed);
+        D_800CDA7C_main[entry->pad] |= 0x8000;
+        D_800D5558_main[entry->pad] = 0;
+        return;
+    }
+    if (ready) {
+        if (entry->unk3E != 0) {
+            D_800CBB6E_main[entry->pad] = 0;
+            D_800D20A1_main[entry->pad] = 0;
+            if (!(entry->unk3E & 7) && entry->target != -1) {
+                D_800D5558_main[entry->pad] |= 0x8000;
+                D_800CDA7C_main[entry->pad] |= 0x8000;
+            }
+            entry->unk3E--;
+            if (entry->unk3E <= 0) {
+                entry->unk40 = rand8() % 15 + 15.0f + entry->level * 5;
+                entry->unk3E = 0;
+            }
+            return;
+        }
+        entry->unk40--;
+        if (entry->unk40 <= 0) {
+            entry->unk3E = rand8() % 15 + 15.0f - entry->level * 5;
+            entry->unk40 = 0;
+        }
+    }
+    if (entry->target != -1) {
+        block = func_8010919C_baby_bowser_bonkers(entry->target);
+        if (block == NULL) {
+            entry->target = -1;
+            return;
+        }
+        model = &HmfModelData[block->model];
+        dx = model->pos.x - obj->trans.x;
+        dz = model->pos.z - obj->trans.z;
+        dist = sqrtf(dx * dx + dz * dz);
+        if (dist < 150.0 && dist > 50.0 && entry->unk34 >= 12 - entry->level * 2 && func_80107648_baby_bowser_bonkers(obj) == 0 && block->unk04 != 0) {
+            D_800D5558_main[entry->pad] |= 0x8000;
+        }
+        if (work->unk38 != 1000.0f) {
+            D_800CDA7C_main[entry->pad] |= 0x8000;
+        } else if ((func_801093D4_baby_bowser_bonkers(block->id) < 15.0f && entry->unk34 >= entry->unk36 && entry->unk38 <= dist) || (ready && !(rand8() & 15))) {
+            func_801091D4_baby_bowser_bonkers(obj->trans.x, obj->trans.z, D_8010BC00_baby_bowser_bonkers);
+            for (i = 0; i < 14; i++) {
+                if (func_801093D4_baby_bowser_bonkers(D_8010BC00_baby_bowser_bonkers[i]->id) >= 225) {
+                    f32 dx2;
+                    f32 dz2;
+
+                    model = &HmfModelData[D_8010BC00_baby_bowser_bonkers[i]->model];
+                    dx2 = model->pos.x - obj->trans.x;
+                    dz2 = model->pos.z - obj->trans.z;
+                    if (sqrtf(dx2 * dx2 + dz2 * dz2) <= entry->unk38) {
+                        entry->target = i;
+                        return;
+                    }
+                }
+            }
+        }
+        if (block->unk06 != 4 && block->unk06 != 5 && (block->unk04 != 0 || func_80107648_baby_bowser_bonkers(obj) != 0)) {
+            if (dist != 0.0f) {
+                dx /= dist;
+                dz /= dist;
+            } else {
+                dx = dz = 0.0f;
+            }
+            speed = dist / 100.0;
+            if (speed >= 1.0f) {
+                speed = 1.0f;
+            }
+            D_800CBB6E_main[entry->pad] = dx * 64.0f * speed;
+            D_800D20A1_main[entry->pad] = -(dz * 64.0f * speed);
+        } else {
+            if (entry->unk34 >= entry->unk36) {
+                entry->target = -1;
+            } else {
+                if (dist != 0.0f) {
+                    dx /= dist;
+                    dz /= dist;
+                } else {
+                    dx = dz = 0.0f;
+                }
+                speed = dist / 100.0;
+                if (speed >= 1.0f) {
+                    speed = 1.0f;
+                }
+                D_800CBB6E_main[entry->pad] = dx * 64.0f * speed;
+                D_800D20A1_main[entry->pad] = -(dz * 64.0f * speed);
+            }
+        }
+    } else {
+        func_801091D4_baby_bowser_bonkers(obj->trans.x, obj->trans.z, D_8010BC00_baby_bowser_bonkers);
+        max = 7 - (s32)(entry->level * 1.5f);
+        if (max <= 0) {
+            max = 1;
+        }
+        entry->target = func_8010943C_baby_bowser_bonkers(D_8010BC00_baby_bowser_bonkers, max, (s16)(entry->index ^ 1));
+        if (entry->target == -1) {
+            entry->target = func_8010958C_baby_bowser_bonkers(D_8010BC00_baby_bowser_bonkers, max, (s16)(entry->index ^ 1));
+        }
+        entry->unk36 = 39.0f - entry->level * 7.5f;
+        entry->unk34 = 0;
+    }
+    entry->unk34++;
+}
 
 u32 func_8010B3AC_baby_bowser_bonkers(omObjData *obj);
 typedef struct BonkersWork4C {
