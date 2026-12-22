@@ -362,6 +362,7 @@ NOP_OBJECTS := \
 	build/src/wipe.c.o \
 	build/src/overlays/ovl_37_silly_screws/main.c.o \
 	build/src/overlays/staff/543FC0.c.o \
+	build/src/overlays/staff/544E70.c.o \
 	build/src/sprput.c.o \
 	build/src/overlays/mstory3/4B4DC0.c.o \
 	build/src/overlays/ovl_31_vine_with_me/276470.c.o \
