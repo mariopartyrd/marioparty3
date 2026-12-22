@@ -203,7 +203,6 @@ typedef struct MotorModelTbl {
     /* 0x00 */ s32 file[2][2];
 } MotorModelTbl;
 extern MotorModelTbl D_80113608_motor_rooter;
-
 void func_801064EC_motor_rooter(omObjData *);
 
 void func_80017D24_main(f32 *, f32, f32, f32);
@@ -668,7 +667,36 @@ void func_801087C0_motor_rooter(FuncContext *ctx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801089B8_motor_rooter);
+void func_80108FDC_motor_rooter(FuncContext *ctx);
+void func_8010C824_motor_rooter(FuncContext *ctx);
+
+void func_801089B8_motor_rooter(FuncContext *ctx) {
+    s16 i;
+
+    switch (ctx->state) {
+        case 0:
+            m254_minigame->unk10 = 1800.0f;
+            GMesCreate(0x1A, m254_minigame->unk10 / 30.0f, 0xA0, 0x1C);
+            func_8003F578_main((m254_minigame->unk10 + 29.0f) / 30.0f);
+            ctx->state = 1;
+            break;
+        case 1:
+            if (m254_minigame->unk1A4.unk20 != 99.0f) {
+                m254_minigame->unk10 -= 1.0f;
+                func_8003F578_main((m254_minigame->unk10 + 29.0f) * (1.0f / 30.0f));
+                if (m254_minigame->unk10 < 0.0f) {
+                    func_8003F5C0_main();
+                    m254_ResetFunc(1, ctx);
+                    m254_SetFunc(1, 0, -1, NULL, func_80108FDC_motor_rooter, 0, FALSE);
+                    for (i = 0; i < 2; i++) {
+                        D_801137C8_motor_rooter[i].unk08 |= 0x41;
+                        m254_SetFunc(D_801137C8_motor_rooter[i].unk00->work[0] + 4, 5, -1, &D_801137C8_motor_rooter[i], func_8010C824_motor_rooter, 0, FALSE);
+                    }
+                }
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80108BF0_motor_rooter);
 
@@ -722,6 +750,14 @@ void func_80109134_motor_rooter(MotorRooterExitWork *work) {
             break;
     }
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", D_80113670_motor_rooter);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", D_80113680_motor_rooter);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", D_80113690_motor_rooter);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", D_801136A0_motor_rooter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801091A0_motor_rooter);
 
