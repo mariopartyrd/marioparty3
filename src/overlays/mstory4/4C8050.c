@@ -200,7 +200,7 @@ extern MStory4SeSlot D_801122AC_mstory4[];
 extern s32 D_80112124_mstory4;
 typedef struct MStory4ModelWork {
     /* 0x00 */ char unk00[0x10];
-    /* 0x10 */ s32 unk10;
+    /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
     /* 0x18 */ char unk18[4];
     /* 0x1C */ s32 unk1C;
@@ -1731,7 +1731,58 @@ void func_8010F588_mstory4(void) {
     func_8010E7C0_mstory4(obj, 0.0f, 3000.0f, 0.0f, 100, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C8050", func_8010F660_mstory4);
+s16 func_80110394_mstory4(s32 arg0, s32 arg1);
+void func_80110888_mstory4(s16 modelId, f32 x, f32 y, f32 z);
+void func_801104D4_mstory4(s16 model, f32 value);
+
+void func_8010F660_mstory4(void) {
+    omObjData *obj;
+    s16 model;
+    s32 i;
+    f32 speed;
+    MStory4Motion *mot;
+    obj = D_801122B8_mstory4;
+    D_80112326_mstory4 = func_80110394_mstory4(0xB0004, 0x689);
+    func_80110888_mstory4(D_80112326_mstory4, 7.0f, 50.0f, 12.0f);
+    func_801104D4_mstory4(D_80112326_mstory4, 120.0f);
+    func_800138EC_main(D_80112326_mstory4, 1, 0);
+    func_8001C258_main(D_80112326_mstory4, 4, 4);
+    func_8010EF28_mstory4(1);
+    func_8010EF00_mstory4(0);
+    D_80111AD0_mstory4.x = 0.0f;
+    D_80111AD0_mstory4.y = 0.0f;
+    D_80111AD0_mstory4.z = 500.0f;
+    D_80111ADC_mstory4.x = 0.0f;
+    D_80111ADC_mstory4.y = 0.0f;
+    D_80111ADC_mstory4.z = 0.0f;
+    HuPrcVSleep();
+    Hu3DModelPosSet(obj->model[6], 0.0f, -100.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[6], 1.0f, 1.0f, 1.0f);
+    model = obj->model[6];
+    func_8002FD8C_main(model, HmfModelData[model].unk02, D_80111FF8_mstory4, 0x4C, 0x46);
+    func_8010EA34_mstory4(obj, 0.0f, 50.0f, 0.0f, 40, 0);
+    speed = 0.0f;
+    HuPrcSleep(20);
+    mot = func_8001D33C_main(obj->model[6], D_80111FF8_mstory4);
+    mot->ofs2 = mot->ofs = D_80111B90_mstory4;
+    HuAudFXPlay(0x226);
+    for (i = 0; i < 80; i++) {
+        if (i == 30) {
+            func_800138EC_main(D_80112326_mstory4, 1, 1);
+            func_8001C258_main(D_80112326_mstory4, 4, 0);
+        }
+        D_80111B90_mstory4 += speed;
+        speed += 1.0f;
+        if (speed > 30.0f) {
+            speed = 40.0f;
+        }
+        mot->ofs2 = mot->ofs = D_80111B90_mstory4;
+        HuPrcVSleep();
+    }
+    model = obj->model[6];
+    func_8002FDCC_main(model, HmfModelData[model].unk02, D_80111FF8_mstory4, 0x4C, 0x46);
+    D_80111B90_mstory4 = 0.0f;
+}
 
 void func_8010F910_mstory4(void) {
     omObjData *obj;
@@ -1968,7 +2019,7 @@ void func_80110494_mstory4(s16 model, s16 value) {
     work->unk14 = value;
 }
 
-void func_801104D4_mstory4(s16 model, s32 value) {
+void func_801104D4_mstory4(s16 model, f32 value) {
     MStory4ModelWork *work = (MStory4ModelWork *)HmfModelData[model].unkBC;
 
     work->unk10 = value;
