@@ -12,7 +12,7 @@ extern f32 D_8010A264_water_whirled;
 extern f32 D_8010A268_water_whirled;
 extern f32 D_8010A26C_water_whirled;
 
-void func_8010750C_water_whirled(s32, s32);
+void func_8010750C_water_whirled(omObjData *obj, u16 player);
 
 typedef struct BoatTiltData {
     /* 0x00 */ char unk00[0x90];
@@ -424,7 +424,112 @@ void func_801071BC_water_whirled(omObjData *obj) {
     omSetStatBit(obj, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010750C_water_whirled);
+typedef struct WaterWhirledSwimmerWork {
+    char unk000[0x3C];
+    f32 angle;
+    char unk040[0xC];
+    f32 unk4C;
+    char unk050[2];
+    s8 unk52;
+    char unk053[4];
+    s8 pad;
+    char unk058;
+    s8 player;
+    char unk05A[6];
+    s32 unk60;
+    char unk064[0x28];
+    f32 unk8C;
+    char unk090[0xC];
+    f32 unk9C;
+    f32 unkA0;
+    f32 unkA4;
+    char unk0A8[4];
+    f32 unkAC;
+    f32 unkB0;
+    f32 unkB4;
+    char unk0B8[0xB];
+    s8 unkC3;
+    s8 unkC4;
+    char unk0C5[7];
+    f32 unkCC;
+    u16 unkD0;
+    char unk0D2[0x8A];
+} WaterWhirledSwimmerWork;
+extern s16 D_8010A2F4_water_whirled;
+extern s16 D_8010A2F6_water_whirled;
+extern s16 D_8010A2F8_water_whirled;
+extern s8 D_8010A2F0_water_whirled[];
+extern Vec D_8010A160_water_whirled[];
+void func_800E12EC_minigame(omObjData *arg0, f32 arg1);
+void func_800E1328_minigame(omObjData *arg0, f32 arg1);
+void func_800E1334_minigame(omObjData *arg0, f32 arg1);
+void func_800E1340_minigame(omObjData *arg0, f32 arg1);
+void func_800E134C_minigame(omObjData *arg0, f32 arg1);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_80107F08_water_whirled(omObjData *);
+
+void func_8010750C_water_whirled(omObjData *obj, u16 player) {
+    WaterWhirledSwimmerWork *work;
+    s32 i;
+
+    for (i = 0; i < obj->mdlcnt; i++) {
+        obj->model[i] = 0;
+    }
+    obj->data = HuMemAllocTag(sizeof(WaterWhirledSwimmerWork), 0x7918);
+    memset(obj->data, 0, sizeof(WaterWhirledSwimmerWork));
+    work = obj->data;
+    obj->model[0] = func_8000B108_main((GwPlayer[player].chr + 9) | 0x440000, 0x6D9);
+    work->pad = GwPlayer[player].pad;
+    obj->func = func_80107F08_water_whirled;
+    work->unk52 = 0;
+    work->unkB4 = 1.0f;
+    work->unk8C = 65536.0f;
+    work->unkD0 = 0xFFFF;
+    work->unk4C = 0.5f;
+    work->unkCC = 1.0f;
+    work->unk60 = 0;
+    func_800E1328_minigame(obj, 100.0f);
+    func_800E1334_minigame(obj, 150.0f);
+    func_800E1340_minigame(obj, 20.0f);
+    func_800E134C_minigame(obj, 30.0f);
+    func_800E12EC_minigame(obj, 1000.0f);
+    work->unk9C = work->unkA0 = work->unkA4 = 0.0f;
+    work->player = player;
+    work->unkC3 = -1;
+    work->unkC4 = -1;
+    work->unkAC = work->unkB0 = 1.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.1f;
+    for (i = 0; i < 6; i++) {
+        if (i == 3 || i == 0) {
+            if (D_8010A2F4_water_whirled < 0) {
+                obj->model[i + 1] = D_8010A2F4_water_whirled = func_8000B108_main(0x440006, 0x889);
+            } else {
+                obj->model[i + 1] = Hu3DModelLink(D_8010A2F4_water_whirled);
+            }
+        } else if (i == 4 || i == 1) {
+            if (D_8010A2F6_water_whirled < 0) {
+                obj->model[i + 1] = D_8010A2F6_water_whirled = func_8000B108_main(0x440007, 0x889);
+            } else {
+                obj->model[i + 1] = Hu3DModelLink(D_8010A2F6_water_whirled);
+            }
+        } else if (D_8010A2F8_water_whirled < 0) {
+            obj->model[i + 1] = D_8010A2F8_water_whirled = func_8000B108_main(0x440008, 0x889);
+        } else {
+            obj->model[i + 1] = Hu3DModelLink(D_8010A2F8_water_whirled);
+        }
+        func_8001C2FC_main(obj->model[i + 1], 0x70000000, 0x70000000);
+    }
+    work = obj->data;
+    work->angle = 90.0f;
+    func_800E149C_minigame(obj, 0, 2);
+    do {
+        i = rand8() & 3;
+    } while (D_8010A2F0_water_whirled[i] != -1);
+    D_8010A2F0_water_whirled[i] = player;
+    obj->trans.x = D_8010A160_water_whirled[i].x;
+    obj->trans.y = D_8010A160_water_whirled[i].y;
+    obj->trans.z = D_8010A160_water_whirled[i].z;
+}
 
 void func_80107880_water_whirled(s32 arg0) {
     func_8010750C_water_whirled(arg0, 0);
