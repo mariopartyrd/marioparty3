@@ -62,6 +62,7 @@ void func_800F7458_name_81(s32 index, f32 x, f32 y);
 extern s16 D_80105414_name_81[];
 
 void func_800F6110_name_81(void);
+extern s32 D_801015E0_name_81[];
 void func_800F628C_name_81(s32);
 void func_800F4F20_name_81(void);
 
@@ -217,7 +218,26 @@ void func_800F5EB0_name_81(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6110_name_81);
+void func_800F6110_name_81(void) {
+    s16 *sprites = D_80105414_name_81;
+    void *data;
+    s32 i;
+
+    data = DataRead(0x1300D6);
+    sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 2; i++) {
+        data = DataRead(D_801015E0_name_81[i * 8 + GwPlayer[i].chr]);
+        sprites[i + 1] = func_80055810_main(data);
+        DataClose(data);
+    }
+    data = DataRead(0x1300D7);
+    sprites[3] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300D1);
+    sprites[5] = func_80055810_main(data);
+    DataClose(data);
+}
 
 void func_800F6220_name_81(void) {
     s16 *sprites = D_80105414_name_81;
