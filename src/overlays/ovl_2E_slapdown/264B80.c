@@ -12,7 +12,8 @@ typedef struct SlapdownWork {
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
     /* 0x18 */ f32 unk_18;
-    /* 0x1C */ char unk_1C[0x26];
+    /* 0x1C */ char unk_1C[0x24];
+    /* 0x40 */ s16 unk_40;
     /* 0x42 */ s16 unk_42;
     /* 0x44 */ char unk_44[0x40];
 } SlapdownWork; // sizeof 0x84
@@ -133,8 +134,8 @@ extern s16 D_8010AA98_slapdown;
 extern s16 D_8010AA9A_slapdown;
 extern s16 D_8010AAA0_slapdown;
 extern s16 D_8010AA16_slapdown[];
-extern s32 D_8010AA4C_slapdown;
-extern s8 D_8010AA50_slapdown;
+extern f32 D_8010AA4C_slapdown;
+extern u8 D_8010AA50_slapdown;
 
 void func_801080FC_slapdown(omObjData *);
 
@@ -156,6 +157,28 @@ extern f32 D_8010A814_slapdown[];
 void func_801084BC_slapdown(omObjData *);
 
 void func_8000BE5C_main(u16, f32, f32);
+
+void func_801096E4_slapdown(void);
+void func_801099C0_slapdown(void);
+extern SlapdownWork D_8010ABB8_slapdown[];
+
+extern SlapdownStep D_8010A838_slapdown[];
+extern SlapdownStep D_8010A858_slapdown[];
+extern s32 D_8010A878_slapdown[];
+void func_8000BF00_main(u16, f32);
+void func_80108FE4_slapdown(omObjData *);
+
+extern s32 D_800A178C_main[][6];
+extern f32 D_8010A6C0_slapdown[];
+extern f32 D_8010A6D0_slapdown[];
+extern f32 D_8010A6E0_slapdown[];
+extern f32 D_8010A6F0_slapdown[];
+extern f32 D_8010A700_slapdown[];
+extern f32 D_8010A710_slapdown[];
+extern s32 D_8010A744_slapdown[][2];
+extern SlapdownWork D_8010B05C_slapdown[];
+
+extern SlapdownWork D_8010B05C_slapdown[];
 
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
@@ -704,7 +727,76 @@ void func_80106900_slapdown(omObjData *obj) {
     Hu3DModelRotSet(obj->model[2], w->unk_18, D_8010A730_slapdown[obj->work[1]], 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_slapdown);
+void func_80107858_slapdown(omObjData *obj) {
+    SlapdownWork *slot = &D_8010B05C_slapdown[obj->work[0]];
+    s8 chr = GwPlayer[obj->work[0]].chr;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2A9);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x14));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 8));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x30));
+    if (chr != 3) {
+        func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x38));
+    } else {
+        func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x3A));
+    }
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot->unk_04 = 0;
+    if (chr != 5) {
+        obj->trans.x = D_8010A6C0_slapdown[obj->work[1]];
+        obj->trans.y = 75.0f;
+        obj->trans.z = D_8010A6D0_slapdown[obj->work[1]];
+    } else {
+        obj->trans.x = D_8010A6E0_slapdown[obj->work[1]];
+        obj->trans.y = 75.0f;
+        obj->trans.z = D_8010A6F0_slapdown[obj->work[1]];
+    }
+    obj->rot.x = 0.0f;
+    obj->rot.y = D_8010A720_slapdown[obj->work[1]];
+    obj->rot.z = 0.0f;
+    obj->model[1] = func_8000B0A0_main(0, 0x14C9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    obj->model[2] = func_8000B108_main(0x4F0018, 0x2A9);
+    D_8010AA20_slapdown[obj->work[1]] = DataRead(D_8010A744_slapdown[obj->work[1]][0]);
+    D_8010AA90_slapdown[obj->work[1]] = HmfAnimCreate(HmfModelData[obj->model[2]].hmf, D_8010AA20_slapdown[obj->work[1]], 0, "s246_07_DEF");
+    func_8001C448_main(obj->model[2]);
+    func_8001C514_main(obj->model[2]);
+    func_8001C6A8_main(obj->model[2], 0.0f);
+    func_8001C92C_main(obj->model[2], 0.0f);
+    switch (obj->work[1]) {
+        case 0:
+            Hu3DModelPosSet(obj->model[2], -285.0f, 100.0f, -285.0f);
+            break;
+        case 1:
+            Hu3DModelPosSet(obj->model[2], 285.0f, 100.0f, -285.0f);
+            break;
+        case 2:
+            Hu3DModelPosSet(obj->model[2], 285.0f, 100.0f, 285.0f);
+            break;
+        case 3:
+            Hu3DModelPosSet(obj->model[2], -285.0f, 100.0f, 285.0f);
+            break;
+    }
+    Hu3DModelRotSet(obj->model[2], 0.0f, D_8010A730_slapdown[obj->work[1]], 0.0f);
+    obj->model[3] = func_8000B108_main(0x4F0017, 0x2A9);
+    Hu3DModelPosSet(obj->model[3], D_8010A700_slapdown[obj->work[1]], 0.0f, D_8010A710_slapdown[obj->work[1]]);
+    Hu3DModelRotSet(obj->model[3], 0.0f, D_8010A720_slapdown[obj->work[1]], 0.0f);
+    obj->model[4] = func_8000B108_main(0x4F001A, 0x2A9);
+    Hu3DModelPosSet(obj->model[4], D_8010A700_slapdown[obj->work[1]], 0.0f, D_8010A710_slapdown[obj->work[1]]);
+    Hu3DModelRotSet(obj->model[4], 0.0f, D_8010A720_slapdown[obj->work[1]], 0.0f);
+    func_8001C6A8_main(obj->model[4], 0.0f);
+    func_8001C92C_main(obj->model[4], 0.0f);
+    slot->unk_0A = -2;
+    obj->func = func_80106900_slapdown;
+}
 
 extern SlapdownWork D_8010B05C_slapdown[];
 void func_80107858_slapdown(omObjData *);
@@ -995,7 +1087,63 @@ void func_80108FE4_slapdown(omObjData *obj) {
     func_8000BE5C_main(slot->unk_0C, slot->unk_18, slot->unk_18);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010924C_slapdown);
+void func_8010924C_slapdown(omObjData *obj) {
+    SlapdownWork *slot = &D_8010B26C_slapdown[obj->work[0]];
+    s16 i;
+
+    if ((obj->work[0] == 0) | (obj->work[0] == 3)) {
+        slot->unk_40 = func_8000B838_main(0x4F000C);
+        slot->unk_42 = InitEspriteSlot(slot->unk_40, 0, 0);
+        if (obj->work[0] == 3) {
+            func_8000BF00_main(slot->unk_42, 180.0f);
+        }
+    } else {
+        slot->unk_40 = func_8000B838_main(0x4F000B);
+        slot->unk_42 = InitEspriteSlot(slot->unk_40, 0, 0);
+        if (obj->work[0] == 2) {
+            func_8000BF00_main(slot->unk_42, 180.0f);
+        }
+    }
+    func_8000BC48_main(slot->unk_42, 0);
+    func_8000BBD4_main(slot->unk_42, D_8010A838_slapdown[obj->work[0]].x, D_8010A838_slapdown[obj->work[0]].z);
+    func_8000BB94_main(slot->unk_42);
+    func_8000BCC8_main(slot->unk_42, 0xEEEE);
+    for (i = 0; i < 4; i++) {
+        slot->unk_40 = func_8000B838_main(D_8010A878_slapdown[i]);
+        switch (i) {
+            case 0:
+                slot->unk_06 = InitEspriteSlot(slot->unk_40, 0, 0);
+                func_8000BC48_main(slot->unk_06, 0);
+                func_8000BBD4_main(slot->unk_06, D_8010A858_slapdown[obj->work[0]].x, D_8010A858_slapdown[obj->work[0]].z);
+                func_8000BB94_main(slot->unk_06);
+                func_8000BCC8_main(slot->unk_06, 0xAAAA);
+                break;
+            case 1:
+                slot->unk_08 = InitEspriteSlot(slot->unk_40, 0, 0);
+                func_8000BC48_main(slot->unk_08, 0);
+                func_8000BBD4_main(slot->unk_08, D_8010A858_slapdown[obj->work[0]].x, D_8010A858_slapdown[obj->work[0]].z);
+                func_8000BB94_main(slot->unk_08);
+                func_8000BCC8_main(slot->unk_08, 0xAAAA);
+                break;
+            case 2:
+                slot->unk_0A = InitEspriteSlot(slot->unk_40, 0, 0);
+                func_8000BC48_main(slot->unk_0A, 0);
+                func_8000BBD4_main(slot->unk_0A, D_8010A858_slapdown[obj->work[0]].x, D_8010A858_slapdown[obj->work[0]].z);
+                func_8000BB94_main(slot->unk_0A);
+                func_8000BCC8_main(slot->unk_0A, 0xAAAA);
+                break;
+            case 3:
+                slot->unk_0C = InitEspriteSlot(slot->unk_40, 0, 0);
+                func_8000BC48_main(slot->unk_0C, 0);
+                func_8000BBD4_main(slot->unk_0C, D_8010A858_slapdown[obj->work[0]].x, D_8010A858_slapdown[obj->work[0]].z);
+                func_8000BB94_main(slot->unk_0C);
+                func_8000BCC8_main(slot->unk_0C, 0xAAAA);
+                break;
+        }
+    }
+    slot->unk_18 = 0.1f;
+    obj->func = func_80108FE4_slapdown;
+}
 
 void func_80109640_slapdown(void) {
     s16 i;
@@ -1012,7 +1160,71 @@ void func_80109640_slapdown(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801099C0_slapdown);
+void func_801099C0_slapdown(void) {
+    SlapdownWork *wk[4];
+    omObjData *ob[4];
+    s16 min[4];
+    s16 rank[4];
+    s16 i;
+    s16 found;
+
+    for (i = 0; i < 4; i++) {
+        min[i] = 4;
+        rank[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        wk[i] = &D_8010B05C_slapdown[i];
+        ob[i] = wk[i]->obj;
+        if (min[0] > wk[i]->unk_16) {
+            min[0] = wk[i]->unk_16;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (min[0] < wk[i]->unk_16 && min[1] > wk[i]->unk_16) {
+            min[1] = wk[i]->unk_16;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (min[1] < wk[i]->unk_16 && min[2] > wk[i]->unk_16) {
+            min[2] = wk[i]->unk_16;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (min[2] < wk[i]->unk_16 && min[3] > wk[i]->unk_16) {
+            min[3] = wk[i]->unk_16;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (min[0] == wk[i]->unk_16) {
+            rank[i] = 0;
+        }
+        if (min[1] == wk[i]->unk_16) {
+            rank[i] = 1;
+        }
+        if (min[2] == wk[i]->unk_16) {
+            rank[i] = 2;
+        }
+        if (min[3] == wk[i]->unk_16) {
+            rank[i] = 3;
+        }
+    }
+    found = 0;
+    for (i = 0; i < 4; i++) {
+        if (wk[i]->unk_16 != 3) {
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        for (i = 0; i < 4; i++) {
+            rank[i] = 3;
+        }
+        D_8010AAA0_slapdown = 4;
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[ob[i]->work[0]].bonusCoin = rank[i];
+        wk[i]->unk_16 = rank[i];
+    }
+}
 
 void func_80109D54_slapdown(void) {
     u32 i;
@@ -1055,7 +1267,132 @@ void func_80109E90_slapdown(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109EE8_slapdown);
+void func_80109EE8_slapdown(omObjData *obj) {
+    SlapdownWork *w;
+    s16 i;
+
+    switch (D_8010AA6E_slapdown) {
+        case 0:
+            func_80106290_slapdown(1);
+            D_8010AA74_slapdown = 0;
+            HuAudFXPlay(0x47D);
+            break;
+        case 1:
+            if (D_8010AA50_slapdown == 1) {
+                func_80106290_slapdown(2);
+                GMesCreate(7);
+                D_8010AA74_slapdown = 0;
+            }
+            break;
+        case 2:
+            if (D_8010AA74_slapdown >= 63) {
+                HuAudSeqPlay(0x38);
+            } else {
+                D_8010AA74_slapdown++;
+            }
+            if (GMesStatGet() == 0) {
+                func_80106290_slapdown(3);
+                D_8010AA74_slapdown = 90;
+            }
+            break;
+        case 3:
+            D_8010AA74_slapdown--;
+            if (D_8010AA50_slapdown == 3) {
+                func_80106290_slapdown(4);
+            }
+            break;
+        case 4:
+            if (D_8010AA74_slapdown > -30) {
+                D_8010AA74_slapdown--;
+            }
+            if (D_8010AA50_slapdown == 4) {
+                func_80106290_slapdown(5);
+            }
+            break;
+        case 5:
+            if (D_8010AA74_slapdown > -30) {
+                D_8010AA74_slapdown--;
+            }
+            if (D_8010AA50_slapdown == 5) {
+                if (D_8010AA30_slapdown != 1) {
+                    if (D_8010AAA0_slapdown < 3) {
+                        func_80106290_slapdown(4);
+                        D_8010AA74_slapdown = 60;
+                        for (i = 0; i < 9; i++) {
+                            w = &D_8010ABB8_slapdown[i];
+                            if (w->unk_04 == 1) {
+                                if (w->unk_06 == D_8010AA72_slapdown) {
+                                    D_8010AA30_slapdown = 1;
+                                } else {
+                                    D_8010AA30_slapdown = 0;
+                                }
+                                break;
+                            }
+                        }
+                    } else {
+                        func_80106290_slapdown(6);
+                        D_8010AA74_slapdown = 15;
+                    }
+                } else {
+                    func_80106290_slapdown(6);
+                    D_8010AA74_slapdown = 15;
+                }
+            }
+            break;
+        case 6:
+            if (D_8010AA76_slapdown == 3) {
+                if (D_8010AA74_slapdown < 0) {
+                    func_80106290_slapdown(7);
+                    GMesCreate(0x12);
+                    HuAudSeqFadeOut(120);
+                    func_801096E4_slapdown();
+                    func_801099C0_slapdown();
+                    D_8010AA74_slapdown = -15;
+                } else {
+                    D_8010AA74_slapdown--;
+                }
+            }
+            break;
+        case 7:
+            if (GMesStatGet() == 0) {
+                if (D_8010AA74_slapdown >= 0) {
+                    func_80106290_slapdown(8);
+                    if (D_8010AAA0_slapdown >= 4) {
+                        D_8010AA74_slapdown = 132;
+                    } else {
+                        D_8010AA74_slapdown = 98;
+                    }
+                } else {
+                    D_8010AA74_slapdown++;
+                }
+            }
+            break;
+        case 8:
+            if (D_8010AAA0_slapdown >= 4) {
+                if (D_8010AA74_slapdown == 132) {
+                    HuAudSeqPlay(0x6B);
+                }
+            } else {
+                if (D_8010AA74_slapdown == 98) {
+                    HuAudSeqPlay(0x65);
+                }
+            }
+            if (D_8010AA74_slapdown > 0) {
+                D_8010AA74_slapdown--;
+            } else {
+                D_8010AA74_slapdown = 0;
+                func_80106290_slapdown(9);
+            }
+            break;
+        case 9:
+            if (D_8010AA74_slapdown == 0) {
+                WipeCreateOut(0, 20);
+                obj->func = func_80109E58_slapdown;
+                D_8010AA74_slapdown++;
+            }
+            break;
+    }
+}
 
 void func_8010A2B8_slapdown(omObjData *obj) {
     s16 i;
@@ -1078,7 +1415,7 @@ void func_8010A2B8_slapdown(omObjData *obj) {
     D_8010AA9A_slapdown = 0;
     D_8010AA32_slapdown = 0;
     D_8010AA98_slapdown = 0;
-    D_8010AA4C_slapdown = 0;
+    D_8010AA4C_slapdown = 0.0f;
     D_8010AA6C_slapdown = 0;
     D_8010AA14_slapdown = -1;
     for (i = 0; i < 4; i++) {
