@@ -571,7 +571,32 @@ void func_80108888_treadmill_grill(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801089E0_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108C64_treadmill_grill);
+extern s32 D_8010B128_treadmill_grill[][4];
+extern f32 D_8010B168_treadmill_grill[];
+
+void func_80108C64_treadmill_grill(omObjData *obj, f32 x, f32 y, f32 z) {
+    s32 row;
+    s32 i;
+    f32 scale;
+
+    row = ((TGPlayerWork *)obj->data)->unk59;
+    for (i = 0; i < 4; i++) {
+        if (D_8010B128_treadmill_grill[row][i] >= 0) {
+            if (D_8010B128_treadmill_grill[row][i] == 0) {
+                Hu3DModelPosSet(obj->model[i + 10], x, y + 30.0f, z);
+                func_8001C258_main(obj->model[i + 10], 4, 0);
+            }
+            if (D_8010B128_treadmill_grill[row][i] < 8) {
+                scale = D_8010B168_treadmill_grill[D_8010B128_treadmill_grill[row][i] / 2];
+                Hu3DModelScaleSet(obj->model[i + 10], scale, scale, 1.0f);
+            }
+            if (D_8010B128_treadmill_grill[row][i] >= 8) {
+                D_8010B128_treadmill_grill[row][i] = -1;
+            }
+        }
+        D_8010B128_treadmill_grill[row][i]++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108DE0_treadmill_grill);
 

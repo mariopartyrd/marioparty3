@@ -187,7 +187,35 @@ void func_80105C18_game_guys_sweet_surprise(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80105C34_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80105DCC_game_guys_sweet_surprise);
+extern omObjData *D_8010CFC0_game_guys_sweet_surprise;
+extern omObjData *D_8010CFC4_game_guys_sweet_surprise;
+extern omObjData *D_8010CFC8_game_guys_sweet_surprise;
+extern omObjData *D_8010CFCC_game_guys_sweet_surprise;
+extern omObjData *D_8010CFD0_game_guys_sweet_surprise;
+extern omObjData *D_8010CFD4_game_guys_sweet_surprise;
+extern omObjData *D_8010CFD8_game_guys_sweet_surprise;
+void func_8010B250_game_guys_sweet_surprise(s32, s32);
+void func_80105F24_game_guys_sweet_surprise(void);
+void func_80107418_game_guys_sweet_surprise(omObjData *);
+void func_8010878C_game_guys_sweet_surprise(omObjData *);
+void func_80108AC4_game_guys_sweet_surprise(omObjData *);
+void func_80108FE0_game_guys_sweet_surprise(omObjData *);
+void func_80109AA8_game_guys_sweet_surprise(omObjData *);
+void func_8010A604_game_guys_sweet_surprise(omObjData *);
+void func_8010AAD8_game_guys_sweet_surprise(omObjData *);
+
+void func_80105DCC_game_guys_sweet_surprise(omObjData *obj) {
+    func_8010B250_game_guys_sweet_surprise(160, 180);
+    func_80105F24_game_guys_sweet_surprise();
+    D_8010CFC0_game_guys_sweet_surprise = omAddObj(10, 10, 10, -1, func_80107418_game_guys_sweet_surprise);
+    D_8010CFC4_game_guys_sweet_surprise = omAddObj(20, 10, 10, -1, func_8010878C_game_guys_sweet_surprise);
+    D_8010CFC8_game_guys_sweet_surprise = omAddObj(30, 10, 20, -1, func_80108AC4_game_guys_sweet_surprise);
+    D_8010CFCC_game_guys_sweet_surprise = omAddObj(40, 10, 20, -1, func_80108FE0_game_guys_sweet_surprise);
+    D_8010CFD0_game_guys_sweet_surprise = omAddObj(50, 10, 20, -1, func_80109AA8_game_guys_sweet_surprise);
+    D_8010CFD4_game_guys_sweet_surprise = omAddObj(60, 10, 10, -1, func_8010A604_game_guys_sweet_surprise);
+    D_8010CFD8_game_guys_sweet_surprise = omAddObj(70, 10, 10, -1, func_8010AAD8_game_guys_sweet_surprise);
+    obj->func = func_8010612C_game_guys_sweet_surprise;
+}
 
 void func_80105F24_game_guys_sweet_surprise(void) {
     SweetS16x6 kinds = D_8010CC78_game_guys_sweet_surprise;

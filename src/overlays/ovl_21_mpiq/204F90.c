@@ -54,7 +54,8 @@ typedef struct MpiqHostWork {
 extern omObjData *D_8010CAD0_mpiq;
 
 typedef struct MpiqWork {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 flags;
 } MpiqWork;
 extern omObjData *D_8010CA78_mpiq;
@@ -637,7 +638,33 @@ void func_801085F4_mpiq(s32 player) {
     omVibrate(player, 10, 0, 10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108688_mpiq);
+void func_801087F8_mpiq(omObjData *);
+
+void func_80108688_mpiq(void) {
+    omObjData *obj;
+    MpiqWork *work;
+    f32 out[3];
+    f32 in[2];
+
+    obj = omAddObj(10, 1, 1, -1, func_801087F8_mpiq);
+    obj->data = HuMemAllocTag(sizeof(MpiqWork), 31000);
+    D_8010CA78_mpiq = obj;
+    work = obj->data;
+    obj->model[0] = func_8000B108_main(0xA005D, 0x6D9);
+    func_8001C814_main(obj->model[0], 2, 2);
+    in[0] = 260.0f;
+    in[1] = -120.0f;
+    func_80012D0C_main(0, CZoom, in, out);
+    omSetTra(obj, out[0], out[1], 200.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.1f, 1.1f, 1.1f);
+    func_8000B460_main(obj, 0, 0xA005F);
+    func_8000B460_main(obj, 1, 0xA0060);
+    func_8000B460_main(obj, 2, 0xA0061);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    work->unk08 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801087F8_mpiq);
 

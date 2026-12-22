@@ -3034,7 +3034,23 @@ void func_8010E964_duel05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E96C_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EA00_duel05);
+extern Object *D_801156F0_duel05;
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+
+void func_8010EA00_duel05(omObjData *obj) {
+    func_8001E888_main(D_801156F0_duel05->omObj1->model[0], obj->trans.x, 0.0f, 32, 32, "d005_000-cube2", 0);
+    if (GwSystem.current_turn & 1) {
+        obj->trans.x += 2.0f;
+    } else {
+        obj->trans.x -= 2.0f;
+    }
+    if (obj->trans.x >= 32.0f) {
+        obj->trans.x -= 32.0f;
+    }
+    if (obj->trans.x <= -32.0f) {
+        obj->trans.x += 32.0f;
+    }
+}
 
 void func_8010EAFC_duel05(void) {
     D_801163D8_duel05 = omAddObj(0x1000, 0, 0, -1, func_8010EA00_duel05);
@@ -3043,7 +3059,36 @@ void func_8010EAFC_duel05(void) {
     func_800FC5B4_name_81(func_8010E964_duel05);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EB58_duel05);
+static inline GW_PLAYER *GetOpponent(void) {
+    return MBDGetPlayerStruct((s8)(GwSystem.current_player_index ^ 1));
+}
+
+s32 func_8010EB58_duel05(void) {
+    GW_PLAYER *opponent = GetOpponent();
+    s8 cur = GwSystem.current_player_index;
+    s32 score = (5 - GwPlayer[cur].star) * 10;
+
+    if (mbWalkNum < 5) {
+        if (cur == 0) {
+            if (opponent->clink == 0) {
+                if (opponent->cidx - 1 == mbWalkNum) {
+                    score = 0;
+                }
+                if (opponent->cidx - 1 < mbWalkNum) {
+                    score += 20;
+                }
+            }
+        } else if (opponent->clink == 3) {
+            if (opponent->cidx - 1 == mbWalkNum) {
+                score = 0;
+            }
+            if (opponent->cidx - 1 < mbWalkNum) {
+                score += 20;
+            }
+        }
+    }
+    return score;
+}
 
 s16 func_8010EC48_duel05(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);

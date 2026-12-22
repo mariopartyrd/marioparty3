@@ -914,7 +914,30 @@ void func_8010BA30_spotlight_swim(void) {
     D_8010DB34_spotlight_swim = omAddObj(1300, 5, 5, -1, func_8010B828_spotlight_swim);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BA6C_spotlight_swim);
+void func_8010BA6C_spotlight_swim(Gfx **gfx, s32 arg1, s32 arg2) {
+    Gfx *g;
+    s32 i;
+    s32 step = 4;
+
+    g = *gfx;
+    gDPPipeSync(g++);
+    gDPSetCycleType(g++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(g++, 0x3F0604);
+    gSPSetGeometryMode(g++, 0x200404);
+    gDPSetTexturePersp(g++, G_TP_NONE);
+    gDPSetTextureFilter(g++, G_TF_BILERP);
+    gDPSetRenderMode(g++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetCombineMode(g++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+    gDPSetTextureLUT(g++, G_TT_NONE);
+    for (i = 0; i < 240; i += step) {
+        gDPLoadTextureTile(g++, D_8010D2F8_spotlight_swim[D_8010D2F0_spotlight_swim], G_IM_FMT_RGBA, G_IM_SIZ_32b,
+                           160, 120, 0, i / 2, 159, (i + step) / 2 - 1, 0, G_TX_NOMIRROR | G_TX_WRAP,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, 159 << 2, (step / 2 - 1) << 2);
+        gSPTextureRectangle(g++, 0, i << 2, 320 << 2, (i + step) << 2, G_TX_RENDERTILE, 0, 0, 1 << 9, 1 << 9);
+    }
+    *gfx = g;
+}
 
 void func_8010BD10_spotlight_swim(void) {
     u32 *dst = D_8010D2F8_spotlight_swim[D_8010D2F0_spotlight_swim];
