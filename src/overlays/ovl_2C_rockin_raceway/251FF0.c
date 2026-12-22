@@ -50,10 +50,13 @@ typedef union RockinRacewayColor {
 
 extern omObjData *D_800EC1C0_minigame[];
 typedef struct RockinRacewaySprites {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
+    /* 0x0A */ char unk0A[6];
+    /* 0x10 */ s16 unk10;
 } RockinRacewaySprites;
 extern RockinRacewaySprites *D_80111B68_rockin_raceway;
 void func_80110C38_rockin_raceway(s16 *, void *, s32);
@@ -1176,7 +1179,84 @@ s32 func_8010A4C0_rockin_raceway(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A504_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A5E4_rockin_raceway);
+typedef struct RockinRacewayGaugePos {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} RockinRacewayGaugePos;
+typedef struct RockinRacewayGauge {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 x;
+    /* 0x08 */ s16 y;
+    /* 0x0A */ s16 offset[5];
+} RockinRacewayGauge; // sizeof 0x14
+extern RockinRacewayGaugePos D_80111330_rockin_raceway[];
+extern s32 D_801115B8_rockin_raceway[];
+extern s16 D_80111B6C_rockin_raceway[];
+extern RockinRacewayGauge D_80111B80_rockin_raceway[];
+void func_8010A990_rockin_raceway(void);
+
+void func_8010A5E4_rockin_raceway(s16 index, s16 chr) {
+    s32 face = func_8010A4C0_rockin_raceway(D_801115B8_rockin_raceway[chr]) & 0xFFFF;
+    s32 x = D_80111330_rockin_raceway[index].x;
+    s32 y = D_80111330_rockin_raceway[index].y;
+    s32 group;
+    s32 i;
+
+    D_80111B6C_rockin_raceway[index] = group = HuSprGrpCreate(7, 0);
+    D_80111B80_rockin_raceway[index].index = index;
+    D_80111B80_rockin_raceway[index].y = y;
+    D_80111B80_rockin_raceway[index].unk04 = 0;
+    D_80111B80_rockin_raceway[index].unk02 = 0;
+    if (index & 1) {
+        D_80111B80_rockin_raceway[index].x = x - 4;
+    } else {
+        D_80111B80_rockin_raceway[index].x = x + 46;
+    }
+    for (i = 0; i < 5; i++) {
+        if (index & 1) {
+            D_80111B80_rockin_raceway[index].offset[i] = x + (s16)(i * 8 - 20) - D_80111B80_rockin_raceway[index].x;
+        } else {
+            D_80111B80_rockin_raceway[index].offset[i] = x + (s16)(i * 8 + 30) - D_80111B80_rockin_raceway[index].x;
+        }
+    }
+    for (i = 0; i < 7; i++) {
+        if (i == 0) {
+            if (index & 1) {
+                func_80054904_main(group, i, x - 42, y);
+            } else {
+                func_80054904_main(group, i, x + 8, y);
+            }
+            func_80055024_main(group, i, face, 0);
+        } else if (i == 6) {
+            if (index & 1) {
+                func_80054904_main(group, i, x - 55, y);
+            } else {
+                func_80054904_main(group, i, x - 5, y);
+            }
+            func_80055024_main(group, i, D_80111B68_rockin_raceway->unk10, 0);
+            func_80055484_main(group, i, 0, 0, 0, 160);
+        } else {
+            if (index & 1) {
+                func_80054904_main(group, i, x - 20, y);
+            } else {
+                func_80054904_main(group, i, x + 30, y);
+            }
+            func_80055024_main(group, i, D_80111B68_rockin_raceway->unk02, 0);
+            x += 8;
+        }
+        func_800550F4_main(group, i, 0);
+        func_80054FF8_main(group, i, 0);
+        HuSprAttrSet(group, i, 0x1000);
+        if (i != 6) {
+            HuSprPriSet(group, i, 0xFFF0 - i);
+        } else {
+            HuSprPriSet(group, i, 0xFFFF);
+        }
+    }
+    omSetStatBit(omAddObj(20, 0, 0, -1, func_8010A990_rockin_raceway), 0xA0);
+}
 
 void func_8010A990_rockin_raceway(void) {
     s32 i;

@@ -527,7 +527,80 @@ void func_80107BB0_marios_puzzle_party(s32 player) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107CBC_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108568_marios_puzzle_party);
+void func_80107400_marios_puzzle_party(s32, s32, s32, s32, s32);
+void func_80107CBC_marios_puzzle_party();
+
+void func_80108568_marios_puzzle_party(s32 board, s32 arg1) {
+    MpCellView *cell;
+    MpPieceArgs *args;
+    Process *process;
+    s32 first = 1;
+    s32 found;
+    s32 saved;
+    u32 chain;
+    s32 row;
+    s32 col;
+
+    while (TRUE) {
+        saved = D_80116148_marios_puzzle_party[board];
+        D_80116148_marios_puzzle_party[board] = 0;
+        for (row = 1, found = 0; row < 5; row++) {
+            for (col = 1; col < 40; col++) {
+                cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][row][col];
+                if (cell->state == 1 || cell->state == 3) {
+                    D_801163E8_marios_puzzle_party = 0;
+                    func_80107400_marios_puzzle_party(board, row, col, cell->unkC, cell->state);
+                    if (D_801163E8_marios_puzzle_party >= 2) {
+                        func_80107BB0_marios_puzzle_party(board);
+                        found = 1;
+                        if (first && arg1) {
+                            first = 0;
+                            process = omAddPrcObj(func_80107CBC_marios_puzzle_party, 0x4001, 0x800, 0);
+                            process->user_data = (void *)board;
+                        }
+                    }
+                }
+            }
+        }
+        if (found) {
+            D_80116108_marios_puzzle_party[board]++;
+            func_8004AC98_main(0x3F8, board);
+            chain = D_80116108_marios_puzzle_party[board] - 1;
+            if (chain >= 5) {
+                chain = 4;
+            }
+            func_8004AC98_main(chain + 0x400, board);
+            omVibrate(board, 2, 3, 10);
+            for (row = 1; row < 5; row++) {
+                for (col = 1; col < 40; col++) {
+                    cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][row][col];
+                    if (cell->state == 0) {
+                        break;
+                    }
+                }
+                for (; col < 40; col++) {
+                    cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][row][col];
+                    if (cell->state == 1 || cell->state == 3) {
+                        process = omAddPrcObj(func_80108C80_marios_puzzle_party, 0x4001, 0x800, 0);
+                        HuPrcChildLink(HuPrcCurrentGet(), process);
+                        process->user_data = args = HuMemAlloc(sizeof(MpPieceArgs));
+                        args->board = board;
+                        args->unk4 = cell->unk0;
+                        args->unk8 = D_80110080_marios_puzzle_party[board][0] + row * 14;
+                        args->unkC = D_80110080_marios_puzzle_party[board][1] - col * 7;
+                        args->unk10 = cell->unkC;
+                        args->state = cell->state;
+                        args->unk18 = 0;
+                    }
+                }
+            }
+            HuPrcChildWait();
+        } else {
+            D_80116148_marios_puzzle_party[board] = saved;
+            break;
+        }
+    }
+}
 
 typedef struct MpDropPair {
     /* 0x00 */ char unk00[8];
