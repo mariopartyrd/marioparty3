@@ -29,7 +29,7 @@ typedef struct FridgedPlayerData {
     /* 0x28 */ u16 unk28;
     /* 0x2a */ char unk2A[2];
     /* 0x2c */ omObjData *unk2C;
-    /* 0x30 */ char unk30[0x4];
+    /* 0x30 */ omObjData *unk30;
     /* 0x34 */ f32 unk34;
     /* 0x38 */ f32 unk38;
     /* 0x3c */ f32 unk3C;
@@ -213,6 +213,9 @@ extern FridgedCamPos D_8010D9A0_fridged_bridges[][3];
 void func_8010BB18_fridged_bridges(FridgedPlayerData *, FridgedCamPos *, FridgedCamPos *);
 
 extern u16 D_8010D1F4_fridged_bridges[];
+
+void *HuMemAllocTag(s32, s16);
+void func_8010A360_fridged_bridges(omObjData *);
 
 void func_801059A0_fridged_bridges(void) {
     omObjData *obj;
@@ -1029,7 +1032,30 @@ u16 func_8010A0F4_fridged_bridges(omObjData *obj, f32 x, f32 y, f32 z) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A1A4_fridged_bridges);
+void func_8010A1A4_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *data = obj->data;
+    FridgedIceWork *work;
+    omObjData *ice;
+    f32 angle;
+    f32 x;
+    f32 z;
+
+    data->unk30 = ice = omAddObj(40, 1, 0, -1, func_8010A360_fridged_bridges);
+    ice->data = work = HuMemAllocTag(sizeof(FridgedIceWork), 0x7918);
+    work->player = obj;
+    ice->model[0] = obj->model[2];
+    func_8001C258_main(ice->model[0], 4, 0);
+    angle = (rand8() * rand8()) % 3600 / 10.0f;
+    x = sindf(angle) * 600.0f + obj->trans.x;
+    z = cosdf(angle) * 600.0f + obj->trans.z;
+    omSetTra(ice, x, 500.0f, z);
+    omSetRot(ice, 0.0f, 0.0f, 0.0f);
+    omSetSca(ice, 1.0f, 1.0f, 1.0f);
+    work->state = 0;
+    work->unk08 = 0;
+    work->se = -1;
+    ice->func = func_8010A360_fridged_bridges;
+}
 
 void func_8010A360_fridged_bridges(omObjData *obj) {
     FridgedIceWork *work;
