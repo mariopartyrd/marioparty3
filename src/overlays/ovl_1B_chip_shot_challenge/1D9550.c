@@ -437,7 +437,37 @@ void func_80107BB0_chip_shot_challenge(void) {
     func_8001C258_main(*model, 4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107E94_chip_shot_challenge);
+void func_80107E94_chip_shot_challenge(void) {
+    Vec dir;
+    f32 x;
+    f32 y;
+    f32 z;
+    s16 *shadow;
+    s16 *model;
+
+    x = dir.x = D_8010AAF0_chip_shot_challenge->trans.x;
+    dir.y = D_8010AAF0_chip_shot_challenge->trans.y;
+    z = dir.z = D_8010AAF0_chip_shot_challenge->trans.z;
+    func_800202FC_main(&dir);
+    if (D_8010A840_chip_shot_challenge == 1) {
+        func_8004AC98_main(0x3DC, D_8010A844_chip_shot_challenge);
+    }
+    if (D_8010A840_chip_shot_challenge < 31) {
+        y = D_8010A840_chip_shot_challenge * 10.0f + -200.0f;
+    } else {
+        y = 100.0f;
+    }
+    x += dir.x * 200.0f;
+    z += dir.z * 200.0f;
+    model = &D_8010AAD2_chip_shot_challenge;
+    Hu3DModelPosSet(*model, x, y, z);
+    shadow = &D_8010AACE_chip_shot_challenge;
+    Hu3DModelPosSet(*shadow, x, y, z);
+    Hu3DModelRotSet(*model, 0.0f, CRot.y, 0.0f);
+    Hu3DModelRotSet(*shadow, 0.0f, CRot.y, 0.0f);
+    func_8001C258_main(*shadow, 4, 0);
+    func_8001C258_main(*model, 4, 0);
+}
 
 void func_8010802C_chip_shot_challenge(void) {
     s16 *spr = &D_8010AAC2_chip_shot_challenge;
