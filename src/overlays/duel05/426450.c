@@ -3032,7 +3032,22 @@ void func_8010E914_duel05(void) {
 void func_8010E964_duel05(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E96C_duel05);
+extern Object *D_801156F0_duel05;
+extern s32 D_801156F4_duel05[];
+
+void func_8010E96C_duel05(void) {
+    Object *obj;
+    SpaceData *space;
+
+    if (D_801156F0_duel05 != NULL) {
+        func_800D8F3C_name_81(D_801156F0_duel05);
+    }
+    obj = D_801156F0_duel05 = func_800D8010_name_81((u8)D_801156F4_duel05[GwSystem.current_turn & 1], 0);
+    func_8001C954_main(obj->omObj1->model[0]);
+    space = MBDMasuGet(0x27);
+    HuVecCopyXYZ(&obj->coords, space->coords.x, space->coords.y, space->coords.z);
+}
+
 
 extern Object *D_801156F0_duel05;
 void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);

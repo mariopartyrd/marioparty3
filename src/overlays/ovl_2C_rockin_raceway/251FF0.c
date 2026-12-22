@@ -106,7 +106,7 @@ void func_8010CADC_rockin_raceway(Vec *, f32);
 
 extern s16 D_80111B54_rockin_raceway;
 
-extern void *D_80111C4C_rockin_raceway;
+extern f32 (*D_80111C4C_rockin_raceway)[4];
 
 typedef struct RacewayModelSave {
     u16 unk0;
@@ -1623,7 +1623,16 @@ void func_8010CA1C_rockin_raceway(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CADC_rockin_raceway);
+void func_8010CADC_rockin_raceway(Vec *pos, f32 w) {
+    if (D_80111C30_rockin_raceway != NULL && D_80111C34_rockin_raceway < 16) {
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][0] = pos->x;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][1] = pos->y;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][2] = pos->z;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][3] = w;
+        D_80111C34_rockin_raceway++;
+    }
+}
+
 
 void func_8010CB5C_rockin_raceway(RockinPos58 *p, f32 arg1) {
     Vec v;
