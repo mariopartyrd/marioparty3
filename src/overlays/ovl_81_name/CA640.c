@@ -20,7 +20,7 @@ extern u8 D_80102CA6_name_81;
 
 static void func_800E4AD0_name_81(void);
 
-void func_800D8F3C_name_81(Object *arg0);
+void MBDModelKill(Object *arg0);
 
 typedef struct TelopData {
     s32 unk_00;
@@ -78,8 +78,8 @@ void func_800E2F94_name_81(omObjData *);
 void MBDCamera3Dto2D(Vec *, Vec2f *);
 f32 MBDCameraZoomGet(void);
 
-void func_800EB708_name_81(Vec *, Vec *, Vec *);
-f32 func_800D76D0_name_81(Vec *);
+void MBDVecDirGet(Vec *, Vec *, Vec *);
+f32 MBDVecAngleGet(Vec *);
 
 const u32 D_80102450_name_81[] = { 0x03253264, 0x08000000 };
 
@@ -573,8 +573,8 @@ void func_800E4188_name_81(void) {
     s32 quad;
     s32 i;
 
-    func_800EB708_name_81(pos, target, &dir);
-    angle = func_800D76D0_name_81(&dir) + 45.0f;
+    MBDVecDirGet(pos, target, &dir);
+    angle = MBDVecAngleGet(&dir) + 45.0f;
     if (angle >= 360.0f) {
         angle -= 360.0f;
     }
@@ -839,7 +839,7 @@ UnkMBGuideData *func_800E4B64_name_81(u32 *arg0, s32 arg1) {
 
 void func_800E4E64_name_81(UnkMBGuideData *arg0) {
     if (arg0 != NULL) {
-        func_800D8F3C_name_81(arg0->obj);
+        MBDModelKill(arg0->obj);
         omDelPrcObj(arg0->unk_04);
         func_800610E0_main(arg0->amount);
         HuMemMemoryFreeTemp(arg0);

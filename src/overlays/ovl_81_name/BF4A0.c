@@ -14,12 +14,12 @@ static void func_800D6EE0_name_81(void);
 static void func_800D7280_name_81(void);
 GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
-void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
+void MBDVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
 
 f32 HuVecDot3F(Vec *, Vec *);
 
 
-f32 func_800D76D0_name_81(Vec *arg0) {
+f32 MBDVecAngleGet(Vec *arg0) {
     f32 temp_f16;
 
     if (arg0->x != 0.0f || arg0->z != 0.0f) {
@@ -53,7 +53,7 @@ f32 func_800D76D0_name_81(Vec *arg0) {
     return -1.0f;
 }
 
-void func_800D7828_name_81(Vec *vec) {
+void MBDVecNormalize(Vec *vec) {
     if ((vec->x == 0.0f) && (vec->y == 0.0f) && (vec->z == 0.0f)) {
         vec->z = 1.0f;
     }
@@ -61,7 +61,7 @@ void func_800D7828_name_81(Vec *vec) {
     HuVecNormalize3F(vec);
 }
 
-void func_800D7898_name_81(Vec *arg0, f32 arg1) {
+void MBDVecRotateX(Vec *arg0, f32 arg1) {
     Vec sp10;
 
     sp10.y = arg0->y;
@@ -71,7 +71,7 @@ void func_800D7898_name_81(Vec *arg0, f32 arg1) {
     arg0->z = ((cosdf(arg1) * sp10.z) + (sindf(arg1) * sp10.y));
 }
 
-void func_800D7934_name_81(Vec *arg0, f32 arg1) {
+void MBDVecRotateY(Vec *arg0, f32 arg1) {
     Vec sp10;
 
     sp10.x = arg0->x;
@@ -81,7 +81,7 @@ void func_800D7934_name_81(Vec *arg0, f32 arg1) {
     arg0->z = ((cosdf(arg1) * sp10.z) - (sindf(arg1) * sp10.x));
 }
 
-void func_800D79D0_name_81(Vec *arg0, f32 arg1) {
+void MBDVecRotateZ(Vec *arg0, f32 arg1) {
     Vec sp10;
 
     sp10.x = arg0->x;
@@ -105,7 +105,7 @@ void func_800D7A6C_name_81(Vec *arg0, Vec *arg1, f32 arg2) {
     origPos.z = arg0->z;
 
     // Normalize the rotation axis
-    func_800D7828_name_81(arg1);
+    MBDVecNormalize(arg1);
 
     arg0->x = ((arg1->x * arg1->x + (1.0f - arg1->x * arg1->x) * cosdf(arg2)) * origPos.x) +
               ((arg1->x * arg1->y * (1.0f - cosdf(arg2)) - sindf(arg2) * arg1->z) * origPos.y) +

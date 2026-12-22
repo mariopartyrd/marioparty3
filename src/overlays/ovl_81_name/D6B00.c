@@ -29,12 +29,12 @@ void func_800EF3F8_name_81(s32, s32);
 s32 func_800EF7D4_name_81(Object *arg0);
 static void func_800EF8EC_name_81(omObjData *func);
 s32 func_800EFEC8_name_81(s32, Vec *, f32, s32);
-s32 func_800D9234_name_81(void *);
+s32 MBDMotionCheck(void *);
 void func_8001EF6C_main(s16, s16, s32);
 void func_8001C258_main(s16, s32, s32);
-f32 func_800D76D0_name_81(Vec *arg0);
-void func_800EB708_name_81(Vec *, Vec *, Vec *);
-f32 func_800D76D0_name_81(Vec *);
+f32 MBDVecAngleGet(Vec *arg0);
+void MBDVecDirGet(Vec *, Vec *, Vec *);
+f32 MBDVecAngleGet(Vec *);
 
 void func_800EED30_name_81(s32 arg0) {
     D_800A12C4_main = arg0;
@@ -288,7 +288,7 @@ void func_800EF8EC_name_81(omObjData *func) {
     temp_s0 = &D_80105560_name_81[func->work[0]];
     if (HmfModelData[temp_s0->unk_04->omObj1->model[0]].unk40 ==
         D_800CCF58_main[HmfModelData[temp_s0->unk_04->omObj1->model[0]].unk02].unk02) {
-        func_800D918C_name_81(temp_s0->unk_04, temp_s0->unk_00, 0, 0xA, (u16)temp_s0->unk_02);
+        MBDMotionShiftSet(temp_s0->unk_04, temp_s0->unk_00, 0, 0xA, (u16)temp_s0->unk_02);
         temp_s0->unk_04 = NULL;
         temp_s0->unk_08 = NULL;
         omDelObj(func);
@@ -323,11 +323,11 @@ u32 func_800EF9C4_name_81(Object *arg0, s16 arg1, s16 arg2) {
 }
 
 void func_800EFA8C_name_81(Object *arg0, s16 arg1, s32 arg2) {
-    func_800D918C_name_81(arg0, arg1, 0, 0xA, arg2 & 0xFFFF);
+    MBDMotionShiftSet(arg0, arg1, 0, 0xA, arg2 & 0xFFFF);
 }
 
 void func_800EFABC_name_81(void *arg0) {
-    while (!(func_800D9234_name_81(arg0) & 1)) {
+    while (!(MBDMotionCheck(arg0) & 1)) {
         HuPrcVSleep();
     }
 }
@@ -448,7 +448,7 @@ s32 func_800EFEC8_name_81(s32 arg0, Vec *target, f32 speed, s32 arg3) {
     if (dist == 0.0f) {
         return 1;
     }
-    func_800EB708_name_81(&((Object *)arg0)->coords, target, (Vec *)arg3);
+    MBDVecDirGet(&((Object *)arg0)->coords, target, (Vec *)arg3);
     if (speed <= dist) {
         ((Object *)arg0)->coords.x += speed * ((Vec *)arg3)->x;
         ((Object *)arg0)->coords.y += speed * ((Vec *)arg3)->y;
@@ -490,9 +490,9 @@ s32 func_800F008C_name_81(Object *obj, Vec *target, f32 speed) {
     f32 diff;
 
     speed *= 1.2f;
-    func_800EB708_name_81(&obj->coords, target, &dir);
-    goal = func_800D76D0_name_81(&dir);
-    angle = func_800D76D0_name_81(&obj->rot);
+    MBDVecDirGet(&obj->coords, target, &dir);
+    goal = MBDVecAngleGet(&dir);
+    angle = MBDVecAngleGet(&obj->rot);
     diff = goal - angle;
     if (fabs(diff) > speed) {
         if (diff < 0.0f) {

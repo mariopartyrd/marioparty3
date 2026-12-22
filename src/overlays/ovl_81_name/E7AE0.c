@@ -232,7 +232,7 @@ void func_80100604_name_81(void) {
 
     for (i = 0; i < MBD_MAX_PLAYERS; i++) {
         temp_v0 = MBDGetPlayerStruct(i);
-        D_80105520_name_81[i] = func_800D8314_name_81(D_80101BD8_name_81[temp_v0->chr], 9, 1.0f, D_80101B20_name_81[temp_v0->chr], 0);
+        D_80105520_name_81[i] = MBDModelFileCreate(D_80101BD8_name_81[temp_v0->chr], 9, 1.0f, D_80101B20_name_81[temp_v0->chr], 0);
         obj = &D_80105520_name_81[i]; // TODO: this is odd
         Hu3DModelScaleSet(D_80105520_name_81[i]->omObj1->model[0], 0.0f, 0.0f, 0.0f);
         Hu3DModelScaleSet((*obj)->omObj2->model[0], 0.0f, 0.0f, 0.0f);
@@ -253,7 +253,7 @@ void func_80100604_name_81(void) {
     HuPrcVSleep();
 
     for (i = 0; i < MBD_MAX_PLAYERS; i++) {
-        func_800D8F0C_name_81(D_80105520_name_81[i]);
+        MBDModelDispOff(D_80105520_name_81[i]);
     }
 }
 
@@ -271,8 +271,8 @@ void func_801007C4_name_81(void) {
 
     for (i = 0; i < MBD_MAX_PLAYERS; i++) {
         temp_v0 = MBDGetPlayerStruct(i);
-        func_800D8E88_name_81(temp_v0->player_obj);
-        func_800D8F3C_name_81(D_80105520_name_81[i]);
+        MBDModelDispOn(temp_v0->player_obj);
+        MBDModelKill(D_80105520_name_81[i]);
     }
 }
 

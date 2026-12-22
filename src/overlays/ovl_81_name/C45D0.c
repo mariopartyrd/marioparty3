@@ -60,7 +60,7 @@ void func_800DC800_name_81(void) {
             func_8001C258_main(D_80102AD0_name_81[i]->omObj1->model[0], 0x180, 0);
             func_8001C448_main(D_80102AD0_name_81[i]->omObj1->model[0]);
         }
-        func_800D8944_name_81(D_80102AD0_name_81[i]);
+        MBDModelTempAllocFree(D_80102AD0_name_81[i]);
         func_8001C814_main(D_80102AD0_name_81[i]->omObj1->model[0], 2, 0);
         HuVecCopy3F(&D_80102AD0_name_81[i]->coords, &pos);
         D_80102AD0_name_81[i]->coords.x += scale * ofs[i % 6].x;
@@ -70,7 +70,7 @@ void func_800DC800_name_81(void) {
     }
     func_800EFABC_name_81(D_80102AD0_name_81[i - 1]);
     for (i = 0; i < count; i++) {
-        func_800D8F3C_name_81(D_80102AD0_name_81[i]);
+        MBDModelKill(D_80102AD0_name_81[i]);
     }
     omDelPrcObj(NULL);
 }
@@ -128,13 +128,13 @@ void func_800DCBA8_name_81(void) {
     if (delay != 0) {
         HuPrcSleep(delay - 1);
         func_8001C814_main(obj->omObj1->model[0], 1, 0);
-        func_800D8E88_name_81(obj);
+        MBDModelDispOn(obj);
     }
-    while (!(func_800D9234_name_81(obj) & 1)) {
+    while (!(MBDMotionCheck(obj) & 1)) {
         HuPrcVSleep();
         HuVecAdd(&obj->coords, &obj->coords, &vel);
     }
-    func_800D8F3C_name_81(obj);
+    MBDModelKill(obj);
     omDelPrcObj(NULL);
 }
 
@@ -147,10 +147,10 @@ Process *func_800DCC8C_name_81(s32 type, Vec *start, Vec *end, f32 scale, s32 fl
     func_8001C258_main(object->omObj1->model[0], 0x180, 0);
     func_8001C448_main(object->omObj1->model[0]);
     func_8001C92C_main(object->omObj1->model[0], speed);
-    func_800D8944_name_81(object);
+    MBDModelTempAllocFree(object);
     if (flag) {
         func_8001C814_main(object->omObj1->model[0], 2, 1);
-        func_800D8F0C_name_81(object);
+        MBDModelDispOff(object);
     } else {
         func_8001C814_main(object->omObj1->model[0], 2, 0);
     }

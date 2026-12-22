@@ -626,7 +626,7 @@ void func_80108548_boardresult2(void) {
     func_800E4E64_name_81(D_801099C8_boardresult2);
 }
 
-void func_800D8F0C_name_81(Object *);
+void MBDModelDispOff(Object *);
 
 void func_801085F8_boardresult2(void) {
     s32 i;
@@ -651,11 +651,11 @@ void func_801085F8_boardresult2(void) {
         HuSprAttrSet(D_801099F0_boardresult2->group, i, 0x8000);
     }
     HuSprAttrSet(D_801099F4_boardresult2->group, 0, 0x8000);
-    func_800D8F0C_name_81(D_801099C8_boardresult2->obj);
+    MBDModelDispOff(D_801099C8_boardresult2->obj);
     func_8005FE90_main(D_801099C8_boardresult2->amount);
 }
 
-void func_800D8E88_name_81(Object *);
+void MBDModelDispOn(Object *);
 
 void func_8010879C_boardresult2(void) {
     s32 j;
@@ -675,7 +675,7 @@ void func_8010879C_boardresult2(void) {
     }
     func_801074B4_boardresult2();
     HuSprAttrReset(D_801099F4_boardresult2->group, 0, 0x8000);
-    func_800D8E88_name_81(D_801099C8_boardresult2->obj);
+    MBDModelDispOn(D_801099C8_boardresult2->obj);
     func_8005FFA8_main(D_801099C8_boardresult2->amount);
     if (D_801097B0_boardresult2 == 0 && D_801097B4_boardresult2 == 0) {
         HuSprAttrSet(D_801099E8_boardresult2->group, 0, 0x8000);

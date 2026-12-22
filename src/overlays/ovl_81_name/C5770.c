@@ -76,10 +76,10 @@ extern s16 D_80102BC0_name_81[2];
 extern s16 D_80102BC4_name_81[2][2];
 extern s32 D_80102BCC_name_81[2];
 
-Object *func_800D8314_name_81(s32, s32, f32, f32, u32 *);
-void func_800D8944_name_81(Object *);
-void func_800D8F0C_name_81(Object *);
-void func_800D8F3C_name_81(Object *);
+Object *MBDModelFileCreate(s32, s32, f32, f32, u32 *);
+void MBDModelTempAllocFree(Object *);
+void MBDModelDispOff(Object *);
+void MBDModelKill(Object *);
 void func_800E363C_name_81(s32, Vec *);
 s32 func_800E3858_name_81(void);
 Object *func_800EED24_name_81(void);
@@ -901,11 +901,11 @@ void func_800E03F0_name_81(void) {
     s32 turned = 0;
     f32 scale = 0.0f;
 
-    shadow = func_800D8314_name_81(0x130204, -1, 1.4f, 0.0f, 0);
+    shadow = MBDModelFileCreate(0x130204, -1, 1.4f, 0.0f, 0);
     func_8001C258_main(shadow->omObj1->model[0], 0x180, 0);
     func_8001C8E4_main(shadow->omObj1->model[0], 0x1800);
     func_8001C448_main(shadow->omObj1->model[0]);
-    func_800D8944_name_81(shadow);
+    MBDModelTempAllocFree(shadow);
     HuVecCopy3F(&shadow->coords, &player->coords);
     HuVecCopyXYZ(&shadow->scale, 0.0f, 1.0f, 1.0f);
     shadow->coords.y += 38.0f;
@@ -921,7 +921,7 @@ void func_800E03F0_name_81(void) {
             } else {
                 turned++;
                 if (turned >= 2) {
-                    func_800D8F0C_name_81(player);
+                    MBDModelDispOff(player);
                 }
             }
             if (growing == 1) {
@@ -980,7 +980,7 @@ void func_800E03F0_name_81(void) {
             case 4:
                 if (func_800E3858_name_81() == 0) {
                     func_800F6F84_name_81();
-                    func_800D8F3C_name_81(shadow);
+                    MBDModelKill(shadow);
                     omDelPrcObj(NULL);
                 }
                 break;

@@ -13,7 +13,7 @@ Object *func_800D8B18_name_81(Object *);
 Process *func_800EBF2C_name_81(Vec *, Vec *, Vec *, s32);
 void func_800EF7C8_name_81(Object *, f32, f32);
 void func_800EF800_name_81(Object *);
-f32 func_800D76D0_name_81(Vec *);
+f32 MBDVecAngleGet(Vec *);
 void *func_800FFC2C_name_81(s16, s16, s32);
 void func_800FFCCC_name_81(void *);
 void func_800DCE40_name_81(s32, Vec *, Vec *, f32);
@@ -58,7 +58,7 @@ Object *func_800F8050_name_81(s32 partnerID) {
         func_8001F9E4_main(obj->omObj2->model[0], 0xFF);
     }
 
-    func_800D8944_name_81(obj);
+    MBDModelTempAllocFree(obj);
     return obj;
 }
 
@@ -66,7 +66,7 @@ void func_800F8108_name_81(s32 playerIndex) {
     GW_PLAYER *player = MBDGetPlayerStruct(playerIndex);
 
     if (Duel_PartnerObjects[playerIndex][PARTNER_FRONT] != NULL) {
-        func_800D8F3C_name_81(Duel_PartnerObjects[playerIndex][PARTNER_FRONT]);
+        MBDModelKill(Duel_PartnerObjects[playerIndex][PARTNER_FRONT]);
         Duel_PartnerObjects[playerIndex][PARTNER_FRONT] = NULL;
     }
 
@@ -79,7 +79,7 @@ void func_800F8108_name_81(s32 playerIndex) {
     }
 
     if (Duel_PartnerObjects[playerIndex][1] != NULL) {
-        func_800D8F3C_name_81(Duel_PartnerObjects[playerIndex][1]);
+        MBDModelKill(Duel_PartnerObjects[playerIndex][1]);
         Duel_PartnerObjects[playerIndex][1] = NULL;
     }
 
@@ -98,7 +98,7 @@ void func_800F821C_name_81(s32 playerIndex, s32 partnerNo) {
     s32 partnerID;
 
     if (partnerObj != NULL) {
-        func_800D8F3C_name_81(partnerObj);
+        MBDModelKill(partnerObj);
         Duel_PartnerObjects[playerIndex][partnerNo] = NULL;
     }
 
@@ -122,7 +122,7 @@ void func_800F82EC_name_81(s32 playerIndex) {
 
     for (i = 0; i < MBD_MAX_PLAYERS; i++) {
         if (Duel_PartnerObjects[playerIndex][i] != NULL) {
-            func_800D8F3C_name_81(Duel_PartnerObjects[playerIndex][i]);
+            MBDModelKill(Duel_PartnerObjects[playerIndex][i]);
             Duel_PartnerObjects[playerIndex][i] = NULL;
         }
     }
@@ -133,7 +133,7 @@ void func_800F8358_name_81(s32 playerIndex) {
 
     if (player->stats.partners.frontID == PARTNER_NONE) {
         if (Duel_PartnerObjects[playerIndex][PARTNER_FRONT] != NULL) {
-            func_800D8F3C_name_81(Duel_PartnerObjects[playerIndex][PARTNER_FRONT]);
+            MBDModelKill(Duel_PartnerObjects[playerIndex][PARTNER_FRONT]);
             Duel_PartnerObjects[playerIndex][PARTNER_FRONT] = NULL;
             func_800F85A4_name_81(playerIndex, PARTNER_FRONT);
         }
@@ -141,7 +141,7 @@ void func_800F8358_name_81(s32 playerIndex) {
 
     if (player->stats.partners.backID == PARTNER_NONE) {
         if (Duel_PartnerObjects[playerIndex][PARTNER_BACK] != NULL) {
-            func_800D8F3C_name_81(Duel_PartnerObjects[playerIndex][1]);
+            MBDModelKill(Duel_PartnerObjects[playerIndex][1]);
             Duel_PartnerObjects[playerIndex][PARTNER_BACK] = NULL;
             func_800F85A4_name_81(playerIndex, PARTNER_BACK);
         }
@@ -315,14 +315,14 @@ s32 func_800F89D0_name_81(s32 playerIndex, s32 frontOrBackIndex, s16 arg2, u16 a
 
     if (frontOrBackIndex == PARTNER_FRONT) {
         if ((player->stats.partners.frontID != PARTNER_NONE) && (D_801017DC_name_81[player->stats.partners.frontID] != NULL)) {
-            func_800D90D0_name_81(Duel_PartnerObjects[playerIndex][PARTNER_FRONT], arg2, arg3);
+            MBDMotionSet(Duel_PartnerObjects[playerIndex][PARTNER_FRONT], arg2, arg3);
             partnerCount++;
         }
     }
 
     if (frontOrBackIndex == PARTNER_BACK) {
         if ((player->stats.partners.backID != PARTNER_NONE) && (D_801017DC_name_81[player->stats.partners.backID] != NULL)) {
-            func_800D90D0_name_81(Duel_PartnerObjects[playerIndex][PARTNER_BACK], arg2, arg3);
+            MBDMotionSet(Duel_PartnerObjects[playerIndex][PARTNER_BACK], arg2, arg3);
             partnerCount++;
         }
     }
@@ -343,7 +343,7 @@ s32 func_800F8AEC_name_81(s32 playerIndex, s32 arg1, s16 arg2, s16 arg3, u16 arg
             if (player->stats.partners.frontID == PARTNER_THWOMP) {
                 flagsCopy &= ~4;
             }
-            func_800D918C_name_81(Duel_PartnerObjects[playerIndex][PARTNER_FRONT], arg2, arg3, arg4, flagsCopy);
+            MBDMotionShiftSet(Duel_PartnerObjects[playerIndex][PARTNER_FRONT], arg2, arg3, arg4, flagsCopy);
             partnerCount++;
         }
     }
@@ -353,7 +353,7 @@ s32 func_800F8AEC_name_81(s32 playerIndex, s32 arg1, s16 arg2, s16 arg3, u16 arg
             if (player->stats.partners.backID == PARTNER_THWOMP) {
                 flags &= ~4;
             }
-            func_800D918C_name_81(Duel_PartnerObjects[playerIndex][PARTNER_BACK], arg2, arg3, arg4, flags);
+            MBDMotionShiftSet(Duel_PartnerObjects[playerIndex][PARTNER_BACK], arg2, arg3, arg4, flags);
             partnerCount++;
         }
     }
@@ -805,7 +805,7 @@ void func_800F924C_name_81(s32 arg0) {
             func_8001C814_main(temp_v0_6->omObj1->model[0], 2, 0);
             HuAudFXPlay(0x1CC);
             func_800EFABC_name_81(temp_v0_6);
-            func_800D8F3C_name_81(temp_v0_6);
+            MBDModelKill(temp_v0_6);
             HuPrcChildWait();
 
             if (curPlayerIndex == 0) {
@@ -878,7 +878,7 @@ void func_800F924C_name_81(s32 arg0) {
                     func_8001C814_main(temp_v0_8->omObj1->model[0], 2, 0);
                     HuAudFXPlay(0x1CC);
                     func_800EFABC_name_81(temp_v0_8);
-                    func_800D8F3C_name_81(temp_v0_8);
+                    MBDModelKill(temp_v0_8);
                     HuPrcChildWait();
                     switch (arg0) {
                         case 0:
@@ -1007,7 +1007,7 @@ void func_800FA120_name_81(void) {
     HuPrcChildLink(proc, func_800EC1E4_name_81(&D_80105460_name_81, &obj->coords, &D_80105460_name_81, 4.0f));
     HuPrcChildWait();
     if ((motion != -1) & (count != -1)) {
-        func_800D90D0_name_81(obj, motion, 0);
+        MBDMotionSet(obj, motion, 0);
     }
     if (count != -1) {
         for (i = 0; i < count; i++) {
@@ -1052,7 +1052,7 @@ void func_800FA120_name_81(void) {
     if (count != -1) {
         for (i = 0; i < count; i++) {
             func_800EF7C8_name_81(objs[i], 5.0f, -1.0f);
-            angle = func_800D76D0_name_81(&objs[i]->rot);
+            angle = MBDVecAngleGet(&objs[i]->rot);
             x = objs[i]->coords.x + sindf(angle + angles[i]) * r;
             HuVecCopyXYZ(&targets[i], x, objs[i]->coords.y, objs[i]->coords.z + cosdf(angle + angles[i]) * r);
             HuPrcChildLink(proc, func_800EBF2C_name_81(&objs[i]->coords, &targets[i], &objs[i]->coords, 30));
@@ -1068,7 +1068,7 @@ void func_800FA120_name_81(void) {
         func_800EF800_name_81(objs[0]);
         HuPrcChildWait();
         for (i = 0; i < count; i++) {
-            func_800D8F3C_name_81(objs[i]);
+            MBDModelKill(objs[i]);
         }
     }
     if (win != NULL) {
@@ -1148,11 +1148,11 @@ void func_800FA120_name_81(void) {
         }
         HuPrcVSleep();
         HuAudFXPlay(0x1CB);
-        func_800D8F0C_name_81(obj);
+        MBDModelDispOff(obj);
         func_8001FDE8_main(obj->omObj1->model[0]);
         HuPrcSleep(40);
     } else {
-        func_800D90D0_name_81(obj, -1, 2);
+        MBDMotionSet(obj, -1, 2);
     }
     D_80101980_name_81--;
     D_80101984_name_81++;
@@ -1166,8 +1166,8 @@ void func_800FAB1C_name_81(void) {
     D_80101984_name_81 = 0;
     temp_v0 = func_800D8010_name_81(0x3C, 0);
     D_80101988_name_81 = temp_v0;
-    func_800D8944_name_81(temp_v0);
-    func_800D8F0C_name_81(D_80101988_name_81);
+    MBDModelTempAllocFree(temp_v0);
+    MBDModelDispOff(D_80101988_name_81);
 }
 
 Process *func_800FAB68_name_81(s32 arg0, s32 arg1, s16 *arg2, f32 *arg3, f32 *arg4) {
@@ -1198,7 +1198,7 @@ void func_800FAC4C_name_81(void) {
     while (D_80101980_name_81 != 0) {
         HuPrcVSleep();
     }
-    func_800D8F3C_name_81(D_80101988_name_81);
+    MBDModelKill(D_80101988_name_81);
 }
 
 void func_800FAC94_name_81(PartnerFunc *arg0, PartnerFunc *arg1) {
@@ -1298,7 +1298,7 @@ void func_800FB0B8_name_81(Object *arg0, s32 arg1, s32 arg2) {
         func_800FB038_name_81(arg0, arg1 - 1, arg2);
         return;
     }
-    func_800D90D0_name_81(arg0, arg1, arg2);
+    MBDMotionSet(arg0, arg1, arg2);
 }
 
 void func_800FB148_name_81(void) {
@@ -1494,7 +1494,7 @@ void func_800FB59C_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     func_8001C814_main(obj->omObj1->model[0], 2, 0);
     HuAudFXPlay(0x1CC);
     func_800EFABC_name_81(obj);
-    func_800D8F3C_name_81(obj);
+    MBDModelKill(obj);
     HuPrcChildWait();
     func_800FAB1C_name_81();
     if (PartnersBaseStats[*D_80101974_name_81].func1 != 0) {
@@ -1516,7 +1516,7 @@ void func_800FB59C_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         func_8001C814_main(obj2->omObj1->model[0], 2, 0);
         HuAudFXPlay(0x1CC);
         func_800EFABC_name_81(obj2);
-        func_800D8F3C_name_81(obj2);
+        MBDModelKill(obj2);
         HuPrcChildWait();
         func_800FAB1C_name_81();
         if (((*D_80101978_name_81) != (-1)) && (PartnersBaseStats[*D_80101978_name_81].func2 != 0)) {

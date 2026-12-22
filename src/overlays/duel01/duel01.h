@@ -45,7 +45,7 @@ typedef struct unkStruct06 {
 } unkStruct06;
 
 extern s16 omovlevtno;
-f32 func_800D76D0_name_81(void*);
+f32 MBDVecAngleGet(void*);
 void func_80100CEC_name_81(u8);
 s32 func_800E1824_name_81(s32, s32, s32);
 s32 func_800E88FC_name_81(void);
@@ -61,7 +61,7 @@ void func_800E9D9C_name_81(void);
 void func_800E9F4C_name_81(s32, s8*, s8*);
 void func_800EA760_name_81(void);
 void func_800ECD0C_name_81(s32, s8, s8);
-void func_800EB708_name_81(s32, s32, unkStruct01*);
+void MBDVecDirGet(s32, s32, unkStruct01*);
 unkStruct03* func_80047EA0_main(void*, s32, s32, s32);
 void func_80105CC0_duel01(void); //probably takes object as arg
 void func_800FC8C4_name_81(void*);
@@ -73,10 +73,10 @@ void func_8001C258_main(s16, s32, s32);
 void func_8001C448_main(s16);
 void func_8001C8E4_main(s16, u32);
 void* func_800D8010_name_81(s32, s32);
-void func_800D8944_name_81(Object*);
-void func_800D8F0C_name_81(Object*);
+void MBDModelTempAllocFree(Object*);
+void MBDModelDispOff(Object*);
 void func_80089A20_main(Vec*, s32);
-void func_800D8E88_name_81(Object *);
+void MBDModelDispOn(Object *);
 s16 MBDGetCurrentPlayerIndex(void);
 GW_PLAYER* MBDGetPlayerStruct(s32);
 void func_800F38DC_name_81(s32, s32, s32);

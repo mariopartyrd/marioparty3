@@ -19,8 +19,8 @@ void func_8010E7D0_duel05(void);
 GW_PLAYER *MBDGetPlayerStruct(s32);
 void func_800E9F4C_name_81(s32, s8 *, s8 *);
 
-void func_800EB708_name_81(s32, s32, Vec *);
-f32 func_800D76D0_name_81(Vec *);
+void MBDVecDirGet(s32, s32, Vec *);
+f32 MBDVecAngleGet(Vec *);
 
 typedef struct DuelPrcVec {
     /* 0x00 */ Vec pos;
@@ -38,7 +38,7 @@ typedef struct DuelPrcArgs {
 
 void func_80105F30_duel05(void);
 
-void func_800D8E88_name_81(Object *);
+void MBDModelDispOn(Object *);
 void func_8001C814_main(s16, s16, s16);
 
 extern Object *D_801163C8_duel05;
@@ -69,8 +69,8 @@ Object *func_800D8010_name_81(s32, s32);
 void func_8001C258_main(s16, s32, s32);
 void func_8001C8E4_main(s16, u32);
 void func_8001C448_main(s16);
-void func_800D8944_name_81(Object *);
-void func_800D8F0C_name_81(Object *);
+void MBDModelTempAllocFree(Object *);
+void MBDModelDispOff(Object *);
 
 typedef struct DuelObjWork {
     /* 0x000 */ char unk_00[0x180];
@@ -84,7 +84,7 @@ void func_800166D0_main(void);
 void func_800FAD04_name_81(s32);
 void func_800FAE18_name_81(Object *, s32, s32);
 void func_800EFABC_name_81(void *);
-void func_800D90D0_name_81(Object *, s16, u16);
+void MBDMotionSet(Object *, s16, u16);
 void func_800FADB4_name_81(void);
 
 Process *func_800EC1E4_name_81(Vec *, Vec *, Vec *, f32);
@@ -111,7 +111,7 @@ void func_800EFABC_name_81(void *);
 
 Process *func_800EE40C_name_81(s32);
 Process *func_800E4A74_name_81(s32);
-void func_800D8F3C_name_81(Object *);
+void MBDModelKill(Object *);
 Object *MBDGetPlayerPartnerRef(s32, s32);
 void Duel_PowerUpPartners(s32);
 void Duel_PowerDownPartners(s32);
@@ -221,7 +221,7 @@ extern s32 D_80105558_name_81;
 extern s32 D_80105718_name_81;
 extern s32 D_8010571C_name_81;
 extern Object *D_801163B8_duel05;
-void func_800D918C_name_81(Object *, s32, s32, s32, s32);
+void MBDMotionShiftSet(Object *, s32, s32, s32, s32);
 void func_8010AAC0_duel05(Object *, s32);
 void func_8010AD58_duel05(Object *);
 void func_8010AFC4_duel05(void);
@@ -438,8 +438,8 @@ void func_80105BA0_duel05(void) {
 void func_80105C74_duel05(s32 arg0, s32 arg1, Vec *arg2) {
     f32 angle;
 
-    func_800EB708_name_81(arg0, arg1, arg2);
-    angle = func_800D76D0_name_81(arg2) + 15.0f;
+    MBDVecDirGet(arg0, arg1, arg2);
+    angle = MBDVecAngleGet(arg2) + 15.0f;
     arg2->x = sindf(angle);
     arg2->z = cosdf(angle);
 }
@@ -495,7 +495,7 @@ Process *func_80105EC0_duel05(Object *arg0) {
 
 extern s32 D_80105620_name_81;
 extern u16 D_80101994_name_81;
-void func_800D7934_name_81(Vec *, f32);
+void MBDVecRotateY(Vec *, f32);
 void func_800FB0B8_name_81(Object *, s32, s32);
 void func_80105F30_duel05(void) {
     Process *process = HuPrcCurrentGet();
@@ -513,9 +513,9 @@ void func_80105F30_duel05(void) {
     func_80105EC0_duel05((void *)obj);
     HuVecSubtract(&dest, &obj->coords, &player->player_obj->coords);
     if (D_80105620_name_81 == 3 || D_80105620_name_81 == 1) {
-        func_800D7934_name_81(&dest, -90.0f);
+        MBDVecRotateY(&dest, -90.0f);
     } else {
-        func_800D7934_name_81(&dest, 90.0f);
+        MBDVecRotateY(&dest, 90.0f);
     }
     HuVecAdd(&dest, &dest, &obj->coords);
     HuVecCopy3F(&home, &obj->coords);
@@ -529,7 +529,7 @@ void func_80105F30_duel05(void) {
     func_8001C814_main(obj->omObj1->model[0], 0, 4);
     HuPrcChildWait();
     func_800EFB00_name_81(obj);
-    func_800D90D0_name_81(obj, -1, 2);
+    MBDMotionSet(obj, -1, 2);
     D_80101994_name_81--;
     omDelPrcObj(NULL);
 }
@@ -557,8 +557,8 @@ void func_8010616C_duel05(Object *obj, Object *target, GW_PLAYER *player, Vec *p
     } else {
         HuVecCopy3F(pos, &player->player_obj->coords);
     }
-    func_800EB708_name_81((s32)&obj->coords, (s32)pos, &obj->rot);
-    angle = func_800D76D0_name_81(&obj->rot) + 180.0f;
+    MBDVecDirGet((s32)&obj->coords, (s32)pos, &obj->rot);
+    angle = MBDVecAngleGet(&obj->rot) + 180.0f;
     offset.x = sindf(angle) * dist;
     offset.y = 0.0f;
     offset.z = cosdf(angle) * dist;
@@ -636,7 +636,7 @@ void func_801064D8_duel05(s32 arg0, s32 arg1) {
                 D_801163B0_duel05 = obj;
                 HuVecCopy3F(&obj->coords, &partner->coords);
                 HuVecCopy3F(&obj->rot, &partner->rot);
-                func_800D8F0C_name_81(partner);
+                MBDModelDispOff(partner);
             }
             if (player->stats.prize.duelNo == 3) {
                 partner = MBDGetPlayerPartnerRef(arg0, 1);
@@ -644,19 +644,19 @@ void func_801064D8_duel05(s32 arg0, s32 arg1) {
                 D_801163B4_duel05 = obj;
                 HuVecCopy3F(&obj->coords, &partner->coords);
                 HuVecCopy3F(&obj->rot, &partner->rot);
-                func_800D8F0C_name_81(partner);
+                MBDModelDispOff(partner);
             }
             break;
         case 1:
             if (player->stats.prize.gamblePrize == 3) {
                 partner = MBDGetPlayerPartnerRef(arg0, 0);
-                func_800D8F3C_name_81(D_801163B0_duel05);
-                func_800D8E88_name_81(partner);
+                MBDModelKill(D_801163B0_duel05);
+                MBDModelDispOn(partner);
             }
             if (player->stats.prize.duelNo == 3) {
                 partner = MBDGetPlayerPartnerRef(arg0, 1);
-                func_800D8F3C_name_81(D_801163B4_duel05);
-                func_800D8E88_name_81(partner);
+                MBDModelKill(D_801163B4_duel05);
+                MBDModelDispOn(partner);
             }
             break;
         case 2:
@@ -669,7 +669,7 @@ void func_801064D8_duel05(s32 arg0, s32 arg1) {
                         D_801163B0_duel05 = obj;
                         HuVecCopy3F(&obj->coords, &partner->coords);
                         HuVecCopy3F(&obj->rot, &partner->rot);
-                        func_800D8F0C_name_81(partner);
+                        MBDModelDispOff(partner);
                     }
                     break;
                 case 0:
@@ -680,7 +680,7 @@ void func_801064D8_duel05(s32 arg0, s32 arg1) {
                         D_801163B4_duel05 = obj;
                         HuVecCopy3F(&obj->coords, &partner->coords);
                         HuVecCopy3F(&obj->rot, &partner->rot);
-                        func_800D8F0C_name_81(partner);
+                        MBDModelDispOff(partner);
                     }
                     break;
             }
@@ -691,16 +691,16 @@ void func_801064D8_duel05(s32 arg0, s32 arg1) {
                 case 3:
                     if (player->stats.prize.gamblePrize == 3) {
                         partner = MBDGetPlayerPartnerRef(arg0, 0);
-                        func_800D8F3C_name_81(D_801163B0_duel05);
-                        func_800D8E88_name_81(partner);
+                        MBDModelKill(D_801163B0_duel05);
+                        MBDModelDispOn(partner);
                     }
                     break;
                 case 0:
                 case 2:
                     if (player->stats.prize.duelNo == 3) {
                         partner = MBDGetPlayerPartnerRef(arg0, 1);
-                        func_800D8F3C_name_81(D_801163B4_duel05);
-                        func_800D8E88_name_81(partner);
+                        MBDModelKill(D_801163B4_duel05);
+                        MBDModelDispOn(partner);
                     }
                     break;
             }
@@ -714,14 +714,14 @@ Object *func_80106750_duel05(s32 arg0) {
     func_8001C258_main(obj->omObj1->model[0], 0x180, 0);
     func_8001C8E4_main(obj->omObj1->model[0], 0x1800);
     func_8001C448_main(obj->omObj1->model[0]);
-    func_800D8944_name_81(obj);
-    func_800D8F0C_name_81(obj);
+    MBDModelTempAllocFree(obj);
+    MBDModelDispOff(obj);
     func_8001C814_main(obj->omObj1->model[0], 2, 1);
     return obj;
 }
 
 void func_801067E4_duel05(Object *arg0, Vec *arg1) {
-    func_800D8E88_name_81(arg0);
+    MBDModelDispOn(arg0);
     func_8001C814_main(arg0->omObj1->model[0], 3, 0);
     HuVecCopy3F(&arg0->coords, arg1);
 }
@@ -759,12 +759,12 @@ void func_80106838_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(ghost->omObj1->model[0], 0);
     func_8001C448_main(ghost->omObj1->model[0]);
-    func_800D8944_name_81(ghost);
-    func_800D8F0C_name_81(ghost);
+    MBDModelTempAllocFree(ghost);
+    MBDModelDispOff(ghost);
     if (arg5 == 2) {
         shadow = func_800D8010_name_81(0x56, 0);
-        func_800D8944_name_81(shadow);
-        func_800D8F0C_name_81(shadow);
+        MBDModelTempAllocFree(shadow);
+        MBDModelDispOff(shadow);
     }
     func_80106250_duel05();
     HuAudFXPlay(0x25A);
@@ -781,17 +781,17 @@ void func_80106838_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         }
         spin[0] = func_800D9668_name_81(arg2, ang, 30.0f, -1);
         HuVecCopy3F(&shadow->coords, &arg2->coords);
-        func_800D8E88_name_81(shadow);
+        MBDModelDispOn(shadow);
         spin[1] = func_800D9668_name_81(shadow, 0.0f, 30.0f, -1);
         HuPrcSleep(20);
     }
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 6.0f);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &target, &arg2->coords, 3.0f));
     HuVecSubtract(&diff, &arg2->coords, &target);
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, &ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&target, &ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &target, &ghost->coords, 3.0f));
     if (arg5 == 2) {
         HuPrcChildLink(process, func_800EC1E4_name_81(&shadow->coords, &target, &shadow->coords, 3.0f));
@@ -800,10 +800,10 @@ void func_80106838_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     if (arg4 & 8) {
         func_801060E0_duel05((s32)player, (s32)arg3, HuVecGetLength3F(&diff) / 3.0f, 20);
         HuPrcChildWait();
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(ghost);
     } else {
         HuPrcChildWait();
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(ghost);
         if (arg5 == 1) {
             func_801067E4_duel05(spark, &arg2->coords);
         }
@@ -843,16 +843,16 @@ void func_80106838_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         }
     }
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &start, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, &ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&start, &ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &start, &ghost->coords, 3.0f));
     if (arg5 == 2) {
         HuPrcChildLink(process, func_800EC1E4_name_81(&shadow->coords, &start, &shadow->coords, 3.0f));
     }
     HuPrcChildWait();
-    func_800D8F0C_name_81(ghost);
+    MBDModelDispOff(ghost);
     if (spin[0] != NULL) {
         omDelPrcObj(spin[0]);
     }
@@ -860,20 +860,20 @@ void func_80106838_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         if (spin[1] != NULL) {
             omDelPrcObj(spin[1]);
         }
-        func_800D8F0C_name_81(shadow);
+        MBDModelDispOff(shadow);
     }
     MODEL_ROTY(arg2, 0.0f);
     func_800FAE18_name_81(arg2, 0, 0);
     func_8001C814_main(arg2->omObj1->model[0], 0, 4);
     func_8001C6A8_main(arg2->omObj1->model[0], 1000.0f);
     func_800EFB00_name_81(arg2);
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
-    func_800D8F3C_name_81(ghost);
+    MBDModelKill(ghost);
     if (arg5 == 1) {
-        func_800D8F3C_name_81(spark);
+        MBDModelKill(spark);
     } else {
-        func_800D8F3C_name_81(shadow);
+        MBDModelKill(shadow);
         if (effect != -1) {
             while (func_800DD3B4_name_81(effect) == 0) {
                 HuPrcVSleep();
@@ -918,32 +918,32 @@ void func_80107198_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(ghost->omObj1->model[0], 0);
     func_8001C448_main(ghost->omObj1->model[0]);
-    func_800D8944_name_81(ghost);
-    func_800D8F0C_name_81(ghost);
+    MBDModelTempAllocFree(ghost);
+    MBDModelDispOff(ghost);
     if (arg5 == 2) {
         shadow = func_800D8010_name_81(0x56, 0);
-        func_800D8944_name_81(shadow);
-        func_800D8F0C_name_81(shadow);
+        MBDModelTempAllocFree(shadow);
+        MBDModelDispOff(shadow);
     }
     func_800FAD04_name_81(1);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDMotionSet(arg2, 0, 2);
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 7.0f);
     func_80106250_duel05();
     func_80106270_duel05(arg3, player, arg4, 3.0f);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &target, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, &ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&target, &ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &target, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D8F0C_name_81(ghost);
+    MBDModelDispOff(ghost);
     if (arg5 == 2) {
         HuVecCopy3F(&shadow->coords, &arg2->coords);
-        func_800D8E88_name_81(shadow);
+        MBDModelDispOn(shadow);
         spin = func_800D9668_name_81(shadow, 0.0f, 30.0f, -1);
         func_800EF7C8_name_81(shadow, vy = 3.0f, grav = -0.375f);
-        func_800D8E88_name_81(ghost);
+        MBDModelDispOn(ghost);
         func_800EF7C8_name_81(ghost, vy, grav);
     }
     func_800FAE18_name_81(arg2, 0, 2);
@@ -963,8 +963,8 @@ void func_80107198_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         if (spin != NULL) {
             omDelPrcObj(spin);
         }
-        func_800D8F0C_name_81(shadow);
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(shadow);
+        MBDModelDispOff(ghost);
     }
     if (arg4 & 8) {
         func_801060E0_duel05((s32)player, (s32)arg3, 0, 20);
@@ -999,21 +999,21 @@ void func_80107198_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800EFABC_name_81(arg2);
     arg2->velocity.z = -(arg5 + 1.0f) / 8.0f;
     func_800EF800_name_81(arg2);
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&start, &arg2->rot);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&start, &arg2->rot);
+    MBDMotionSet(arg2, 0, 2);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &start, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, &ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&start, &ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &start, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
-    func_800D8F3C_name_81(spark);
-    func_800D8F3C_name_81(ghost);
+    MBDModelKill(spark);
+    MBDModelKill(ghost);
     if (arg5 == 2) {
-        func_800D8F3C_name_81(shadow);
+        MBDModelKill(shadow);
     }
     func_800FADB4_name_81();
 }
@@ -1039,24 +1039,24 @@ void func_801079C8_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(ghost->omObj1->model[0], 0);
     func_8001C448_main(ghost->omObj1->model[0]);
-    func_800D8944_name_81(ghost);
-    func_800D8F0C_name_81(ghost);
+    MBDModelTempAllocFree(ghost);
+    MBDModelDispOff(ghost);
     hook = func_800D8010_name_81(0x3F, 0);
-    func_800D8F0C_name_81(hook);
+    MBDModelDispOff(hook);
     func_800F0378_name_81(arg2, "item_hook", hook->omObj1->model[0]);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDMotionSet(arg2, 0, 2);
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 6.0f);
     func_80106250_duel05();
     func_80106270_duel05((s32)arg3, (void *)player, arg4, 3.0f);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D8F0C_name_81(ghost);
-    func_800D8E88_name_81(hook);
+    MBDModelDispOff(ghost);
+    MBDModelDispOn(hook);
     if (arg5 == 2) {
         func_800FAE18_name_81(arg2, 0, 0);
         HuAudFXPlay(0x1D8);
@@ -1100,21 +1100,21 @@ void func_801079C8_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         }
     }
     func_800EFABC_name_81(arg2);
-    func_800D8F0C_name_81(hook);
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDModelDispOff(hook);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
+    MBDMotionSet(arg2, 0, 2);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&start, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&start, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
-    func_800D8F3C_name_81(hook);
-    func_800D8F3C_name_81(spark);
-    func_800D8F3C_name_81(ghost);
+    MBDModelKill(hook);
+    MBDModelKill(spark);
+    MBDModelKill(ghost);
     func_800FADB4_name_81();
 }
 
@@ -1144,11 +1144,11 @@ void func_80107ECC_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(ghost->omObj1->model[0], 0);
     func_8001C448_main(ghost->omObj1->model[0]);
-    func_800D8944_name_81(ghost);
-    func_800D8F0C_name_81(ghost);
+    MBDModelTempAllocFree(ghost);
+    MBDModelDispOff(ghost);
     func_800FAD04_name_81(3);
     if (arg5 == 2) {
-        func_800D8F0C_name_81(arg2);
+        MBDModelDispOff(arg2);
         old = arg2;
         arg2 = func_800D8010_name_81(0x27, 0);
         HuVecCopy3F(&arg2->coords, &old->coords);
@@ -1161,45 +1161,45 @@ void func_80107ECC_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_80106270_duel05((s32)arg3, (void *)player, arg4, 2.0f);
     if (arg3 != NULL) {
         HuVecCopy3F(&target, &arg3->coords);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
-        angle = func_800D76D0_name_81(&arg2->rot) + 180.0f;
+        MBDVecDirGet((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        angle = MBDVecAngleGet(&arg2->rot) + 180.0f;
         off.x = sindf(angle) * 9.0f;
         off.y = 0.0f;
         off.z = cosdf(angle) * 9.0f;
         HuVecAdd(&target, &target, &off);
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 2.0f));
-        func_800D8E88_name_81(ghost);
+        MBDModelDispOn(ghost);
         func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
         HuVecCopy3F(&ghost->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+        MBDVecDirGet((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 2.0f));
         HuPrcChildWait();
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(ghost);
         HuAudFXPlay(0x256);
         HuVecCopy3F(&target, &player->player_obj->coords);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        MBDVecDirGet((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
         func_800EF7C8_name_81(arg2, 7.5f, -0.825f);
         HuPrcChildLink(process, ((Process * (*)(Vec *, Vec *, Vec *, s32)) func_800EBF2C_name_81)(&arg2->coords, &target, &arg2->coords, 15));
         HuPrcChildWait();
     } else {
         HuVecCopy3F(&target, &player->player_obj->coords);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
-        angle = func_800D76D0_name_81(&arg2->rot) + 180.0f;
+        MBDVecDirGet((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        angle = MBDVecAngleGet(&arg2->rot) + 180.0f;
         off.x = sindf(angle) * 6.0f / 2.0f;
         off.y = 0.0f;
         off.z = cosdf(angle) * 6.0f / 2.0f;
         HuVecAdd(&target, &target, &off);
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 2.0f));
-        func_800D8E88_name_81(ghost);
+        MBDModelDispOn(ghost);
         func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
         HuVecCopy3F(&ghost->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+        MBDVecDirGet((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 2.0f));
         HuAudFXPlay(0x256);
         HuPrcChildWait();
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(ghost);
     }
-    func_800D8F0C_name_81(arg2);
+    MBDModelDispOff(arg2);
     arg2->coords.y += arg2->velocity.x;
     HuVecAdd(&mid, &player->player_obj->coords, &arg2->coords);
     HuVecMulScalar(&mid, 0.5f, &mid);
@@ -1229,11 +1229,11 @@ void func_80107ECC_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_80105718_name_81 & 1, -1);
     HuPrcSleep(30);
     if (arg5 == 2) {
-        func_800D8F3C_name_81(arg2);
-        func_800D8F3C_name_81(flash);
+        MBDModelKill(arg2);
+        MBDModelKill(flash);
     }
-    func_800D8F3C_name_81(ghost);
-    func_800D8F3C_name_81(spark);
+    MBDModelKill(ghost);
+    MBDModelKill(spark);
     func_800FADB4_name_81();
 }
 
@@ -1247,7 +1247,7 @@ void func_801084B4_duel05(s32 arg0, s32 arg1, Object *arg2, s32 arg3, s32 arg4, 
     HuAudFXPlay(0x25D);
     func_800FAE18_name_81(arg2, 0, 0);
     func_800EFABC_name_81(arg2);
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
     func_800FADB4_name_81();
 }
@@ -1392,7 +1392,7 @@ void func_80108560_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
                 HuPrcChildLink(process, func_8010646C_duel05(5, 2));
                 HuPrcChildWait();
             }
-            angle = func_800D76D0_name_81(&arg2->rot);
+            angle = MBDVecAngleGet(&arg2->rot);
             for (i = 0; i < 30; i++) {
                 arg2->rot.x = sindf(angle + sindf(i * 60) * (30 - i));
                 arg2->rot.z = cosdf(angle + sindf(i * 60) * (30 - i));
@@ -1436,7 +1436,7 @@ void func_80108560_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
         func_800FAB68_name_81(arg3, -1, 1, D_80105718_name_81 & 8, D_8010571C_name_81);
     }
-    func_800D8F3C_name_81(obj);
+    MBDModelKill(obj);
     if (effect != -1) {
         while (func_800DD3B4_name_81(effect) == 0) {
             HuPrcVSleep();
@@ -1458,7 +1458,7 @@ void func_80109414_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     f32 s;
 
     HuAudFXPlay(0x1F4);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDMotionSet(arg2, 0, 2);
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 0.0f);
     HuVecSubtract(&diff, &arg2->coords, &target);
     func_80106250_duel05();
@@ -1544,7 +1544,7 @@ void func_80109898_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         return;
     }
     arg5 &= ~0x10;
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDMotionSet(arg2, 0, 2);
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 6.0f);
     func_8010616C_duel05(arg2, arg3, player, &back, &start, 8.0f);
     func_80106250_duel05();
@@ -1558,11 +1558,11 @@ void func_80109898_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     HuPrcChildWait();
     if (arg5 == 2) {
         sound = HuAudFXPlay(0x1DF);
-        func_800EB708_name_81((s32)&D_80105540_name_81, (s32)&arg2->coords, &rot);
-        base = func_800D76D0_name_81(&rot);
+        MBDVecDirGet((s32)&D_80105540_name_81, (s32)&arg2->coords, &rot);
+        base = MBDVecAngleGet(&rot);
         angle = base + 90.0f;
         HuVecCopyXYZ(&arg2->coords, SHARED_POS.x + sindf(angle) * 8.0f, SHARED_POS.y, SHARED_POS.z + cosdf(angle) * 8.0f);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
+        MBDVecDirGet((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
         for (i = 0; i <= 128; i += 20) {
             SET_ALPHA(arg2, i);
             HuPrcVSleep();
@@ -1577,7 +1577,7 @@ void func_80109898_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         HuPrcVSleep();
         angle = base + -90.0f;
         HuVecCopyXYZ(&arg2->coords, SHARED_POS.x + sindf(angle) * 8.0f, SHARED_POS.y, SHARED_POS.z + cosdf(angle) * 8.0f);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
+        MBDVecDirGet((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
         for (i = 0; i <= 128; i += 20) {
             SET_ALPHA(arg2, i);
             HuPrcVSleep();
@@ -1592,7 +1592,7 @@ void func_80109898_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         HuPrcVSleep();
     }
     HuVecCopy3F(&arg2->coords, &back);
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&D_80105540_name_81, &arg2->rot);
     for (i = 0; i < 255; i += 10) {
         SET_ALPHA(arg2, i);
         HuPrcVSleep();
@@ -1704,9 +1704,9 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     } else {
         HuVecCopy3F(&target, &player->player_obj->coords);
     }
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&target, &arg2->rot);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&target, &arg2->rot);
     ball = func_800D8010_name_81(0x57, 0);
-    func_800D8F0C_name_81(ball);
+    MBDModelDispOff(ball);
     HuVecCopy3F(&ball->coords, &arg2->coords);
     ball->coords.y += 5.0f;
     target.y += 5.0f;
@@ -1715,13 +1715,13 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         for (i = 0; i < 16; i++) {
             bits[i] = func_800D8B18_name_81(ball);
             HuVecCopy3F(&bits[i]->coords, &ball->coords);
-            func_800D8F0C_name_81(bits[i]);
+            MBDModelDispOff(bits[i]);
             HuVecCopyXYZ(&bits[i]->scale, 0.5f, 0.5f, 0.5f);
         }
     }
     func_800FAE18_name_81(arg2, 0, 0);
     HuPrcSleep(20);
-    func_800D8E88_name_81(ball);
+    MBDModelDispOn(ball);
     func_800EF7C8_name_81(ball, 3.0f, -0.18f);
     HuPrcChildLink(process, EBF2C4(&ball->coords, &target, &ball->coords, 30));
     if (arg5 == 2) {
@@ -1745,14 +1745,14 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             HuPrcSleep(32);
         } else {
             HuPrcSleep(20);
-            func_800D8F0C_name_81(ball);
+            MBDModelDispOff(ball);
             HuVecCopy3F(&from, &ball->coords);
             from.y += ball->velocity.x;
             HuVecSubtract(&dir, &arg3->coords, &from);
             HuVecMulScalar(&dir, 0.05f, &dir);
             func_800DCC8C_name_81(0x4E, &from, &dir, 1.5f, 0, 2.4f);
             for (i = 0; i < 16; i++) {
-                func_800D8E88_name_81(bits[i]);
+                MBDModelDispOn(bits[i]);
                 bits[i]->velocity.z = func_800EFE20_name_81(100.0f) / 1000.0f + -0.18f - 0.05f;
                 bits[i]->velocity.y += func_800EFE20_name_81(100.0f) / 100.0f;
             }
@@ -1766,7 +1766,7 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     } else {
         if (arg5 != 1) {
             HuPrcSleep(20);
-            func_800D8F0C_name_81(ball);
+            MBDModelDispOff(ball);
             HuVecCopy3F(&hit, &ball->coords);
             hit.y += ball->velocity.x;
             if (arg4 & 1) {
@@ -1779,7 +1779,7 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             HuVecMulScalar(p, 0.05f, p);
             func_800DCC8C_name_81(0x4E, &hit, &dir, 1.5f, 0, 2.4f);
             for (i = 0; i < 16; i++) {
-                func_800D8E88_name_81(bits[i]);
+                MBDModelDispOn(bits[i]);
                 bits[i]->velocity.z = func_800EFE20_name_81(100.0f) / 1000.0f + -0.18f - 0.05f;
                 bits[i]->velocity.y += func_800EFE20_name_81(100.0f) / 100.0f;
             }
@@ -1813,7 +1813,7 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             for (n = 0, i = 0; i < 16; i++) {
                 if (func_800EF7D4_name_81(bits[i]) == 0) {
                     n++;
-                    func_800D8F0C_name_81(bits[i]);
+                    MBDModelDispOff(bits[i]);
                 }
             }
             if (i == n) {
@@ -1822,16 +1822,16 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             HuPrcVSleep();
         }
         for (i = 0; i < 16; i++) {
-            func_800D8F3C_name_81(bits[i]);
+            MBDModelKill(bits[i]);
         }
     }
-    func_800D8F3C_name_81(ball);
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDModelKill(ball);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
     HuPrcSleep(30);
-    func_800D8F3C_name_81(spark);
+    MBDModelKill(spark);
     if (arg5 == 2) {
-        func_800D8F3C_name_81(spark2);
+        MBDModelKill(spark2);
     }
     func_800FADB4_name_81();
 }
@@ -1845,8 +1845,8 @@ void func_8010AAC0_duel05(Object *arg0, s32 arg1) {
 
     if (arg1 != 0) {
         D_801163B8_duel05 = func_800D8010_name_81(8, (s32)D_801156B8_duel05);
-        func_800D8944_name_81(D_801163B8_duel05);
-        func_800D8F0C_name_81(D_801163B8_duel05);
+        MBDModelTempAllocFree(D_801163B8_duel05);
+        MBDModelDispOff(D_801163B8_duel05);
     } else {
         HuPrcSleep(3);
     }
@@ -1869,8 +1869,8 @@ void func_8010AAC0_duel05(Object *arg0, s32 arg1) {
     if (arg1 != 0) {
         HuVecCopy3F(&D_801163B8_duel05->coords, &arg0->coords);
         HuVecCopy3F(&D_801163B8_duel05->rot, &arg0->rot);
-        func_800D8E88_name_81(D_801163B8_duel05);
-        func_800D8F0C_name_81(arg0);
+        MBDModelDispOn(D_801163B8_duel05);
+        MBDModelDispOff(arg0);
     }
 
     for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
@@ -1880,7 +1880,7 @@ void func_8010AAC0_duel05(Object *arg0, s32 arg1) {
         HuPrcVSleep();
     }
 
-    func_800D8F3C_name_81(model);
+    MBDModelKill(model);
 }
 
 void func_8010AD58_duel05(Object *arg0) {
@@ -1908,8 +1908,8 @@ void func_8010AD58_duel05(Object *arg0) {
 
     HuVecCopy3F(&arg0->coords, &D_801163B8_duel05->coords);
     HuVecCopy3F(&arg0->rot, &D_801163B8_duel05->rot);
-    func_800D8F3C_name_81(D_801163B8_duel05);
-    func_800D8E88_name_81(arg0);
+    MBDModelKill(D_801163B8_duel05);
+    MBDModelDispOn(arg0);
     arg0->flags &= 0xFFFE;
 
     for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
@@ -1919,7 +1919,7 @@ void func_8010AD58_duel05(Object *arg0) {
         HuPrcVSleep();
     }
 
-    func_800D8F3C_name_81(model);
+    MBDModelKill(model);
 }
 
 typedef struct DuelSmokeWork {
@@ -1973,7 +1973,7 @@ void func_8010AFC4_duel05(void) {
 
 void func_800146DC_main(s16, s32, s32);
 void func_80014850_main(s16);
-void func_800D7828_name_81(Vec *);
+void MBDVecNormalize(Vec *);
 void func_8010B140_duel05(omObjData *obj) {
     DuelSmokeWork *w = obj->data;
     s32 i;
@@ -2013,7 +2013,7 @@ void func_8010B140_duel05(omObjData *obj) {
                 w->vel[i].x = D_801163B8_duel05->rot.x;
                 w->vel[i].y = -0.8f;
                 w->vel[i].z = D_801163B8_duel05->rot.z;
-                func_800D7828_name_81(&w->vel[i]);
+                MBDVecNormalize(&w->vel[i]);
                 w->vel[i].x = 2.0f * w->vel[i].x;
                 w->vel[i].y = 2.0f * w->vel[i].y;
                 w->vel[i].z = 2.0f * w->vel[i].z;
@@ -2083,13 +2083,13 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
         func_8001C8E4_main(ghost->omObj1->model[0], 0);
         func_8001C448_main(ghost->omObj1->model[0]);
-        func_800D8944_name_81(ghost);
-        func_800D8F0C_name_81(ghost);
+        MBDModelTempAllocFree(ghost);
+        MBDModelDispOff(ghost);
         func_800FAE18_name_81(arg2, 0, 0);
         func_800EFABC_name_81(arg2);
         func_8010AAC0_duel05(arg2, 1);
         HuAudFXPlay(0x29C);
-        func_800D90D0_name_81(D_801163B8_duel05, 0, 2);
+        MBDMotionSet(D_801163B8_duel05, 0, 2);
         HuVecCopy3F(&pos, &D_801163B8_duel05->coords);
         HuVecCopy3F(&rot, &D_801163B8_duel05->rot);
         if (arg3 != NULL) {
@@ -2097,8 +2097,8 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         } else {
             HuVecCopy3F(&target, &player->player_obj->coords);
         }
-        func_800EB708_name_81((s32)&D_801163B8_duel05->coords, (s32)&target, &D_801163B8_duel05->rot);
-        ang = func_800D76D0_name_81(&D_801163B8_duel05->rot) + 180.0f;
+        MBDVecDirGet((s32)&D_801163B8_duel05->coords, (s32)&target, &D_801163B8_duel05->rot);
+        ang = MBDVecAngleGet(&D_801163B8_duel05->rot) + 180.0f;
         if (arg5 == 1) {
             off.x = sindf(ang) * 6.0f * 2.5f;
             off.y = 0.0f;
@@ -2112,15 +2112,15 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         HuPrcChildLink(process, func_800EC1E4_name_81(&D_801163B8_duel05->coords, &target, &D_801163B8_duel05->coords, 0.5f));
         func_80106250_duel05();
         func_80106270_duel05(arg3, player, arg4, 0.8f);
-        func_800D8E88_name_81(ghost);
+        MBDModelDispOn(ghost);
         func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
         HuVecCopy3F(&ghost->coords, &D_801163B8_duel05->coords);
-        func_800EB708_name_81((s32)&ghost->coords, (s32)&target, &ghost->rot);
+        MBDVecDirGet((s32)&ghost->coords, (s32)&target, &ghost->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &target, &ghost->coords, 0.5f));
         HuPrcChildWait();
-        func_800D8F0C_name_81(ghost);
+        MBDModelDispOff(ghost);
         if (arg5 == 1) {
-            func_800D90D0_name_81(D_801163B8_duel05, 3, 0);
+            MBDMotionSet(D_801163B8_duel05, 3, 0);
             if (arg4 & 8) {
                 func_801060E0_duel05((s32)player, (s32)arg3, 0, 50);
             } else {
@@ -2148,10 +2148,10 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
                 }
             }
             func_800EFABC_name_81(D_801163B8_duel05);
-            func_800D90D0_name_81(D_801163B8_duel05, -1, 2);
+            MBDMotionSet(D_801163B8_duel05, -1, 2);
             HuPrcSleep(20);
         } else {
-            func_800D90D0_name_81(D_801163B8_duel05, 1, 0);
+            MBDMotionSet(D_801163B8_duel05, 1, 0);
             HuPrcSleep(30);
             func_8010AFC4_duel05();
             func_8010B538_duel05();
@@ -2160,7 +2160,7 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
                 func_801060E0_duel05((s32)player, (s32)arg3, 0, 50);
             }
             func_800EFABC_name_81(D_801163B8_duel05);
-            func_800D90D0_name_81(D_801163B8_duel05, 2, 2);
+            MBDMotionSet(D_801163B8_duel05, 2, 2);
             if (!(arg4 & 8)) {
                 func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
                 if (arg4 & 1) {
@@ -2175,23 +2175,23 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             while ((s16)func_8010B490_duel05() != 0) {
                 HuPrcVSleep();
             }
-            func_800D918C_name_81(D_801163B8_duel05, -1, 0, 5, 2);
+            MBDMotionShiftSet(D_801163B8_duel05, -1, 0, 5, 2);
             HuPrcSleep(10);
             func_8010B4D0_duel05();
         }
         func_8010AD58_duel05(arg2);
-        func_800EB708_name_81((s32)&arg2->coords, (s32)&pos, &arg2->rot);
-        func_800D90D0_name_81(arg2, 0, 2);
+        MBDVecDirGet((s32)&arg2->coords, (s32)&pos, &arg2->rot);
+        MBDMotionSet(arg2, 0, 2);
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &pos, &arg2->coords, 3.0f));
-        func_800D8E88_name_81(ghost);
+        MBDModelDispOn(ghost);
         func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
         HuVecCopy3F(&ghost->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&ghost->coords, (s32)&pos, &ghost->rot);
+        MBDVecDirGet((s32)&ghost->coords, (s32)&pos, &ghost->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, &pos, &ghost->coords, 3.0f));
         HuPrcChildWait();
-        func_800D90D0_name_81(arg2, -1, 2);
+        MBDMotionSet(arg2, -1, 2);
         func_800ED214_name_81(arg0);
-        func_800D8F3C_name_81(ghost);
+        MBDModelKill(ghost);
         if (arg5 == 1) {
             if (effect != -1) {
                 while (func_800DD3B4_name_81(effect) == 0) {
@@ -2209,21 +2209,21 @@ void func_8010B55C_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         HuPrcSleep(10);
         func_800FAE18_name_81(arg2, 1, 0);
         func_800EFABC_name_81(arg2);
-        func_800D90D0_name_81(arg2, -1, 2);
+        MBDMotionSet(arg2, -1, 2);
     }
     func_800FADB4_name_81();
 }
 
 #define PARTNER_HIT(o, n, bit)                                                       \
     HuAudFXPlay((D_80105718_name_81 & bit) ? 0x1CE : 0x1E5);                         \
-    spin[n] = func_800D9668_name_81(o, func_800D76D0_name_81(&(o)->rot), 50.0f, -1); \
+    spin[n] = func_800D9668_name_81(o, MBDVecAngleGet(&(o)->rot), 50.0f, -1); \
     func_800EF7C8_name_81(o, 7.0f, -0.4f);                                           \
     hit[n] = -1;                                                                     \
     HuVecCopy3F(&fxPos, &(o)->coords);                                               \
     fxPos.y += 5.0f;                                                                 \
     func_800DCE40_name_81(0x4A, &fxPos, NULL, 1.5f)
 #define PARTNER_HIT2(o, n)                                                           \
-    spin[n] = func_800D9668_name_81(o, func_800D76D0_name_81(&(o)->rot), 50.0f, -1); \
+    spin[n] = func_800D9668_name_81(o, MBDVecAngleGet(&(o)->rot), 50.0f, -1); \
     func_800EF7C8_name_81(o, 7.0f, -0.4f);                                           \
     HuVecCopy3F(&fxPos, &(o)->coords);                                               \
     fxPos.y += 5.0f;                                                                 \
@@ -2264,11 +2264,11 @@ void func_8010BCE4_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     obj = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(obj->omObj1->model[0], 0);
     func_8001C448_main(obj->omObj1->model[0]);
-    func_800D8944_name_81(obj);
-    func_800D8F0C_name_81(obj);
+    MBDModelTempAllocFree(obj);
+    MBDModelDispOff(obj);
     HuVecCopy3F(&start, &arg2->coords);
     HuVecCopy3F(&target, &player->player_obj->coords);
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&target, &arg2->rot);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&target, &arg2->rot);
     HuVecSubtract(&diff, &arg2->coords, &player->player_obj->coords);
     hit[0] = HuVecGetLength3F(&diff) / 7.0f - 1.0f;
     if (hit[0] < 0) {
@@ -2297,10 +2297,10 @@ void func_8010BCE4_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     if (arg5 == 1) {
         func_800FAE18_name_81(arg2, 0, 2);
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &target, &arg2->coords, 7.0f));
-        func_800D8E88_name_81(obj);
+        MBDModelDispOn(obj);
         func_8001C6A8_main(obj->omObj1->model[0], 0.0f);
         HuVecCopy3F(&obj->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&obj->coords, (s32)&target, &obj->rot);
+        MBDVecDirGet((s32)&obj->coords, (s32)&target, &obj->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, &target, &obj->coords, 7.0f));
         for (i = 0;; i++) {
             if (i == hit[0]) {
@@ -2328,12 +2328,12 @@ void func_8010BCE4_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         }
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &start, &arg2->coords, 3.0f));
         HuVecCopy3F(&obj->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&obj->coords, (s32)&start, &obj->rot);
+        MBDVecDirGet((s32)&obj->coords, (s32)&start, &obj->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, &start, &obj->coords, 3.0f));
         HuPrcChildWait();
-        func_800D90D0_name_81(arg2, -1, 2);
+        MBDMotionSet(arg2, -1, 2);
         func_800ED214_name_81(arg0);
-        func_800D8F3C_name_81(obj);
+        MBDModelKill(obj);
         while (TRUE) {
             if (spin[0] != NULL && func_800EF7D4_name_81(player->player_obj) == 0) {
                 PARTNER_RESET(player->player_obj, 0);
@@ -2352,13 +2352,13 @@ void func_8010BCE4_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     } else {
         target.y = 20.0f;
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &target, &arg2->coords, 7.0f));
-        func_800D8E88_name_81(obj);
+        MBDModelDispOn(obj);
         func_8001C6A8_main(obj->omObj1->model[0], 0.0f);
         HuVecCopy3F(&obj->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&obj->coords, (s32)&target, &obj->rot);
+        MBDVecDirGet((s32)&obj->coords, (s32)&target, &obj->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, &target, &obj->coords, 7.0f));
         HuPrcChildWait();
-        func_800D8F0C_name_81(obj);
+        MBDModelDispOff(obj);
         arg2->velocity.x = arg2->coords.y;
         arg2->coords.y = 0.0f;
         HuPrcSleep(10);
@@ -2404,15 +2404,15 @@ void func_8010BCE4_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             HuPrcVSleep();
         }
         HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, &start, &arg2->coords, 3.0f));
-        func_800D8E88_name_81(obj);
+        MBDModelDispOn(obj);
         func_8001C6A8_main(obj->omObj1->model[0], 0.0f);
         HuVecCopy3F(&obj->coords, &arg2->coords);
-        func_800EB708_name_81((s32)&obj->coords, (s32)&start, &obj->rot);
+        MBDVecDirGet((s32)&obj->coords, (s32)&start, &obj->rot);
         HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, &start, &obj->coords, 3.0f));
         HuPrcChildWait();
-        func_800D90D0_name_81(arg2, -1, 2);
+        MBDMotionSet(arg2, -1, 2);
         func_800ED214_name_81(arg0);
-        func_800D8F3C_name_81(obj);
+        MBDModelKill(obj);
         func_801064D8_duel05(arg1, 1);
         for (amp = 1.0f, i = 0; i < 1080; i += 54) {
             HuVecCopyXYZ(&player->player_obj->scale, 1.0f, sindf(i) * amp + 1.0f, 1.0f);
@@ -2492,13 +2492,13 @@ void func_8010CE78_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     } else {
         HuVecCopy3F(&target, &player->player_obj->coords);
     }
-    func_800EB708_name_81((s32)(&arg2->coords), (s32)(&target), (void *)(&arg2->rot));
+    MBDVecDirGet((s32)(&arg2->coords), (s32)(&target), (void *)(&arg2->rot));
     bolt = func_800D8010_name_81(0x58, 0);
-    func_800D8F0C_name_81(bolt);
+    MBDModelDispOff(bolt);
     HuPrcVSleep();
     if (arg5 == 2) {
         bolt2 = func_800D8010_name_81(0x53, 0);
-        func_800D8F0C_name_81(bolt2);
+        MBDModelDispOff(bolt2);
         HuPrcVSleep();
     }
     HuAudFXPlay(0x2A3);
@@ -2510,22 +2510,22 @@ void func_8010CE78_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     }
     p = &bolt->coords;
     HuPrcSleep(t);
-    func_800D8E88_name_81(bolt);
+    MBDModelDispOn(bolt);
     HuVecCopy3F(p, &arg2->coords);
     bolt->velocity.x = 5.0f;
-    func_800D8F0C_name_81(bolt);
+    MBDModelDispOff(bolt);
     func_80106250_duel05();
-    func_800D8E88_name_81(bolt);
+    MBDModelDispOn(bolt);
     HuPrcChildLink(process, func_800EC36C_name_81(p, &target, p, 4.0f));
     HuPrcChildLink(process, F06260Q((s32)arg3, (void *)player, arg4, 4.0f));
     HuVecCopy3F(&pos, &arg2->rot);
-    func_800D7828_name_81(&pos);
+    MBDVecNormalize(&pos);
     HuVecMulScalar(&pos, 6.0f, &pos);
     HuVecAdd(&pos, &pos, p);
     pos.y += 5.0f;
     func_800DCE40_name_81(0x4E, &pos, 0, 0.5f);
     if (arg5 == 2) {
-        func_800D8E88_name_81(bolt2);
+        MBDModelDispOn(bolt2);
         func_8001C258_main(bolt2->omObj1->model[0], 0x180, 0);
         func_8001C8E4_main(bolt2->omObj1->model[0], 0x800);
         HuVecCopy3F(&bolt2->coords, p);
@@ -2539,15 +2539,15 @@ void func_8010CE78_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
         func_801060E0_duel05((s32)player, (s32)arg3, 0, 20);
         HuPrcChildWait();
         func_800FC888_name_81(3);
-        func_800D8F0C_name_81(bolt);
+        MBDModelDispOff(bolt);
         if (arg5 == 2) {
-            func_800D8F0C_name_81(bolt2);
+            MBDModelDispOff(bolt2);
         }
     } else {
         HuPrcChildWait();
-        func_800D8F0C_name_81(bolt);
+        MBDModelDispOff(bolt);
         if (arg5 == 2) {
-            func_800D8F0C_name_81(bolt2);
+            MBDModelDispOff(bolt2);
         }
         if (arg4 & 1) {
             HuVecCopy3F(&pos, &arg3->coords);
@@ -2599,14 +2599,14 @@ void func_8010CE78_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             }
         }
     }
-    func_800D8F3C_name_81(bolt);
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDModelKill(bolt);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
     if (arg5 == 2) {
         HuPrcSleep(30);
-        func_800D8F3C_name_81(fx1);
-        func_800D8F3C_name_81(fx2);
-        func_800D8F3C_name_81(bolt2);
+        MBDModelKill(fx1);
+        MBDModelKill(fx2);
+        MBDModelKill(bolt2);
     }
     func_800FADB4_name_81();
 }
@@ -2627,21 +2627,21 @@ void func_8010D434_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     ghost = func_800D8010_name_81(D_801156AF_duel05[arg5 * 4], 0);
     func_8001C8E4_main(ghost->omObj1->model[0], 0);
     func_8001C448_main(ghost->omObj1->model[0]);
-    func_800D8944_name_81(ghost);
-    func_800D8F0C_name_81(ghost);
+    MBDModelTempAllocFree(ghost);
+    MBDModelDispOff(ghost);
     func_800FAD04_name_81(7);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDMotionSet(arg2, 0, 2);
     func_8010616C_duel05(arg2, arg3, player, &target, &start, 7.5f);
     func_80106250_duel05();
     func_80106270_duel05((s32)arg3, (void *)player, arg4, 3.0f);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D8F0C_name_81(ghost);
+    MBDModelDispOff(ghost);
     if (arg5 == 1) {
         func_800FAE18_name_81(arg2, 0, 2);
     } else {
@@ -2697,18 +2697,18 @@ void func_8010D434_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             HuPrcSleep(10);
         }
     }
-    func_800EB708_name_81((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
-    func_800D90D0_name_81(arg2, 0, 2);
+    MBDVecDirGet((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
+    MBDMotionSet(arg2, 0, 2);
     HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&start, &arg2->coords, 3.0f));
-    func_800D8E88_name_81(ghost);
+    MBDModelDispOn(ghost);
     func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
     HuVecCopy3F(&ghost->coords, &arg2->coords);
-    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
+    MBDVecDirGet((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
     HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&start, &ghost->coords, 3.0f));
     HuPrcChildWait();
-    func_800D90D0_name_81(arg2, -1, 2);
+    MBDMotionSet(arg2, -1, 2);
     func_800ED214_name_81(arg0);
-    func_800D8F3C_name_81(ghost);
+    MBDModelKill(ghost);
     if (arg5 == 2) {
         if (effect != -1) {
             while (func_800DD3B4_name_81(effect) == 0) {
@@ -2717,7 +2717,7 @@ void func_8010D434_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
             func_800DD2BC_name_81(effect);
         }
     } else {
-        func_800D8F3C_name_81(spark);
+        MBDModelKill(spark);
     }
     func_800FADB4_name_81();
 }
@@ -2817,7 +2817,7 @@ void func_8010DC14_duel05(void) {
 void func_8010DCB8_duel05(void) {
     Object *obj = func_800D8010_name_81(0x34, (s32)D_801156D0_duel05);
 
-    func_800D8944_name_81(obj);
+    MBDModelTempAllocFree(obj);
     D_801163C0_duel05 = obj;
     obj->flags |= 2;
     HuVecCopy3F(&obj->coords, &MBDMasuGet(0x23)->coords);
@@ -2832,14 +2832,14 @@ void func_8010DD4C_duel05(void) {
     SpaceData *end;
 
     obj = func_800D8010_name_81(0x32, 0);
-    func_800D8944_name_81(obj);
+    MBDModelTempAllocFree(obj);
     D_801163C8_duel05 = obj;
     obj->flags |= 2;
     func_8001C814_main(obj->omObj1->model[0], 2, 1);
     start = MBDMasuGet(D_801156E0_duel05);
     end = MBDMasuGet(D_801156E2_duel05);
     HuVecCopy3F(&obj->coords, &start->coords);
-    func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
+    MBDVecDirGet((s32)&start->coords, (s32)&end->coords, &obj->rot);
 }
 
 extern f32 D_801163CC_duel05;
@@ -2943,14 +2943,14 @@ void func_8010E358_duel05(void) {
     SpaceData *end;
 
     obj = func_800D8010_name_81(0x33, 0);
-    func_800D8944_name_81(obj);
+    MBDModelTempAllocFree(obj);
     D_801163D0_duel05 = obj;
     obj->flags |= 2;
     func_8001C814_main(obj->omObj1->model[0], 2, 1);
     start = MBDMasuGet(D_801156E8_duel05);
     end = MBDMasuGet(D_801156EA_duel05);
     HuVecCopy3F(&obj->coords, &start->coords);
-    func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
+    MBDVecDirGet((s32)&start->coords, (s32)&end->coords, &obj->rot);
 }
 
 extern f32 D_801163D4_duel05;
@@ -3057,7 +3057,7 @@ void func_8010E96C_duel05(void) {
     SpaceData *space;
 
     if (D_801156F0_duel05 != NULL) {
-        func_800D8F3C_name_81(D_801156F0_duel05);
+        MBDModelKill(D_801156F0_duel05);
     }
     obj = D_801156F0_duel05 = func_800D8010_name_81((u8)D_801156F4_duel05[GwSystem.current_turn & 1], 0);
     func_8001C954_main(obj->omObj1->model[0]);
@@ -3419,10 +3419,10 @@ s32 func_8010F96C_duel05(s32 arg0) {
     HuVecCopy3F(&pos, &from->coords);
     HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&cam, &pos, &cam, 3.0f));
     func_800F3880_name_81(-1, 0, 2);
-    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&from->coords, &player->player_obj->rot);
+    MBDVecDirGet((s32)&player->player_obj->coords, (s32)&from->coords, &player->player_obj->rot);
     HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&player->player_obj->coords, &from->coords, &player->player_obj->coords, 3.0f));
     HuPrcChildWait();
-    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&to->coords, &player->player_obj->rot);
+    MBDVecDirGet((s32)&player->player_obj->coords, (s32)&to->coords, &player->player_obj->rot);
     func_800F3880_name_81(-1, 7, 0);
     HuPrcSleep(8);
     HuAudFXPlay(0x1C9);
@@ -3438,7 +3438,7 @@ s32 func_8010F96C_duel05(s32 arg0) {
     process->user_data = HuMemMemoryAlloc(process->heap, 0x10);
     *(s32 *)process->user_data = arg0;
     space = MBDMasuGet(D_8011581A_duel05[arg0 * 6]);
-    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&space->coords, &player->player_obj->rot);
+    MBDVecDirGet((s32)&player->player_obj->coords, (s32)&space->coords, &player->player_obj->rot);
     func_800F3880_name_81(-1, 0, 2);
     HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&player->player_obj->coords, &space->coords, &player->player_obj->coords, 2.0f));
     HuPrcChildWait();
@@ -3459,11 +3459,11 @@ s32 func_8010F96C_duel05(s32 arg0) {
         func_8010E624_duel05();
     }
     base = func_800D8010_name_81(0x35, 0);
-    func_800D8F0C_name_81(base);
+    MBDModelDispOff(base);
     partner = func_800F8050_name_81(D_80115830_duel05);
     HuVecCopy3F(&partner->coords, &to->coords);
     partner->coords.y += 26.0f;
-    func_800D8F0C_name_81(partner);
+    MBDModelDispOff(partner);
     HuAudFXPlay(0x1CA);
     if (arg0 == 0) {
         func_8010E2DC_duel05();
@@ -3483,19 +3483,19 @@ s32 func_8010F96C_duel05(s32 arg0) {
         smoke[i]->coords.y += offs.v[i].y;
         smoke[i]->coords.z += offs.v[i].z;
         if (i == 3) {
-            func_800D8E88_name_81(partner);
+            MBDModelDispOn(partner);
         }
         HuPrcSleep(4);
     }
     HuPrcSleep(25);
     for (i = 0; i < 4; i++) {
-        func_800D8F3C_name_81(smoke[i]);
+        MBDModelKill(smoke[i]);
     }
-    func_800D8F3C_name_81(base);
+    MBDModelKill(base);
     func_800FC888_name_81(5);
     func_800FC8DC_name_81(partner);
     back = &MBDMasuGet(D_8011581E_duel05[arg0 * 6])->coords;
-    func_800EB708_name_81((s32)&partner->coords, (s32)back, &partner->rot);
+    MBDVecDirGet((s32)&partner->coords, (s32)back, &partner->rot);
     partner->velocity.x = partner->coords.y;
     partner->coords.y = 0.0f;
     func_800EF7C8_name_81(partner, 2.0f, -0.255f);
@@ -3630,7 +3630,7 @@ void func_80110038_duel05(s32 arg0) {
             }
             HuPrcVSleep();
             HuAudFXPlay(0x1CB);
-            func_800D8F0C_name_81(partner);
+            MBDModelDispOff(partner);
             HuPrcChildWait();
             func_800F85A4_name_81(arg0, choice);
             func_800F8358_name_81(arg0);
@@ -3641,25 +3641,25 @@ void func_80110038_duel05(s32 arg0) {
     }
     func_800ECF1C_name_81(arg0, &a, &b);
     func_800ED118_name_81(arg0, &c, &d);
-    func_800D918C_name_81(D_80115834_duel05, 0, 0, 5, 2);
+    MBDMotionShiftSet(D_80115834_duel05, 0, 0, 5, 2);
     if (GwSystem.current_board_index == 2) {
         func_800EF7C8_name_81(D_80115834_duel05, 2.0f, -0.2f);
     }
     if (choice == 0) {
         HuVecAdd(&a, &player->player_obj->coords, &a);
-        func_800EB708_name_81((s32)&D_80115834_duel05->coords, (s32)&a, &D_80115834_duel05->rot);
+        MBDVecDirGet((s32)&D_80115834_duel05->coords, (s32)&a, &D_80115834_duel05->rot);
         HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&D_80115834_duel05->coords, &a, &D_80115834_duel05->coords, 3.0f));
         HuPrcChildWait();
         HuPrcChildLink(HuPrcCurrentGet(), func_800EBC60_name_81(&D_80115834_duel05->rot, &c, &D_80115834_duel05->rot, 7));
     } else {
         HuVecAdd(&b, &player->player_obj->coords, &b);
-        func_800EB708_name_81((s32)&D_80115834_duel05->coords, (s32)&b, &D_80115834_duel05->rot);
+        MBDVecDirGet((s32)&D_80115834_duel05->coords, (s32)&b, &D_80115834_duel05->rot);
         HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&D_80115834_duel05->coords, &b, &D_80115834_duel05->coords, 3.0f));
         HuPrcChildWait();
         HuPrcChildLink(HuPrcCurrentGet(), func_800EBC60_name_81(&D_80115834_duel05->rot, &d, &D_80115834_duel05->rot, 7));
     }
     HuPrcChildWait();
-    func_800D8F3C_name_81(D_80115834_duel05);
+    MBDModelKill(D_80115834_duel05);
     func_800F8418_name_81(arg0, result, choice);
     func_800F821C_name_81(arg0, choice);
     func_800F89D0_name_81(arg0, 0, -1, 2);
@@ -3895,7 +3895,7 @@ void func_80110C0C_duel05(void) {
         func_800FC8C4_name_81(&camPos);
         HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&camPos, &partner->coords, &camPos, 2.0f));
         HuPrcChildWait();
-        func_800EB708_name_81((s32)&partner->coords, (s32)&player->player_obj->coords, &rot);
+        MBDVecDirGet((s32)&partner->coords, (s32)&player->player_obj->coords, &rot);
         HuVecCopy3F(&saveRot, &partner->rot);
         func_800EBC60_name_81(&partner->rot, &rot, &partner->rot, 8);
         HuPrcSleep(8);
@@ -3926,7 +3926,7 @@ void func_80110C0C_duel05(void) {
             }
             if (coin != NULL) {
                 func_800F7378_name_81(cur, 1);
-                func_800D8F3C_name_81(coin);
+                MBDModelKill(coin);
                 HuVecCopy3F(&fxPos, &partner->coords);
                 fxPos.y += 12.0f;
                 func_800DCE40_name_81(0x4E, &fxPos, NULL, 1.0f);
@@ -3958,8 +3958,8 @@ void func_80110C0C_duel05(void) {
             HuPrcVSleep();
         }
         func_800F7378_name_81(cur, 1);
-        func_800D8F3C_name_81(coin);
-        func_800D90D0_name_81(partner, -1, 2);
+        MBDModelKill(coin);
+        MBDMotionSet(partner, -1, 2);
         for (i = 30; i >= 0; i -= 10) {
             func_8008A120_main(HmfModelData[partner->omObj1->model[0]].mtx, -i);
             partner->velocity.x -= 2.0f;
@@ -3993,7 +3993,7 @@ void func_80110C0C_duel05(void) {
                     for (n = 0; n < 3; n++) {
                         HuPrcChildLink(HuPrcCurrentGet(), func_800DCE40_name_81(0x4E, &coinPos, &ofs.v[n], 3.0f));
                     }
-                    func_800D8F0C_name_81(obj);
+                    MBDModelDispOff(obj);
                 }
             }
             HuPrcVSleep();
@@ -4035,14 +4035,14 @@ void func_80111DCC_duel05(void) {
     func_800FC888_name_81(4);
     func_800FC8C4_name_81(&pos);
     HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&pos, &space->coords, &pos, 4.0f));
-    func_800D90D0_name_81(D_801163C0_duel05, 2, 0);
+    MBDMotionSet(D_801163C0_duel05, 2, 0);
     model = D_801163C0_duel05->omObj1->model[0];
     func_8002FD8C_main(model, HmfModelData[model].unk02, D_80115E78_duel05, 0x4C, 0x46);
     func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[2], D_80115E78_duel05, 0x4C, 0x46);
     i = 0;
     func_8001D33C_main(D_801163C0_duel05->omObj1->model[0], D_80115E78_duel05)->unk_14 = (GwSystem.bank_coins - 5) * 60;
     while (TRUE) {
-        if (func_800D9234_name_81(D_801163C0_duel05) & 1) {
+        if (MBDMotionCheck(D_801163C0_duel05) & 1) {
             break;
         }
         i++;
@@ -4068,14 +4068,14 @@ void func_80111DCC_duel05(void) {
     D_801156CC_duel05 = 12.0f;
     if (GwSystem.bank_coins != 0) {
         HuAudFXPlay(0x207);
-        func_800D918C_name_81(D_801163C0_duel05, 0, 0, 5, 2);
+        MBDMotionShiftSet(D_801163C0_duel05, 0, 0, 5, 2);
         func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[0], D_80115E78_duel05, 0x4C, 0x46);
         func_8001C92C_main(D_801163C0_duel05->omObj1->model[0], (5.0f - GwSystem.bank_coins) / 4.0f + 1.0f);
         HuPrcSleep(24);
-        func_800D90D0_name_81(D_801163C0_duel05, -1, 2);
+        MBDMotionSet(D_801163C0_duel05, -1, 2);
     } else {
         HuAudFXPlay(0x1C6);
-        func_800D918C_name_81(D_801163C0_duel05, 1, 0, 5, 2);
+        MBDMotionShiftSet(D_801163C0_duel05, 1, 0, 5, 2);
         func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[1], D_80115E78_duel05, 0x4C, 0x46);
         func_8001C92C_main(D_801163C0_duel05->omObj1->model[0], 1.0f);
         func_8010DC14_duel05();
@@ -4228,7 +4228,7 @@ void func_8011261C_duel05(void) {
 
     func_800FFCCC_name_81(vib[0]);
     func_800FFCCC_name_81(vib[1]);
-    func_800D8F3C_name_81(model);
+    MBDModelKill(model);
     HuPrcSleep(15);
     HuAudFXPlay(0x159);
     func_800EB49C_name_81(0x16, 0x1F2B, D_80101200_shared_board[GwPlayer[GwSystem.current_player_index ^ 1].chr], 0, 0, 0, 0);
@@ -4262,24 +4262,24 @@ void func_80112998_duel05(void) {
     partners[1] = NULL;
     if (player->stats.partners.frontID != -1) {
         partners[0] = func_800D8010_name_81(0x38, 0);
-        func_800D8944_name_81(partners[0]);
+        MBDModelTempAllocFree(partners[0]);
         HuVecCopy3F(&partners[0]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 0)->coords);
         func_8001C814_main(partners[0]->omObj1->model[0], 2, 0);
     }
     if (player->stats.partners.backID != -1) {
         partners[1] = func_800D8010_name_81(0x38, 0);
-        func_800D8944_name_81(partners[1]);
+        MBDModelTempAllocFree(partners[1]);
         HuVecCopy3F(&partners[1]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 1)->coords);
         func_8001C814_main(partners[1]->omObj1->model[0], 2, 0);
     }
     HuAudFXPlay(0x1FA);
     if (partners[0] != NULL) {
         func_800EFABC_name_81(partners[0]);
-        func_800D8F3C_name_81(partners[0]);
+        MBDModelKill(partners[0]);
     }
     if (partners[1] != NULL) {
         func_800EFABC_name_81(partners[1]);
-        func_800D8F3C_name_81(partners[1]);
+        MBDModelKill(partners[1]);
     }
     Duel_PowerUpPartners(system->current_player_index);
     HuPrcChildLink(HuPrcCurrentGet(), func_800E4A74_name_81(0));
@@ -4306,23 +4306,23 @@ void func_80112B84_duel05(void) {
     partners[1] = NULL;
     if (player->stats.partners.frontID != -1) {
         partners[0] = func_800D8010_name_81(0x3A, 0);
-        func_800D8944_name_81(partners[0]);
+        MBDModelTempAllocFree(partners[0]);
         HuVecCopy3F(&partners[0]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 0)->coords);
         func_8001C814_main(partners[0]->omObj1->model[0], 2, 0);
     }
     if (player->stats.partners.backID != -1) {
         partners[1] = func_800D8010_name_81(0x3A, 0);
-        func_800D8944_name_81(partners[1]);
+        MBDModelTempAllocFree(partners[1]);
         HuVecCopy3F(&partners[1]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 1)->coords);
         func_8001C814_main(partners[1]->omObj1->model[0], 2, 0);
     }
     if (partners[0] != NULL) {
         func_800EFABC_name_81(partners[0]);
-        func_800D8F3C_name_81(partners[0]);
+        MBDModelKill(partners[0]);
     }
     if (partners[1] != NULL) {
         func_800EFABC_name_81(partners[1]);
-        func_800D8F3C_name_81(partners[1]);
+        MBDModelKill(partners[1]);
     }
     Duel_PowerDownPartners(system->current_player_index);
     HuAudFXPlay(0x1FC);
@@ -4441,7 +4441,7 @@ void func_801135A8_duel05(void) {
 
     func_800FFCCC_name_81(vib[0]);
     func_800FFCCC_name_81(vib[1]);
-    func_800D8F3C_name_81(model);
+    MBDModelKill(model);
     HuPrcSleep(15);
     HuAudFXPlay(0x159);
     func_800EB140_name_81(0x16, 0x1F2D);

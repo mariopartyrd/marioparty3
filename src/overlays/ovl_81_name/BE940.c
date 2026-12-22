@@ -36,12 +36,12 @@ void *func_800D6B70_name_81(s32 arg0) {
     func_8001C258_main(temp_v0_2->omObj1->model[0], 0x180, 0);
     func_8001C8E4_main(temp_v0->unk_04->omObj1->model[0], 0x1400);
     func_8001C448_main(temp_v0->unk_04->omObj1->model[0]);
-    func_800D8944_name_81(temp_v0->unk_04);
+    MBDModelTempAllocFree(temp_v0->unk_04);
     return temp_v0;
 }
 
 void func_800D6C3C_name_81(UnkBE940 *arg0) {
-    func_800D8F3C_name_81(arg0->unk_04);
+    MBDModelKill(arg0->unk_04);
     HuMemMemoryFreeTemp(arg0);
 }
 

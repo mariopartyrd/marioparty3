@@ -9,7 +9,7 @@ typedef struct NameModelWork {
 Object *func_800D7F4C_name_81(void);
 void func_800D85B4_name_81(omObjData *);
 void func_800D87E8_name_81(omObjData *);
-s16 func_800D7DA0_name_81(s16);
+s16 MBDMotionLock(s16);
 
 /* name_81's board objects are 0x4C bytes: the two s16 fields sit 2 bytes later than in Object */
 typedef struct NameObjectTail {
@@ -27,8 +27,8 @@ extern s16 D_801029C8_name_81[128];
 
 void func_800D96F4_name_81(void);
 
-void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
-f32 func_800D76D0_name_81(Vec *arg0);
+void MBDVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 MBDVecAngleGet(Vec *arg0);
 
 extern s16 D_801029C4_name_81;
 extern s16 D_80105624_name_81;
@@ -51,8 +51,8 @@ void func_800D94C4_name_81(void);
 
 extern u8 D_800D6A90_main;
 f32 MBDBackMdlScaleGet(void);
-void func_800D8E34_name_81(Object *);
-void func_800D8EB8_name_81(Object *);
+void MBDModelAttrSetDispOn(Object *);
+void MBDModelAttrSetDispOff(Object *);
 
 void func_800D7D70_name_81(void) {
     s32 i;
@@ -62,7 +62,7 @@ void func_800D7D70_name_81(void) {
     }
 }
 
-s16 func_800D7DA0_name_81(s16 arg0) {
+s16 MBDMotionLock(s16 arg0) {
     D_801029C8_name_81[arg0]++;
     return arg0;
 }
@@ -73,7 +73,7 @@ s16 func_800D7DC8_name_81(s32 arg0) {
     return res;
 }
 
-void func_800D7E14_name_81(s16 index) {
+void MBDMotionKill(s16 index) {
     if (D_801029C8_name_81[index] != 0) {
         if (--D_801029C8_name_81[index] == 0) {
             func_8002D4B8_main(index);
@@ -101,7 +101,7 @@ void func_800D7EB8_name_81(void) {
 void func_800D7F0C_name_81(void) {
     if (D_801029C0_name_81 != NULL) {
         do {
-            func_800D8F3C_name_81(D_801029C0_name_81);
+            MBDModelKill(D_801029C0_name_81);
         } while (D_801029C0_name_81 != NULL);
     }
 }
@@ -172,7 +172,7 @@ Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
         func_8001C8A8_main(mdlIdx, 1);
         Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
         if (HmfModelData[mdlIdx].unk02 != 0xFF) {
-            ((NameObjectTail *)object)->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+            ((NameObjectTail *)object)->unk46 = MBDMotionLock(HmfModelData[mdlIdx].unk02);
         }
 
         work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
@@ -204,7 +204,7 @@ Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
     return object;
 }
 
-Object *func_800D8314_name_81(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4) {
+Object *MBDModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4) {
     Object *object;
     omObjData *objData;
     NameModelWork *work;
@@ -237,7 +237,7 @@ Object *func_800D8314_name_81(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4)
         func_8001C8A8_main(mdlIdx, 1);
         Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
         if (HmfModelData[mdlIdx].unk02 != 0xFF) {
-            object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+            object->unk46 = MBDMotionLock(HmfModelData[mdlIdx].unk02);
         }
 
         work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
@@ -290,19 +290,19 @@ void func_800D85B4_name_81(omObjData *omObj) {
         }
     }
     if (!(D_80105624_name_81 & 1) || !(obj->flags & 8)) {
-        func_800D8EB8_name_81(obj);
+        MBDModelAttrSetDispOff(obj);
         return;
     }
     if (obj->flags & 2) {
         MBDCamera3Dto2D(&obj->coords, &pos);
         if (pos.x > 370.0f || pos.x < -50.0f || pos.y > 290.0f || pos.y < -20.0f) {
-            func_800D8EB8_name_81(obj);
+            MBDModelAttrSetDispOff(obj);
             return;
         }
     }
-    func_800D8E34_name_81(obj);
+    MBDModelAttrSetDispOn(obj);
     if (!(obj->flags & 4)) {
-        omObj->rot.y = func_800D76D0_name_81(&obj->rot);
+        omObj->rot.y = MBDVecAngleGet(&obj->rot);
     }
     omObj->trans.x = obj->coords.x;
     omObj->trans.y = obj->coords.y + obj->velocity.x;
@@ -326,7 +326,7 @@ void func_800D87E8_name_81(omObjData *arg0) {
     temp_s2 = (NameModelWork *)arg0->data;
     temp_s0 = temp_s2->unk_00;
     var_f20 = 1.0f;
-    arg0->rot.y = func_800D76D0_name_81(&temp_s0->rot);
+    arg0->rot.y = MBDVecAngleGet(&temp_s0->rot);
     if (temp_s0->flags & 1) {
         var_f20 = 0.0f;
     } else {
@@ -348,7 +348,7 @@ void func_800D87E8_name_81(omObjData *arg0) {
     arg0->trans.z = temp_s0->coords.z;
 }
 
-void func_800D8944_name_81(Object *arg0) {
+void MBDModelTempAllocFree(Object *arg0) {
     omObjData *temp_v0;
 
     func_8001C514_main(*arg0->omObj1->model);
@@ -366,7 +366,7 @@ void func_800D898C_name_81(Object *object, u8 type) {
     func_8001F304_main(object->omObj1->model[0], -1);
     func_8001ACDC_main(object->omObj1->model[0]);
     if (object->unk46 != -1) {
-        func_800D7E14_name_81(object->unk46);
+        MBDMotionKill(object->unk46);
     }
     mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8].modelFile, 0x6A9);
     object->omObj1->model[0] = mdlIdx;
@@ -375,7 +375,7 @@ void func_800D898C_name_81(Object *object, u8 type) {
     work = object->omObj1->data;
     work->unk_04 = D_80101C48_name_81[object->unk8].scale;
     if (HmfModelData[mdlIdx].unk02 != 0xFF) {
-        object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+        object->unk46 = MBDMotionLock(HmfModelData[mdlIdx].unk02);
     } else {
         object->unk46 = -1;
     }
@@ -455,31 +455,31 @@ Object *func_800D8B18_name_81(Object *src) {
     return object;
 }
 
-void func_800D8E34_name_81(Object *arg0) {
+void MBDModelAttrSetDispOn(Object *arg0) {
     func_8001C258_main(arg0->omObj1->model[0], 4, 0);
     if (arg0->omObj2 != NULL) {
         func_8001C258_main(arg0->omObj2->model[0], 4, 0);
     }
 }
 
-void func_800D8E88_name_81(Object *arg0) {
-    func_800D8E34_name_81(arg0);
+void MBDModelDispOn(Object *arg0) {
+    MBDModelAttrSetDispOn(arg0);
     arg0->flags |= 8;
 }
 
-void func_800D8EB8_name_81(Object *arg0) {
+void MBDModelAttrSetDispOff(Object *arg0) {
     func_8001C258_main(arg0->omObj1->model[0], 4, 4);
     if (arg0->omObj2 != NULL) {
         func_8001C258_main(arg0->omObj2->model[0], 4, 4);
     }
 }
 
-void func_800D8F0C_name_81(Object *arg0) {
-    func_800D8EB8_name_81(arg0);
+void MBDModelDispOff(Object *arg0) {
+    MBDModelAttrSetDispOff(arg0);
     arg0->flags &= ~8;
 }
 
-void func_800D8F3C_name_81(Object *arg0) {
+void MBDModelKill(Object *arg0) {
     s32 i;
 
     if (D_801029C0_name_81 != NULL) {
@@ -498,11 +498,11 @@ void func_800D8F3C_name_81(Object *arg0) {
         }
 
         for (i = 0; i < arg0->omObj1->mtncnt; i++) {
-            func_800D7E14_name_81(arg0->omObj1->motion[i]);
+            MBDMotionKill(arg0->omObj1->motion[i]);
         }
 
         if (arg0->unk46 != -1) {
-            func_800D7E14_name_81(arg0->unk46);
+            MBDMotionKill(arg0->unk46);
         }
 
         HuMemMemoryFreeTemp(arg0->omObj1->data);
@@ -535,7 +535,7 @@ s32 func_800D9098_name_81(Object *arg0) {
     return 0;
 }
 
-void func_800D90D0_name_81(Object *obj, s16 motion, u16 arg2) {
+void MBDMotionSet(Object *obj, s16 motion, u16 arg2) {
     u16 t;
     u16 id;
 
@@ -561,7 +561,7 @@ void func_800D90D0_name_81(Object *obj, s16 motion, u16 arg2) {
     func_8001C814_main(obj->omObj1->model[t], -1, arg2);
 }
 
-void func_800D918C_name_81(Object *obj, s16 motion, s16 arg2, s16 arg3, u16 arg4) {
+void MBDMotionShiftSet(Object *obj, s16 motion, s16 arg2, s16 arg3, u16 arg4) {
     u16 t;
     u16 id;
 
@@ -585,7 +585,7 @@ void func_800D918C_name_81(Object *obj, s16 motion, s16 arg2, s16 arg3, u16 arg4
     func_8001C624_main(obj->omObj1->model[0], id, arg2, arg3, arg4);
 }
 
-u16 func_800D9234_name_81(Object *obj) {
+u16 MBDMotionCheck(Object *obj) {
     s16 model = obj->omObj1->model[0];
     u16 done = 0;
 
@@ -631,14 +631,14 @@ omObjData *func_800D9384_name_81(Object *arg0, Vec *arg1, s32 arg2) {
     f32 var_f4;
     omObjData *temp_v0;
 
-    func_800EB708_name_81(&arg0->coords, arg1, &sp18);
+    MBDVecDirGet(&arg0->coords, arg1, &sp18);
     temp_v0 = omAddObj(0x1000, 0, 0, -1, func_800D92F8_name_81);
     temp_v0->work[1] = arg2;
     temp_v0->rot.x = sp18.x;
     temp_v0->rot.y = sp18.y;
     temp_v0->rot.z = sp18.z;
-    var_f20 = func_800D76D0_name_81(&arg0->rot);
-    var_f4 = func_800D76D0_name_81(&sp18);
+    var_f20 = MBDVecAngleGet(&arg0->rot);
+    var_f4 = MBDVecAngleGet(&sp18);
     if ((var_f4 < var_f20)) {
         if ((var_f20 - var_f4) >= 180.0f) {
             var_f4 += 360.0f;
@@ -694,7 +694,7 @@ void func_800D96F4_name_81(void) {
 
     func_8001C814_main(obj->omObj1->model[0], 3, 0);
     func_800EFABC_name_81(obj);
-    func_800D8F3C_name_81(obj);
+    MBDModelKill(obj);
     omDelPrcObj(NULL);
 }
 

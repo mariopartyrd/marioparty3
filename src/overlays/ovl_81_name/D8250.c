@@ -612,7 +612,7 @@ static s32 func_800F1784_name_81(s32 arg0) {
             D_801053E0_name_81 = func_800E4B64_name_81(0, 8);
             HuVecCopyXYZ(&D_801053E0_name_81->obj->scale, 1.0f, 1.0f, 1.0f);
             func_8005E1A8_main(D_801053E0_name_81->amount, 0x2C);
-            func_800D8944_name_81(D_801053E0_name_81->obj);
+            MBDModelTempAllocFree(D_801053E0_name_81->obj);
             func_8001C258_main(D_801053E0_name_81->obj->omObj1->model[0], 0x8000, 0x8000);
             D_801053E0_name_81->obj->flags |= 0x10;
             func_800E4EAC_name_81(D_801053E0_name_81, 0x104, 8);
@@ -1328,7 +1328,7 @@ void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2) {
 
     temp_s0 = MBDGetPlayerStruct(arg0);
     if (temp_s0 == MBDGetPlayerStruct(-1)) {
-        func_800D90D0_name_81(temp_s0->player_obj, arg1, arg2 & 0xFFFF);
+        MBDMotionSet(temp_s0->player_obj, arg1, arg2 & 0xFFFF);
     }
 }
 
@@ -1336,7 +1336,7 @@ void func_800F38DC_name_81(s32 playerNo, s32 motion, s32 arg2) {
     GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
 
     if (player == MBDGetPlayerStruct(-1)) {
-        func_800D90D0_name_81(player->player_obj, motion, arg2);
+        MBDMotionSet(player->player_obj, motion, arg2);
         if ((s16)motion < 4) {
             func_800F89D0_name_81(playerNo, 0, motion, arg2);
             func_800F89D0_name_81(playerNo, 1, motion, arg2);
@@ -1349,7 +1349,7 @@ void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
 
     temp_s0 = MBDGetPlayerStruct(arg0);
     if (temp_s0 == MBDGetPlayerStruct(-1)) {
-        func_800D918C_name_81(temp_s0->player_obj, arg1, arg2, arg3, arg4 & 0xFFFF);
+        MBDMotionShiftSet(temp_s0->player_obj, arg1, arg2, arg3, arg4 & 0xFFFF);
     }
 }
 
@@ -1357,7 +1357,7 @@ void func_800F3A04_name_81(s32 playerNo, s16 motion, s16 arg2, s16 arg3, u16 arg
     GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
 
     if (player == MBDGetPlayerStruct(-1)) {
-        func_800D918C_name_81(player->player_obj, motion, arg2, arg3, arg4);
+        MBDMotionShiftSet(player->player_obj, motion, arg2, arg3, arg4);
         if (motion < 4) {
             func_800F8AEC_name_81(playerNo, 0, motion, arg2, arg3, arg4);
             func_800F8AEC_name_81(playerNo, 1, motion, arg2, arg3, arg4);
@@ -1466,7 +1466,7 @@ void func_800F3EC0_name_81(s16 arg0) {
         if (temp_a0 != NULL) {
             omDelPrcObj((Process *)temp_a0);
         }
-        func_800D8F3C_name_81(temp_v0->player_obj);
+        MBDModelKill(temp_v0->player_obj);
         temp_v0->player_obj = NULL;
     }
 }

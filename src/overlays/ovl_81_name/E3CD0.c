@@ -36,7 +36,7 @@ extern u8 D_80101AF4_name_81[];
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
 void func_800EB680_name_81(s16, s16, Vec *);
-void func_800EB708_name_81(Vec *, Vec *, Vec *);
+void MBDVecDirGet(Vec *, Vec *, Vec *);
 
 SpaceData *MBDMasuGet(s16 spaceIdx);
 Process *func_800EBF2C_name_81(Vec *, Vec *, Vec *, s32);
@@ -169,10 +169,10 @@ void func_800FC260_name_81(s32 arg0, s16 arg1) {
     func_800F3DFC_name_81(1);
 
     for (i = 0; i < MBD_MAX_PLAYERS; i++) {
-        func_800D8944_name_81(MBDGetPlayerStruct(i)->player_obj);
+        MBDModelTempAllocFree(MBDGetPlayerStruct(i)->player_obj);
         playerObj = MBDGetPlayerStruct(i)->player_obj;
         playerObj->flags |= 2;
-        func_800D8E88_name_81(MBDGetPlayerStruct(i)->player_obj);
+        MBDModelDispOn(MBDGetPlayerStruct(i)->player_obj);
     }
 
     func_8001FDE8_main(MBDGetPlayerStruct(0)->player_obj->omObj1->model[0]);
@@ -580,21 +580,21 @@ void func_800FCD44_name_81(s32 playerNo, Vec *out) {
     func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &cur);
     func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &next);
     func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->blink, player->bidx), &prev);
-    func_800EB708_name_81(&cur, &next, &dir);
+    MBDVecDirGet(&cur, &next, &dir);
     length = HuVecGetLength3F(&dir);
-    func_800EB708_name_81(&cur, &prev, &back);
+    MBDVecDirGet(&cur, &prev, &back);
     HuVecAdd(&dir, &dir, &back);
     if (HuVecGetLength3F(&dir) <= length) {
-        func_800EB708_name_81(&cur, &next, &dir);
-        func_800D7934_name_81(&dir, 90.0f);
-        func_800D7828_name_81(&dir);
+        MBDVecDirGet(&cur, &next, &dir);
+        MBDVecRotateY(&dir, 90.0f);
+        MBDVecNormalize(&dir);
         if (GwSystem.current_board_index == 4 && player->clink == 6 && player->cidx == 0) {
             HuVecMulScalar(&dir, 24.0f, &dir);
         } else {
             HuVecMulScalar(&dir, 16.968f, &dir);
         }
     } else {
-        func_800D7828_name_81(&dir);
+        MBDVecNormalize(&dir);
         HuVecMulScalar(&dir, 24.0f, &dir);
     }
     HuVecCopy3F(out, &dir);
@@ -656,7 +656,7 @@ void func_800FCF50_name_81(s32 playerNo, s32 time) {
 }
 
 SpaceData *MBDMasuGet(s16 spaceIdx);
-f32 func_800D76D0_name_81(Vec *arg0);
+f32 MBDVecAngleGet(Vec *arg0);
 extern f32 D_80101AA4_name_81[][2];
 extern f32 D_80101ACC_name_81[][2];
 
@@ -691,7 +691,7 @@ s32 func_800FD298_name_81(s32 arg0) {
 
     space = MBDMasuGet(MBDMasuLinkMasuIdGet(curPlayer->clink, curPlayer->cidx));
     HuVecSubtract(&sp10, &MBDMasuGet(MBDMasuLinkMasuIdGet(curPlayer->nlink, curPlayer->nidx))->coords, &space->coords);
-    var_f4 = func_800D76D0_name_81(&sp10);
+    var_f4 = MBDVecAngleGet(&sp10);
     if ((var_s4 == 0) || (!(D_80101AA4_name_81[var_s4][0] < var_f4)) || (!(var_f4 <= D_80101AA4_name_81[var_s4][1]))) {
         if (var_s2 != 0) {
             if (D_80101ACC_name_81[var_s2][0] < 0.0f) {
@@ -794,10 +794,10 @@ GW_PLAYER *MBDGetPlayerStruct(s32);
 s32 func_80050200_main(s32);
 void func_80050E84_main(void);
 Object *func_800D8010_name_81(u8, s32 *);
-void func_800D8944_name_81(Object *);
-void func_800D8F3C_name_81(Object *);
-void func_800D90D0_name_81(Object *, s16, u16);
-void func_800D918C_name_81(Object *, s16, s16, s16, u16);
+void MBDModelTempAllocFree(Object *);
+void MBDModelKill(Object *);
+void MBDMotionSet(Object *, s16, u16);
+void MBDMotionShiftSet(Object *, s16, s16, s16, u16);
 void func_800D9F90_name_81(s32);
 void func_800DADA0_name_81(s32);
 s32 func_800DB3E0_name_81(s32);
@@ -1173,7 +1173,7 @@ void func_800FD6F4_name_81(void) {
                         } else {
                             partner = MBDGetPlayerPartnerRef(system->current_player_index, 0);
                         }
-                        func_800EB708_name_81(&partner->coords, &player->player_obj->coords, &dir);
+                        MBDVecDirGet(&partner->coords, &player->player_obj->coords, &dir);
                         HuVecCopy3F(&oldRot, &partner->rot);
                         func_800EBC60_name_81(&partner->rot, &dir, &partner->rot, 2);
                         func_800FAE18_name_81(partner, 2, 0);
@@ -1188,7 +1188,7 @@ void func_800FD6F4_name_81(void) {
                         func_800EAD08_name_81(0x4F0D);
                         func_800EAF70_name_81(system->current_player_index);
                         func_800EAF94_name_81();
-                        func_800D918C_name_81(partner, -1, 0, 5, 2);
+                        MBDMotionShiftSet(partner, -1, 0, 5, 2);
                         func_800EBC60_name_81(&partner->rot, &oldRot, &partner->rot, 6);
                         HuPrcSleep(6);
                         func_800FADB4_name_81();
@@ -1319,7 +1319,7 @@ void func_800FD6F4_name_81(void) {
                             HuAudFXPlay(0x298);
                             func_800FAE18_name_81(helper, 1, 0);
                             func_800EFABC_name_81(helper);
-                            func_800D90D0_name_81(helper, -1, 2);
+                            MBDMotionSet(helper, -1, 2);
                             func_800FADB4_name_81();
                             func_800EAFC4_name_81(0x1F1C);
                             func_800FC888_name_81(3);
@@ -1356,7 +1356,7 @@ void func_800FD6F4_name_81(void) {
                     case 3:
                         HuPrcSleep(8);
                         guy = func_800D8010_name_81(0x3D, NULL);
-                        func_800D8944_name_81(guy);
+                        MBDModelTempAllocFree(guy);
                         HuVecCopy3F(&guy->coords, &player->player_obj->coords);
                         guy->velocity.x = 100.0f;
                         while (guy->velocity.x >= 30.0f) {
@@ -1388,7 +1388,7 @@ void func_800FD6F4_name_81(void) {
                                 guy->velocity.x += 4.0f;
                                 HuPrcVSleep();
                             }
-                            func_800D8F3C_name_81(guy);
+                            MBDModelKill(guy);
                             goto turnEnd;
                         }
                         if (func_800F37B8_name_81(system->current_player_index) != 0 && system->show_com_minigames != 0) {
@@ -1412,7 +1412,7 @@ void func_800FD6F4_name_81(void) {
                             }
                             WipeCreateOut(9, 16);
                             HuPrcSleep(17);
-                            func_800D8F3C_name_81(guy);
+                            MBDModelKill(guy);
                             func_800EF7C8_name_81(player->player_obj, 0.0f, 0.0f);
                             player->player_obj->velocity.x = 0.0f;
                             HuPrcSleep(5);
@@ -1514,24 +1514,24 @@ void func_800FD6F4_name_81(void) {
                             partners[1] = NULL;
                             if (player->stats.partners.frontID != -1) {
                                 partners[0] = func_800D8010_name_81(0x38, NULL);
-                                func_800D8944_name_81(partners[0]);
+                                MBDModelTempAllocFree(partners[0]);
                                 HuVecCopy3F(&partners[0]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 0)->coords);
                                 func_8001C814_main(partners[0]->omObj1->model[0], 2, 0);
                             }
                             if (player->stats.partners.backID != -1) {
                                 partners[1] = func_800D8010_name_81(0x38, NULL);
-                                func_800D8944_name_81(partners[1]);
+                                MBDModelTempAllocFree(partners[1]);
                                 HuVecCopy3F(&partners[1]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 1)->coords);
                                 func_8001C814_main(partners[1]->omObj1->model[0], 2, 0);
                             }
                             HuAudFXPlay(0x1FA);
                             if (partners[0] != NULL) {
                                 func_800EFABC_name_81(partners[0]);
-                                func_800D8F3C_name_81(partners[0]);
+                                MBDModelKill(partners[0]);
                             }
                             if (partners[1] != NULL) {
                                 func_800EFABC_name_81(partners[1]);
-                                func_800D8F3C_name_81(partners[1]);
+                                MBDModelKill(partners[1]);
                             }
                             Duel_PowerUpPartners(system->current_player_index);
                             HuPrcChildLink(proc, func_800E4A74_name_81(0));
@@ -1602,7 +1602,7 @@ void func_800FD6F4_name_81(void) {
         func_800FC9FC_name_81();
         for (i = 0; i < 2; i++) {
             func_800EB7D8_name_81(i);
-            func_800D90D0_name_81(MBDGetPlayerStruct(i)->player_obj, -1, 2);
+            MBDMotionSet(MBDGetPlayerStruct(i)->player_obj, -1, 2);
         }
         HuPrcVSleep();
         func_800FFA28_name_81(NULL);

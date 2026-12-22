@@ -15,7 +15,7 @@ static void func_800D6EE0_name_81(void);
 static void func_800D7280_name_81(void);
 GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
-void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
+void MBDVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
 
 f32 HuVecDot3F(Vec *, Vec *);
 
@@ -224,7 +224,7 @@ s32 func_800D7518_name_81(UnkEA790Struct *arg0) {
 void func_800D7568_name_81(UnkBoard2 *arg0, Vec *arg1, Vec *arg2, f32 arg3) {
     Vec sp10;
 
-    func_800EB708_name_81(arg1, arg2, &sp10);
+    MBDVecDirGet(arg1, arg2, &sp10);
     HuVecCopy3F(&arg0->obj->rot, &sp10);
     HuVecMulScalar(&sp10, arg3, &sp10);
     HuVecAdd(&arg0->obj->coords, &sp10, arg1);

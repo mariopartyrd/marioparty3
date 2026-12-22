@@ -15,7 +15,7 @@ void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out);
 GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
 f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
-f32 func_800D76D0_name_81(Vec *arg0);
+f32 MBDVecAngleGet(Vec *arg0);
 
 typedef struct UnkStar {
     /* 0x00 */ char unk_00[8];
@@ -119,20 +119,20 @@ void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
     func_800EB680_name_81(playerNo, spaceIdx, &GwPlayer[playerNo].player_obj->coords);
 }
 
-void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2) {
+void MBDVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2) {
     HuVecSubtract(arg2, arg1, arg0);
-    func_800D7828_name_81(arg2);
+    MBDVecNormalize(arg2);
 }
 
 void func_800EB740_name_81(s16 playerIdx, Vec *arg1) {
     Object *playerObj;
 
     playerObj = MBDGetPlayerStruct(playerIdx)->player_obj;
-    func_800EB708_name_81(&playerObj->coords, arg1, &playerObj->rot);
+    MBDVecDirGet(&playerObj->coords, arg1, &playerObj->rot);
 }
 
 void func_800EB780_name_81(Object *obj, s16 spaceIdx) {
-    func_800EB708_name_81(&obj->coords, &MBDMasuGet(spaceIdx)->coords, &obj->rot);
+    MBDVecDirGet(&obj->coords, &MBDMasuGet(spaceIdx)->coords, &obj->rot);
 }
 
 void func_800EB7BC_name_81(Vec *out) {
@@ -152,8 +152,8 @@ void func_800EB804_name_81(Object *obj) {
     HuVecSubtract(&sp10, &gCameraList->pos, &obj->coords);
     HuVecCopyXYZ(&sp20, sp10.x, 0.0f, sp10.z);
     obj->omObj1->rot.x = -func_800D7CEC_name_81(&sp10, &sp20);
-    func_800EB708_name_81(&obj->coords, &gCameraList->pos, &sp10);
-    obj->omObj1->rot.y = func_800D76D0_name_81(&sp10);
+    MBDVecDirGet(&obj->coords, &gCameraList->pos, &sp10);
+    obj->omObj1->rot.y = MBDVecAngleGet(&sp10);
     obj->omObj1->rot.z = 0;
 }
 
@@ -245,8 +245,8 @@ void func_800EBAD4_name_81(s32 index) {
 void func_800EBB00_name_81(void) {
     UnkVecStruct *temp_s0 = HuPrcCurrentGet()->user_data;
     s32 temp_s1 = temp_s0->unk_1C;
-    f32 var_f22 = func_800D76D0_name_81(&temp_s0->unk_00);
-    f32 var_f20 = func_800D76D0_name_81(&temp_s0->coords) - var_f22;
+    f32 var_f22 = MBDVecAngleGet(&temp_s0->unk_00);
+    f32 var_f20 = MBDVecAngleGet(&temp_s0->coords) - var_f22;
     f32 temp_f2;
 
     if (var_f20 < -180.0f) {
@@ -270,7 +270,7 @@ void func_800EBB00_name_81(void) {
     for (var_f22 = 0.0f; temp_s0->unk_1C != 0;) {
         HuVecCopy3F(temp_s0->unk_18, &temp_s0->unk_00);
         var_f22 += var_f20;
-        func_800D7934_name_81(temp_s0->unk_18, var_f22);
+        MBDVecRotateY(temp_s0->unk_18, var_f22);
         temp_s0->unk_1C--;
         HuPrcVSleep();
     }
@@ -309,7 +309,7 @@ void func_800EBDDC_name_81(s16 playerNo, s32 arg1, s16 masuAbsIndex) {
     Vec sp10;
 
     HuVecSubtract(&sp10, &MBDMasuGet(masuAbsIndex)->coords, &player->player_obj->coords);
-    func_800D7828_name_81(&sp10);
+    MBDVecNormalize(&sp10);
     func_800EBC60_name_81(&player->player_obj->rot, &sp10, &player->player_obj->rot, arg1);
 }
 
@@ -351,9 +351,9 @@ void func_800EBFE0_name_81(s16 arg0, s32 arg1) {
     func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
     func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
     if (!(player->rev & 4)) {
-        func_800EB708_name_81(&sp10, &sp20, &sp30);
+        MBDVecDirGet(&sp10, &sp20, &sp30);
     } else {
-        func_800EB708_name_81(&sp20, &sp10, &sp30);
+        MBDVecDirGet(&sp20, &sp10, &sp30);
     }
     func_800EBC60_name_81(&player->player_obj->rot, &sp30, &player->player_obj->rot, arg1);
     proc = func_800EBF2C_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
@@ -371,7 +371,7 @@ void func_800EC11C_name_81(void) {
 
     while (!(HuVecDistance(&temp_s0->unk_00, temp_s1) < temp_f20)) {
         HuVecSubtract(temp_s0->unk_18, temp_s1, &temp_s0->unk_00);
-        func_800D7828_name_81(temp_s0->unk_18);
+        MBDVecNormalize(temp_s0->unk_18);
         HuVecMulScalar(temp_s0->unk_18, temp_f20, temp_s0->unk_18);
         HuVecAdd(temp_s0->unk_18, temp_s0->unk_18, &temp_s0->unk_00);
         HuVecCopy3F(&temp_s0->unk_00, temp_s0->unk_18);
@@ -404,7 +404,7 @@ void func_800EC298_name_81(void) {
 
     while (TRUE) {
         HuVecSubtract(work->out, dest, &work->pos);
-        func_800D7828_name_81(work->out);
+        MBDVecNormalize(work->out);
         HuVecMulScalar(work->out, speed, work->out);
         HuVecAdd(work->out, work->out, &work->pos);
         HuVecCopy3F(&work->pos, work->out);
@@ -443,9 +443,9 @@ void func_800EC420_name_81(s16 arg0, f32 arg1) {
     func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
     func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
     if (!(player->rev & 4)) {
-        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+        MBDVecDirGet(&sp10, &sp20, &player->player_obj->rot);
     } else {
-        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+        MBDVecDirGet(&sp20, &sp10, &player->player_obj->rot);
     }
     proc = func_800EC1E4_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
     HuPrcChildLink(HuPrcCurrentGet(), proc);
@@ -469,9 +469,9 @@ void func_800EC548_name_81(s16 playerNo, Vec *cur, Vec *next, Vec *after, Vec *d
         func_800EB680_name_81(playerNo, id, after);
     }
     if (!(player->rev & 4)) {
-        func_800EB708_name_81(cur, next, dir);
+        MBDVecDirGet(cur, next, dir);
     } else {
-        func_800EB708_name_81(next, cur, dir);
+        MBDVecDirGet(next, cur, dir);
     }
 }
 
@@ -499,17 +499,17 @@ void func_800EC6F4_name_81(void) {
         HuVecCopy3F(&to, &mid);
         HuVecCopy3F(&partner->rot, &dir);
     } else {
-        func_800EB708_name_81(&gwPlayer->player_obj->coords, &partner->coords, &partner->rot);
+        MBDVecDirGet(&gwPlayer->player_obj->coords, &partner->coords, &partner->rot);
         HuVecCopy3F(&from, &partner->coords);
         HuVecCopy3F(&to, &start);
     }
     HuPrcChildLink(proc, func_800EC36C_name_81(&from, &to, &partner->coords, speed));
     HuPrcChildWait();
     if (gwPlayer->rev & 4) {
-        heading = func_800D76D0_name_81(&dir);
+        heading = MBDVecAngleGet(&dir);
     } else {
-        func_800EB708_name_81(&mid, &end, &dir);
-        heading = func_800D76D0_name_81(&dir);
+        MBDVecDirGet(&mid, &end, &dir);
+        heading = MBDVecAngleGet(&dir);
     }
     angle = heading + 0.0f;
     to.x = sindf(angle) * 12.0f + mid.x;
@@ -552,7 +552,7 @@ void func_800EC99C_name_81(void) {
     proc = HuPrcCurrentGet();
     partner = MBDGetPlayerPartnerRef(player, 1);
     if (!(gwPlayer->rev & 4)) {
-        func_800EB708_name_81(&partner->coords, &gwPlayer->player_obj->coords, &partner->rot);
+        MBDVecDirGet(&partner->coords, &gwPlayer->player_obj->coords, &partner->rot);
         HuVecCopy3F(&from, &partner->coords);
         HuVecCopy3F(&to, &start);
     } else {
@@ -563,10 +563,10 @@ void func_800EC99C_name_81(void) {
     HuPrcChildLink(proc, func_800EC36C_name_81(&from, &to, &partner->coords, speed));
     HuPrcChildWait();
     if (!(gwPlayer->rev & 4)) {
-        heading = func_800D76D0_name_81(&dir);
+        heading = MBDVecAngleGet(&dir);
     } else {
-        func_800EB708_name_81(&end, &mid, &dir);
-        heading = func_800D76D0_name_81(&dir);
+        MBDVecDirGet(&end, &mid, &dir);
+        heading = MBDVecAngleGet(&dir);
     }
     angle = heading + 180.0f;
     to.x = sindf(angle) * 12.0f + mid.x;
@@ -656,9 +656,9 @@ void func_800ECE38_name_81(s32 arg0) {
     func_800EB680_name_81(arg0, id, &sp10);
     func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
     if (!(player->rev & 4)) {
-        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+        MBDVecDirGet(&sp10, &sp20, &player->player_obj->rot);
     } else {
-        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+        MBDVecDirGet(&sp20, &sp10, &player->player_obj->rot);
     }
 }
 
@@ -676,13 +676,13 @@ void func_800ECF1C_name_81(s32 playerIndex, Vec *frontDir, Vec *backDir) {
         f32 frontAngle;
         f32 backAngle;
 
-        func_800EB708_name_81(&start, &mid, &dir);
-        frontAngle = func_800D76D0_name_81(&dir) + 0.0f;
+        MBDVecDirGet(&start, &mid, &dir);
+        frontAngle = MBDVecAngleGet(&dir) + 0.0f;
         frontDir->x = sindf(frontAngle) * 12.0f;
         frontDir->z = cosdf(frontAngle) * 12.0f;
         frontDir->y = 0.0f;
-        func_800EB708_name_81(&end, &start, &dir);
-        backAngle = func_800D76D0_name_81(&dir) + 180.0f;
+        MBDVecDirGet(&end, &start, &dir);
+        backAngle = MBDVecAngleGet(&dir) + 180.0f;
         backDir->x = sindf(backAngle) * 12.0f;
         backDir->z = cosdf(backAngle) * 12.0f;
         backDir->y = 0.0f;
@@ -690,13 +690,13 @@ void func_800ECF1C_name_81(s32 playerIndex, Vec *frontDir, Vec *backDir) {
         f32 frontAngle;
         f32 backAngle;
 
-        func_800EB708_name_81(&start, &end, &dir);
-        frontAngle = func_800D76D0_name_81(&dir) + 0.0f;
+        MBDVecDirGet(&start, &end, &dir);
+        frontAngle = MBDVecAngleGet(&dir) + 0.0f;
         frontDir->x = sindf(frontAngle) * 12.0f;
         frontDir->z = cosdf(frontAngle) * 12.0f;
         frontDir->y = 0.0f;
-        func_800EB708_name_81(&mid, &start, &dir);
-        backAngle = func_800D76D0_name_81(&dir) + 180.0f;
+        MBDVecDirGet(&mid, &start, &dir);
+        backAngle = MBDVecAngleGet(&dir) + 180.0f;
         backDir->x = sindf(backAngle) * 12.0f;
         backDir->z = cosdf(backAngle) * 12.0f;
         backDir->y = 0.0f;
@@ -714,11 +714,11 @@ void func_800ED118_name_81(s32 playerIndex, Vec *frontDir, Vec *backDir) {
     func_800EC548_name_81(playerNo, &start, &mid, &end, &dir);
     func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->blink, player->bidx), &end);
     if (!(player->rev & 4)) {
-        func_800EB708_name_81(&start, &mid, frontDir);
-        func_800EB708_name_81(&end, &start, backDir);
+        MBDVecDirGet(&start, &mid, frontDir);
+        MBDVecDirGet(&end, &start, backDir);
     } else {
-        func_800EB708_name_81(&start, &end, frontDir);
-        func_800EB708_name_81(&mid, &start, backDir);
+        MBDVecDirGet(&start, &end, frontDir);
+        MBDVecDirGet(&mid, &start, backDir);
     }
 }
 
@@ -734,7 +734,7 @@ void func_800ED214_name_81(s32 playerIndex) {
         partner = MBDGetPlayerPartnerRef(playerIndex, PARTNER_FRONT);
         HuVecCopy3F(&partner->coords, &player->player_obj->coords);
         HuVecAdd(&partner->coords, &partner->coords, &sp10);
-        func_800D7828_name_81(&sp10);
+        MBDVecNormalize(&sp10);
         HuVecCopy3F(&partner->rot, &sp10);
     }
 
@@ -742,8 +742,8 @@ void func_800ED214_name_81(s32 playerIndex) {
         partner = MBDGetPlayerPartnerRef(playerIndex, PARTNER_BACK);
         HuVecCopy3F(&partner->coords, &player->player_obj->coords);
         HuVecAdd(&partner->coords, &partner->coords, &sp20);
-        func_800D7828_name_81(&sp20);
-        func_800D7934_name_81(&sp20, 180.0f);
+        MBDVecNormalize(&sp20);
+        MBDVecRotateY(&sp20, 180.0f);
         HuVecCopy3F(&partner->rot, &sp20);
     }
 }
@@ -765,8 +765,8 @@ void func_800ED31C_name_81(void) {
     func_800EC548_name_81(player, &start, &mid, &end, &dir);
     proc = HuPrcCurrentGet();
     partner = MBDGetPlayerPartnerRef(player, 0);
-    func_800EB708_name_81(&start, &mid, &dir);
-    angle = func_800D76D0_name_81(&dir) + 0.0f;
+    MBDVecDirGet(&start, &mid, &dir);
+    angle = MBDVecAngleGet(&dir) + 0.0f;
     to.x = sindf(angle) * 12.0f + start.x;
     to.z = cosdf(angle) * 12.0f + start.z;
     to.y = start.y;
@@ -805,8 +805,8 @@ void func_800ED520_name_81(void) {
     func_800EC548_name_81(player, &start, &mid, &end, &dir);
     proc = HuPrcCurrentGet();
     partner = MBDGetPlayerPartnerRef(player, 0);
-    func_800EB708_name_81(&start, &mid, &dir);
-    angle = func_800D76D0_name_81(&dir) + 0.0f;
+    MBDVecDirGet(&start, &mid, &dir);
+    angle = MBDVecAngleGet(&dir) + 0.0f;
     to.x = sindf(angle) * 12.0f + start.x;
     to.z = cosdf(angle) * 12.0f + start.z;
     to.y = start.y;
@@ -873,8 +873,8 @@ void func_800ED7EC_name_81(void) {
     func_800EB680_name_81(player, MBDMasuLinkMasuIdGet(gwPlayer->blink, gwPlayer->bidx), &end);
     proc = HuPrcCurrentGet();
     partner = MBDGetPlayerPartnerRef(player, 1);
-    func_800EB708_name_81(&end, &start, &dir);
-    angle = func_800D76D0_name_81(&dir) + 180.0f;
+    MBDVecDirGet(&end, &start, &dir);
+    angle = MBDVecAngleGet(&dir) + 180.0f;
     to.x = sindf(angle) * 12.0f + start.x;
     to.z = cosdf(angle) * 12.0f + start.z;
     to.y = start.y;
@@ -915,8 +915,8 @@ void func_800EDA38_name_81(void) {
     func_800EB680_name_81(player, MBDMasuLinkMasuIdGet(gwPlayer->blink, gwPlayer->bidx), &end);
     proc = HuPrcCurrentGet();
     partner = MBDGetPlayerPartnerRef(player, 1);
-    func_800EB708_name_81(&end, &start, &dir);
-    angle = func_800D76D0_name_81(&dir) + 180.0f;
+    MBDVecDirGet(&end, &start, &dir);
+    angle = MBDVecAngleGet(&dir) + 180.0f;
     to.x = sindf(angle) * 12.0f + start.x;
     to.z = cosdf(angle) * 12.0f + start.z;
     to.y = start.y;

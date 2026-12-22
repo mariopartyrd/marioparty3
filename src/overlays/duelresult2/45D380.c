@@ -754,7 +754,7 @@ void func_8010809C_duelresult2(void) {
         HuSprAttrSet(D_80108DE0_duelresult2->group, i, 0x8000);
     }
     HuSprAttrSet(D_80108DE4_duelresult2->group, 0, 0x8000);
-    func_800D8F0C_name_81(D_80108DC0_duelresult2->obj);
+    MBDModelDispOff(D_80108DC0_duelresult2->obj);
     func_8005FE90_main(D_80108DC0_duelresult2->amount);
 }
 
@@ -777,7 +777,7 @@ void func_80108240_duelresult2(void) {
     }
     func_80106F7C_duelresult2();
     HuSprAttrReset(D_80108DE4_duelresult2->group, 0, 0x8000);
-    func_800D8E88_name_81(D_80108DC0_duelresult2->obj);
+    MBDModelDispOn(D_80108DC0_duelresult2->obj);
     func_8005FFA8_main(D_80108DC0_duelresult2->amount);
     if (D_80108C34_duelresult2 == 0 && D_80108C38_duelresult2 == 0) {
         HuSprAttrSet(D_80108DD8_duelresult2->group, 0, 0x8000);
