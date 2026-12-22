@@ -691,7 +691,7 @@ typedef struct Name81DiceProc {
     /* 0x04 */ s32 state;
 } Name81DiceProc;
 extern u8 D_80100E20_name_81;
-void func_800DB648_name_81(s32);
+s16 func_800DB648_name_81(s32);
 void func_800EF7C8_name_81(Object *, f32, f32);
 void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2);
 void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);

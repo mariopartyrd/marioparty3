@@ -853,7 +853,126 @@ void func_80107870_fridged_bridges(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2D8_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801079CC_fridged_bridges);
+void func_801079CC_fridged_bridges(omObjData *obj, s8 *stickX, s8 *stickY) {
+    FridgedPlayerData *data;
+    FridgedPlayerData *target;
+    u16 player;
+    u16 path;
+    u16 point;
+    f32 speed;
+    f32 angle;
+    f32 diff;
+    f32 dist;
+    f32 dx;
+    f32 dz;
+    f32 dx2;
+    f32 dz2;
+
+    *stickY = 0;
+    *stickX = 0;
+    data = obj->data;
+    player = data->player;
+    path = data->unk1E;
+    point = data->unk20;
+    if (data->unk6A != 0) {
+        if (--data->unk6A == 0) {
+            data->unk22 = -data->unk22;
+            data->unk20 += data->unk22;
+        }
+    }
+    dx = obj->trans.x - D_8010D3A0_fridged_bridges[player][path][point].x;
+    dx *= dx;
+    dz = obj->trans.z - D_8010D3A0_fridged_bridges[player][path][point].z;
+    dz *= dz;
+    if (HuSqrtf(dx + dz) < 80.0f) {
+        data->unk1E = func_80108050_fridged_bridges(obj);
+        data->unk20 += data->unk22;
+        if (data->unk20 == 11 && data->unk22 == 1) {
+            data->unk22 = -1;
+        }
+        if (data->unk20 == 0 && data->unk22 == -1) {
+            data->unk22 = 1;
+        }
+        point = data->unk20;
+    }
+    switch (GwPlayer[data->player].cpu_difficulty) {
+        case 0:
+            speed = 35.0f;
+            break;
+        case 1:
+            speed = 42.0f;
+            break;
+        case 2:
+            speed = 55.0f;
+            break;
+        case 3:
+            speed = 65.0f;
+            break;
+    }
+    speed *= data->unk4C;
+    if (data->unk1E != 0) {
+        speed *= 0.5f;
+    }
+    angle = atan2df(-(obj->trans.x - D_8010D3A0_fridged_bridges[player][path][point].x), obj->trans.z - D_8010D3A0_fridged_bridges[player][path][point].z);
+    if (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    diff = atan2df(-(obj->trans.x - D_8010DA78_fridged_bridges[data->player]->trans.x), obj->trans.z - D_8010DA78_fridged_bridges[data->player]->trans.z) - 360.0f;
+    diff -= angle;
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    if (diff > 180.0f) {
+        diff -= 360.0f;
+    }
+    dx2 = obj->trans.x - D_8010DA78_fridged_bridges[data->player]->trans.x;
+    dx2 *= dx2;
+    dz2 = obj->trans.z - D_8010DA78_fridged_bridges[data->player]->trans.z;
+    dz2 *= dz2;
+    dist = HuSqrtf(dx2 + dz2);
+    target = D_8010DA78_fridged_bridges[data->player]->data;
+    if (target->state == 1) {
+        if (dist < 170.0f) {
+            if (fabs(diff) > 80.0) {
+                speed = 65.0f;
+            } else {
+                if (data->unk22 == 1 && (data->unk20 == 7 || data->unk20 == 8)) {
+                    speed = 65.0f;
+                    angle = atan2df(-(obj->trans.x - D_8010D3A0_fridged_bridges[player][path][point - 1].x), obj->trans.z - D_8010D3A0_fridged_bridges[player][path][point - 1].z);
+                }
+                if (data->unk22 == -1 && data->unk20 >= 6 && data->unk20 <= 8) {
+                    speed = 65.0f;
+                    angle = atan2df(-(obj->trans.x - D_8010D3A0_fridged_bridges[player][path][point + 1].x), obj->trans.z - D_8010D3A0_fridged_bridges[player][path][point + 1].z);
+                }
+            }
+        } else if (dist < 300.0f) {
+            if (data->unk22 == 1 && (data->unk20 == 7 || data->unk20 == 8)) {
+                speed = 15.0f;
+            }
+            if (data->unk22 == -1 && data->unk20 >= 6 && data->unk20 <= 8) {
+                speed = 15.0f;
+            }
+        }
+    } else if (target->state == 0) {
+        if (dist < 150.0f && (u16)target->unk06 < 5) {
+            if (data->unk22 == 1 && (data->unk20 == 7 || data->unk20 == 8)) {
+                speed = 65.0f;
+            }
+            if (data->unk22 == -1 && data->unk20 >= 6 && data->unk20 <= 8) {
+                speed = 65.0f;
+            }
+        } else if (dist < 400.0f && (u16)target->unk06 < 5) {
+            if (data->unk22 == 1 && (data->unk20 == 7 || data->unk20 == 8)) {
+                speed = 15.0f;
+            }
+            if (data->unk22 == -1 && data->unk20 >= 6 && data->unk20 <= 8) {
+                speed = 15.0f;
+            }
+        }
+    }
+    *stickX = sindf(angle) * speed;
+    *stickY = cosdf(angle) * speed;
+}
 
 s16 func_80108050_fridged_bridges(omObjData *obj) {
     FridgedPlayerData *data = obj->data;
