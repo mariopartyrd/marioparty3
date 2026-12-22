@@ -558,7 +558,19 @@ void func_80107750_game_guys_sweet_surprise(void) {
     D_8010CFDE_game_guys_sweet_surprise = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801077D4_game_guys_sweet_surprise);
+extern s16 D_8010CF58_game_guys_sweet_surprise;
+extern s16 D_8010CFE0_game_guys_sweet_surprise;
+
+void func_801077D4_game_guys_sweet_surprise(void) {
+    s32 chr = GwPlayer[D_8010CF58_game_guys_sweet_surprise].chr;
+    s32 sprites[] = { 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17 };
+    s32 i = 20;
+
+    D_8010CF78_game_guys_sweet_surprise[i] = func_8010AD94_game_guys_sweet_surprise(sprites[chr] | 0x210000, 0, 700, 0, 0);
+    func_8000BB94_main(D_8010CF78_game_guys_sweet_surprise[i]);
+    D_8010CFE0_game_guys_sweet_surprise = 0;
+}
+
 
 void func_80107894_game_guys_sweet_surprise(void) {
     Vec2f pos;
@@ -788,7 +800,6 @@ void func_80108878_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CD50_game_guys_sweet_surprise);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CD70_game_guys_sweet_surprise);
 
