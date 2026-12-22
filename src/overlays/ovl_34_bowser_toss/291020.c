@@ -153,9 +153,9 @@ typedef struct BowserTossSpark {
     /* 0x24 */ Vec scale;
 } BowserTossSpark;
 typedef struct BowserTossSprRef {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 unk00[1];
     /* 0x02 */ s16 gauge[3];
-    /* 0x08 */ char unk08[2];
+    /* 0x08 */ s16 unk08;
     /* 0x0A */ s16 sprite;
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
@@ -195,6 +195,10 @@ void func_800E5EA0_minigame(void *);
 u16 GWMgRecordGet(s32);
 void func_8000B710_main(s32);
 void func_80105C80_bowser_toss(omObjData *obj);
+
+extern Vec D_8010F278_bowser_toss[];
+extern RGBA D_8010F320_bowser_toss;
+void func_8010A908_bowser_toss(omObjData *);
 
 void func_801059A0_bowser_toss(void) {
     omObjData *obj;
@@ -1490,7 +1494,67 @@ void func_8010A4A8_bowser_toss(void) {
     D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A500_bowser_toss);
+void func_8010A500_bowser_toss(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    s16 group;
+    s32 base;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    *D_8010FB98_bowser_toss->unk00 = func_8010AD54_bowser_toss(0x550006);
+    spr = func_80055194_main(*D_8010FB98_bowser_toss->unk00);
+    for (i = 0; i < 2; i++) {
+        base = i * 14;
+        n = 0;
+        if (i == 0) {
+            obj->model[base + n] = func_8000B108_main(0x550001, 0xB9);
+        } else {
+            obj->model[base + n] = Hu3DModelLink(obj->model[0]);
+        }
+        n++;
+        if (i == 0) {
+            obj->model[base + n] = func_8000B108_main(0x550003, 0xB9);
+            obj->model[base + n + 1] = func_8000B108_main(0x550004, 0xB9);
+        } else {
+            obj->model[base + n] = Hu3DModelLink(obj->model[n]);
+            obj->model[base + n + 1] = Hu3DModelLink(obj->model[n + 1]);
+        }
+        for (j = 2; j < 5; j++) {
+            obj->model[base + n + j] = Hu3DModelLink(obj->model[n + (j & 1)]);
+        }
+        n += 5;
+        if (i == 0) {
+            obj->model[base + n] = func_8000B108_main(0x550002, 0x99);
+        } else {
+            obj->model[base + n] = Hu3DModelLink(obj->model[n]);
+        }
+        for (j = 1; j < 4; j++) {
+            obj->model[base + n + j] = Hu3DModelLink(obj->model[base + n]);
+        }
+        n += 4;
+        if (i == 0) {
+            obj->model[base + n] = func_8010DDFC_bowser_toss(spr, &D_8010F320_bowser_toss, 0);
+        } else {
+            obj->model[base + n] = func_8010EA0C_bowser_toss(spr, obj->model[n], &D_8010F320_bowser_toss);
+        }
+        for (j = 1; j < 4; j++) {
+            obj->model[base + n + j] = func_8010EA0C_bowser_toss(spr, obj->model[n], &D_8010F320_bowser_toss);
+        }
+        for (j = base; j < base + 14; j++) {
+            Hu3DModelPosSet(obj->model[j], D_8010F278_bowser_toss[j - base].x, D_8010F278_bowser_toss[j - base].y, D_8010F278_bowser_toss[j - base].z);
+            func_8001C8A8_main(obj->model[j], 1 << i);
+        }
+    }
+    D_8010FB98_bowser_toss->unk08 = func_8010AD54_bowser_toss(0x55000A);
+    group = HuSprGrpCreate(1, 0);
+    func_80055024_main(group, 0, D_8010FB98_bowser_toss->unk08, 0);
+    func_80054904_main(group, 0, 0xA0, 0x78);
+    func_800550F4_main(group, 0, 0);
+    func_80054FF8_main(group, 0, 0);
+    HuSprAttrSet(group, 0, 0x1000);
+    obj->func = func_8010A908_bowser_toss;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A908_bowser_toss);
 
