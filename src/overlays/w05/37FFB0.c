@@ -520,6 +520,10 @@ extern s32 D_8011E31C_w05[];
 extern s32 D_8011E34C_w05[];
 extern s32 D_8011E370_w05[];
 
+extern Object *D_801207CC_w05;
+void func_8004AE00_main(s16, s16);
+#define W05_ABS(x) ((x) < 0.0f ? -(x) : (x))
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -7372,7 +7376,51 @@ void func_80119F04_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119F7C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A6E8_w05);
+void func_8011A6E8_w05(void) {
+    s32 type;
+    s16 snd;
+    Object *obj;
+    SpaceData *start;
+    SpaceData *end;
+    SpaceData *goal;
+    s32 pan;
+
+    type = (s32)HuPrcCurrentGet()->user_data;
+    obj = D_801207CC_w05;
+    snd = HuAudFXPlay(0x1B0);
+    switch (type) {
+        case 0:
+        case 1:
+            start = MBMasuGet(0x91);
+            end = MBMasuGet(0x92);
+            break;
+        default:
+            start = MBMasuGet(0x8F);
+            end = MBMasuGet(0x90);
+            break;
+    }
+    switch (type) {
+        case 0:
+            goal = MBMasuGet(0x91);
+            break;
+        case 1:
+            goal = MBMasuGet(0x92);
+            break;
+        case 2:
+            goal = MBMasuGet(0x8F);
+            break;
+        default:
+            goal = MBMasuGet(0x90);
+            break;
+    }
+    while (obj->coords.x != goal->coords.x) {
+        pan = W05_ABS(start->coords.x - obj->coords.x) * 64.0f / W05_ABS(start->coords.x - end->coords.x) + 32.0f;
+        func_8004AE00_main(snd, pan);
+        HuPrcVSleep();
+    }
+    HuAudFXStop(snd);
+    omDelPrcObj(NULL);
+}
 
 void func_8011A8D8_w05(void) {
     GW_SYSTEM *sys = &GwSystem;
