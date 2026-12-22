@@ -1082,7 +1082,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010811C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801082AC_pump_pump_away);
+void func_801082AC_pump_pump_away(omObjData *obj) {
+    if (D_801117C0_pump_pump_away[obj->work[0]].unk_00 != -1) {
+        switch (D_801116F4_pump_pump_away) {
+            case 0:
+            case 1:
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C814_main(obj->model[0], 1, 1);
+                break;
+            case 2:
+                func_80107EB8_pump_pump_away(obj);
+                break;
+            case 3:
+                func_8010811C_pump_pump_away(obj);
+                break;
+            case 4:
+                break;
+        }
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80108358_pump_pump_away);
 
@@ -2800,7 +2819,26 @@ void func_8010FF28_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FF70_pump_pump_away);
+void func_8010FE6C_pump_pump_away(omObjData *obj);
+void func_8010FF28_pump_pump_away(omObjData *obj);
+
+void func_8010FF70_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+
+    if (D_801116FC_pump_pump_away != 0) {
+        D_801116FC_pump_pump_away--;
+    } else if (first->unk_14 == 0 && second->unk_14 == 0) {
+        if (first->unk_18 == 0.0f && second->unk_18 == 0.0f) {
+            D_801116F8_pump_pump_away = 4;
+            obj->func = func_8010FE6C_pump_pump_away;
+        } else if (first->unk_04 == 10 || second->unk_04 == 10) {
+            D_801116F8_pump_pump_away = 1;
+            obj->func = func_8010FF28_pump_pump_away;
+        }
+    }
+}
+
 
 void func_80110034_pump_pump_away(omObjData *obj) {
     PumpPlayer38 *p;

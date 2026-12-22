@@ -581,7 +581,26 @@ void func_800E7F60_minigame(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8EC4_minigame);
+Process *func_800E8EC4_minigame(s16 mode, s16 index) {
+    MgBoardParam *param;
+    Process *process;
+
+    if (mode == 0 || mode == 1) {
+        if (func_800E905C_minigame(index) < 0) {
+            return NULL;
+        }
+    }
+    param = HuMemAllocTag(sizeof(MgBoardParam), 0x7918);
+    memset(param, 0, sizeof(MgBoardParam));
+    param->x = 160;
+    param->y = 120;
+    param->mode = mode;
+    param->index = index;
+    process = omAddPrcObj(func_800E7F60_minigame, 0x4000, 0x800, 0);
+    process->user_data = param;
+    return process;
+}
+
 
 s32 func_800E8F78_minigame(Process *process) {
     MinigameE8F78Data *data;
