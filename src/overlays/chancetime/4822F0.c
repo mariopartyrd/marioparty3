@@ -181,7 +181,65 @@ s32 func_80106BE0_chancetime(void) {
     return D_8010FAF0_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106BEC_chancetime);
+void func_80106760_chancetime(void);
+void func_8010D92C_chancetime(s8);
+
+void func_80106BEC_chancetime(omObjData *obj) {
+    s16 player = D_801100D0_chancetime[0];
+    f32 frame;
+    f32 zero;
+    s16 hit;
+    u8 pad;
+
+    D_8010FAF0_chancetime = 0;
+    do {
+        if (GwPlayer[player].stat & 1) {
+            HuPrcSleep((u8)(rand8() % 15) + 15);
+            break;
+        }
+        // both arms are the same, but the check is needed to match
+        if (obj->model) {
+            pad = GwPlayer[player].pad;
+        } else {
+            pad = GwPlayer[player].pad;
+        }
+        if (D_800D5558_main[pad] & 0x8000) {
+            break;
+        }
+        HuPrcVSleep();
+    } while (TRUE);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[5]].unk02, 0, 20, 0);
+    hit = 0;
+    func_8001C92C_main(obj->model[1], 3.0f);
+    do {
+        frame = func_8001C7D0_main(obj->model[1]);
+        if (hit == 0) {
+            if (frame >= 5.0f) {
+                hit = 1;
+                func_8010D92C_chancetime(D_8010FE78_chancetime);
+                func_8001C814_main(obj->model[3], 2, 0);
+                func_8001C814_main(obj->model[3], 1, 0);
+                func_8001C6A8_main(obj->model[3], 0.0f);
+                func_8001C92C_main(obj->model[3], 1.2f);
+                func_8001C258_main(obj->model[3], 4, 0);
+            }
+        }
+        HuPrcVSleep();
+    } while (frame >= 0.0f);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[6]].unk02, 0, 20, 0);
+    func_8001C92C_main(obj->model[1], 3.0f);
+    do {
+        frame = func_8001C7D0_main(obj->model[1]);
+        HuPrcVSleep();
+    } while (frame >= 0.0f);
+    zero = 0.0f;
+    Hu3DModelPosSet(obj->model[1], 180.0f, zero, -50.0f);
+    Hu3DModelPosSet(obj->model[3], 180.0f, 220.0f, zero);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 20, 2);
+    func_8001C92C_main(obj->model[1], 1.0f);
+    D_8010FAF0_chancetime = 1;
+    D_801100C4_chancetime = func_80106760_chancetime;
+}
 
 void func_80106F10_chancetime(void) {
     omObjData *obj = D_801100C0_chancetime.obj;
