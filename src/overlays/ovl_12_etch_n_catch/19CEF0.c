@@ -933,7 +933,39 @@ void func_80108BCC_etch_n_catch(EtchNode **head, EtchNode *node) {
     node->active = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108C08_etch_n_catch);
+s32 func_80108C08_etch_n_catch(EtchPad *pad) {
+    EtchNode *node;
+    s32 count;
+    s32 i;
+
+    count = 0;
+    if (D_8010C868_etch_n_catch[0]->head == NULL && D_8010C868_etch_n_catch[1]->head == NULL
+        && D_8010C868_etch_n_catch[2]->head == NULL && D_8010C868_etch_n_catch[3]->head == NULL) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        for (node = D_8010C868_etch_n_catch[i]->head; node != NULL; node = node->next) {
+            if (node->x == pad->x - 1) {
+                count += node->y == pad->y - 1;
+                count += node->y == pad->y;
+                count += node->y == pad->y + 1;
+            }
+            if (node->x == pad->x) {
+                count += node->y == pad->y - 1;
+                count += node->y == pad->y + 1;
+            }
+            if (node->x == pad->x + 1) {
+                count += node->y == pad->y - 1;
+                count += node->y == pad->y;
+                count += node->y == pad->y + 1;
+            }
+            if (count >= 3) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 void func_80108D84_etch_n_catch(u8 **end) {
     u8 **list = D_8010C878_etch_n_catch;
