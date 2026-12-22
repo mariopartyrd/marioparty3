@@ -739,7 +739,79 @@ void func_8010842C_winners_wheel(void) {
     omAddPrcObj(func_80108458_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80108458_winners_wheel);
+void func_80108458_winners_wheel(void) {
+    WinnersWheelSpinWork *work = D_8010A4C0_winners_wheel->data;
+    s32 *flags = D_8010A498_winners_wheel->data;
+    s32 i;
+    s32 j;
+
+    work->flags |= 8;
+    work->flags &= ~0x20;
+    func_8001C258_main(D_8010A4C0_winners_wheel->model[0], 4, 0);
+    func_8001C258_main(D_8010A4C0_winners_wheel->model[1], 4, 0);
+    for (i = 0; i < 18; i++) {
+        if (i == 0) {
+            omSetTra(D_8010A4C0_winners_wheel, sindf(work->rotY[0]) * -10.5f, cosdf(work->rotY[0]) * -10.5f, 0.0f);
+        } else {
+            Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[i], sindf(work->rotY[i]) * -10.5f, cosdf(work->rotY[i]) * -10.5f, 0.0f);
+        }
+    }
+    for (i = 0; i < 18; i++) {
+        if (i == 9) {
+            continue;
+        }
+        work->rotY[0] = i * 20.0f;
+        work->rotY[1] = 340.0f - i * 20.0f;
+        omSetTra(D_8010A4C0_winners_wheel, sindf(work->rotY[0]) * -10.5f, cosdf(work->rotY[0]) * -10.5f, -1.0f);
+        Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[1], sindf(work->rotY[1]) * -10.5f, cosdf(work->rotY[1]) * -10.5f, -1.0f);
+        HuAudFXPlay(0x4C8);
+        HuPrcSleep(4);
+    }
+    work->flags &= ~8;
+    D_8010A484_winners_wheel = -1;
+    func_8001C258_main(D_8010A4C0_winners_wheel->model[0], 4, 4);
+    func_8001C258_main(D_8010A4C0_winners_wheel->model[1], 4, 4);
+    work->flags |= 0x20;
+    func_80109104_winners_wheel();
+    while (CZoom < 2887.1f) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 2; i++) {
+        func_8001C624_main(D_8010A4B8_winners_wheel[i]->model[0], HmfModelData[D_8010A4B8_winners_wheel[i]->motion[4]].unk02, 0, 10, 0);
+        func_8001C814_main(D_8010A4B8_winners_wheel[i]->model[0], 2, 2);
+    }
+    func_80105F94_winners_wheel();
+    for (i = 0; i < 18; i++) {
+        work->rotY[i] = i * 20.0f;
+        if (i == 0) {
+            omSetTra(D_8010A4C0_winners_wheel, sindf(work->rotY[0]), cosdf(work->rotY[0]), 0.0f);
+        } else {
+            Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[i], sindf(work->rotY[i]), cosdf(work->rotY[i]), 0.0f);
+        }
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 0);
+    }
+    for (j = 0; j < 3; j++) {
+        for (i = 0; i < 18; i++) {
+            func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 0);
+        }
+        work->flags |= 0x10;
+        work->flags &= ~0x20;
+        HuPrcSleep(10);
+        for (i = 0; i < 18; i++) {
+            func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 4);
+        }
+        work->flags &= ~0x10;
+        work->flags |= 0x20;
+        HuPrcSleep(10);
+    }
+    while (*flags & 8) {
+        HuPrcVSleep();
+    }
+    func_80106EB0_winners_wheel(0);
+    func_80107B0C_winners_wheel();
+    work->flags &= ~0x20;
+    omDelPrcObj(NULL);
+}
 
 void func_801089C8_winners_wheel(void) {
     omAddPrcObj(func_801089F4_winners_wheel, 80, 0, 0);
@@ -872,7 +944,6 @@ void func_80109388_winners_wheel(void) {
     }
     omDelPrcObj(NULL);
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109454_winners_wheel);
 

@@ -127,7 +127,14 @@ typedef struct MerryGoChompPathPoint {
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 z;
     /* 0x08 */ f32 rotY;
-    /* 0x0C */ char unk0C[0x14];
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ f32 posX;
+    /* 0x18 */ f32 posZ;
+    /* 0x1C */ s8 state;
+    /* 0x1D */ s8 unk1D;
+    /* 0x1E */ s8 pushed;
+    /* 0x1F */ s8 unk1F;
     /* 0x20 */ s8 zone;
     /* 0x21 */ char unk21[3];
 } MerryGoChompPathPoint; // sizeof 0x24
@@ -468,7 +475,9 @@ typedef struct MerryGoChompEntry84 {
     /* 0x0E */ s16 unkE;
     /* 0x10 */ char unk10[4];
     /* 0x14 */ s16 se;
-    /* 0x16 */ char unk16[0x6E];
+    /* 0x16 */ char unk16[0xE];
+    /* 0x24 */ f32 scale;
+    /* 0x28 */ char unk28[0x5C];
 } MerryGoChompEntry84; // sizeof 0x84
 extern MerryGoChompEntry84 D_8010C794_merry_go_chomp[];
 
@@ -797,7 +806,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80108A88_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801090B0_merry_go_chomp);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80108A88_merry_go_chomp(omObjData *);
+extern s32 D_800A178C_main[][6];
+extern f32 D_8010C1B8_merry_go_chomp[];
+extern f32 D_8010C1C8_merry_go_chomp[];
+
+void func_801090B0_merry_go_chomp(omObjData *obj) {
+    u16 no = obj->work[0];
+    MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[no];
+    u16 chr = GwPlayer[no].chr;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2B9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 2));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 21));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 8));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 139));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 41));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 122));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 4));
+    func_8000B460_main(obj, 8, func_80017BB8_main(chr, 51));
+    func_8000B460_main(obj, 9, func_80017BB8_main(chr, 48));
+    func_8000B460_main(obj, 10, func_80017BB8_main(chr, 55));
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+    omSetTra(obj, D_8010C1B8_merry_go_chomp[obj->work[1]], 505.0f, D_8010C1C8_merry_go_chomp[obj->work[1]]);
+    omSetRot(obj, 0.0f, 330.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    entry->scale = 1.0f;
+    func_80105D38_merry_go_chomp(obj, 0, 2);
+    entry->unk6 = 0;
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    D_8010C420_merry_go_chomp[no].x = 0.0f;
+    D_8010C420_merry_go_chomp[no].z = 0.0f;
+    D_8010C420_merry_go_chomp[no].rotY = 0.0f;
+    D_8010C420_merry_go_chomp[no].state = 0;
+    D_8010C420_merry_go_chomp[no].unk1D = 0;
+    D_8010C420_merry_go_chomp[no].unk1F = 0;
+    D_8010DEDD_merry_go_chomp = 0;
+    obj->work[3] = GwPlayer[no].pad;
+    obj->func = func_80108A88_merry_go_chomp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109420_merry_go_chomp);
 
