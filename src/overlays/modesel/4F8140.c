@@ -1959,6 +1959,7 @@ void func_8010ACA8_modesel(omObjData *obj) {
     f32 h = cnt * (1.0f / 255.0f);
     f32 ty;
 
+    // ty is never used here (func_8010ADC8 has the same clamp), but the check is needed to match
     if (h < 1.0) {
         ty = h;
     } else {
