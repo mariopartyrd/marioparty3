@@ -1237,7 +1237,38 @@ void func_801091E4_pipe_cleaners(void) {
     omAddObj(600, 1, 0, -1, func_80108F18_pipe_cleaners);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109218_pipe_cleaners);
+void func_80109218_pipe_cleaners(void) {
+    u16 scores[4];
+    u16 tmp;
+    u16 used;
+    s16 i;
+    s16 j;
+
+    for (j = 0; j < 4; j++) {
+        scores[j] = D_8010AB30_pipe_cleaners[j].score;
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = 3; j > i; j--) {
+            if (scores[j] > scores[j - 1]) {
+                tmp = scores[j];
+                scores[j] = scores[j - 1];
+                scores[j - 1] = tmp;
+            }
+        }
+    }
+    used = 0;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            PipeCleanersActor *actor = &D_8010AB30_pipe_cleaners[j];
+
+            if (!((used >> j) & 1) && actor->score == scores[i]) {
+                actor->rank = i;
+                used |= 1 << j;
+            }
+        }
+    }
+}
+
 
 void func_801093A4_pipe_cleaners(void) {
     s32 winners[4];

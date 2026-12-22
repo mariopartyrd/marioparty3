@@ -21,9 +21,11 @@ void func_80106300_river_raiders(omObjData *);
 void func_801060BC_river_raiders(omObjData *);
 typedef struct RiverRaidersObjSlot84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x3E];
+    /* 0x04 */ char unk04[0x3C];
+    /* 0x40 */ s16 group;
     /* 0x42 */ u16 sprite;
-    /* 0x44 */ char unk44[0x40];
+    /* 0x44 */ Vec pos;
+    /* 0x50 */ char unk50[0x34];
 } RiverRaidersObjSlot84; // sizeof 0x84
 extern RiverRaidersObjSlot84 D_8010D9F0_river_raiders[];
 
@@ -212,7 +214,38 @@ void func_80105BA4_river_raiders(omObjData *obj) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105D1C_river_raiders);
+extern f32 D_8010D888_river_raiders[][2];
+
+void func_80105D1C_river_raiders(omObjData *obj) {
+    RiverRaidersObjSlot84 *slot = &D_8010D9F0_river_raiders[obj->work[0] * 4 + 43 + obj->work[1]];
+
+    switch (obj->work[1]) {
+        case 0:
+            slot->group = func_8000B838_main(0x2A0013);
+            slot->sprite = InitEspriteSlot(slot->group, 0, 0);
+            func_8000BC48_main(slot->sprite, 0x1000);
+            break;
+        case 1:
+            slot->group = func_8000B838_main(0x2A0012);
+            slot->sprite = InitEspriteSlot(slot->group, 0, 0);
+            func_8000BC48_main(slot->sprite, 0x1000);
+            break;
+        case 2:
+        case 3:
+            slot->group = func_8000B838_main(0x31);
+            slot->sprite = InitEspriteSlot(slot->group, 0, 0);
+            func_8000BC48_main(slot->sprite, 0x1000);
+            if (obj->work[1] == 2) {
+                func_8000BB94_main(slot->sprite);
+            }
+            break;
+    }
+    slot->pos.x = D_8010D888_river_raiders[obj->work[0] * 4 + obj->work[1]][0];
+    slot->pos.y = D_8010D888_river_raiders[obj->work[0] * 4 + obj->work[1]][1];
+    func_8000BBD4_main(slot->sprite, slot->pos.x, slot->pos.y);
+    obj->func = func_80105BA4_river_raiders;
+}
+
 
 void func_80105D1C_river_raiders(omObjData *);
 
