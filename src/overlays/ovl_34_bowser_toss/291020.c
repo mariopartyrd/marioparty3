@@ -200,6 +200,15 @@ extern Vec D_8010F278_bowser_toss[];
 extern RGBA D_8010F320_bowser_toss;
 void func_8010A908_bowser_toss(omObjData *);
 
+typedef struct BowserTossSkyTile {
+    /* 0x00 */ s16 sprite;
+    /* 0x02 */ s16 frame;
+} BowserTossSkyTile;
+extern BowserTossSkyTile D_8010F350_bowser_toss[8];
+extern f32 D_8010F34C_bowser_toss;
+extern s16 D_8010FB9C_bowser_toss[2];
+double fmod(double, double);
+
 void func_801059A0_bowser_toss(void) {
     omObjData *obj;
     s32 i;
@@ -1600,7 +1609,71 @@ void func_8010AD98_bowser_toss(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010AF38_bowser_toss);
+void func_8010AF38_bowser_toss(s16 no, Vec *center, Vec *rot) {
+    BowserTossSkyTile *tile;
+    s16 group = D_8010FB9C_bowser_toss[no];
+    f32 dx = (center->x - Center.x) / D_8010F34C_bowser_toss;
+    f32 dy = (center->y - Center.y) / D_8010F34C_bowser_toss;
+    f32 x;
+    f32 y;
+    f32 signX;
+    f32 signY;
+    s16 row;
+
+    if (dx == 0.0f) {
+        HuSprAttrSet(group, 1, 0x8000);
+        HuSprAttrSet(group, 3, 0x8000);
+    } else {
+        HuSprAttrReset(group, 1, 0x8000);
+        HuSprAttrReset(group, 3, 0x8000);
+    }
+    if (dy == 0.0f) {
+        HuSprAttrSet(group, 2, 0x8000);
+        HuSprAttrSet(group, 3, 0x8000);
+    } else {
+        HuSprAttrReset(group, 2, 0x8000);
+        HuSprAttrReset(group, 3, 0x8000);
+    }
+    row = dy / 120.0f;
+    if (no == 0) {
+        x = -fmod(dx, 320.0);
+        y = fmod(dy, 120.0);
+    } else {
+        x = -fmod(dx, 320.0);
+        y = fmod(dy, 120.0) + 120.0;
+    }
+    signX = (center->x >= 0.0f) ? 1.0f : -1.0f;
+    signY = (center->y >= 0.0f) ? 1.0f : -1.0f;
+    if (row >= 8) {
+        row = 7;
+    } else if (row < 0) {
+        row = 0;
+    }
+    tile = &D_8010F350_bowser_toss[row];
+    func_80054904_main(group, 0, x, y);
+    func_80055024_main(group, 0, *(tile->sprite + D_8010FB98_bowser_toss->unk00), tile->frame);
+    func_80054FF8_main(group, 0, tile->frame);
+    func_80054904_main(group, 1, x + signX * 320.0f, y);
+    func_80055024_main(group, 1, *(tile->sprite + D_8010FB98_bowser_toss->unk00), tile->frame);
+    func_80054FF8_main(group, 1, tile->frame);
+    if (signY >= 0.0f) {
+        row++;
+    } else {
+        row--;
+    }
+    if (row >= 8) {
+        row = 7;
+    } else if (row < 0) {
+        row = 0;
+    }
+    tile = &D_8010F350_bowser_toss[row];
+    func_80054904_main(group, 2, x, y - signY * 120.0f);
+    func_80055024_main(group, 2, *(tile->sprite + D_8010FB98_bowser_toss->unk00), tile->frame);
+    func_80054FF8_main(group, 2, tile->frame);
+    func_80054904_main(group, 3, x + signX * 320.0f, y - signY * 120.0f);
+    func_80055024_main(group, 3, *(tile->sprite + D_8010FB98_bowser_toss->unk00), tile->frame);
+    func_80054FF8_main(group, 3, tile->frame);
+}
 void func_8010B7AC_bowser_toss(void);
 
 void func_8010B41C_bowser_toss(void) {
