@@ -1226,7 +1226,7 @@ extern Vec D_8010ABEC_bounce_n_trounce[];
 extern Vec D_8010ABF0_bounce_n_trounce[];
 extern Vec D_8010ABF4_bounce_n_trounce[];
 extern omObjData **D_8010AED8_bounce_n_trounce;
-u16 func_80109A00_bounce_n_trounce(omObjData *obj);
+s16 func_80109A00_bounce_n_trounce(omObjData *obj);
 void func_80109478_bounce_n_trounce(omObjData *obj);
 
 void func_80109018_bounce_n_trounce(omObjData *obj, s8 *stickX, s8 *stickY, u16 *buttons) {
@@ -1411,7 +1411,27 @@ void func_80109478_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109804_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109A00_bounce_n_trounce);
+s16 func_80109A00_bounce_n_trounce(omObjData *obj) {
+    f32 dist[9]; /* unused, but the original stack frame has room for it */
+    f32 maxDist = 1000000.0f;
+    f32 dx;
+    f32 dz;
+    u16 i;
+    s32 found;
+    found = 0;
+    for (i = 0; i < 9; i++) {
+        if (((u16 *)D_8010AED8_bounce_n_trounce[i]->data)[1] == 0) {
+            dx = obj->trans.x - D_8010ABEC_bounce_n_trounce[i].x;
+            dx = dx * dx;
+            dz = obj->trans.z - D_8010ABEC_bounce_n_trounce[i].z;
+            dz = dz * dz;
+            if (HuSqrtf(dx + dz) < maxDist) {
+                found = i;
+            }
+        }
+    }
+    return found;
+}
 
 extern u16 D_8010AD84_bounce_n_trounce;
 extern u16 D_8010AD86_bounce_n_trounce;
