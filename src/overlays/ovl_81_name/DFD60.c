@@ -305,7 +305,7 @@ s32 func_800F8980_name_81(s32 playerIndex) {
     return totalPartnerCost;
 }
 
-s32 func_800F89D0_name_81(s32 playerIndex, s32 frontOrBackIndex, s16 arg2, s16 arg3) {
+s32 func_800F89D0_name_81(s32 playerIndex, s32 frontOrBackIndex, s16 arg2, u16 arg3) {
     s32 partnerCount = 0;
     GW_PLAYER *player = MBDGetPlayerStruct(playerIndex);
 
@@ -511,7 +511,7 @@ void func_800F8EB8_name_81(u32 partnerID, s32 arg1, s32 *damageAmount, s32 *arg3
 void func_800F90BC_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 sp18[128];
     u8 sp98[32];
-    u16 temp_v0;
+    s16 temp_v0;
     u8 spB8[32];
     s16 spD8[2];
 

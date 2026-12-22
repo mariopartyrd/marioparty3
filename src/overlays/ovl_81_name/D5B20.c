@@ -346,7 +346,9 @@ void func_800EED5C_name_81(s32 arg0) {
     D_800A12C0_main = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EED68_name_81);
+void func_800EED68_name_81(s32 arg0, s32 arg1) {
+    func_800EEDA0_name_81(arg0, arg1, 0);
+}
 
 void func_800EED84_name_81(s32 arg0, s32 arg1) {
     func_800EEDA0_name_81(arg0, arg1, 1);
@@ -457,7 +459,9 @@ void func_800EF0D8_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8005F904_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF3B4_name_81);
+void func_800EF3B4_name_81(s32 arg0) {
+    func_800EF3F8_name_81(arg0, 0);
+}
 
 void func_800EF3D0_name_81(s32 arg0) {
     func_800EF3F8_name_81(arg0, 1);
@@ -2110,7 +2114,17 @@ void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F38DC_name_81);
+void func_800F38DC_name_81(s32 playerNo, s32 motion, s32 arg2) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+
+    if (player == MBDGetPlayerStruct(-1)) {
+        func_800D90D0_name_81(player->player_obj, motion, arg2);
+        if ((s16)motion < 4) {
+            func_800F89D0_name_81(playerNo, 0, motion, arg2);
+            func_800F89D0_name_81(playerNo, 1, motion, arg2);
+        }
+    }
+}
 
 void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
     GW_PLAYER *temp_s0;
