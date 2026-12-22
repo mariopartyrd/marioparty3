@@ -21,11 +21,8 @@ typedef struct AcesHighPlaneData {
     /* 0x90 */ u16 visible;
 } AcesHighPlaneData;
 extern u8 D_8010DB58_aces_high;
-typedef struct AcesHighEndWork {
-    /* 0x00 */ u16 stopped;
-    /* 0x02 */ u16 delay;
-} AcesHighEndWork;
-extern AcesHighEndWork D_8010DCB0_aces_high;
+extern u16 D_8010DCB0_aces_high;
+extern u16 D_8010DCB2_aces_high;
 void func_8010AD4C_aces_high(omObjData *);
 void func_8010CFF8_aces_high(void);
 u16 func_8010D1D8_aces_high(u16);
@@ -382,7 +379,6 @@ void func_801061E0_aces_high(omObjData *obj) {
                        D_8010DE50_aces_high[1], "m223_4-cyl11", 0);
     Hu3DModelRotSet(obj->model[3], 0.0f, D_8010DC0C_aces_high, 0.0f);
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801062DC_aces_high);
 
@@ -1108,7 +1104,6 @@ void func_8010ACE0_aces_high(omObjData *obj) {
     CRotM[work->cam].x = 90.0f;
 }
 
-
 void func_8010AE30_aces_high(omObjData *obj);
 
 void func_8010AD4C_aces_high(omObjData *obj) {
@@ -1124,7 +1119,6 @@ void func_8010AD4C_aces_high(omObjData *obj) {
     target->work[2] = 0;
     target->func = func_8010AE30_aces_high;
 }
-
 
 void func_8010AE30_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];
@@ -1627,7 +1621,44 @@ void func_8010CD88_aces_high(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CE5C_aces_high);
+void func_8010CE5C_aces_high(omObjData *obj) {
+    switch ((u16)D_8010DE8A_aces_high) {
+        case 0:
+            if (D_8010DCB0_aces_high == 0) {
+                D_8010DCB0_aces_high = 1;
+                D_8010DE80_aces_high->work[0] = 0;
+                func_8010BCC4_aces_high();
+                func_801085B0_aces_high();
+                HuAudFXStop(D_8010DE96_aces_high);
+            }
+            func_8010CFF8_aces_high();
+            if (D_8010DE90_aces_high != 0) {
+                if (D_8010DCB2_aces_high != 0) {
+                    D_8010DCB2_aces_high--;
+                } else if (D_8010DE8E_aces_high != -1) {
+                    D_8010DE8A_aces_high = 2;
+                    func_8010AD4C_aces_high(D_8010DE68_aces_high[D_8010DE8E_aces_high]);
+                    HuAudFXPlay(0x3B4);
+                } else {
+                    func_800E6F0C_minigame(4);
+                    D_8010DB40_aces_high[6] = 4;
+                    D_8010DE8A_aces_high = 1;
+                }
+            }
+            break;
+        case 1:
+            break;
+        case 2:
+            if (func_8010D1D8_aces_high(D_8010DE8E_aces_high) == 1) {
+                func_800E6F0C_minigame(4);
+                D_8010DE8A_aces_high = 3;
+                D_8010DB58_aces_high = D_8010DE8E_aces_high;
+                GwPlayer[D_8010DE8E_aces_high].bonusCoin = 10;
+                func_8004ACE0_main(0x28F, D_8010DE8E_aces_high);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CFF8_aces_high);
 

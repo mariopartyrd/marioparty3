@@ -932,7 +932,66 @@ void func_80108484_pipe_cleaners(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108708_pipe_cleaners);
+void func_80108708_pipe_cleaners(void) {
+    PipeCleanersSlot1C *slot;
+    s32 i;
+    s32 j;
+    s32 row;
+    s32 col;
+    s32 frame;
+    s32 kind;
+
+    if (D_8010AC10_pipe_cleaners >= 900) {
+        return;
+    }
+    if (D_8010AC10_pipe_cleaners < 89) {
+        return;
+    }
+    {
+        if (D_8010AC10_pipe_cleaners == 89) {
+            for (i = 0; i < 4; i++) {
+                for (j = 0; j < 4; j++) {
+                    slot = &D_8010A968_pipe_cleaners[i * 4 + j];
+                    slot->unk0C = 2;
+                    slot->unk04 = 1;
+                    slot->unk10 = 0;
+                }
+            }
+        } else {
+            frame = D_8010AC10_pipe_cleaners % 15;
+            col = D_8010AC10_pipe_cleaners / 15;
+            row = 59 - col;
+            if (frame == 14) {
+                for (i = 0; i < 4; i++) {
+                    kind = D_8010A838_pipe_cleaners[i][row];
+                    if (kind == -1) {
+                        continue;
+                    }
+                    j = kind & 3;
+                    kind /= 4;
+                    slot = &D_8010A968_pipe_cleaners[i * 4 + j];
+                    if (slot->unk00 != 0) {
+                        for (j = 0; j < 4; j++) {
+                            slot = &D_8010A968_pipe_cleaners[i * 4 + j];
+                            if (slot->unk00 == 0) {
+                                break;
+                            }
+                        }
+                    }
+                    if (slot->unk00 == 0) {
+                        if (kind == 0) {
+                            slot->unk0C = 0;
+                        } else {
+                            slot->unk0C = 1;
+                        }
+                        slot->unk04 = 1;
+                        slot->unk10 = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
     if (grow != 0) {
