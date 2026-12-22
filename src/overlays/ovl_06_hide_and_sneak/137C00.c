@@ -60,10 +60,13 @@ typedef struct HideAndSneakSlot {
 extern HideAndSneakSlot D_8010E188_hide_and_sneak[];
 
 typedef struct HideSneakEntry84 {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 motion;
-    /* 0x08 */ char unk08[0x7C];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ char unk0A[0xC];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char unk18[0x6C];
 } HideSneakEntry84; // sizeof 0x84
 extern HideSneakEntry84 D_8010C8A8_hide_and_sneak[];
 extern HideSneakEntry84 D_8010CA34_hide_and_sneak[];
@@ -155,7 +158,7 @@ extern s32 D_8010C48C_hide_and_sneak[];
 
 void func_80107638_hide_and_sneak(omObjData *);
 extern omObjData *D_8010C824_hide_and_sneak;
-extern u8 D_8010E1A8_hide_and_sneak;
+extern s8 D_8010E1A8_hide_and_sneak;
 extern u8 D_8010E186_hide_and_sneak;
 
 typedef struct HsCtl {
@@ -184,6 +187,54 @@ typedef struct MgCamDef {
     /* 0x28 */ f32 fov;
 } MgCamDef; // sizeof 0x2C
 extern MgCamDef D_8010C4C0_hide_and_sneak[];
+
+typedef struct HideSneakHud {
+    /* 0x00 */ s16 sprite;
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 flag;
+} HideSneakHud;
+extern HideSneakHud D_8010C760_hide_and_sneak[];
+
+extern s16 D_8010C370_hide_and_sneak[][4];
+extern s8 D_8010E169_hide_and_sneak;
+extern u8 D_8010E175_hide_and_sneak[];
+extern s8 D_8010E17C_hide_and_sneak;
+
+extern s8 D_8010E17D_hide_and_sneak[];
+extern s8 D_8010E1AE_hide_and_sneak[];
+extern u8 D_800D6A90_main;
+extern s16 D_8010C7E0_hide_and_sneak;
+extern s16 D_8010C7E2_hide_and_sneak;
+extern f32 D_8010C7E4_hide_and_sneak;
+extern f32 D_8010C7E8_hide_and_sneak;
+void func_8000BC48_main(u16, s32);
+void func_80106D10_hide_and_sneak(omObjData *obj);
+void func_8010B600_hide_and_sneak(void);
+
+typedef struct HideSneakCpu {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ s8 state;
+    /* 0x02 */ s8 stick;
+    /* 0x03 */ s8 timer;
+    /* 0x04 */ s8 duration;
+    /* 0x05 */ s8 turns;
+    /* 0x06 */ s8 maxTurns;
+    /* 0x07 */ s8 target;
+} HideSneakCpu; // sizeof 0x8
+extern HideSneakCpu D_8010E168_hide_and_sneak;
+
+extern s8 D_8010E17D_hide_and_sneak[];
+extern s8 D_8010E1AE_hide_and_sneak[];
+extern u8 D_800D6A90_main;
+extern s16 D_8010E172_hide_and_sneak;
+extern s16 D_8010C7E0_hide_and_sneak;
+extern s16 D_8010C7E2_hide_and_sneak;
+extern f32 D_8010C7E4_hide_and_sneak;
+extern f32 D_8010C7E8_hide_and_sneak;
+void func_8000BC48_main(u16, s32);
+void func_80106D10_hide_and_sneak(omObjData *obj);
+void func_8010B600_hide_and_sneak(void);
 
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
@@ -292,7 +343,6 @@ Gfx **func_80105D64_hide_and_sneak(Gfx **gfx, u8 alpha) {
     *gfx = g;
     return gfx;
 }
-
 
 void func_80105D94_hide_and_sneak(f32 x0, f32 z0, f32 x1, f32 z1) {
     f32 zoom;
@@ -429,7 +479,30 @@ s8 func_8010661C_hide_and_sneak(omObjData *obj, f32 target) {
 void func_80106730_hide_and_sneak(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106738_hide_and_sneak);
+void func_80106738_hide_and_sneak(omObjData *obj) {
+    D_8010C7E4_hide_and_sneak = 160.0f;
+    D_8010C7E8_hide_and_sneak = 120.0f;
+    D_8010C7E0_hide_and_sneak = func_8000B838_main(0x270000);
+    D_8010C7E2_hide_and_sneak = InitEspriteSlot(D_8010C7E0_hide_and_sneak, 0, 0);
+    func_8000BC48_main(D_8010C7E2_hide_and_sneak, 0x5000);
+    func_8000BBD4_main(D_8010C7E2_hide_and_sneak, D_8010C7E4_hide_and_sneak, D_8010C7E8_hide_and_sneak);
+    D_8010C7E4_hide_and_sneak = 160.0f;
+    D_8010C7E8_hide_and_sneak = 231.0f;
+    D_8010C7E0_hide_and_sneak = func_8000B838_main(0x270001);
+    D_8010C7E2_hide_and_sneak = InitEspriteSlot(D_8010C7E0_hide_and_sneak, 0, 0);
+    func_8000BC48_main(D_8010C7E2_hide_and_sneak, 0x1000);
+    func_8000BBD4_main(D_8010C7E2_hide_and_sneak, D_8010C7E4_hide_and_sneak, D_8010C7E8_hide_and_sneak);
+    obj->model[0] = func_8000B108_main(0x270003, 0x299);
+    obj->model[1] = func_8000B108_main(0x270002, 0x299);
+    obj->model[2] = func_8000B108_main(0x27000C, 0x299);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[2], 4.0f, 0.0f, 0.0f);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    func_8001C8A8_main(obj->model[2], 1);
+    obj->func = (void (*)(omObjData *))func_80106730_hide_and_sneak;
+}
 
 void func_80106960_hide_and_sneak(void) {
     D_8010C7A0_hide_and_sneak[0].obj = omAddObj(500, 4, 2, -1, func_80106738_hide_and_sneak);
@@ -463,7 +536,47 @@ void func_8010699C_hide_and_sneak(omObjData *obj, s8 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106ABC_hide_and_sneak);
+s8 func_80106ABC_hide_and_sneak(omObjData *obj) {
+    HideSneakCpu *cpu = &D_8010E168_hide_and_sneak;
+
+    if (D_8010E168_hide_and_sneak.active != 0) {
+        func_80105B3C_hide_and_sneak(obj->work[0]);
+        switch (D_8010E168_hide_and_sneak.state) {
+            case 0:
+                cpu->turns = 0;
+                cpu->maxTurns = func_801064F4_hide_and_sneak(9 - D_8010C782_hide_and_sneak);
+                cpu->stick = func_801064F4_hide_and_sneak(2) * 40 - 20;
+                cpu->timer = 0;
+                cpu->duration = (D_8010C782_hide_and_sneak - 1) * 9;
+                cpu->target = func_801064F4_hide_and_sneak(D_8010C782_hide_and_sneak);
+                cpu->state++;
+                break;
+            case 1:
+                D_800CBB6E_main[obj->work[3]] = cpu->stick;
+                if (++cpu->timer >= cpu->duration) {
+                    if (++cpu->turns >= cpu->maxTurns) {
+                        cpu->state = 2;
+                    } else {
+                        cpu->stick = -cpu->stick;
+                        cpu->timer = 0;
+                        cpu->duration = (D_8010C782_hide_and_sneak - 1) * 18;
+                    }
+                }
+                break;
+            case 2:
+                if (obj->trans.x > D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][cpu->target]) {
+                    D_800CBB6E_main[obj->work[3]] = -20;
+                } else if (obj->trans.x < D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][cpu->target]) {
+                    D_800CBB6E_main[obj->work[3]] = 20;
+                } else if (obj->trans.x == D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][cpu->target]) {
+                    cpu->state = 0;
+                    return 1;
+                }
+                break;
+        }
+    }
+    return 0;
+}
 
 typedef struct HnsPlayerState {
     /* 0x00 */ s16 unk0;
@@ -475,10 +588,6 @@ typedef struct HnsPlayerState {
     /* 0x0C */ s16 unkC;
 } HnsPlayerState;
 #define ABS(x) ((x) > 0 ? (x) : -(x))
-extern s16 D_8010C370_hide_and_sneak[][4];
-extern s8 D_8010E169_hide_and_sneak;
-extern u8 D_8010E175_hide_and_sneak[];
-extern s8 D_8010E17C_hide_and_sneak;
 s8 func_80106ABC_hide_and_sneak(omObjData *);
 
 void func_80106D10_hide_and_sneak(omObjData *obj) {
@@ -671,7 +780,39 @@ void func_80106D10_hide_and_sneak(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107638_hide_and_sneak);
+void func_80107638_hide_and_sneak(omObjData *obj) {
+    u16 chr = GwPlayer[obj->work[0]].chr;
+    HideSneakCpu *cpu;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2B9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x14));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x6C));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x3A));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x30));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0x36));
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.y = 180.0f;
+    func_80106548_hide_and_sneak(obj, 0, 2);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    cpu = &D_8010E168_hide_and_sneak;
+    cpu->active = GwPlayer[obj->work[0]].stat & 1;
+    cpu->state = 0;
+    obj->work[3] = GwPlayer[obj->work[0]].pad;
+    obj->func = func_80106D10_hide_and_sneak;
+}
 
 void func_801078E4_hide_and_sneak(void) {
     omObjData *obj;
@@ -1397,7 +1538,47 @@ void func_80109578_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801095DC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109688_hide_and_sneak);
+void func_80109688_hide_and_sneak(omObjData *obj) {
+    s8 list[4];
+    HideSneakEntry84 *entry = &D_8010C8A8_hide_and_sneak[obj->work[1]];
+    s8 pad = obj->work[3];
+    s16 x;
+    s16 y;
+    s8 i;
+    s8 count;
+
+    if (GwPlayer[obj->work[0]].stat & 1) {
+        if (entry->unk08 == -1) {
+            for (i = 0, count = 0; i < 4; i++) {
+                if (D_8010E182_hide_and_sneak[i] != 0) {
+                    list[count] = i;
+                    count++;
+                }
+            }
+            entry->unk08 = list[func_801064F4_hide_and_sneak(count)];
+        }
+    } else {
+        x = D_800CBB6E_main[pad];
+        y = D_800D20A1_main[pad];
+        if (abs(x) > 10 || abs(y) > 10) {
+            if (abs(x) > abs(y)) {
+                if (x < 0 && D_8010E182_hide_and_sneak[0] != 0) {
+                    entry->unk08 = 0;
+                }
+                if (x > 0 && D_8010E182_hide_and_sneak[3] != 0) {
+                    entry->unk08 = 3;
+                }
+            } else {
+                if (y > 0 && D_8010E182_hide_and_sneak[1] != 0) {
+                    entry->unk08 = 1;
+                }
+                if (y < 0 && D_8010E182_hide_and_sneak[2] != 0) {
+                    entry->unk08 = 2;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109870_hide_and_sneak);
 
@@ -1487,7 +1668,69 @@ s32 func_8010A824_hide_and_sneak(void) {
     return count == 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A88C_hide_and_sneak);
+void func_8010A88C_hide_and_sneak(omObjData *obj) {
+    s8 i = obj->work[0];
+    HideSneakEntry84 *entry = &D_8010CA34_hide_and_sneak[i];
+
+    switch (D_8010E1B3_hide_and_sneak) {
+        case 1:
+            if (i == D_8010E17C_hide_and_sneak) {
+                if (entry->unk16 == 0) {
+                    HuAudFXPlay(0x32C);
+                    entry->unk16++;
+                }
+                if (entry->unk04 <= -0x40) {
+                    entry->unk04 = -0x40;
+                    D_8010E182_hide_and_sneak[i] = 0;
+                    D_8010C760_hide_and_sneak[i].flag = 1;
+                    if (++entry->unk08 > 20) {
+                        D_8010E1B3_hide_and_sneak = 2;
+                    }
+                } else if ((func_80049F98_main() & 0xFFFF) + D_800D6A90_main == 0) {
+                    entry->unk04 -= 4;
+                }
+            }
+            break;
+        case 2:
+            if (D_8010E1AC_hide_and_sneak == 0) {
+                HuAudFXPlay(0x327);
+                D_8010E1AC_hide_and_sneak = 1;
+            }
+            if (entry->unk04 > -0x40) {
+                if ((func_80049F98_main() & 0xFFFF) + D_800D6A90_main == 0) {
+                    entry->unk04 -= 4;
+                }
+            } else {
+                entry->unk04 = -0x40;
+            }
+            break;
+        case 3:
+            if (D_8010E1AC_hide_and_sneak != 0) {
+                HuAudFXPlay(0x327);
+                D_8010E1AC_hide_and_sneak = 0;
+            }
+            if (D_8010E182_hide_and_sneak[i] != 0) {
+                if (entry->unk04 < 0) {
+                    if ((func_80049F98_main() & 0xFFFF) + D_800D6A90_main == 0) {
+                        entry->unk04 += 4;
+                    }
+                } else {
+                    entry->unk04 = 0;
+                }
+            }
+            break;
+    }
+    switch (D_8010C780_hide_and_sneak) {
+        case 0:
+        case 1:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            func_8010A6BC_hide_and_sneak(obj);
+            break;
+    }
+}
 
 void func_8010AAC8_hide_and_sneak(omObjData *obj) {
     s8 i = obj->work[0];
@@ -1516,7 +1759,7 @@ void func_8010ABC8_hide_and_sneak(void) {
         entry = &D_8010CA34_hide_and_sneak[i];
         obj = omAddObj(0x320, 2, 1, -1, func_8010AAC8_hide_and_sneak);
         obj->work[0] = i;
-        *(omObjData **)entry->unk00 = obj;
+        entry->obj = obj;
         omSetStatBit(obj, 0xA0);
     }
 }
@@ -1527,18 +1770,34 @@ void func_8010ACB8_hide_and_sneak(void) {
     D_8010CE58_hide_and_sneak = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010ACC4_hide_and_sneak);
+void func_8010ACC4_hide_and_sneak(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s8 i;
+
+    if (D_8010CE58_hide_and_sneak < 255) {
+        gfxp = func_80105C98_hide_and_sneak(gfxp);
+        gfxp = func_80105D64_hide_and_sneak(gfxp, D_8010CE58_hide_and_sneak);
+        if (D_8010CE58_hide_and_sneak == 0) {
+            return;
+        }
+    } else {
+        gfxp = func_80105BB4_hide_and_sneak(gfxp);
+    }
+    gfx = *gfxp;
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    for (i = 0; i < 4; i++) {
+        if (D_8010C760_hide_and_sneak[i].flag == 0) {
+            gDPLoadTLUT_pal16(gfx++, 0, D_8010E198_hide_and_sneak[i]->unk0C);
+            gDPLoadTextureTile_4b(gfx++, D_8010E198_hide_and_sneak[i]->unk08, G_IM_FMT_CI, 32, 32, 0, 0, 32, 32, 0, 0, 0, 0, 0, 0, 0);
+            gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 32 << 2, 32 << 2);
+            gSPTextureRectangle(gfx++, D_8010C760_hide_and_sneak[i].x << 2, D_8010C760_hide_and_sneak[i].y << 2, (D_8010C760_hide_and_sneak[i].x + 32) << 2, (D_8010C760_hide_and_sneak[i].y + 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+    }
+    *gfxp = gfx;
+}
 
 void func_8010AF98_hide_and_sneak(void) {
 }
-
-typedef struct HideSneakHud {
-    /* 0x00 */ s16 sprite;
-    /* 0x02 */ s16 x;
-    /* 0x04 */ s16 y;
-    /* 0x06 */ s16 flag;
-} HideSneakHud;
-extern HideSneakHud D_8010C760_hide_and_sneak[];
 
 void func_8010AFA0_hide_and_sneak(omObjData *obj) {
     s8 i;
@@ -1559,7 +1818,40 @@ void func_8010B0D0_hide_and_sneak(void) {
     omSetStatBit(D_8010CE54_hide_and_sneak, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B118_hide_and_sneak);
+void func_8010B118_hide_and_sneak(void) {
+    s8 list[4];
+    HideAndSneakObjSlot84 *slot;
+    s8 index;
+    s8 i;
+    s8 j;
+    s8 count;
+    s8 empty;
+
+    for (i = 0, count = 0, empty = 0; i < 4; i++) {
+        if (D_8010E182_hide_and_sneak[i] != 0) {
+            list[count] = i;
+            count++;
+        } else {
+            D_8010E175_hide_and_sneak[3 - empty] = i;
+            empty++;
+        }
+    }
+    for (i = 0; i < count; i++) {
+        index = func_801064F4_hide_and_sneak(count - i);
+        D_8010E175_hide_and_sneak[i] = list[index];
+        list[index] = -1;
+        for (j = 1; j < count - i; j++) {
+            if (list[j - 1] == -1) {
+                list[j - 1] = list[j];
+                list[j] = -1;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CC44_hide_and_sneak[(s8)D_8010E175_hide_and_sneak[i]];
+        slot->obj->trans.x = D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][i];
+    }
+}
 
 void func_8010B33C_hide_and_sneak(omObjData *obj) {
     if (D_8010E180_hide_and_sneak >= 3) {
