@@ -3097,19 +3097,116 @@ end3:
     return 0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D6C_filesel);
+s32 func_80111A08_filesel(s32);
+void func_8010B80C_filesel(s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D7C_filesel);
+const u8 D_80112D6C_filesel[] = "\x82\x6C\x82\x81\x82\x92\x82\x89\x82\x8F\0\0";
+const u8 D_80112D7C_filesel[] = "\x82\x6B\x82\x95\x82\x89\x82\x87\x82\x89\0\0";
+const u8 D_80112D8C_filesel[] = "\x82\x6F\x82\x85\x82\x81\x82\x83\x82\x88\0\0";
+const u8 D_80112D9C_filesel[] = "\x82\x78\x82\x8F\x82\x93\x82\x88\x82\x89\0\0";
+const u8 D_80112DAC_filesel[] = "\x82\x76\x82\x81\x82\x92\x82\x89\x82\x8F\0\0";
+const u8 D_80112DBC_filesel[] = "\x82\x63\x81\x40\x82\x6A\0\0";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D8C_filesel);
+s32 func_8010C9B4_filesel(s32 slot) {
+    s32 rnd;
+    s32 prev;
+    s32 prevMode;
+    s32 btn;
+    s32 len;
+    s32 first;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D9C_filesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112DAC_filesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112DBC_filesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010C9B4_filesel);
+    len = func_801125E8_filesel((u8 *)D_80114478_filesel.name);
+    first = D_80114478_filesel.name[0]; // never used, but the read is needed to match
+    D_80114478_filesel.mode = 6;
+    D_80114478_filesel.active = 1;
+    D_80114478_filesel.next = 11;
+    D_80114478_filesel.col = 0;
+    D_80114478_filesel.row = 0;
+    D_80114478_filesel.unk14 = 0;
+    D_80114478_filesel.len = len;
+    rnd = (rand8() << 8) | rand8();
+    switch (rnd % 6) {
+        case 1:
+            bcopy(D_80112D7C_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+        case 2:
+            bcopy(D_80112D8C_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+        case 3:
+            bcopy(D_80112D9C_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+        case 4:
+            bcopy(D_80112DAC_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+        case 5:
+            bcopy(D_80112DBC_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+        case 0:
+        default:
+            bcopy(D_80112D6C_filesel, &D_80114478_filesel.name[16], 0x12);
+            break;
+    }
+    func_8010B684_filesel(D_80114478_filesel.mode);
+    func_8010B6F4_filesel(D_80114478_filesel.next);
+    HuPrcVSleep();
+    func_80105F24_filesel(0x13);
+    func_80106134_filesel(0x13, 0);
+    func_8010A978_filesel(D_80114478_filesel.len + 1);
+    while (TRUE) {
+        prevMode = D_80114478_filesel.mode; // never used, but the read is needed to match
+        prev = D_80114478_filesel.next;
+        btn = D_800D1244_main;
+        btn |= func_80111A08_filesel(0);
+        if (D_80114478_filesel.active != 0) {
+            btn = func_8010B998_filesel(btn);
+            func_8010B80C_filesel(prev);
+        } else {
+            btn = func_8010C688_filesel(btn);
+        }
+        if (btn == 11) {
+            if (((((u16)D_80114478_filesel.name[0] << 8) | (u16)D_80114478_filesel.name[1]) & 0xFFFF) == 0) {
+                switch (slot) {
+                    case 0:
+                        bcopy(D_80112D6C_filesel, D_80114478_filesel.name, 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    case 1:
+                        bcopy(D_80112D7C_filesel, D_80114478_filesel.name, 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    case 2:
+                        bcopy(D_80112D8C_filesel, D_80114478_filesel.name, 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    case 3:
+                        bcopy(D_80112D9C_filesel, &D_80114478_filesel.name[16], 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    case 4:
+                        bcopy(D_80112DAC_filesel, &D_80114478_filesel.name[16], 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    case 5:
+                        bcopy(D_80112DBC_filesel, &D_80114478_filesel.name[16], 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                    default:
+                        bcopy(D_80112D6C_filesel, &D_80114478_filesel.name[16], 0x12);
+                        D_80114470_filesel = 1;
+                        break;
+                }
+            }
+            func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+            HuPrcSleep(3);
+            D_80114470_filesel = 1;
+            return 1;
+        }
+        if (btn == -1) {
+            return -1;
+        }
+        HuPrcVSleep();
+    }
+}
 
 typedef struct FileSelPts {
     f32 x0;
