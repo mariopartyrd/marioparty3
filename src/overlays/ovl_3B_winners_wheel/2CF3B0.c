@@ -559,7 +559,28 @@ void func_80106910_winners_wheel(void) {
     func_8001C514_main(obj->model[0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106D2C_winners_wheel);
+void func_80106D2C_winners_wheel(omObjData *obj) {
+    WwPlayerWork *work = obj->data;
+
+    omSetSca(obj, work->scale, work->scale, work->scale);
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    if (work->flags & 1) {
+        if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+            func_8001C814_main(obj->model[0], 4, 4);
+            if (work->unk08 != 0) {
+                work->flags |= 2;
+            }
+            work->flags &= ~1;
+        }
+    }
+    if (work->flags & 2) {
+        if (HmfModelData[obj->model[0]].unk40 <= 0.0f) {
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 30, 2);
+            work->flags &= ~2;
+        }
+    }
+}
+
 
 void func_80106EB0_winners_wheel(s32 arg0) {
     WinnersWheelWork *work = D_8010A4B4_winners_wheel->data;

@@ -1120,7 +1120,35 @@ void func_801083F8_parasol_plummet(void) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010856C_parasol_plummet);
+extern s16 D_8010ACFA_parasol_plummet;
+void func_801086F0_parasol_plummet(s32);
+
+void func_8010856C_parasol_plummet(void) {
+    s32 i;
+
+    D_8010ACFA_parasol_plummet = func_8000B838_main(0x210028);
+    for (i = 0; i < 5; i++) {
+        D_8010ACFC_parasol_plummet[i] = 0;
+        D_8010ACF0_parasol_plummet[i] = InitEspriteSlot(D_8010ACFA_parasol_plummet, 0, 1);
+        func_8000BC48_main(D_8010ACF0_parasol_plummet[i], 0x4008);
+        func_8000BB94_main(D_8010ACF0_parasol_plummet[i]);
+        func_8000BE5C_main(D_8010ACF0_parasol_plummet[i], 1.0f, 1.0f);
+        func_8000BBD4_main(D_8010ACF0_parasol_plummet[i], 160, 300);
+        func_8000BCC8_main(D_8010ACF0_parasol_plummet[i], 50);
+    }
+    while (TRUE) {
+        if ((u8)(rand8() % 50) == 0 && D_8010AC68_parasol_plummet == -5.0f) {
+            for (i = 0; i < 5; i++) {
+                if (D_8010ACFC_parasol_plummet[i] == 0) {
+                    func_801086F0_parasol_plummet(i);
+                    break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801086F0_parasol_plummet);
 

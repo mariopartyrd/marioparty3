@@ -21,7 +21,9 @@ void func_80106300_river_raiders(omObjData *);
 void func_801060BC_river_raiders(omObjData *);
 typedef struct RiverRaidersObjSlot84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
+    /* 0x04 */ char unk04[0x3E];
+    /* 0x42 */ u16 sprite;
+    /* 0x44 */ char unk44[0x40];
 } RiverRaidersObjSlot84; // sizeof 0x84
 extern RiverRaidersObjSlot84 D_8010D9F0_river_raiders[];
 
@@ -180,7 +182,35 @@ f32 func_80105B88_river_raiders(f32 arg0, f32 *arg1, f32 arg2) {
     return arg0 + temp_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105BA4_river_raiders);
+void func_8000BD50_main(u16, s16);
+
+void func_80105BA4_river_raiders(omObjData *obj) {
+    RiverRaidersObjSlot84 *slot = &D_8010D9F0_river_raiders[obj->work[0] * 4 + 43 + obj->work[1]];
+
+    switch (obj->work[0]) {
+        case 0:
+            if (obj->work[1] == 2) {
+                if ((u8)(D_80110D84_river_raiders / 10) != 0) {
+                    func_8000BB54_main(slot->sprite);
+                    func_8000BD50_main(slot->sprite, (u8)(D_80110D84_river_raiders / 10));
+                }
+            } else if (obj->work[1] == 3) {
+                func_8000BD50_main(slot->sprite, (u8)(D_80110D84_river_raiders % 10));
+            }
+            break;
+        case 1:
+            if (obj->work[1] == 2) {
+                if ((u8)(D_80110DBD_river_raiders / 10) != 0) {
+                    func_8000BB54_main(slot->sprite);
+                    func_8000BD50_main(slot->sprite, (u8)(D_80110DBD_river_raiders / 10));
+                }
+            } else if (obj->work[1] == 3) {
+                func_8000BD50_main(slot->sprite, (u8)(D_80110DBD_river_raiders % 10));
+            }
+            break;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105D1C_river_raiders);
 

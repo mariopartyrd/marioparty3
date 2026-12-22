@@ -157,7 +157,8 @@ typedef struct EyeSoreBlink54 {
     /* 0x28 */ char unk28[0x20];
     /* 0x48 */ f32 unk48;
     /* 0x4c */ s8 unk4C;
-    /* 0x4d */ char unk4D[0x7];
+    /* 0x4d */ char unk4D[0x3];
+    /* 0x50 */ omObjData *obj;
 } EyeSoreBlink54; // sizeof 0x54
 typedef struct EyeSoreBlinkOwner {
     /* 0x00 */ char unk00[0x4E];
@@ -771,7 +772,39 @@ void func_80108AAC_eye_sore(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108BBC_eye_sore);
+void func_80108BBC_eye_sore(void) {
+    EyeSoreBlink54 *blink;
+    s8 count = 0;
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        blink = &D_8010CA60_eye_sore[i];
+        if (blink->unk13 < 0) {
+            count++;
+        }
+    }
+    if (count == 4) {
+        D_8010CA60_eye_sore[0].unk13 = 3;
+        D_8010CA60_eye_sore[1].unk13 = 3;
+        D_8010CA60_eye_sore[2].unk13 = 3;
+        D_8010CA60_eye_sore[3].unk13 = 3;
+        D_8010CC10_eye_sore = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        blink = &D_8010CA60_eye_sore[i];
+        if (blink->unk13 < 0) {
+            blink->unk13 = D_8010AF6C_eye_sore;
+        }
+        GwPlayer[blink->obj->work[0]].bonusCoin = blink->unk13;
+        if (blink->unk13 == 0) {
+            func_801063E8_eye_sore(blink->obj, 7);
+            func_80106250_eye_sore(blink->obj, 1);
+        } else {
+            func_801063E8_eye_sore(blink->obj, 8);
+        }
+    }
+}
+
 
 void func_80108D3C_eye_sore(void) {
     EyeSoreBlink54 *a;

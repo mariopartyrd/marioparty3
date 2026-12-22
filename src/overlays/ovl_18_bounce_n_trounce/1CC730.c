@@ -937,7 +937,9 @@ typedef struct BntPlayerWork {
     /* 0x0C */ char unk0C[0xA];
     /* 0x16 */ u16 knocked;
     /* 0x18 */ s16 fellOut;
-    /* 0x1A */ char unk1A[0xE];
+    /* 0x1A */ char unk1A[0x6];
+    /* 0x20 */ f32 animDir;
+    /* 0x24 */ f32 animSpeed;
     /* 0x28 */ f32 shadowScale;
     /* 0x2C */ f32 jumpSpeed;
     /* 0x30 */ char unk30[4];
@@ -1064,7 +1066,32 @@ void func_80108454_bounce_n_trounce(omObjData *arg0, f32 arg1) {
     temp_data->unk40 = arg0->trans.y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010846C_bounce_n_trounce);
+extern f32 D_800D2120_main;
+
+void func_8010846C_bounce_n_trounce(omObjData *obj) {
+    BntPlayerWork *work = obj->data;
+    f32 speed = work->animSpeed;
+    f32 rate = D_800D2120_main;
+    f32 frame = HmfModelData[obj->model[0]].unk40;
+
+    if (work->kind == 2) {
+        frame += speed * work->animDir * rate;
+        if (frame > D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+            work->animSpeed = -1.0f;
+            frame = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
+            work->kind = 4;
+        }
+    } else if (work->kind == 3) {
+        frame += work->animSpeed * work->animDir * D_800D2120_main;
+        if (frame < 0.0f) {
+            frame = 0.0f;
+            work->kind = 1;
+        }
+    }
+    func_8001C6A8_main(obj->model[0], frame);
+    func_8001C6A8_main(obj->model[1], frame);
+}
+
 
 typedef struct BntPushWork {
     /* 0x00 */ u16 player;
