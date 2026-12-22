@@ -571,7 +571,251 @@ void func_800534C8_main(f32 a0[][2], f32 a1[][2], f32 a2[][2]) {
     a2[2][1] += a1[2][1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80053558_main);
+#define SPRITE_STACK_MAX 256
+
+void func_80053558_main(void) {
+    f32 mtx[SPRITE_STACK_MAX][3][2];
+    f32 a[3][2];
+    f32 b[3][2];
+    u16 stack[SPRITE_STACK_MAX];
+    HuSprGrp *grp;
+    HuSprite *sprite;
+    HuSprite *parent;
+    u16 depth;
+    s32 cur;
+    s32 i;
+    f32 angle;
+
+    depth = 0;
+    for (grp = HuSprGrpLast; grp != NULL; grp = grp->prev) {
+        if (grp->unk_0C != 0) {
+            grp->unk_0C = 0;
+            switch ((u16)grp->unk_08) {
+                case 0:
+                    for (cur = 0; cur < grp->unk_0A; cur++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                        sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                        sprite->unk_20 = sprite->unk_58;
+                        func_80056758_main(sprite);
+                    }
+                    break;
+                case 1:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        if (sprite->unk_2E < 0) {
+                            sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                            sprite->unk_20 = sprite->unk_58;
+                        } else {
+                            parent = grp->members[sprite->unk_2E];
+                            sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                            sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                        }
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+                case 2:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        if (sprite->unk_2E < 0) {
+                            sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                        } else {
+                            parent = grp->members[sprite->unk_2E];
+                            sprite->unk_04 = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18 + parent->unk_04;
+                            sprite->unk_08 = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C + parent->unk_08;
+                        }
+                        sprite->unk_20 = sprite->unk_58;
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+                case 3:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        if (sprite->unk_2E < 0) {
+                            sprite->unk_04 = sprite->unk_93 + sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_94 + sprite->unk_4C;
+                            sprite->unk_20 = sprite->unk_58;
+                        } else {
+                            parent = grp->members[sprite->unk_2E];
+                            sprite->unk_04 = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18 + parent->unk_04;
+                            sprite->unk_08 = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C + parent->unk_08;
+                            sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                        }
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+                case 4:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        if (sprite->unk_2E < 0) {
+                            a[0][0] = a[1][1] = 1.0f;
+                            a[0][1] = a[1][0] = 0.0f;
+                            a[2][0] = sprite->unk_93 + sprite->unk_48;
+                            a[2][1] = sprite->unk_94 + sprite->unk_4C;
+                            sprite->unk_04 = sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_4C;
+                        } else {
+                            b[0][0] = b[1][1] = 1.0f;
+                            b[0][1] = b[1][0] = 0.0f;
+                            b[2][0] = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18;
+                            b[2][1] = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C;
+                            func_800534C8_main(b, mtx[sprite->unk_2E], a);
+                            sprite->unk_04 = (s16)a[2][0];
+                            sprite->unk_08 = (s16)a[2][1];
+                        }
+                        sprite->unk_20 = sprite->unk_58;
+                        angle = -sprite->unk_58 * (3.141592654 / 180.0);
+                        b[0][0] = b[1][1] = cosf(angle);
+                        b[0][1] = sinf(angle);
+                        b[1][0] = -b[0][1];
+                        b[2][0] = b[2][1] = 0.0f;
+                        func_800534C8_main(b, a, mtx[sprite->unk_00]);
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+                case 5:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        if (sprite->unk_2E < 0) {
+                            a[0][0] = a[1][1] = 1.0f;
+                            a[0][1] = a[1][0] = 0.0f;
+                            a[2][0] = sprite->unk_93 + sprite->unk_48;
+                            a[2][1] = sprite->unk_94 + sprite->unk_4C;
+                            sprite->unk_04 = sprite->unk_48;
+                            sprite->unk_08 = sprite->unk_4C;
+                            sprite->unk_20 = sprite->unk_58;
+                        } else {
+                            parent = grp->members[sprite->unk_2E];
+                            b[0][0] = b[1][1] = 1.0f;
+                            b[0][1] = b[1][0] = 0.0f;
+                            b[2][0] = (sprite->unk_93 + sprite->unk_48) * sprite->unk_18;
+                            b[2][1] = (sprite->unk_94 + sprite->unk_4C) * sprite->unk_1C;
+                            func_800534C8_main(b, mtx[sprite->unk_2E], a);
+                            sprite->unk_04 = (s16)a[2][0];
+                            sprite->unk_08 = (s16)a[2][1];
+                            sprite->unk_20 = parent->unk_20 + sprite->unk_58;
+                        }
+                        angle = -sprite->unk_58 * (3.141592654 / 180.0);
+                        b[0][0] = b[1][1] = cosf(angle);
+                        b[0][1] = sinf(angle);
+                        b[1][0] = -b[0][1];
+                        b[2][0] = b[2][1] = 0.0f;
+                        func_800534C8_main(b, a, mtx[sprite->unk_00]);
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+            }
+        } else {
+            switch ((u16)grp->unk_08) {
+                case 0:
+                    for (cur = 0; cur < grp->unk_0A; cur++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        func_80056758_main(sprite);
+                    }
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    cur = func_8005338C_main(grp);
+                    for (i = 0; i < grp->unk_0A; i++) {
+                        sprite = grp->members[cur];
+                        func_80056650_main(sprite);
+                        func_80056758_main(sprite);
+                        if (sprite->unk_116 >= 0) {
+                            stack[depth++] = cur;
+                            cur = sprite->unk_116;
+                            depth %= SPRITE_STACK_MAX;
+                        } else {
+                            while (sprite->unk_114 < 0 && depth != 0) {
+                                cur = stack[--depth];
+                                depth %= SPRITE_STACK_MAX;
+                                sprite = grp->members[cur];
+                            }
+                            cur = sprite->unk_114;
+                        }
+                    }
+                    break;
+            }
+        }
+    }
+}
 
 void func_80054170_main(void) {
     if (D_800CE1B8_main[D_800D2008_main] != NULL) {
