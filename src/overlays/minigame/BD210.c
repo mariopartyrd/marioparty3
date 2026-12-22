@@ -32,10 +32,10 @@ typedef struct MgModelObjWork {
     /* 0x020 */ s32 unk20;
     /* 0x024 */ MgModelObjPart partsA[10];
     /* 0x13C */ MgModelObjPart partsB[10];
-    /* 0x254 */ char unk254[0x2E];
-    /* 0x282 */ s16 unk282;
-    /* 0x284 */ s16 unk284;
-    /* 0x286 */ s16 unk286;
+    /* 0x254 */ s16 unk254[23];
+    /* 0x282 */ u16 unk282;
+    /* 0x284 */ u16 unk284;
+    /* 0x286 */ u16 unk286;
     /* 0x288 */ u16 unk288;
     /* 0x28A */ s16 unk28A;
     /* 0x28C */ u16 unk28C;
@@ -148,16 +148,16 @@ void func_800EA928_minigame(omObjData *obj, u16 mode) {
                 func_8001C6A8_main(model, 0.0f);
                 break;
             case 4:
-            part = ((MgModelObjWork *)obj->data)->partsA;
-            for (i = 10; i != 0; i--) {
-                part->unk18 = 0;
-                part++;
-            }
-            part = ((MgModelObjWork *)obj->data)->partsB;
-            for (i = 10; i != 0; i--) {
-                part->unk18 = 0;
-                part++;
-            }
+                part = ((MgModelObjWork *)obj->data)->partsA;
+                for (i = 10; i != 0; i--) {
+                    part->unk18 = 0;
+                    part++;
+                }
+                part = ((MgModelObjWork *)obj->data)->partsB;
+                for (i = 10; i != 0; i--) {
+                    part->unk18 = 0;
+                    part++;
+                }
                 break;
         }
         func_8001C258_main(model, 4, mode);
@@ -168,7 +168,80 @@ void func_800EA928_minigame(omObjData *obj, u16 mode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAA58_minigame);
+typedef struct SprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} SprModelEntry;
+
+extern SprModelEntry *D_800CBB60_main;
+s16 func_8000B0D4_main(s32, s32);
+u16 SprModelRead(s32, s32, u8);
+u16 func_80014618_main(s16, u16);
+void func_800146DC_main(s16, s32, s32);
+void func_80014794_main(s16, u8);
+void func_800147FC_main(s16, s32, s32, s32);
+void func_800EAE14_minigame(omObjData *);
+
+void func_800EAA58_minigame(omObjData *obj) {
+    MgModelObjWork *work = obj->data;
+    s16 model;
+    s16 spr;
+    s16 front;
+    s16 back;
+    s32 i;
+
+    if (D_800EBE00_minigame[0] < 0) {
+        D_800EBE00_minigame[0] = model = func_8000B108_main(0x1C, work->unk282);
+    } else {
+        model = Hu3DModelLink(D_800EBE00_minigame[0]);
+    }
+    obj->model[0] = model;
+    func_8001C814_main(model, 1, 1);
+    if (D_800EBE00_minigame[1] < 0) {
+        D_800EBE00_minigame[1] = model = func_8000B0D4_main((work->unk288 != 0 ? 9 : 0) | 1, work->unk284);
+    } else {
+        model = Hu3DModelLink(D_800EBE00_minigame[1]);
+    }
+    obj->model[1] = model;
+    if (D_800EBE00_minigame[2] < 0) {
+        D_800EBE00_minigame[2] = spr = SprModelRead(0xC, work->unk286 | 4, 8);
+    } else {
+        spr = func_80014618_main(D_800EBE00_minigame[2], 8);
+    }
+    work->unk254[2] = spr;
+    model = D_800CBB60_main[spr].model;
+    obj->model[2] = model;
+    func_8001C258_main(model, 4, 4);
+    func_80014794_main(spr, 0xC0);
+    func_800147FC_main(spr, 0xFF, 0xFF, 0xBE);
+    func_8001C2FC_main(model, 0x70000000, 0x70000000);
+    func_800146DC_main(spr, 4, 0);
+    Hu3DModelScaleSet(model, work->unk28E * 3.0f, work->unk28E * 3.0f, work->unk28E * 3.0f);
+    front = 3;
+    back = 13;
+    for (i = 0; i < 10; i++, front++, back++) {
+        if (D_800EBE00_minigame[3] < 0) {
+            D_800EBE00_minigame[3] = spr = SprModelRead(0xA, work->unk286, 8);
+        } else {
+            spr = func_80014618_main(D_800EBE00_minigame[3], 8);
+        }
+        work->unk254[front] = spr;
+        model = D_800CBB60_main[spr].model;
+        obj->model[front] = model;
+        func_8001C2FC_main(model, 0x70000000, 0x70000000);
+        Hu3DModelScaleSet(model, 2.0f, 2.0f, 2.0f);
+        func_8001C258_main(model, 4, 4);
+        spr = func_80014618_main(D_800EBE00_minigame[3], 8);
+        work->unk254[back] = spr;
+        model = D_800CBB60_main[spr].model;
+        obj->model[back] = model;
+        func_8001C2FC_main(model, 0x70000000, 0x70000000);
+        Hu3DModelScaleSet(model, 2.0f, 2.0f, 2.0f);
+        func_8001C258_main(model, 4, 4);
+        func_80014794_main(spr, i * 15 + 0x60);
+    }
+    obj->func = func_800EAE14_minigame;
+}
 
 void func_800EAE14_minigame(omObjData *obj) {
     MgObjCallbacks *callbacks = obj->data;

@@ -143,7 +143,7 @@ typedef struct PumpPumpAwaySlot38 {
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
     /* 0x28 */ s32 unk_28;
-    /* 0x2C */ char unk_2C[0x4];
+    /* 0x2C */ f32 unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ s32 unk_34;
 } PumpPumpAwaySlot38; // sizeof 0x38
@@ -1315,7 +1315,73 @@ void func_80109470_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801094CC_pump_pump_away);
+extern s16 D_80111108_pump_pump_away;
+extern s16 D_8011110A_pump_pump_away;
+
+void func_801094CC_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayResult *result = &D_80113518_pump_pump_away;
+    PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[result->side];
+    s16 snd;
+
+    switch (result->state) {
+        case 0:
+            break;
+        case 1:
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C814_main(obj->model[0], 1, 0);
+            func_8001C258_main(obj->model[0], 4, 0);
+            obj->trans.x = slot->unk_28->trans.x;
+            obj->trans.y = slot->unk_28->trans.y + 200.0f;
+            obj->trans.z = slot->unk_28->trans.z;
+            result->state = 3;
+            break;
+        case 2:
+            func_8001C5B4_main(obj->model[0], obj->motion[1]);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C814_main(obj->model[0], 1, 0);
+            func_8001C258_main(obj->model[0], 4, 0);
+            obj->trans.x = slot->unk_28->trans.x;
+            obj->trans.y = slot->unk_28->trans.y + 200.0f;
+            obj->trans.z = slot->unk_28->trans.z;
+            result->state = 3;
+            break;
+        case 3:
+            if (HmfModelData[obj->model[0]].unk40 >= 16.0f && D_8011110A_pump_pump_away == 0) {
+                snd = HuAudFXPlay(0x363);
+                if (slot->unk_28->work[0] != 0) {
+                    func_8004AE00_main(snd, 0x60);
+                } else {
+                    func_8004AE00_main(snd, 0x20);
+                }
+                D_8011110A_pump_pump_away = 1;
+            }
+            obj->trans.y = slot->unk_28->trans.y + 200.0f;
+            if (slot->unk_24 == 2) {
+                result->state = 4;
+                break;
+            }
+            if (D_80111108_pump_pump_away != 0) {
+                if (result->angle <= 175.0f) {
+                    result->angle = 175.0f;
+                    D_80111108_pump_pump_away ^= 1;
+                } else {
+                    result->angle = PP_WRAP360(result->angle - 0.5);
+                }
+            } else {
+                if (result->angle >= 185.0f) {
+                    result->angle = 185.0f;
+                    D_80111108_pump_pump_away ^= 1;
+                } else {
+                    result->angle = PP_WRAP360(result->angle + 0.5);
+                }
+            }
+            obj->rot.z = PP_WRAP360(result->angle + 180.0f);
+            slot->unk_28->trans.x = obj->trans.x - sindf(result->angle) * 200.0f;
+            slot->unk_28->trans.y = cosdf(result->angle) * 200.0f + obj->trans.y;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801098E0_pump_pump_away);
 
@@ -1814,7 +1880,61 @@ void func_8010B630_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010B898_pump_pump_away);
+void func_8010B898_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];
+    f32 frame = HmfModelData[obj->model[0]].unk40;
+    s16 snd;
+
+    if (player->unk_18 != 0) {
+        if (frame <= 2.0f) {
+            if (player->unk_10 >= 6) {
+                player->unk_10 *= 0.97;
+            }
+            player->unk_14 = 0.0f;
+        }
+        player->unk_10 += (s32)player->unk_14;
+        if (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x8000) {
+            snd = func_8004AC98_main(0x35D, obj->work[0]);
+            if (obj->work[1] != 0) {
+                func_8004AE00_main(snd, 0x60);
+            } else {
+                func_8004AE00_main(snd, 0x20);
+            }
+            if (frame < 2.0f) {
+                player->unk_14 = (player->unk_2C - frame) * 0.17;
+            } else {
+                player->unk_14 = (player->unk_2C - frame) * 0.01;
+            }
+            player->unk_18 = 0;
+            player->unk_28 = 1;
+            player->unk_2C = frame;
+        }
+    } else {
+        if (frame >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 - 2) {
+            if (player->unk_10 >= 6) {
+                player->unk_10 *= 0.97;
+            }
+            player->unk_14 = 0.0f;
+        }
+        player->unk_10 += (s32)player->unk_14;
+        if ((D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x4000) || (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x2000)) {
+            snd = func_8004AC98_main(0x35E, obj->work[0]);
+            if (obj->work[1] != 0) {
+                func_8004AE00_main(snd, 0x60);
+            } else {
+                func_8004AE00_main(snd, 0x20);
+            }
+            if (frame >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+                player->unk_14 = (frame - player->unk_2C) * 0.17;
+            } else {
+                player->unk_14 = (frame - player->unk_2C) * 0.01;
+            }
+            player->unk_18 = 1;
+            player->unk_28 = 1;
+            player->unk_2C = frame;
+        }
+    }
+}
 
 void func_8010BC14_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];
@@ -2071,7 +2191,6 @@ void func_8010D620_pump_pump_away(omObjData *obj) {
     D_801135E0_pump_pump_away = 0;
 }
 
-
 void func_8010D6C0_pump_pump_away(void) {
     omAddObj(770, 1, 0, -1, func_8010D620_pump_pump_away);
 }
@@ -2171,7 +2290,48 @@ void func_8010DC68_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010DD24_pump_pump_away);
+extern u8 D_801116E8_pump_pump_away;
+
+void func_8010DD24_pump_pump_away(omObjData *obj) {
+    void *data;
+    s32 i;
+    PumpPumpAwaySign *sign;
+
+    if (obj->work[0] == 0) {
+        D_801116EA_pump_pump_away = obj->model[0] = func_8000B108_main(0xA0089, 0x289);
+        obj->model[1] = func_8000B108_main(0x2E0020, 0x289);
+        data = DataRead(0x2E0021);
+        obj->work[1] = D_801116E8_pump_pump_away = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, "m213_plart2_DEF");
+        obj->work[2] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_801116E8_pump_pump_away, 0, "m213_plart1_DEF");
+        obj->work[3] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_801116E8_pump_pump_away, 0, "m213_plart0_DEF");
+        HuMemMemoryFreePerm(data);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_801116EA_pump_pump_away);
+        obj->model[1] = func_8000B108_main(0x2E0020, 0x289);
+        obj->work[1] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_801116E8_pump_pump_away, 0, "m213_plart2_DEF");
+        obj->work[2] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_801116E8_pump_pump_away, 0, "m213_plart1_DEF");
+        obj->work[3] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_801116E8_pump_pump_away, 0, "m213_plart0_DEF");
+    }
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    for (i = 1; i < 4; i++) {
+        func_80034048_main(obj->work[i], 0);
+        func_80032FC0_main(obj->work[i], 1, 1);
+    }
+    func_8001C814_main(obj->model[0], 2, 2);
+    obj->trans.x = 43.5f;
+    obj->trans.y = 1000.0f;
+    obj->trans.z = -17.5f;
+    obj->rot.y = 345.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, obj->rot.y, 0.0f);
+    obj->func = func_8010DC68_pump_pump_away;
+    sign = &D_80113418_pump_pump_away[obj->work[0]];
+    sign->unk_00 = 0;
+    sign->unk_04 = 0;
+    sign->unk_08 = 0.0f;
+    sign->unk_0C = 0;
+}
 
 void func_8010E098_pump_pump_away(void) {
     s32 i;
@@ -2181,7 +2341,47 @@ void func_8010E098_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010E0F4_pump_pump_away);
+extern f32 D_8011101C_pump_pump_away[];
+
+void func_8010E0F4_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot14 *slot = &D_80111920_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+    f64 height;
+
+    if (slot->unk_04 == 0) {
+        height = first->unk_18 > second->unk_18 ? first->unk_18 : second->unk_18;
+        if (D_8011101C_pump_pump_away[obj->work[0]] - height * 0.1 + 400.0 < 1000.0) {
+            func_8001C258_main(obj->model[0], 4, 0);
+            obj->trans.y = D_8011101C_pump_pump_away[obj->work[0]] - height * 0.1 + 400.0;
+            if (obj->trans.y < -1000.0f) {
+                func_8001C258_main(obj->model[0], 4, 4);
+                slot->unk_04 = 1;
+            }
+        }
+    }
+    obj->rot.y = slot->unk_08 * 180 + 90;
+    if (slot->unk_08 == 0) {
+        obj->trans.x += slot->unk_0C;
+    } else {
+        obj->trans.x -= slot->unk_0C;
+    }
+    if ((obj->trans.x < 0.0f ? -obj->trans.x : obj->trans.x) >= 700.0f) {
+        if (slot->unk_08 == 0) {
+            obj->trans.x = 700.0f;
+        } else {
+            obj->trans.x = -700.0f;
+        }
+        slot->unk_08 ^= 1;
+        slot->unk_0C = (u8)(rand8() % 6) + 4;
+    }
+    slot->unk_10 = PP_WRAP360(slot->unk_10 + 6.0f);
+    obj->trans.y += sindf(slot->unk_10) * 2.0;
+    if (D_80113530_pump_pump_away >= 2 && slot->unk_00 < 10) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        slot->unk_00 = 10;
+    }
+}
 
 void func_8010E45C_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot14 *slot;
@@ -2288,7 +2488,55 @@ void func_8010EB68_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010EBC4_pump_pump_away);
+extern f32 D_8011103C_pump_pump_away[];
+extern s32 D_80111970_pump_pump_away;
+
+void func_8010EBC4_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayGauge *gauge = &D_80111710_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+    f32 height;
+
+    if (gauge->unk_00 == -1) {
+        return;
+    }
+    if (gauge->unk_04 == 0) {
+        if (first->unk_18 > second->unk_18) {
+            height = first->unk_18;
+        } else {
+            height = second->unk_18;
+        }
+        switch (gauge->unk_00) {
+            case 0:
+                if (D_8011103C_pump_pump_away[D_80111970_pump_pump_away] - height * 0.1 + 400.0 < 1000.0) {
+                    func_8001C258_main(obj->model[0], 4, 0);
+                    obj->trans.y = D_8011103C_pump_pump_away[obj->work[0]] + height * 0.1 + 400.0;
+                    gauge->unk_00 = 1;
+                    obj->work[1] = D_80111970_pump_pump_away;
+                    D_80111970_pump_pump_away++;
+                }
+                break;
+            case 1:
+                obj->trans.y = D_8011103C_pump_pump_away[obj->work[1]] - height * 0.1 + 400.0;
+                if (obj->trans.y < -500.0f) {
+                    func_8001C258_main(obj->model[0], 4, 4);
+                    if (obj->work[0] & 1) {
+                        obj->trans.x = ((rand8() << 8) | rand8()) % 501 + 100;
+                    } else {
+                        obj->trans.x = -(((rand8() << 8) | rand8()) % 501) - 100;
+                    }
+                    gauge->unk_00 = 0;
+                }
+                break;
+        }
+    }
+    gauge->unk_08 = PP_WRAP360(gauge->unk_08 + 3.0f);
+    obj->rot.z = PP_WRAP360(sindf(gauge->unk_08) * 15.0f + 0.0f);
+    if (D_80113530_pump_pump_away >= 2 && gauge->unk_00 < 10) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        gauge->unk_00 = 10;
+    }
+}
 
 void func_8010F024_pump_pump_away(omObjData *obj) {
     PumpPumpAwayGauge *gauge;
@@ -2322,7 +2570,55 @@ void func_8010F20C_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010F268_pump_pump_away);
+extern f32 D_8011109C_pump_pump_away[];
+extern s32 D_801133F8_pump_pump_away;
+
+void func_8010F268_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayGauge *gauge = &D_801119E8_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+    f32 height;
+    s32 level;
+
+    if (gauge->unk_00 == -1) {
+        return;
+    }
+    height = first->unk_18 > second->unk_18 ? first->unk_18 : second->unk_18;
+    level = height * 0.01;
+    if (gauge->unk_04 == 0) {
+        switch (gauge->unk_00) {
+            case 0:
+                if (D_8011109C_pump_pump_away[D_801133F8_pump_pump_away] - height * 0.1 + 400.0 < 1000.0) {
+                    func_8001C258_main(obj->model[0], 4, 0);
+                    obj->trans.y = D_8011109C_pump_pump_away[obj->work[0]] + height * 0.1 + 400.0;
+                    gauge->unk_00 = 1;
+                    obj->work[1] = D_801133F8_pump_pump_away;
+                    D_801133F8_pump_pump_away++;
+                }
+                break;
+            case 1:
+                obj->trans.y = D_8011109C_pump_pump_away[obj->work[1]] - height * 0.1 + 400.0;
+                if (obj->trans.y < -1000.0f) {
+                    func_8001C258_main(obj->model[0], 4, 4);
+                    if (obj->work[0] & 1) {
+                        obj->trans.x = ((rand8() << 8) | rand8()) % 301 + 100;
+                    } else {
+                        obj->trans.x = -(((rand8() << 8) | rand8()) % 301) - 100;
+                    }
+                    obj->trans.z = (rand8() & 1) ? -500.0f : 500.0f;
+                    gauge->unk_00 = 0;
+                }
+                break;
+        }
+    }
+    gauge->unk_08 = PP_WRAP360(gauge->unk_08 + 6.0f);
+    obj->scale.y = obj->scale.z = obj->scale.x = sindf(gauge->unk_08) * 0.03 + 0.5;
+    if ((D_80113530_pump_pump_away >= 2 && gauge->unk_00 < 10) || (level > 350 && gauge->unk_00 == 0)) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        gauge->unk_00 = 10;
+        gauge->unk_04 = 1;
+    }
+}
 
 void func_8010F688_pump_pump_away(omObjData *obj) {
     PumpPumpAwayGauge *gauge;
