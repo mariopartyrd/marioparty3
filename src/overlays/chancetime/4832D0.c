@@ -64,6 +64,16 @@ extern ChanceCast D_801100D4_chancetime;
 s32 func_8010B6F4_chancetime(s16 model);
 void func_80107B18_chancetime(omObjData *obj);
 
+void func_8000BBFC_main(u16, s16);
+void func_8000BE5C_main(u16, f32, f32);
+
+extern ChanceCast D_80110088_chancetime[];
+extern Vec D_8010FB0C_chancetime;
+extern char D_8010FC80_chancetime[];
+extern void (*D_8011008C_chancetime)(void);
+void func_80032FC0_main(s16, s32, s32);
+void func_80108EDC_chancetime(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -258,7 +268,36 @@ void func_80108C08_chancetime(s16 model, s16 index, s16 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108CDC_chancetime);
+void func_80108CDC_chancetime(void) {
+    omObjData *obj;
+    omObjData *cast;
+    void *data;
+    s32 anim;
+
+    obj = omAddObj(20, 4, 0, -1, NULL);
+    D_80110088_chancetime[0].obj = obj;
+    cast = D_801100D4_chancetime.obj;
+    obj->model[1] = func_8000B108_main(0xA0000, 0x2A9);
+    Hu3DModelPosSet(obj->model[1], D_8010FB0C_chancetime.x, D_8010FB0C_chancetime.y, D_8010FB0C_chancetime.z);
+    func_8001C8A8_main(obj->model[1], 2);
+    data = DataRead(0xA002A);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8010FC80_chancetime);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(anim, 1, 0);
+    func_80032FF8_main(anim, 0);
+    obj->model[2] = func_8000B108_main(9, 0x2B9);
+    Hu3DModelPosSet(obj->model[2], D_8010FB0C_chancetime.x, D_8010FB0C_chancetime.y, D_8010FB0C_chancetime.z);
+    func_8001C8A8_main(obj->model[2], 2);
+    func_8001C624_main(obj->model[1], HmfModelData[cast->motion[0]].unk02, 0, 30, 2);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_80110088_chancetime[0].func = (void (*)(void))func_80108EDC_chancetime;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_8011008C_chancetime)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010BC88_chancetime(omObjData *obj, f32 x, f32 y, f32 z, s32 time);
 void func_8010BD40_chancetime(void);
@@ -899,7 +938,40 @@ f32 func_8010BC3C_chancetime(Vec *from, Vec *to) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BC88_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BD40_chancetime);
+void func_8010BD40_chancetime(void) {
+    f32 scale = 0.0f;
+    s16 file = func_8000B838_main(0x1C0006);
+    s16 sprite = InitEspriteSlot(file, 0, 0);
+    f32 t;
+    s32 i;
+
+    func_8000BBD4_main(sprite, 160, 120);
+    func_8000BB94_main(sprite);
+    func_8000BE5C_main(sprite, scale, scale);
+    func_8000BB54_main(sprite);
+    for (i = 0; i < 5; i++) {
+        scale = sindf(i * 18.0f) * 1.2f;
+        func_8000BE5C_main(sprite, scale, scale);
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x261);
+    scale = 1.0f;
+    func_8000BE5C_main(sprite, scale, scale);
+    HuPrcSleep(30);
+    for (i = 0; i < 20; i++) {
+        func_8000BE5C_main(sprite, scale, scale);
+        t = sindf(i * 4.5f);
+        func_8000BBFC_main(sprite, 256.0f - t * 256.0f);
+        scale = t + 1.0f;
+        HuPrcVSleep();
+    }
+    func_8000BB54_main(sprite);
+    func_8000C184_main(sprite);
+    HuSprKill(file);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_8010BF3C_chancetime(void) {
     return D_8010FB60_chancetime;
