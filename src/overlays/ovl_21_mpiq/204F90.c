@@ -209,6 +209,8 @@ s16 func_801089D0_mpiq(omObjData *, omObjData *);
 void func_80107E90_mpiq(f32, f32, f32);
 void func_800E561C_minigame(omObjData *, s32);
 
+extern s32 D_8010CBD0_mpiq[];
+
 void func_801059A0_mpiq(void) {
     omObjData *obj;
 
@@ -2001,7 +2003,102 @@ s16 func_8010BB74_mpiq(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C964_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BD1C_mpiq);
+s16 func_8010BD1C_mpiq(void) {
+    s16 size[4];
+    char text0[0x100];
+    char text1[0x100];
+    char text2[0x100];
+    char *str[3];
+    s32 mesg = 0x533C;
+    s32 count;
+    s32 i;
+    s32 time;
+    s32 min;
+    s16 win;
+
+    count = 0;
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 1) {
+        sprintf(text0, D_8010C964_mpiq, D_8010CB00_mpiq[D_8010CA4C_mpiq][0]);
+        sprintf(text1, D_8010C964_mpiq, D_8010CB00_mpiq[D_8010CA4C_mpiq][1]);
+        sprintf(text2, D_8010C964_mpiq, D_8010CB00_mpiq[D_8010CA4C_mpiq][2]);
+        func_8006022C_main((u32)text0, 0);
+        func_8006022C_main((u32)text1, 1);
+        func_8006022C_main((u32)text2, 2);
+        func_8006022C_main(D_8010CBD0_mpiq[D_8010CA4C_mpiq], 3);
+        count++;
+    }
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 4) {
+        s32 sec;
+        s32 frac;
+        s32 rest;
+
+        str[0] = text0;
+        str[1] = text1;
+        str[2] = text2;
+        for (i = 0; i < 3; i++) {
+            time = D_8010CB00_mpiq[D_8010CA4C_mpiq][i];
+            min = time / 3600;
+            time %= 3600;
+            sec = time / 60;
+            rest = time % 60;
+            frac = rest * 100 / 60;
+            if (D_8010CA50_mpiq[D_8010CA4C_mpiq] == 0x530A) {
+                frac = rest * 99 / 60;
+            }
+            sprintf(str[i], "%02d%c%02d%c%02d", min, 0x5C, sec, 0x5B, frac);
+            func_8006022C_main((u32)str[i], i);
+        }
+        count++;
+    }
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 0x20) {
+        str[0] = text0;
+        str[1] = text1;
+        str[2] = text2;
+        for (i = 0; i < 3; i++) {
+            time = D_8010CB00_mpiq[D_8010CA4C_mpiq][i];
+            min = time / 100;
+            time %= 100;
+            sprintf(str[i], "%d%c%02d", min, 0x85, time);
+            func_8006022C_main((u32)str[i], i);
+        }
+        count++;
+    }
+    if (count == 0) {
+        for (i = 0; i < 3; i++) {
+            func_8006022C_main(D_8010CB00_mpiq[D_8010CA4C_mpiq][i], (s8)i);
+        }
+    }
+    func_80060394_main(1, size, mesg);
+    win = func_8005A968_main(79, 45, 165, 80, 0, 0);
+    func_8005B63C_main(win, 0x40, 0x40);
+    func_8005BDFC_main(win, 0);
+    func_80060144_main(win);
+    func_8005BEE0_main(win, 0);
+    func_8005FE54_main(win, 0x10000 << GwPlayer[0].pad >> 0x10);
+    count = 0;
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 0x21) {
+        func_8005B6BC_main(win, (u32)text0, 0);
+        func_8005B6BC_main(win, (u32)text1, 1);
+        func_8005B6BC_main(win, (u32)text2, 2);
+        func_8005B6BC_main(win, D_8010CBD0_mpiq[D_8010CA4C_mpiq], 3);
+        count++;
+    }
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 4) {
+        func_8005B6BC_main(win, (u32)text0, 0);
+        func_8005B6BC_main(win, (u32)text1, 1);
+        func_8005B6BC_main(win, (u32)text2, 2);
+        count++;
+    }
+    if (count == 0) {
+        for (i = 0; i < 3; i++) {
+            func_8005B6BC_main(win, D_8010CB00_mpiq[D_8010CA4C_mpiq][i], i);
+        }
+        func_8005B6BC_main(win, D_8010CBD0_mpiq[D_8010CA4C_mpiq], 3);
+    }
+    func_8005D294_main(win);
+    func_8005B43C_main(win, mesg, -1, -1);
+    return win;
+}
 
 void func_8010C2F0_mpiq(void) {
     s32 frames;
