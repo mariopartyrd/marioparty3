@@ -6,7 +6,8 @@ typedef struct {
 } func_800D861C_minigame_Struct;
 
 typedef struct MinigameScrollWork {
-    /* 0x00 */ char unk00[0x38];
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 height;
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 angle;
     /* 0x40 */ f32 speed;
@@ -14,22 +15,44 @@ typedef struct MinigameScrollWork {
     /* 0x48 */ f32 radius;
     /* 0x4C */ char unk4C[6];
     /* 0x52 */ u8 unk52;
-    /* 0x53 */ s8 unk53;
+    /* 0x53 */ s8 target;
     /* 0x54 */ char unk54[4];
     /* 0x58 */ f32 unk58;
     /* 0x5C */ f32 unk5C;
     /* 0x60 */ f32 unk60;
     /* 0x64 */ f32 unk64;
-    /* 0x68 */ char unk68[0x30];
+    /* 0x68 */ char unk68[0x18];
+    /* 0x80 */ s32 unk80;
+    /* 0x84 */ char unk84[8];
+    /* 0x8C */ s32 (*speedFunc)(omObjData *);
+    /* 0x90 */ s32 (*angleFunc)(omObjData *);
+    /* 0x94 */ char unk94[4];
     /* 0x98 */ s32 (*hitFunc)(omObjData *);
+    /* 0x9C */ s32 (*followFunc)(omObjData *);
 } MinigameScrollWork;
+
+typedef struct MinigameTargetWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ char unk0C[4];
+    /* 0x10 */ f32 scale;
+} MinigameTargetWork;
+
 extern f32 D_800EBE2C_minigame;
 extern f32 D_800EC5D8_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern f32 D_800EB724_minigame;
+extern f32 D_800EB740_minigame;
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB760_minigame;
+extern f32 D_800EB770_minigame;
+void func_800202FC_main(Vec *);
 double fabs(double);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6B70_minigame);
 
-void func_800D72B0_minigame(omObjData *, Vec *);
+f32 func_800D72B0_minigame(omObjData *, Vec *);
 void func_800D7AA8_minigame(omObjData *, f32, f32, f32);
 void func_800D7C14_minigame(omObjData *, f32 *);
 
@@ -46,7 +69,27 @@ void func_800D6E14_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     func_800D72B0_minigame(obj, (Vec *)v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6E74_minigame);
+void func_800D6F20_minigame(omObjData *obj, Vec *vel);
+
+void func_800D6E74_minigame(omObjData *obj, Vec *vel) {
+    MinigameScrollWork *work = obj->data;
+    MinigameTargetWork *target;
+
+    if (work->target >= 0 && work->unk38 == 1000.0f) {
+        target = D_800EC1C0_minigame[work->target]->data;
+        work->unk5C = vel->x * target->scale;
+        work->unk60 = vel->y;
+        work->unk64 = vel->z * target->scale;
+        if (target->flags & 0x400) {
+            func_800D6F20_minigame(obj, vel);
+        }
+    } else {
+        work->unk5C = 0.0f;
+        work->unk60 = 0.0f;
+        work->unk64 = 0.0f;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6F20_minigame);
 
@@ -59,15 +102,72 @@ void func_800D7084_minigame(MinigameScrollWork *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D710C_minigame);
+void func_800D710C_minigame(omObjData *obj) {
+    MinigameScrollWork *work = obj->data;
+    MinigameTargetWork *target;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D71F0_minigame);
+    if (work->target == -1) {
+        return;
+    }
+    if (work->speedFunc != NULL && work->speedFunc(obj) == 1) {
+        return;
+    }
+    target = D_800EC1C0_minigame[work->target]->data;
+    if (target->speed != 0.0f) {
+        work->speed = work->speed - target->speed;
+    } else {
+        work->speed = work->speed - D_800EB740_minigame;
+    }
+    if (work->speed < D_800EB770_minigame) {
+        work->speed = D_800EB770_minigame;
+    }
+    if (work->speed > D_800EB724_minigame) {
+        work->speed = D_800EB724_minigame;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D72B0_minigame);
 
-void func_800E3628_minigame(s16, s32);
+void func_800D71F0_minigame(omObjData *obj) {
+    MinigameScrollWork *work = obj->data;
+    Vec dir;
 
-void func_800D7388_minigame(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, s32 arg5) {
+    if (work->angleFunc != NULL && work->angleFunc(obj) == 1) {
+        return;
+    }
+    dir.x = -D_800EBE2C_minigame;
+    dir.y = 0.0f;
+    dir.z = -D_800EC5D8_minigame;
+    func_800202FC_main(&dir);
+    dir.x = sindf(work->angle) - dir.x / 20.0f;
+    dir.z = cosdf(work->angle) - dir.z / 20.0f;
+    work->angle = atan2df(dir.x, dir.z);
+}
+
+
+f32 func_800D74AC_minigame(omObjData *obj, Vec *pos, Vec *normal);
+void func_800D7388_minigame(omObjData *obj, f32 x, f32 y, f32 z, f32 floorY, Vec *normal);
+
+f32 func_800D72B0_minigame(omObjData *obj, Vec *pos) {
+    MinigameScrollWork *work = obj->data;
+    f32 y = pos->y;
+    Vec normal;
+    f32 floorY = func_800D74AC_minigame(obj, pos, &normal);
+    f32 result = floorY;
+
+    if (result < y - work->height || y + work->height <= result) {
+        if (work->unk38 == 1000.0f) {
+            work->unk38 = 0.0f;
+        }
+        result = y;
+    }
+    func_800D7388_minigame(obj, pos->x, result, pos->z, floorY, &normal);
+    return result;
+}
+
+
+void func_800E3628_minigame(s16, Vec *);
+
+void func_800D7388_minigame(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, Vec *normal) {
     MinigameScrollWork *work = obj->data;
     f32 scale = 1.0f;
     f32 dy;
@@ -80,11 +180,11 @@ void func_800D7388_minigame(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, s32
             } else {
                 scale = 1.0 - fabs(dy) / 1000.0;
             }
-            work->unk53 = -1;
+            work->target = -1;
         }
         Hu3DModelPosSet(obj->model[1], x, ground + 5.0f, z);
         Hu3DModelScaleSet(obj->model[1], scale, 1.0f, scale);
-        func_800E3628_minigame(obj->model[1], arg5);
+        func_800E3628_minigame(obj->model[1], normal);
     }
 }
 
@@ -131,7 +231,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D81C8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D83D8_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D853C_minigame);
+void func_800D853C_minigame(omObjData *src, omObjData *dst) {
+    MinigameScrollWork *dstWork = dst->data;
+    MinigameScrollWork *srcWork = src->data;
+
+    if (dstWork->followFunc != NULL && dstWork->followFunc(src) == 1) {
+        return;
+    }
+    dstWork->unk38 = -D_800EB744_minigame * 0.6f;
+    dstWork->angle = srcWork->angle;
+    dstWork->speed = srcWork->speed;
+    if (dstWork->speed < D_800EB760_minigame) {
+        dstWork->speed = D_800EB760_minigame;
+    }
+    dstWork->unk80 = 0;
+    dst->trans.x = src->trans.x;
+    dst->trans.y = srcWork->height + dstWork->radius + src->trans.y;
+    dst->trans.z = src->trans.z;
+}
+
 
 void func_800D861C_minigame(func_800D861C_minigame_Struct *arg0, s32 arg1, s32 arg2) {
     if (arg1 < ARRAY_COUNT(arg0->unk84)) {
