@@ -1264,7 +1264,258 @@ s32 func_8005E1D8_main(s16 id, s16 arg1, s32 arg2) {
     return window->unk_31;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005E348_main);
+#define SET_CHOICE(window, no)                            \
+    do {                                                  \
+        (window)->unk_31 = (window)->unk_32 = (no);       \
+    } while (0)
+
+s32 func_8005E348_main(s16 id) {
+    TextWindow *window = &D_800CC69C_main[id];
+    s16 cur;
+    s16 sel;
+    s16 dir;
+    s16 btn;
+    s16 cx;
+    s16 cy;
+    s16 count;
+    s16 i;
+    s16 best;
+    s16 d;
+    s16 d2;
+    f32 dist;
+    f32 dist2;
+    f32 f;
+    s32 temp; // entry address, then flags
+
+    cur = window->unk_31;
+    sel = cur;
+    dir = -1;
+    if (window->unk_6E[22] != 3) {
+        btn = func_8005F918_main(window);
+    } else {
+        btn = 0;
+    }
+    if (btn & 0x200) {
+        dir = 0;
+    }
+    if (btn & 0x100) {
+        dir = 2;
+    }
+    if (btn & 0x800) {
+        dir = 1;
+    }
+    if (btn & 0x400) {
+        dir = 3;
+    }
+    cx = window->unkF4[cur].unk02;
+    cy = window->unkF4[cur].unk04;
+    dist2 = dist = 100000.0f;
+    count = window->unk_30;
+    switch (dir) {
+    case 0:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->unkF4[i].unk04 == cy && window->unkF4[i].unk02 < cx) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == cy && window->unkF4[i].unk02 < cx) {
+                    f = cx - window->unkF4[i].unk02;
+                    if (f < dist) {
+                        dist = f;
+                        sel = i;
+                    }
+                }
+            }
+        } else {
+            best = -1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == cy && window->unkF4[i].unk02 > best) {
+                    best = window->unkF4[i].unk02;
+                    sel = i;
+                }
+            }
+        }
+        break;
+    case 1:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->unkF4[i].unk04 < cy) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 < cy) {
+                    d = cy - window->unkF4[i].unk04;
+                    f = d;
+                    if (f <= dist) {
+                        if (f < dist) {
+                            dist2 = 100000.0f;
+                        }
+                        d2 = cx - window->unkF4[i].unk02;
+                        f = (s16)(d2 * d2);
+                        if (f < dist2) {
+                            dist = d;
+                            dist2 = f;
+                            sel = i;
+                        }
+                    }
+                }
+            }
+        } else {
+            best = -1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 > best) {
+                    best = window->unkF4[i].unk04;
+                }
+            }
+            dist2 = 100000.0f;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == best) {
+                    d2 = cx - window->unkF4[i].unk02;
+                    f = (s16)(d2 * d2);
+                    if (f < dist2) {
+                        dist2 = f;
+                        sel = i;
+                    }
+                }
+            }
+        }
+        break;
+    case 2:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->unkF4[i].unk04 == cy && cx < window->unkF4[i].unk02) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == cy && cx < window->unkF4[i].unk02) {
+                    f = window->unkF4[i].unk02 - cx;
+                    if (f < dist) {
+                        dist = f;
+                        sel = i;
+                    }
+                }
+            }
+        } else {
+            best = 1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == cy && window->unkF4[i].unk02 < best) {
+                    best = window->unkF4[i].unk02;
+                    sel = i;
+                }
+            }
+        }
+        break;
+    case 3:
+        for (i = 0; i < count; i++) {
+            if (i != cur && cy < window->unkF4[i].unk04) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && cy < window->unkF4[i].unk04) {
+                    d = window->unkF4[i].unk04 - cy;
+                    f = d;
+                    if (f <= dist) {
+                        if (f < dist) {
+                            dist2 = 100000.0f;
+                        }
+                        d2 = cx - window->unkF4[i].unk02;
+                        f = (s16)(d2 * d2);
+                        if (f < dist2) {
+                            dist = d;
+                            dist2 = f;
+                            sel = i;
+                        }
+                    }
+                }
+            }
+        } else {
+            best = 1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 < best) {
+                    best = window->unkF4[i].unk04;
+                }
+            }
+            dist2 = 100000.0f;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->unkF4[i].unk04 == best) {
+                    d2 = cx - window->unkF4[i].unk02;
+                    f = (s16)(d2 * d2);
+                    if (f < dist2) {
+                        dist2 = f;
+                        sel = i;
+                    }
+                }
+            }
+        }
+        break;
+    }
+    if (window->unk_31 != sel) {
+        temp = (s32)&window->unkF4[window->unk_31];
+        SET_CHOICE(window, sel);
+        window->unk_6E[22] = 3;
+        window->unk_6E[23] = ((TextWindowUnkF4 *)temp)->unk02 - 12;
+        window->unk_6E[24] = ((TextWindowUnkF4 *)temp)->unk04 + 8;
+        temp = (s32)&window->unkF4[sel];
+        window->unk_6E[25] = ((TextWindowUnkF4 *)temp)->unk02 - 12;
+        window->unk_6E[26] = ((TextWindowUnkF4 *)temp)->unk04 + 8;
+        window->unk_6E[27] = 0;
+        if (window->unk_38 & 0x20) {
+            HuAudFXPlay(0);
+        } else {
+            HuAudFXPlay(1);
+        }
+    }
+    temp = window->unk_38;
+    i = !(temp & 1) << 14;
+    if (btn & 0x8000) {
+        if (window->unkF4[window->unk_31].unk00 == 2) {
+            if (window->unkAA != -1) {
+                if (window->unk_38 & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(5);
+                }
+            }
+            return 1;
+        } else {
+            window->unk_6E[22] = 4;
+            window->unk_6E[27] = 0;
+            if (window->unkAA != -1) {
+                if (window->unk_38 & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(3);
+                }
+            }
+            window->unk_38 |= 0x200;
+            window->unkA8 = btn;
+            return 0;
+        }
+    } else if ((btn & i) || (btn & window->unkA6)) {
+        window->unk_6E[22] = 0;
+        window->unk_6E[27] = 0;
+        window->unk_31 = -1;
+        if (btn & i) {
+            if (window->unkAA != -1) {
+                if (window->unk_38 & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(4);
+                }
+            }
+        }
+        window->unk_38 |= 0x200;
+        window->unkA8 = btn;
+        return 0;
+    }
+    return 1;
+}
 
 void func_8005EEE4_main(TextWindow *window, TextWindowUnkF4 *arg1) {
     f32 dx;
