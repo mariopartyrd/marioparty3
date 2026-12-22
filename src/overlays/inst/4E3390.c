@@ -51,7 +51,7 @@ extern s32 D_8010D9E8_inst[];
 void func_8010B040_inst(void);
 u16 func_8000B0D4_main(s32, s32);
 void func_80017358_main(s16, s32, s16, s32);
-void func_8010A750_inst(void);
+void func_8010A750_inst(omObjData *);
 
 void func_8010A1D0_inst(void) {
     omObjData *obj;
@@ -118,7 +118,66 @@ void func_8010A1D0_inst(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010A750_inst);
+typedef struct InstNameList {
+    /* 0x00 */ s16 count;
+    /* 0x04 */ char *names[1];
+} InstNameList;
+
+extern s32 D_8010D558_inst;
+extern f32 D_8010DC50_inst[16];
+extern omObjData *D_8010DDD8_inst;
+void func_80016B00_main(s16, s16, char *, f32 *);
+s32 func_80107E20_inst(void);
+void func_8010AC04_inst(void);
+void func_8010B038_inst(void);
+void func_8010B628_inst(omObjData *);
+
+void func_8010A750_inst(omObjData *obj) {
+    omObjData *scene = D_8010DDD8_inst;
+    HmfModel *model;
+    f32 last = D_800CCF58_main[HmfModelData[scene->model[0]].unk02].unk02;
+    f32 frame = HmfModelData[scene->model[0]].unk40;
+    InstNameList *list;
+    s8 i;
+
+    list = (InstNameList *)D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < list->count; i++) {
+        model = &HmfModelData[obj->model[i + 1]];
+        func_80016B00_main(scene->model[0], frame, list->names[i], model->mtx);
+    }
+    list = (InstNameList *)D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < list->count; i++) {
+        model = &HmfModelData[obj->model[i + 10]];
+        func_80016B00_main(scene->model[0], frame, list->names[i], model->mtx);
+    }
+    if (func_80107E20_inst() == 1) {
+        list = (InstNameList *)D_8010D4C0_inst[D_8010D40A_inst].a;
+        for (i = 0; i < list->count; i++) {
+            func_8001C6A8_main(obj->model[i + 1], 0.0f);
+            func_8001C814_main(obj->model[i + 1], 1, 0);
+            HmfModelData[obj->model[i + 1]].rot.x = 0.0f;
+            func_80016B00_main(scene->model[0], last, list->names[i], D_8010DC50_inst);
+            Hu3DModelPosSet(obj->model[i + 5], D_8010DC50_inst[12] * 0.5f, D_8010DC50_inst[13] * 0.5f, D_8010DC50_inst[14] * 0.5f);
+        }
+        list = (InstNameList *)D_8010D4C0_inst[D_8010D40A_inst].b;
+        for (i = 0; i < list->count; i++) {
+            func_8001C6A8_main(obj->model[i + 10], 0.0f);
+            func_8001C814_main(obj->model[i + 10], 1, 0);
+            HmfModelData[obj->model[i + 10]].rot.x = 0.0f;
+            func_80016B00_main(scene->model[0], last, list->names[i], D_8010DC50_inst);
+            Hu3DModelPosSet(obj->model[i + 15], D_8010DC50_inst[12] * 0.5f, D_8010DC50_inst[13] * 0.5f, D_8010DC50_inst[14] * 0.5f);
+        }
+        if (D_8010D558_inst == 0) {
+            if (D_8010D408_inst == 0) {
+                D_8010DC94_inst = func_8010AC04_inst;
+            } else {
+                D_8010DC94_inst = func_8010B628_inst;
+            }
+        } else {
+            D_8010DC94_inst = func_8010B038_inst;
+        }
+    }
+}
 
 void func_8010AC04_inst(void) {
     if (D_8010D550_inst == 1) {
@@ -250,7 +309,6 @@ void func_8010B040_inst(void) {
     }
 }
 
-
 void func_8010B0FC_inst(void) {
     D_8010D550_inst = 1;
 }
@@ -290,7 +348,7 @@ void func_8010B124_inst(void) {
 
 extern s32 D_8010D5A0_inst;
 void func_801080FC_inst(void);
-void func_8010A750_inst(void);
+void func_8010A750_inst(omObjData *);
 
 void func_8010B2A4_inst(omObjData *obj) {
     f32 rot[16];
