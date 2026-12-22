@@ -25,6 +25,10 @@ typedef struct UnkCheepCheepChase {
     /* 0x12 */ s16 unk_12;
 } UnkCheepCheepChase;
 
+typedef struct CheepSpeedTbl {
+    f32 v[8];
+} CheepSpeedTbl;
+
 void func_801059BC_cheep_cheep_chase(void);
 void func_8010D8FC_cheep_cheep_chase(s8 groupId);
 
@@ -61,7 +65,8 @@ typedef struct CheepChaseWork40 {
     /* 0x20 */ char unk20[0xC];
     /* 0x2C */ f32 endFrame;
     /* 0x30 */ f32 unk30;
-    /* 0x34 */ char unk34[8];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char unk38[4];
     /* 0x3C */ void (*func)(struct CheepChaseWork40 *);
 } CheepChaseWork40; // sizeof 0x40
 typedef struct CheepChaseSlot10 {
@@ -196,6 +201,32 @@ void func_8010636C_cheep_cheep_chase(void);
 void func_80108C98_cheep_cheep_chase(CheepChaseWork40 *);
 void func_80108F78_cheep_cheep_chase(CheepChaseWork40 *);
 void func_801090E0_cheep_cheep_chase(CheepChaseWork40 *);
+
+extern f32 D_8010E018_cheep_cheep_chase;
+void func_801094C0_cheep_cheep_chase(omObjData *, s16);
+
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+
+extern u8 D_8010E010_cheep_cheep_chase;
+extern s16 D_8010E01C_cheep_cheep_chase;
+extern s16 D_8010E01E_cheep_cheep_chase;
+extern s16 D_8010E020_cheep_cheep_chase;
+extern s16 D_8010E022_cheep_cheep_chase;
+void func_80107BDC_cheep_cheep_chase(CheepChaseWork40 *);
+void func_801085FC_cheep_cheep_chase(CheepChaseWork40 *);
+void func_801092B8_cheep_cheep_chase(CheepChaseWork40 *);
+void func_80109750_cheep_cheep_chase(CheepChaseWork40 *);
+void func_80109CAC_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010A57C_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010A938_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010AD14_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010AF70_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010B148_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010B33C_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010C440_cheep_cheep_chase(CheepChaseWork40 *);
+
+extern CheepSpeedTbl D_8010E1B8_cheep_cheep_chase;
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -381,7 +412,6 @@ void func_80106388_cheep_cheep_chase(omObjData *obj) {
     obj->func = func_80106484_cheep_cheep_chase;
 }
 
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E050_cheep_cheep_chase);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E05C_cheep_cheep_chase);
@@ -476,7 +506,48 @@ void func_80106978_cheep_cheep_chase(omObjData *obj) {
     obj->func = func_80106AA0_cheep_cheep_chase;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106AA0_cheep_cheep_chase);
+void func_80106AA0_cheep_cheep_chase(omObjData *obj) {
+    HmfModel *hmf;
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        hmf = &HmfModelData[obj->model[i]];
+        if (D_8010E360_cheep_cheep_chase->models[i].active == 0) {
+            if (D_8010E360_cheep_cheep_chase->models[i].unk02 == 0) {
+                D_8010E018_cheep_cheep_chase += 0.25f;
+                if (D_8010E018_cheep_cheep_chase > 180.0f) {
+                    D_8010E018_cheep_cheep_chase = 0.0f;
+                }
+                if (i == 0) {
+                    obj->trans.y = 105.0 - sindf(D_8010E018_cheep_cheep_chase) * 20.0f * 5.0f * 0.1;
+                } else {
+                    hmf->pos.y = 105.0 - sindf(D_8010E018_cheep_cheep_chase) * 20.0f * 5.0f * 0.1;
+                }
+                D_8010E360_cheep_cheep_chase->models[i].unk0C += 0.75f;
+                if (D_8010E360_cheep_cheep_chase->models[i].unk0C >= 360.0f) {
+                    D_8010E360_cheep_cheep_chase->models[i].unk0C -= 360.0f;
+                }
+                D_8010E360_cheep_cheep_chase->models[i].offset = sindf(D_8010E360_cheep_cheep_chase->models[i].unk0C) * (D_8010E360_cheep_cheep_chase->models[i].unk04 * 15.0);
+                if (i == 0) {
+                    obj->trans.z = -(D_8010E360_cheep_cheep_chase->unk0C[D_8010E360_cheep_cheep_chase->models[i].unk04] * 100) + D_8010E360_cheep_cheep_chase->models[i].offset;
+                } else {
+                    hmf->pos.z = -(D_8010E360_cheep_cheep_chase->unk0C[D_8010E360_cheep_cheep_chase->models[i].unk04] * 100) + D_8010E360_cheep_cheep_chase->models[i].offset;
+                }
+                if (hmf->pos.z >= Center.z - 1000.0f) {
+                    func_8001C258_main(obj->model[i], 4, 0);
+                }
+            } else {
+                func_8001C258_main(obj->model[i], 4, 4);
+            }
+        }
+        if (hmf->pos.z >= Center.z + 700.0f) {
+            func_8001C258_main(obj->model[i], 4, 4);
+            if ((i == 0) | (i == 4)) {
+                func_801094C0_cheep_cheep_chase(obj, i);
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E0C0_cheep_cheep_chase);
 
@@ -484,9 +555,6 @@ typedef struct CheepSetupData {
     /* 0x00 */ char unk00[0x57];
     /* 0x57 */ u8 pad;
 } CheepSetupData;
-typedef struct CheepSpeedTbl {
-    f32 v[8];
-} CheepSpeedTbl;
 s16 func_8010D6F4_cheep_cheep_chase(s8 index, s8 bucket, s16 model, s8 unk01, s32 unk04, void (*func)(CheepChaseWork40 *), u8 keep, u8 call);
 extern s32 D_800A178C_main[][6];
 extern CheepSpeedTbl D_8010E0C0_cheep_cheep_chase;
@@ -602,7 +670,94 @@ void func_801076B4_cheep_cheep_chase(CheepChaseWork40 *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107760_cheep_cheep_chase);
+void func_80107760_cheep_cheep_chase(CheepChaseWork40 *work) {
+    u16 held;
+
+    switch (work->unk01) {
+        case 0:
+            work->counter = 1;
+            work->unk0D = 0;
+            work->unk0E = 0;
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (work->unk0D != 0) {
+                if (work->unk0D == 1) {
+                    sprintf(D_800D5218_main, "C: TRANSLATE ADD: %d", work->counter);
+                } else {
+                    sprintf(D_800D5218_main, "C: ROTATE");
+                }
+                print8(16, 56, D_800D5218_main);
+                sprintf(D_800D5218_main, "CZOOMM %.2f", CZoom);
+                print8(16, 64, D_800D5218_main);
+                sprintf(D_800D5218_main, "CCENTER_X %.2f Y %.2f Z %.2f", Center.x, Center.y, Center.z);
+                print8(16, 72, D_800D5218_main);
+                sprintf(D_800D5218_main, "CROTATE_X %.2f Y %.2f Z %.2f", CRot.x, CRot.y, CRot.z);
+                print8(16, 80, D_800D5218_main);
+            }
+            held = D_800CDA7C_main[0];
+            if (D_800D5558_main[0] & 0x2000) {
+                work->unk0D++;
+            }
+            if (work->unk0D >= 3) {
+                work->unk0D = 0;
+            }
+            if (work->unk0D == 1) {
+                if (held & 0x400) {
+                    Center.z += work->counter;
+                }
+                if (held & 0x200) {
+                    Center.x += work->counter;
+                }
+                if (held & 0x800) {
+                    Center.z -= work->counter;
+                }
+                if (held & 0x100) {
+                    Center.x -= work->counter;
+                }
+                if (held & 8) {
+                    Center.y += work->counter;
+                }
+                if (held & 4) {
+                    Center.y -= work->counter;
+                }
+                if (work->unk0E == 15) {
+                    work->unk0E = 0;
+                    if (held & 0x8000) {
+                        work->counter++;
+                    }
+                    if (held & 0x4000) {
+                        work->counter--;
+                    }
+                    if (work->counter >= 125) {
+                        work->counter = 0;
+                    }
+                } else {
+                    work->unk0E++;
+                }
+            } else if (work->unk0D == 2) {
+                if (held & 0x400) {
+                    CRot.x += 1.0f;
+                }
+                if (held & 0x800) {
+                    CRot.x -= 1.0f;
+                }
+                if (held & 0x200) {
+                    CRot.y -= 1.0f;
+                }
+                if (held & 0x100) {
+                    CRot.y += 1.0f;
+                }
+                if (held & 8) {
+                    CZoom += 10.0f;
+                }
+                if (held & 4) {
+                    CZoom -= 10.0f;
+                }
+            }
+            break;
+    }
+}
 
 void func_80107BDC_cheep_cheep_chase(CheepChaseWork40 *work) {
     f32 t;
@@ -697,7 +852,74 @@ void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80108170_cheep_cheep_chase);
+void func_80108170_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[0];
+    s16 i;
+
+    if (D_8010E01C_cheep_cheep_chase >= 4) {
+        HuAudSeqPlay(0x34);
+    }
+    switch (work->unk01) {
+        case 0:
+            D_8010E380_cheep_cheep_chase = HuAudFXPlay(0x433);
+            work->timer = 0;
+            work->unk01 = 1;
+            break;
+        case 1:
+            switch (work->timer++) {
+                case 10:
+                    for (i = 0; i < 4; i++, obj++) {
+                        func_8010D6F4_cheep_cheep_chase(i + 4, 0, obj->model[0], 0, 0, func_80109750_cheep_cheep_chase, 0, 0);
+                    }
+                    break;
+                case 80:
+                    func_8010D6F4_cheep_cheep_chase(2, 0, D_8010E360_cheep_cheep_chase->unk24, 0, 0, func_801092B8_cheep_cheep_chase, 0, 0);
+                    break;
+                case 90:
+                    for (obj = D_800EC598_minigame[0], i = 0; i < 4; i++, obj++) {
+                        func_8010D6F4_cheep_cheep_chase(i + 4, 4, obj->model[0], 0, 0, func_80109CAC_cheep_cheep_chase, 0, 0);
+                    }
+                    break;
+                case 70:
+                    func_8010D6F4_cheep_cheep_chase(0, 0, -1, 0, 0, func_80107BDC_cheep_cheep_chase, 0, 0);
+                    break;
+                case 110:
+                    GMesCreate(3);
+                    HuAudFXPlay(0xE);
+                    D_8010E01E_cheep_cheep_chase = 1;
+                    break;
+                default:
+                    if (D_8010E01E_cheep_cheep_chase == 1) {
+                        if (++D_8010E022_cheep_cheep_chase > 60) {
+                            for (i = 0; i < 4; i++, obj++) {
+                                if (GwPlayer[obj->work[0]].stat & 1) {
+                                    if (D_8010E010_cheep_cheep_chase == 0) {
+                                        func_8010D6F4_cheep_cheep_chase(i + 4, 0, obj->model[0], 0, 0, func_8010A57C_cheep_cheep_chase, 0, 0);
+                                    } else {
+                                        func_8010D6F4_cheep_cheep_chase(i + 4, 0, obj->model[0], 0, 0, func_8010A938_cheep_cheep_chase, 0, 0);
+                                    }
+                                }
+                                if (D_8010E010_cheep_cheep_chase == 0) {
+                                    func_8010D6F4_cheep_cheep_chase(i + 4, 1, obj->model[0], 0, 0, func_8010AD14_cheep_cheep_chase, 0, 0);
+                                } else {
+                                    func_8010D6F4_cheep_cheep_chase(i + 4, 1, obj->model[0], 0, 0, func_8010AF70_cheep_cheep_chase, 0, 0);
+                                }
+                                func_8010D6F4_cheep_cheep_chase(i + 4, 2, obj->model[0], 0, 0, func_8010B148_cheep_cheep_chase, 0, 0);
+                                func_8010D6F4_cheep_cheep_chase(i + 4, 3, obj->model[0], 0, 0, func_8010B33C_cheep_cheep_chase, 0, 0);
+                            }
+                            D_8010E020_cheep_cheep_chase = work->timer + 10;
+                            D_8010E01E_cheep_cheep_chase = 2;
+                        }
+                    } else if (D_8010E01E_cheep_cheep_chase == 2 && work->timer >= D_8010E020_cheep_cheep_chase) {
+                        func_8010D6F4_cheep_cheep_chase(3, 0, D_8010E368_cheep_cheep_chase[0], 0, 0, func_8010C440_cheep_cheep_chase, 0, 0);
+                        func_8010D7F4_cheep_cheep_chase(1, work);
+                        func_8010D6F4_cheep_cheep_chase(1, 0, -1, 1, 0, func_801085FC_cheep_cheep_chase, 0, 0);
+                    }
+                    break;
+            }
+            break;
+    }
+}
 
 void func_801085FC_cheep_cheep_chase(CheepChaseWork40 *work) {
     omObjData *obj = D_800EC598_minigame[0];
@@ -1022,7 +1244,70 @@ void func_801094C0_cheep_cheep_chase(omObjData *obj, s16 base) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E1B8_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80109750_cheep_cheep_chase);
+void func_80109750_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[work->timer];
+    CheepSpeedTbl tbl = D_8010E1B8_cheep_cheep_chase;
+    f32 dx;
+    f32 dz;
+    f32 speed;
+    s16 start;
+    s16 i;
+    s16 j;
+
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->unk30 = obj->trans.y = 1060.0f;
+            work->unk34 = 0.0f;
+            func_800E5690_minigame(obj, 0x2A);
+            CharFXPlay(0xB8, GwPlayer[obj->work[0]].chr);
+            work->unk01 = 1;
+            break;
+        case 1:
+            switch (work->counter) {
+                case 0:
+                    work->unk34 += 0.1;
+                    speed = tbl.v[GwPlayer[obj->work[0]].chr] * -9.8f;
+                    obj->trans.y = speed * 0.5 * work->unk34 * work->unk34 + work->unk30;
+                    if (obj->trans.y <= 60.0) {
+                        CharFXPlay(0x70, GwPlayer[obj->work[0]].chr);
+                        work->counter = 1;
+                        work->unk34 = 0.0f;
+                        for (i = 0; i < 2; i++) {
+                            dx = (((rand8() << 8) | rand8()) % 9 - 4) * 0.1;
+                            dz = (((rand8() << 8) | rand8()) % 9 - 4) * 0.1;
+                            start = 30;
+                            for (j = start; j < start + 18; j++) {
+                                if ((s16)func_8010DC7C_cheep_cheep_chase(j, dx * 100.0f + obj->trans.x, 160.0f, dz * 100.0f + obj->trans.z, 0.0f, 90.0f, 0.0f, 1.0f, i)) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case 1:
+                    if (work->unk34 >= 90.0f) {
+                        work->unk34 += 5.0f;
+                    } else {
+                        work->unk34 += 10.0f;
+                    }
+                    speed = tbl.v[GwPlayer[obj->work[0]].chr] * -9.8f;
+                    obj->trans.y = sindf(work->unk34) * speed * 0.15f;
+                    if (obj->trans.y >= D_8010E364_cheep_cheep_chase[obj->work[0]].baseY + 60.0) {
+                        work->counter = 2;
+                        work->unk34 = 0.0f;
+                        CharFXPlay(0x82, GwPlayer[obj->work[0]].chr);
+                        obj->trans.y = D_8010E364_cheep_cheep_chase[obj->work[0]].baseY + 60.0;
+                    }
+                    break;
+            }
+            if (work->counter == 2) {
+                func_800E5690_minigame(obj, 0x26);
+                func_8010D7F4_cheep_cheep_chase(work->timer + 4, work);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80109CAC_cheep_cheep_chase);
 
@@ -1390,21 +1675,20 @@ void func_8010C988_cheep_cheep_chase(CheepChaseWork40 *work) {
 void func_8010CAD4_cheep_cheep_chase(CheepChaseWork40 *work) {
     if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
         switch (work->unk01) {
-        case 0:
-            work->endFrame = D_800CCF58_main[HmfModelData[work->model].unk02].unk02;
-            work->unk01 = 1;
-            break;
-        case 1:
-            if (HmfModelData[work->model].unk40 >= work->endFrame) {
-                HmfModelData[work->model].unk40 = 0.0f;
-            }
-            break;
-        case 2: // done; the empty case is needed to match
-            break;
+            case 0:
+                work->endFrame = D_800CCF58_main[HmfModelData[work->model].unk02].unk02;
+                work->unk01 = 1;
+                break;
+            case 1:
+                if (HmfModelData[work->model].unk40 >= work->endFrame) {
+                    HmfModelData[work->model].unk40 = 0.0f;
+                }
+                break;
+            case 2: // done; the empty case is needed to match
+                break;
         }
     }
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010CBBC_cheep_cheep_chase);
 
