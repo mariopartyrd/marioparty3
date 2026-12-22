@@ -191,6 +191,15 @@ void func_80107884_crazy_cogs(omObjData *);
 void func_80109388_crazy_cogs(omObjData *);
 extern s8 D_8010B997_crazy_cogs;
 
+typedef struct CogsWobble {
+    /* 0x00 */ s8 time;
+    /* 0x01 */ s8 timeMax;
+    /* 0x02 */ s8 speed;
+    /* 0x03 */ s8 dir;
+} CogsWobble;
+extern CogsWobble D_8010DE28_crazy_cogs[][2];
+s8 func_80109A44_crazy_cogs(omObjData *);
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -400,7 +409,6 @@ void func_801061CC_crazy_cogs(s16 ch, s16 type) {
     }
     osSyncPrintf("ch=%d\n", ch);
 }
-
 
 void func_80106268_crazy_cogs(void) {
 }
@@ -949,7 +957,6 @@ void func_80107CA8_crazy_cogs(f32 *x, f32 *z, f32 delta) {
     *z = dist * cosdf(angle);
 }
 
-
 void func_80107D58_crazy_cogs(omObjData *obj) {
     CogsSlotFull84 *slot = &D_8010C6D4_crazy_cogs[obj->work[1]];
 
@@ -961,7 +968,6 @@ void func_80107D58_crazy_cogs(omObjData *obj) {
     }
     obj->work[2] = (obj->work[2] + 1) % 11;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107E00_crazy_cogs);
 
@@ -1230,7 +1236,45 @@ void func_801097EC_crazy_cogs(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109A44_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109B88_crazy_cogs);
+void func_80109B88_crazy_cogs(omObjData *obj, s32 arg1) {
+    CogsWobble *wobble;
+
+    if (obj->work[0] >= 7) {
+        return;
+    }
+    wobble = D_8010DE28_crazy_cogs[obj->work[0]];
+    if (func_80109A44_crazy_cogs(obj)) {
+        wobble[0].time = 0;
+        wobble[0].dir *= -1;
+        wobble[1].time = 0;
+        wobble[1].dir *= -1;
+    } else {
+        if (++wobble[0].time >= wobble[0].timeMax) {
+            wobble[0].time = 0;
+            wobble[0].timeMax = func_80105B7C_crazy_cogs(20) + 5;
+            wobble[0].speed = func_80105B7C_crazy_cogs(8);
+            wobble[0].dir = func_80105B7C_crazy_cogs(2) == 1 ? 1 : -1;
+        }
+        if (++wobble[1].time >= wobble[1].timeMax) {
+            wobble[1].time = 0;
+            wobble[1].timeMax = func_80105B7C_crazy_cogs(20) + 5;
+            wobble[1].speed = func_80105B7C_crazy_cogs(8);
+            wobble[1].dir = func_80105B7C_crazy_cogs(2) == 1 ? 1 : -1;
+        }
+    }
+    switch (obj->work[0]) {
+        case 4:
+        case 5:
+        case 6:
+            obj->trans.x += wobble[0].speed * wobble[0].dir;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            obj->trans.z += wobble[1].speed * wobble[1].dir;
+            break;
+    }
+}
 
 void func_80109D24_crazy_cogs(void) {
     D_8010B9E3_crazy_cogs[0] = 1;
@@ -1428,7 +1472,6 @@ void func_8010AF94_crazy_cogs(void) {
         CenterM[i].z = -50.0f;
     }
 }
-
 
 void func_8010B040_crazy_cogs(void) {
     osViBlack(0U);

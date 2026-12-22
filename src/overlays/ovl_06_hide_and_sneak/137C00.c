@@ -64,7 +64,9 @@ typedef struct HideSneakEntry84 {
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 motion;
     /* 0x08 */ s16 unk08;
-    /* 0x0A */ char unk0A[0xA];
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[6];
     /* 0x14 */ s16 sfx;
     /* 0x16 */ s16 unk16;
     /* 0x18 */ char unk18[0x6C];
@@ -248,6 +250,8 @@ extern f32 D_8010C7E8_hide_and_sneak;
 void func_8000BC48_main(u16, s32);
 void func_80106D10_hide_and_sneak(omObjData *obj);
 void func_8010B600_hide_and_sneak(void);
+
+extern s8 D_8010E1A9_hide_and_sneak[];
 
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
@@ -1662,7 +1666,41 @@ void func_80109688_hide_and_sneak(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109870_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109BF4_hide_and_sneak);
+s32 func_80109BF4_hide_and_sneak(omObjData *obj) {
+    HideSneakEntry84 *entry = &D_8010C8A8_hide_and_sneak[obj->work[1]];
+
+    if (entry->unk04 == 0) {
+        return 0;
+    }
+    if (entry->unk04 == 2) {
+        return 1;
+    }
+    func_80107B30_hide_and_sneak(obj);
+    if (entry->unk0C != 0) {
+        entry->unk0C--;
+    } else {
+        if (entry->unk16 == 0) {
+            entry->unk16++;
+            func_8004ACE0_main(0x286, (s16)obj->work[0]);
+        }
+        if (abs((s32)obj->trans.x) > 1000) {
+            entry->unk04 = 2;
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 4);
+            D_8010E1A9_hide_and_sneak[obj->work[1]] = 0;
+            return 1;
+        }
+        if (obj->trans.x < 0.0f) {
+            obj->rot.y = 270.0f;
+            obj->trans.x -= 24.0f;
+        } else {
+            obj->rot.y = 90.0f;
+            obj->trans.x += 24.0f;
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109D88_hide_and_sneak);
 

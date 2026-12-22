@@ -561,4 +561,59 @@ void func_8010B5C4_cosmic_coaster(s32 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010B644_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010B97C_cosmic_coaster);
+s32 func_8010B97C_cosmic_coaster(omObjData *obj, s32 arg1, omObjData *target) {
+    s32 mask = 0;
+    CcLitObj **list;
+    CcLitObj *lit;
+    s32 i;
+
+    if (target == NULL) {
+        return 0;
+    }
+    list = func_80047DBC_main(((s16 *)obj->data)[0]);
+    for (i = 0; i < 55; i++) {
+        if (list[i] == NULL) {
+            continue;
+        }
+        lit = list[i];
+        if (lit->state != 0 && lit->state != 1 && lit->state != 4) {
+            continue;
+        }
+        if (lit->trans.z != target->trans.z) {
+            continue;
+        }
+        switch (lit->state) {
+            case 0:
+                if (lit->trans.x < 0.0f) {
+                    mask |= 0x20;
+                }
+                if (lit->trans.x == 0.0f) {
+                    mask |= 8;
+                }
+                if (lit->trans.x > 0.0f) {
+                    mask |= 2;
+                }
+                break;
+            case 1:
+                if (lit->trans.x < 0.0f) {
+                    mask |= 0x28;
+                }
+                if (lit->trans.x > 0.0f) {
+                    mask |= 0xA;
+                }
+                break;
+            case 4:
+                if (lit->trans.x < 0.0f) {
+                    mask |= 0x10;
+                }
+                if (lit->trans.x == 0.0f) {
+                    mask |= 4;
+                }
+                if (lit->trans.x > 0.0f) {
+                    mask |= 1;
+                }
+                break;
+        }
+    }
+    return mask;
+}

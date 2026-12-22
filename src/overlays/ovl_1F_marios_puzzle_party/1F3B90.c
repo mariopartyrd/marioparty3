@@ -38,10 +38,13 @@ typedef struct MpNextPiece {
     /* 0x04 */ s32 unk04;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 unk0C;
-    /* 0x10 */ char unk10[0xC];
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
     /* 0x1C */ s32 state;
     /* 0x20 */ s32 unk20;
-    /* 0x24 */ char unk24[8];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ char unk28[4];
     /* 0x2C */ f32 x;
     /* 0x30 */ f32 y;
 } MpNextPiece; // sizeof 0x34
@@ -535,7 +538,43 @@ s32 func_80106BB0_marios_puzzle_party(s32 board, MpDropPair *pair, s32 dir) {
     return hit;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106C98_marios_puzzle_party);
+s32 func_80106C98_marios_puzzle_party(s32 board, MpNextPiece *piece, s32 speed) {
+    s32 row;
+    s32 col;
+    s32 side;
+    s32 free;
+    MarioPuzzleCell *cell;
+    MarioPuzzleCell *next;
+
+    piece->y += speed;
+    row = (piece->x - D_80110080_marios_puzzle_party[board][0]) / 14.0f;
+    col = (D_80110080_marios_puzzle_party[board][1] - piece->y) / 7.0f;
+    cell = &D_801102E0_marios_puzzle_party[board][row][col];
+    free = 1;
+    if (piece->unk24 != 0) {
+        if (row * 14 - piece->x > 0.0f) {
+            side = row - 1;
+        } else {
+            side = row + 1;
+        }
+        next = &D_801102E0_marios_puzzle_party[board][side][col];
+        if (cell->state == 0 && next->state == 0) {
+            piece->unk14 = row;
+            piece->unk18 = col;
+            free = 0;
+        }
+    } else {
+        if (cell->state == 0) {
+            piece->unk14 = row;
+            piece->unk18 = col;
+            free = 0;
+        }
+    }
+    if (free) {
+        piece->y -= speed;
+    }
+    return free;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106E40_marios_puzzle_party);
 
