@@ -819,7 +819,208 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_8011203
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80112040_vine_with_me);
 
 // https://decomp.me/scratch/mEGSE
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", func_801087BC_vine_with_me);
+typedef struct {
+    s32 v[4];
+} VwTblI;
+typedef struct {
+    f32 v[4];
+} VwTblF;
+typedef struct {
+    f32 v[2][4];
+} VwTblOff;
+extern VwTblI D_80111FA0_vine_with_me;
+extern VwTblI D_80111FB0_vine_with_me;
+extern VwTblI D_80111FC0_vine_with_me;
+extern VwTblI D_80111FD0_vine_with_me;
+extern VwTblI D_80111FE0_vine_with_me;
+extern VwTblI D_80111FF0_vine_with_me;
+extern VwTblI D_80112000_vine_with_me;
+extern VwTblOff D_80112010_vine_with_me;
+extern VwTblF D_80112030_vine_with_me;
+extern VwTblI D_80112040_vine_with_me;
+void *memset(void *, int, unsigned int);
+
+#define VW_X(e) ((s32)((e) * D_80115604_vine_with_me + D_80115608_vine_with_me))
+#define VW_Y(e) ((s32)((e) * D_80115604_vine_with_me + D_80115638_vine_with_me))
+#define VW_SC ((s32)(D_80115558_vine_with_me * 1024.0f))
+
+void func_801087BC_vine_with_me(void) {
+    VwTblI w = D_80111FA0_vine_with_me;
+    VwTblI lim = D_80111FB0_vine_with_me;
+    VwTblI step = D_80111FC0_vine_with_me;
+    VwTblI col = D_80111FD0_vine_with_me;
+    VwTblI yofs = D_80111FE0_vine_with_me;
+    VwTblI h = D_80111FF0_vine_with_me;
+    VwTblI rows = D_80112000_vine_with_me;
+    s32 flags[2] = { 0 };
+    VwTblOff off = D_80112010_vine_with_me;
+    VwTblF scl = D_80112030_vine_with_me;
+    VwTblI spr = D_80112040_vine_with_me;
+    HuSprite *sp;
+    s16 *ps;
+    HuSprite_Unk84_Unk00_Struct *img;
+    s16 i;
+    s16 n;
+    s16 r;
+    s16 j;
+    s16 k;
+    s32 lo;
+    s32 end;
+    s32 v;
+    s32 s0;
+    s32 dsdx;
+    s32 x;
+    s16 *tbl;
+    s32 d;
+    s32 *pa;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 2; j++) {
+            if (i != 1) {
+                if (D_801155D8_vine_with_me[j][col.v[i]] > (f32)step.v[i] / scl.v[i]) {
+                    D_801155D8_vine_with_me[j][col.v[i]] -= (f32)step.v[i] / scl.v[i];
+                    D_801155A4_vine_with_me[j] += (i == 3);
+                    D_8011554C_vine_with_me[j] += (i == 0);
+                }
+                if (D_801155D8_vine_with_me[j][col.v[i]] < 0.0) {
+                    D_801155D8_vine_with_me[j][col.v[i]] += (f32)step.v[i] / scl.v[i];
+                    D_801155A4_vine_with_me[j] -= (i == 3);
+                    D_8011554C_vine_with_me[j] -= (i == 0);
+                }
+            }
+            off.v[j][i] -= D_801155D8_vine_with_me[j][col.v[i]] * scl.v[i];
+        }
+    }
+    gSPDisplayList(gMainGfxPos++, D_80111B98_vine_with_me);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    for (i = 0, n = 0; i < 4; n++, i++) {
+        tbl = D_80115640_vine_with_me.unk00;
+        if (i != 0 || n != 1) {
+            ps = &tbl[spr.v[i]];
+        } else {
+            ps = &tbl[3];
+        }
+        sp = HuSprGet(D_800CD1DC_main[*ps].unk04, 0);
+        img = &sp->unk_84->unk00[sp->unk_90];
+        if (i != 20) {
+            gDPLoadTLUT_pal256(gMainGfxPos++, sp->unk_84->unk0C);
+        } else {
+            gDPLoadTLUT_pal16(gMainGfxPos++, 0, sp->unk_84->unk0C);
+        }
+        for (r = 0; r < rows.v[i]; r++) {
+            if (i != 20) {
+                gDPLoadTextureTile(gMainGfxPos++, img->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, w.v[i], 0, 0, r * h.v[i], w.v[i], r * h.v[i] + h.v[i], 0,
+                                   G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTextureTile_4b(gMainGfxPos++, img->unk00, G_IM_FMT_CI, w.v[i], 0, 0, r * h.v[i], w.v[i], r * h.v[i] + h.v[i], 0,
+                                      G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            }
+            for (j = 0; j < 2; j++) {
+                lo = r * h.v[i];
+                if (lim.v[i] < lo) {
+                    continue;
+                }
+                end = lo + h.v[i] + 1;
+                end = (end > lim.v[i]) ? lim.v[i] : end;
+                for (k = 0; k < 4; k++) {
+                    if (i == 0 && k + D_8011554C_vine_with_me[j] >= 3) {
+                        v = 0; // does nothing: keeps the second i == 0 test from being merged into this one
+                        continue;
+                    }
+                    if (i == 0 && !((k + n + D_8011554C_vine_with_me[j] + 16) & 1)) {
+                        continue;
+                    }
+                    if (i == 1 && k + D_8011554C_vine_with_me[j] < 3) {
+                        continue;
+                    }
+                    if (i == 3) {
+                        v = k + D_801155A4_vine_with_me[j];
+                        if (v == 0 || v == 8) {
+                            flags[j] = v = (v == 8) ? 2 : 1;
+                            continue;
+                        }
+                    }
+                    if (VW_X(k * step.v[i] * 4 + (s32)(off.v[j][i] * 4.0f)) < 0xA00 &&
+                        VW_Y((lo + yofs.v[i] + j * 0x79) * 4) < 0x780) {
+                        gSPScisTextureRectangle(gMainGfxPos++,
+                                                VW_X(k * step.v[i] * 4 + (s32)(off.v[j][i] * 4.0f)),
+                                                VW_Y((lo + yofs.v[i] + j * 0x79) * 4),
+                                                VW_X((k * step.v[i] + w.v[i]) * 4 + (s32)(off.v[j][i] * 4.0f)),
+                                                VW_Y((end + yofs.v[i] + j * 0x79) * 4),
+                                                0, 0, (r * h.v[i]) << 5, VW_SC, VW_SC);
+                    }
+                }
+            }
+        }
+        if (i == 0 && n == 0) {
+            i--;
+        } else if (i == 1) {
+            gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+            gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xE0);
+        }
+    }
+    if (flags[0] != 0 || flags[1] != 0) {
+        i = 3;
+        sp = HuSprGet(D_800CD1DC_main[D_80115640_vine_with_me.unk00[14]].unk04, 0);
+        img = &sp->unk_84->unk00[sp->unk_90];
+        gDPLoadTLUT_pal256(gMainGfxPos++, sp->unk_84->unk0C);
+        for (r = 0; r < rows.v[i]; r++) {
+            gDPLoadTextureTile(gMainGfxPos++, img->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 54, 0, 0, r * h.v[i], 54, r * h.v[i] + h.v[i], 0,
+                               G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            for (j = 0; j < 2; j++) {
+                lo = r * h.v[i];
+                if (lim.v[i] < lo) {
+                    continue;
+                }
+                end = lo + h.v[i] + 1;
+                end = (end > lim.v[i]) ? lim.v[i] : end;
+                for (k = 0; k < 4; k++) {
+                    if (D_801155A4_vine_with_me[j] + k == 0 || D_801155A4_vine_with_me[j] + k == 8) {
+                        s0 = 0x36, dsdx = (flags[j] == 1) ? (s0 = 0, 0x400) : -0x400;
+#define VW_FX (k * step.v[i] + 10 - (flags[j] == 1 ? 12 : 0))
+                        if (VW_X(VW_FX * 4 + (s32)(off.v[j][i] * 4.0f)) < 0xA00 &&
+                            VW_Y((lo + yofs.v[i] + j * 0x7D - 2) * 4) < 0x780) {
+                            gSPScisTextureRectangle(gMainGfxPos++,
+                                                    VW_X((VW_FX + (flags[j] == 1 ? 0 : 1)) * 4 + (s32)(off.v[j][i] * 4.0f)),
+                                                    VW_Y((lo + yofs.v[i] + j * 0x7D - 2) * 4),
+                                                    VW_X((VW_FX + (flags[j] != 1 ? 0x37 : 0x36)) * 4 + (s32)(off.v[j][i] * 4.0f)),
+                                                    VW_Y((end + yofs.v[i] + j * 0x7D - 2) * 4),
+                                                    0, s0 << 5, (r * h.v[i]) << 5, (s32)(dsdx * D_80115558_vine_with_me), VW_SC);
+                        }
+#undef VW_FX
+                    }
+                }
+            }
+        }
+    }
+    if (D_8011563C_vine_with_me < 3 || D_8011558C_vine_with_me >= 2) {
+        sp = HuSprGet(D_800CD1DC_main[D_80115640_vine_with_me.unk00[15]].unk04, 0);
+        img = &sp->unk_84->unk00[sp->unk_90];
+        gDPSetTextureLUT(gMainGfxPos++, G_TT_NONE);
+        i = 3;
+        for (r = 0; r < 4; r++) {
+            gDPLoadTextureTile(gMainGfxPos++, img->unk00, G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 0, 0, r * 8, 64, r * 8 + 8 + (r != 3 ? 1 : 0), 0,
+                               G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            d = -2;
+            for (j = 0; j < 2; j++) {
+                s16 c;
+                if (D_801155A4_vine_with_me[j] < 5) {
+                    continue;
+                }
+                x = ((-D_801155A4_vine_with_me[j] + 7) * step.v[i] + 0x79) * 4 + (s32)(off.v[j][i] * 4.0);
+                c = 0x39;
+                if (VW_X(x) < 0xA00 && VW_Y((c + j * 0x7D + (d + r * 8)) * 4) < 0x780) {
+                    gSPScisTextureRectangle(gMainGfxPos++,
+                                            VW_X(x),
+                                            VW_Y((c + j * 0x7D + (d + r * 8)) * 4),
+                                            VW_X(x + 0xFC),
+                                            VW_Y((c + j * 0x7D + (d + r * 8) + 7 + (r != 3 ? 1 : 0)) * 4),
+                                            0, 0, r << 8, (s16)VW_SC, (s16)VW_SC);
+                }
+            }
+        }
+    }
+}
 
 // TODO: only works with -Wa,--vr4300mul-off.
 void func_8010ADB0_vine_with_me(Gfx **arg0, s32 arg1, s32 arg2) {
