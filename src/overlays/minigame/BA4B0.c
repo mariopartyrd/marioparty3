@@ -601,7 +601,6 @@ Process *func_800E8EC4_minigame(s16 mode, s16 index) {
     return process;
 }
 
-
 s32 func_800E8F78_minigame(Process *process) {
     MinigameE8F78Data *data;
     s32 result;
@@ -685,6 +684,164 @@ s16 func_800E905C_minigame(s16 player) {
     return j;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E9170_minigame);
+extern s16 D_800EBAF0_minigame;
+void func_8000BBFC_main(u16, s32);
+void func_8000BC48_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000BEAC_main(u16, s32, s32, s32);
+
+void func_800E9170_minigame(void) {
+    s16 arrow[2];
+    MgBoardPos pos[2];
+    s16 barAnim;
+    s16 arrowAnim;
+    s16 win;
+    s16 backAnim;
+    s16 back;
+    s16 bar;
+    s16 *result;
+    Process *process;
+    s16 i;
+    s16 side;
+    s16 angle;
+    s16 speed;
+    s16 index;
+    f32 offset;
+
+    result = HuPrcCurrentGet()->user_data;
+    backAnim = func_8000B838_main(0x140064);
+    back = InitEspriteSlot(backAnim, 0, 1);
+    func_8000BCC8_main(back, 0x4BA);
+    func_8000BE5C_main(back, 10.0f, 8.0f);
+    func_8000BBD4_main(back, 160, 120);
+    func_8000BEAC_main(back, 0, 0, 0);
+    func_8000BBFC_main(back, 0);
+    func_8000BB94_main(back);
+    barAnim = func_8000B838_main(0x150001);
+    bar = InitEspriteSlot(barAnim, 0, 1);
+    func_8000BCC8_main(bar, 0x258);
+    func_8000BBD4_main(bar, 160, 204);
+    func_8000BBFC_main(bar, 0);
+    func_8000BB94_main(bar);
+    win = func_8005A968_main(48, 187, 224, 42, 0, 12);
+    func_8005BDFC_main(win, 0);
+    func_8005BEE0_main(win, 0);
+    func_8005BE30_main(win, 1);
+    func_8005C060_main(win, 2, 0xFF, 0, 0);
+    func_8005C060_main(win, 4, 0, 0x90, 0);
+    func_8005C060_main(win, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(win, 6, 0xFF, 0xAD, 0);
+    func_8005C154_main(win, 0x40, 0x40, 0x40);
+    func_8005FBF8_main(win, 0, 0, 0);
+    func_8005C02C_main(win, 7);
+    func_8005BF70_main(win, 0xFF);
+    pos[0].x = 25;
+    pos[1].x = 295;
+    pos[0].y = pos[1].y = 130;
+    arrowAnim = func_8000B838_main(0x150003);
+    for (i = 0; i < 2; i++) {
+        arrow[i] = InitEspriteSlot(arrowAnim, 0, 1);
+        func_8000BCC8_main(arrow[i], 0x64);
+        func_8000BBD4_main(arrow[i], pos[i].x, pos[i].y);
+        func_8000BBFC_main(arrow[i], 0);
+        func_8000BB94_main(arrow[i]);
+    }
+    func_8000BC48_main(arrow[1], 1);
+    if (*result < 0) {
+        index = GwStory.unk1;
+    } else {
+        index = *result;
+    }
+    process = func_800E8EC4_minigame(0, index);
+    HuPrcVSleep();
+    func_800E8FE4_minigame(process, 1);
+    func_8000BB54_main(bar);
+    func_8000BB54_main(arrow[0]);
+    func_8000BB54_main(arrow[1]);
+    func_8000BB54_main(back);
+    for (i = 0; i <= 256; i += 36) {
+        func_8000BBFC_main(bar, i);
+        func_8000BBFC_main(arrow[0], i);
+        func_8000BBFC_main(arrow[1], i);
+        if (i <= 128) {
+            func_8000BBFC_main(back, i);
+        }
+        HuPrcVSleep();
+    }
+    func_8005B43C_main(win, 0x6125, -1, -1);
+    HuPrcVSleep();
+    side = 0;
+    angle = 0;
+    speed = 0;
+    while (1) {
+        if (D_800D5558_main[D_800EBAF0_minigame] & 0x4000) {
+            HuAudFXPlay(4);
+            *result = -2;
+            break;
+        }
+        if (D_800D5558_main[D_800EBAF0_minigame] & 0x1000) {
+            HuAudFXPlay(2);
+            *result = -1;
+            break;
+        }
+        if (func_800E8FF8_minigame(process) == 0) {
+            if ((D_800D5558_main[D_800EBAF0_minigame] & 0x100) || D_800CBB6E_main[D_800EBAF0_minigame] > 30) {
+                HuAudFXPlay(1);
+                func_800E8FE4_minigame(process, 3);
+                angle = 180;
+                speed = -22;
+                side = 1;
+            } else if ((D_800D5558_main[D_800EBAF0_minigame] & 0x200) || D_800CBB6E_main[D_800EBAF0_minigame] < -30) {
+                HuAudFXPlay(1);
+                func_800E8FE4_minigame(process, 4);
+                angle = 180;
+                speed = 22;
+                side = 0;
+            }
+        }
+        if (speed != 0) {
+            angle += speed;
+            if (angle < 0 || angle > 360) {
+                speed = 0;
+                func_8000BBD4_main(arrow[0], pos[0].x, pos[0].y);
+                func_8000BBD4_main(arrow[1], pos[1].x, pos[1].y);
+            } else {
+                offset = sindf(angle) * 8.0f;
+                func_8000BBD4_main(arrow[side], pos[side].x + offset, pos[side].y);
+            }
+        }
+        HuPrcVSleep();
+    }
+    func_800E8FE4_minigame(process, 2);
+    func_8005D294_main(win);
+    for (i = 256; i >= 0; i -= 36) {
+        func_8000BBFC_main(bar, i);
+        func_8000BBFC_main(arrow[0], i);
+        func_8000BBFC_main(arrow[1], i);
+        if (i <= 128) {
+            func_8000BBFC_main(back, i);
+        }
+        HuPrcVSleep();
+    }
+    func_8000BB94_main(bar);
+    func_8000BB94_main(arrow[0]);
+    func_8000BB94_main(arrow[1]);
+    func_8000BB94_main(back);
+    func_800E9004_minigame(process, 0);
+    func_800E8F78_minigame(process);
+    func_8000C184_main(back);
+    func_8000C184_main(bar);
+    func_8000C184_main(arrow[0]);
+    func_8000C184_main(arrow[1]);
+    HuSprKill(backAnim);
+    HuSprKill(barAnim);
+    HuSprKill(arrowAnim);
+    func_8005F364_main(win);
+    omDelPrcObj(NULL);
+    *result = -3;
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E989C_minigame);

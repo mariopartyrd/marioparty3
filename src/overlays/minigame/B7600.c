@@ -14,15 +14,28 @@ typedef struct MinigameTimerC {
 } MinigameTimerC;
 
 typedef struct MinigameE5848Work {
-    /* 0x00 */ char unk00[0x50];
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x14];
     /* 0x50 */ u16 flags;
     /* 0x52 */ char unk52[7];
     /* 0x59 */ s8 player;
     /* 0x5A */ u8 unk5A;
     /* 0x5B */ u8 unk5B;
-    /* 0x5C */ char unk5C[0x5C];
+    /* 0x5C */ char unk5C[0x30];
+    /* 0x8C */ f32 floorY;
+    /* 0x90 */ char unk90[0x18];
+    /* 0xA8 */ u16 squashTime;
+    /* 0xAA */ char unkAA[2];
+    /* 0xAC */ f32 squashScale;
+    /* 0xB0 */ f32 height;
+    /* 0xB4 */ char unkB4[4];
     /* 0xB8 */ f32 frameMax;
-    /* 0xBC */ char unkBC[0x14];
+    /* 0xBC */ char unkBC[2];
+    /* 0xBE */ u16 blinkTime;
+    /* 0xC0 */ char unkC0[2];
+    /* 0xC2 */ u8 blinkFrame;
+    /* 0xC3 */ char unkC3[0xD];
     /* 0xD0 */ u16 unkD0;
     /* 0xD2 */ u16 unkD2;
     /* 0xD4 */ char unkD4[2];
@@ -132,7 +145,97 @@ void func_800E4E30_minigame(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5138_minigame);
+extern u16 D_800EC288_minigame;
+void func_8001F038_main(HmfModel *, u16);
+void func_800E561C_minigame(omObjData *, u8);
+
+void func_800E5138_minigame(omObjData *obj) {
+    MinigameE5848Work *work = obj->data;
+    u16 start;
+    u16 end;
+    u16 time;
+    f32 width;
+    f32 height;
+    f32 t;
+    s16 attr;
+
+    if (work->flags & 7) {
+        work->squashTime += 2;
+        if (work->flags & 2) {
+            start = 60;
+            end = 106;
+            height = 0.6f;
+            width = work->squashScale * 1.4f;
+        } else {
+            start = 120;
+            end = 166;
+            height = 0.1f;
+            width = work->squashScale * 1.6f;
+            if (work->squashTime >= 120 && (work->flags & 1)) {
+                work->flags = (work->flags & ~1) | 4;
+            }
+        }
+        if (work->squashTime < end) {
+            if (work->squashTime <= start) {
+                obj->scale.x = obj->scale.z = width;
+                obj->scale.y = height;
+            } else if (work->squashTime <= start + 10) {
+                t = work->squashTime - start;
+                obj->scale.y = t * 0.05f + 0.2;
+                obj->scale.z = obj->scale.x = 1.8 - t * 0.08f;
+            } else if (work->squashTime <= start + 20) {
+                t = work->squashTime - (start + 10);
+                obj->scale.y = 0.9 - t * 0.05f;
+                obj->scale.z = obj->scale.x = t * 0.05f + 1.0;
+            } else if (work->squashTime <= start + 30) {
+                t = work->squashTime - (start + 20);
+                obj->scale.y = t * 0.05f + 0.7;
+                obj->scale.z = obj->scale.x = 1.4 - t * 0.04f;
+            } else if (work->squashTime <= start + 38) {
+                t = work->squashTime - (start + 30);
+                obj->scale.y = 1.3 - t * 0.1f;
+                obj->scale.z = obj->scale.x = t * 0.02f + 1.0;
+            } else {
+                t = work->squashTime - (start + 38);
+                obj->scale.y = t * 0.1f + 0.3;
+                obj->scale.z = obj->scale.x = 1.1 - t * 0.01f;
+            }
+        } else {
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            work->flags &= ~7;
+            work->squashTime = 0;
+        }
+    } else if (work->floorY != 65536.0f) {
+        if (work->unk38 == 1000.0f) {
+            if (obj->scale.y <= 0.5f) {
+                func_800E561C_minigame(obj, 1);
+            } else {
+                obj->scale.y = work->height;
+                obj->scale.x = obj->scale.z = (1.0f - work->height) * 2.0f + 1.0f;
+            }
+        }
+    } else {
+        work->height = obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    }
+    if (work->blinkTime != 0) {
+        time = work->blinkTime;
+        work->blinkTime--;
+        if (work->blinkTime == 0) {
+            if (D_800EC288_minigame != 0) {
+                work->blinkTime = time;
+            } else {
+                work->blinkFrame = 1;
+            }
+        }
+        attr = (work->blinkFrame & 1) ? 0 : 4;
+        func_8001C258_main(obj->model[0], 4, attr);
+        if (attr != 0) {
+            func_8001F038_main(&HmfModelData[obj->model[0]], 2);
+        }
+        work->blinkFrame = (work->blinkFrame + 1) & 3;
+    }
+    func_800E4C2C_minigame(obj);
+}
 
 void func_800E561C_minigame(omObjData *arg0, u8 arg1) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;

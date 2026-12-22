@@ -6,7 +6,7 @@ typedef struct {
 } func_800D861C_minigame_Struct;
 
 typedef struct MinigameScrollWork {
-    /* 0x00 */ char unk00[0x34];
+    /* 0x00 */ u8 hitFlags[0x34];
     /* 0x34 */ f32 height;
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 angle;
@@ -39,6 +39,7 @@ typedef struct MinigameTargetWork {
     /* 0x08 */ f32 speed;
     /* 0x0C */ char unk0C[4];
     /* 0x10 */ f32 scale;
+    /* 0x14 */ f32 floorY;
 } MinigameTargetWork;
 
 extern f32 D_800EBE2C_minigame;
@@ -268,7 +269,139 @@ void func_800D7388_minigame(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, Vec
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D74AC_minigame);
+extern u16 D_800EBE28_minigame;
+extern f32 D_800EC240_minigame[];
+extern f32 D_800EBE30_minigame[];
+extern s32 D_800EBEB0_minigame[];
+void func_8002038C_main(s16 *, s16 *, s16 *, Vec *);
+f32 func_800204F4_main(f32, f32, f32, s16 (*)[3], s16 *);
+void func_80021C14_main(s16, void *, void *, f32 *);
+s16 *func_80022198_main(s32 *);
+void func_800D8818_minigame(f32, f32, f32, s16 (*)[3], s16 *, Vec *, Vec *);
+void func_800DB704_minigame(void);
+void func_800E28BC_minigame(f32 *, f32 *, f32 *, omObjData *);
+void func_800E2B58_minigame(f32 *, Vec *);
+void func_800E2BD4_minigame(f32 *, Vec *);
+void func_800E2C68_minigame(f32 *, Vec *);
+s32 func_800E2F40_minigame(HmfModelData_Unk64_Unk60_Struct *, Vec *);
+s32 func_800E30B8_minigame(Vec *, MinigameTargetWork *);
+
+f32 func_800D74AC_minigame(omObjData *obj, Vec *pos, Vec *normal) {
+    Vec local;
+    f32 unused[8];
+    Vec v;
+    Vec dir;
+    MinigameScrollWork *work;
+    MinigameTargetWork *floor;
+    omObjData *target;
+    s16(*verts)[3];
+    s16 *face;
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+    f32 top;
+    f32 height;
+    s16 model;
+    s16 i;
+    u8 rotated;
+
+    work = obj->data;
+    top = -65536.0f;
+    work->target = -1;
+    for (i = 0; i < D_800EBE28_minigame; i++) {
+        target = D_800EC1C0_minigame[i];
+        floor = target->data;
+        if (work->hitFlags[i] & 1) {
+            continue;
+        }
+        local.x = x;
+        local.y = y;
+        local.z = z;
+        func_800E28BC_minigame(D_800EC240_minigame, D_800EBE30_minigame, &local.x, target);
+        if ((floor->flags & 4) && !func_800E2F40_minigame(HmfModelData[target->model[0]].hmf->unk60, &local)) {
+            continue;
+        }
+        if (floor->flags & 0x7A) {
+            if ((floor->flags & 0x50) && !func_800E30B8_minigame(&local, floor)) {
+                continue;
+            }
+            height = floor->floorY;
+            if (target->trans.x != 0.0f || target->trans.y != 0.0f || target->trans.z != 0.0f || target->rot.x != 0.0f || target->rot.y != 0.0f || target->rot.z != 0.0f) {
+                local.y = height;
+                func_800E2C68_minigame(D_800EC240_minigame, &local);
+                height = local.y;
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    work->target = i;
+                    if (normal != NULL) {
+                        v.x = 0.0f;
+                        v.y = 1.0f;
+                        v.z = 0.0f;
+                        func_800E2B58_minigame(D_800EC240_minigame, &v);
+                        normal->x = v.x;
+                        normal->y = v.y;
+                        normal->z = v.z;
+                        func_800202FC_main(normal);
+                    }
+                }
+            } else {
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    work->target = i;
+                    if (normal != NULL) {
+                        normal->x = 0.0f;
+                        normal->y = 1.0f;
+                        normal->z = 0.0f;
+                    }
+                }
+            }
+        } else {
+            model = target->model[0];
+            verts = (s16(*)[3])HmfModelData[model].hmf->unk50;
+            func_80021C14_main(model, D_800EBEB0_minigame, func_800DB704_minigame, &local.x);
+            face = func_80022198_main(D_800EBEB0_minigame);
+            while (face != NULL) {
+                rotated = 0;
+                if (HmfModelData[model].pos.x != 0.0f || HmfModelData[model].pos.y != 0.0f || HmfModelData[model].pos.z != 0.0f || HmfModelData[model].rot.x != 0.0f || HmfModelData[model].rot.y != 0.0f || HmfModelData[model].rot.z != 0.0f) {
+                    v.x = x;
+                    v.y = y + 10.0f;
+                    v.z = z;
+                    func_800E2BD4_minigame(D_800EBE30_minigame, &v);
+                    dir.x = v.x - local.x;
+                    dir.y = v.y - local.y;
+                    dir.z = v.z - local.z;
+                    func_800202FC_main(&dir);
+                    func_800D8818_minigame(local.x, local.y, local.z, verts, face, &dir, &local);
+                    func_800E2C68_minigame(D_800EC240_minigame, &local);
+                    height = local.y;
+                    rotated = 1;
+                } else {
+                    height = func_800204F4_main(local.x, local.y, local.z, verts, face);
+                }
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    work->target = i;
+                    if (normal != NULL) {
+                        func_8002038C_main(verts[face[1]], verts[face[2]], verts[face[3]], normal);
+                        if (rotated == 1) {
+                            v.x = normal->x;
+                            v.y = normal->y;
+                            v.z = normal->z;
+                            func_800E2B58_minigame(D_800EC240_minigame, &v);
+                            normal->x = v.x;
+                            normal->y = v.y;
+                            normal->z = v.z;
+                            func_800202FC_main(normal);
+                        }
+                    }
+                }
+                face = func_80022198_main(D_800EBEB0_minigame);
+            }
+        }
+    }
+    func_800D6E74_minigame(obj, normal);
+    return top;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D7AA8_minigame);
 

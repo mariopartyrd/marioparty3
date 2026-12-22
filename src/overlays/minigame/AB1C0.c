@@ -166,7 +166,118 @@ f32 func_800D8778_minigame(omObjData *obj, MinigamePushWork *work, f32 y, f32 fl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8818_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D89CC_minigame);
+f32 func_800D8640_minigame(omObjData *, MinigamePushWork *, f32);
+void func_800D8818_minigame(f32, f32, f32, MinigameVtx16 *, s16 *, Vec *, f32 *);
+
+f32 func_800D89CC_minigame(omObjData *obj, f32 x, f32 y, f32 z, Vec *normal) {
+    f32 local[4];
+    Vec v;
+    Vec dir;
+    MinigamePushWork *work = obj->data;
+    MinigameFloorWork *floor;
+    omObjData *target;
+    MinigameVtx16 *verts;
+    s16 *face;
+    f32 top = -65536.0f;
+    f32 height;
+    s16 i;
+    u8 rotated;
+
+    local[3] = 10.0f;
+    work->target = -1;
+    for (i = 0; i < D_800EBE28_minigame; i++) {
+        target = D_800EC1C0_minigame[i];
+        floor = target->data;
+        if (i == D_800EB734_minigame) {
+            continue;
+        }
+        if (work->hitFlags[i] & 1) {
+            continue;
+        }
+        local[0] = x;
+        local[1] = y;
+        local[2] = z;
+        func_800E28BC_minigame(D_800EC240_minigame, D_800EBE30_minigame, local, target);
+        if ((floor->flags & 4) && !func_800E2F40_minigame(HmfModelData[target->model[0]].hmf->unk60, local)) {
+            continue;
+        }
+        if (floor->flags & 0x7A) {
+            if ((floor->flags & 0x50) && !func_800E30B8_minigame(local, floor)) {
+                continue;
+            }
+            height = func_800D8640_minigame(target, work, local[1]);
+            if (target->trans.x != 0.0f || target->trans.y != 0.0f || target->trans.z != 0.0f || target->rot.x != 0.0f || target->rot.y != 0.0f || target->rot.z != 0.0f) {
+                local[1] = height;
+                func_800E2C68_minigame(D_800EC240_minigame, (Vec *)local);
+                height = local[1];
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    work->target = D_800EB738_minigame = i;
+                    if (normal != NULL) {
+                        normal->z = normal->x = 0.0f;
+                        normal->y = 1.0f;
+                        func_800E2B58_minigame(D_800EC240_minigame, normal);
+                        func_800202FC_main(normal);
+                    }
+                }
+            } else {
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    D_800EB738_minigame = i;
+                    work->target = i;
+                    if (normal != NULL) {
+                        normal->x = 0.0f;
+                        normal->y = 1.0f;
+                        normal->z = 0.0f;
+                    }
+                }
+            }
+        } else {
+            verts = HmfModelData[target->model[0]].hmf->unk50;
+            func_80021C14_main(target->model[0], D_800EBEB0_minigame, func_800DB704_minigame, local);
+            for (face = func_80022198_main(D_800EBEB0_minigame); face != NULL; face = func_80022198_main(D_800EBEB0_minigame)) {
+                rotated = 0;
+                if (target->trans.x != 0.0f || target->trans.y != 0.0f || target->trans.z != 0.0f || target->rot.x != 0.0f || target->rot.y != 0.0f || target->rot.z != 0.0f) {
+                    v.x = x;
+                    v.y = y + 101.23f;
+                    v.z = z;
+                    func_800E2BD4_minigame(D_800EBE30_minigame, &v);
+                    dir.x = v.x - local[0];
+                    dir.y = v.y - local[1];
+                    dir.z = v.z - local[2];
+                    func_800202FC_main(&dir);
+                    func_800D8818_minigame(local[0], local[1], local[2], verts, face, &dir, local);
+                    func_800E2C68_minigame(D_800EC240_minigame, (Vec *)local);
+                    func_8002038C_main(&verts[face[1]], &verts[face[2]], &verts[face[3]], &dir);
+                    func_800E2B58_minigame(D_800EC240_minigame, &dir);
+                    height = func_800D8778_minigame(target, work, local[1], y, &dir);
+                    rotated = 1;
+                } else {
+                    height = func_800204F4_main(local[0], local[1], local[2], verts, face);
+                }
+                if (height >= top && height < y + 150.0f) {
+                    top = height;
+                    D_800EB738_minigame = i;
+                    work->target = i;
+                    if (normal != NULL) {
+                        func_8002038C_main(&verts[face[1]], &verts[face[2]], &verts[face[3]], normal);
+                        if (rotated == 1) {
+                            v.x = normal->x;
+                            v.y = normal->y;
+                            v.z = normal->z;
+                            func_800E2B58_minigame(D_800EC240_minigame, &v);
+                            normal->x = v.x;
+                            normal->y = v.y;
+                            normal->z = v.z;
+                            func_800202FC_main(normal);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return top;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9028_minigame);
 
@@ -550,9 +661,183 @@ void func_800DB704_minigame(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800DA540_minigame((Vec *)arg3, (s16 *)(arg1 - 2), (MinigameVtx16 *)arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DB724_minigame);
+s32 func_8000DC24_main(Vec *, Vec *, f32, Vec *);
+s32 func_8000E19C_main(Vec *, Vec *, f32, Vec *);
+void func_8002038C_main(MinigameVtx16 *, MinigameVtx16 *, MinigameVtx16 *, Vec *);
+s32 func_800D9F3C_minigame(Vec *, s16 *, MinigameVtx16 *);
+s32 func_800DA054_minigame(Vec *, s16 *);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
+void func_800E048C_minigame(f32 x, f32 y, f32 z);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DBCF4_minigame);
+s32 func_800DB724_minigame(omObjData *obj, s16 *indices, MinigameVtx16 *verts, MinigameSphere *ball) {
+    MinigameSphere start;
+    MinigameSphere center;
+    Vec hit;
+    Vec quad[4];
+    Vec tri[3];
+    Vec dir;
+    s16 *face;
+    f32 dx;
+    f32 dz;
+    f32 speed;
+    s32 side;
+    s32 result;
+
+    center.pos.x = start.pos.x = ball->pos.x + D_800EBE2C_minigame;
+    center.pos.y = start.pos.y = ball->pos.y;
+    center.pos.z = start.pos.z = ball->pos.z + D_800EC5D8_minigame;
+    start.radius = ball->radius;
+    face = indices - 1;
+    side = func_800DA054_minigame(&start.pos, face);
+    if (side == 0) {
+        return 0;
+    }
+    if (((u16)*face >> 14) + 2 == 4) {
+        quad[0].x = verts[indices[0]].x;
+        quad[0].y = verts[indices[0]].y;
+        quad[0].z = verts[indices[0]].z;
+        quad[1].x = verts[indices[1]].x;
+        quad[1].y = verts[indices[1]].y;
+        quad[1].z = verts[indices[1]].z;
+        quad[2].x = verts[indices[2]].x;
+        quad[2].y = verts[indices[2]].y;
+        quad[2].z = verts[indices[2]].z;
+        quad[3].x = verts[indices[3]].x;
+        quad[3].y = verts[indices[3]].y;
+        quad[3].z = verts[indices[3]].z;
+        result = func_8000E19C_main(quad, &center.pos, start.radius, &hit);
+    } else {
+        tri[0].x = verts[indices[0]].x;
+        tri[0].y = verts[indices[0]].y;
+        tri[0].z = verts[indices[0]].z;
+        tri[1].x = verts[indices[1]].x;
+        tri[1].y = verts[indices[1]].y;
+        tri[1].z = verts[indices[1]].z;
+        tri[2].x = verts[indices[2]].x;
+        tri[2].y = verts[indices[2]].y;
+        tri[2].z = verts[indices[2]].z;
+        result = func_8000DC24_main(tri, &center.pos, start.radius, &hit);
+    }
+    if (result == 1) {
+        func_800E048C_minigame(hit.x, hit.y, hit.z);
+        func_8002038C_main(&verts[indices[0]], &verts[indices[1]], &verts[indices[2]], &D_800EC298_minigame[D_800EB736_minigame]);
+        D_800EB736_minigame++;
+        dx = hit.x - center.pos.x;
+        dz = hit.z - center.pos.z;
+        speed = start.radius - HuSqrtf(dx * dx + dz * dz);
+        if (side > 0) {
+            if (func_800D9F3C_minigame(&D_800EBDD0_minigame, indices - 1, verts) < 0) {
+                dir.x = D_800EBDD0_minigame.x - center.pos.x;
+                dir.y = D_800EBDD0_minigame.y - center.pos.y;
+                dir.z = D_800EBDD0_minigame.z - center.pos.z;
+                func_800202FC_main(&dir);
+                if (func_800DA2E0_minigame(&center.pos, indices - 1, verts, &dir) == result) {
+                    speed = HuSqrtf(dx * dx + dz * dz) + start.radius;
+                }
+            } else {
+                speed = 0.0f;
+            }
+        }
+        func_800DFCDC_minigame(-dx, -dz, speed);
+    }
+    return result;
+}
+
+s32 func_8000DC24_main(Vec *, Vec *, f32, Vec *);
+s32 func_8000E19C_main(Vec *, Vec *, f32, Vec *);
+void func_8002038C_main(MinigameVtx16 *, MinigameVtx16 *, MinigameVtx16 *, Vec *);
+s32 func_800D9F3C_minigame(Vec *, s16 *, MinigameVtx16 *);
+s32 func_800DA054_minigame(Vec *, s16 *);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
+void func_800E048C_minigame(f32 x, f32 y, f32 z);
+
+extern f32 D_800EC240_minigame[];
+extern f32 D_800EBE30_minigame[];
+void func_800E2BD4_minigame(f32 *, MinigameE048CEntry *);
+
+s32 func_800DBCF4_minigame(omObjData *obj, s16 *indices, MinigameVtx16 *verts, MinigameSphere *path) {
+    MinigameSphere start;
+    MinigameSphere center;
+    Vec hit;
+    Vec quad[4];
+    Vec tri[3];
+    Vec dir;
+    s16 *face;
+    f32 dx;
+    f32 dz;
+    f32 speed;
+    s32 side;
+    s32 result;
+
+    center.pos.x = start.pos.x = path->pos.x + D_800EBE2C_minigame;
+    center.pos.y = start.pos.y = path->pos.y;
+    center.pos.z = start.pos.z = path->pos.z + D_800EC5D8_minigame;
+    start.radius = center.radius = path->radius;
+    face = indices - 1;
+    side = func_800DA054_minigame(&start.pos, face);
+    if (side == 0) {
+        return 0;
+    }
+    if (((u16)*face >> 14) + 2 == 4) {
+        quad[0].x = verts[indices[0]].x;
+        quad[0].y = verts[indices[0]].y;
+        quad[0].z = verts[indices[0]].z;
+        quad[1].x = verts[indices[1]].x;
+        quad[1].y = verts[indices[1]].y;
+        quad[1].z = verts[indices[1]].z;
+        quad[2].x = verts[indices[2]].x;
+        quad[2].y = verts[indices[2]].y;
+        quad[2].z = verts[indices[2]].z;
+        quad[3].x = verts[indices[3]].x;
+        quad[3].y = verts[indices[3]].y;
+        quad[3].z = verts[indices[3]].z;
+        result = func_8000E19C_main(quad, &center.pos, start.radius, &hit);
+    } else {
+        tri[0].x = verts[indices[0]].x;
+        tri[0].y = verts[indices[0]].y;
+        tri[0].z = verts[indices[0]].z;
+        tri[1].x = verts[indices[1]].x;
+        tri[1].y = verts[indices[1]].y;
+        tri[1].z = verts[indices[1]].z;
+        tri[2].x = verts[indices[2]].x;
+        tri[2].y = verts[indices[2]].y;
+        tri[2].z = verts[indices[2]].z;
+        result = func_8000DC24_main(tri, &center.pos, start.radius, &hit);
+    }
+    if (result == 1) {
+        center.pos.x = path[1].pos.x + D_800EBE2C_minigame;
+        center.pos.y = path[1].pos.y;
+        center.pos.z = path[1].pos.z + D_800EC5D8_minigame;
+        func_800E2BD4_minigame(D_800EC240_minigame, &hit);
+        func_800E048C_minigame(hit.x, hit.y, hit.z);
+        func_8002038C_main(&verts[indices[0]], &verts[indices[1]], &verts[indices[2]], &D_800EC298_minigame[D_800EB736_minigame]);
+        D_800EB736_minigame++;
+        dx = hit.x - center.pos.x;
+        dz = hit.z - center.pos.z;
+        speed = start.radius - HuSqrtf(dx * dx + dz * dz);
+        if (side > 0) {
+            start.pos.x = D_800EBDD0_minigame.x;
+            start.pos.y = D_800EBDD0_minigame.y;
+            start.pos.z = D_800EBDD0_minigame.z;
+            func_800E2BD4_minigame(D_800EBE30_minigame, &start.pos);
+            if (func_800D9F3C_minigame(&start.pos, indices - 1, verts) < 0) {
+                dir.x = start.pos.x - center.pos.x;
+                dir.y = start.pos.y - center.pos.y;
+                dir.z = start.pos.z - center.pos.z;
+                func_800202FC_main(&dir);
+                if (func_800DA2E0_minigame(&center.pos, indices - 1, verts, &dir) == result) {
+                    speed = HuSqrtf(dx * dx + dz * dz) + start.radius;
+                }
+            } else {
+                speed = 0.0f;
+            }
+        }
+        if (speed >= 0.0f) {
+            func_800DFCDC_minigame(-dx, -dz, speed);
+        }
+    }
+    return result;
+}
 
 typedef struct MinigameBoxWork {
     /* 0x00 */ char unk00[0x14];
