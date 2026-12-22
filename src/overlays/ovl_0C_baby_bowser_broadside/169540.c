@@ -67,7 +67,8 @@ typedef struct BroadsideMover {
     /* 0xC2 */ char unkC2[2];
     /* 0xC4 */ f32 speed;
     /* 0xC8 */ Vec dir;
-    /* 0xD4 */ char unkD4[8];
+    /* 0xD4 */ f32 dist;
+    /* 0xD8 */ char unkD8[4];
     /* 0xDC */ f32 unkDC;
     /* 0xE0 */ s16 parent;
     /* 0xE2 */ char unkE2[2];
@@ -196,7 +197,28 @@ FuncGroup *func_80109F64_baby_bowser_broadside(omObjData *object, s8 groupId, s1
     return group;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A0B4_baby_bowser_broadside);
+s16 func_8010A0B4_baby_bowser_broadside(s8 id, s32 prio, void *data, void *func, u8 tag) {
+    BabyBowserBroadsideBuf *b = &D_80110014_baby_bowser_broadside[id];
+    FuncContext *ctx = b->buf;
+    s16 i;
+    s16 count;
+
+    for (i = 0, count = b->count; i < count; i++, ctx++) {
+        if (!ctx->set) {
+            ctx->set = 1;
+            ctx->prio = prio;
+            ctx->id = i;
+            ctx->tag = tag;
+            ctx->state = 0;
+            ctx->data = data;
+            ctx->func = func;
+            break;
+        }
+    }
+    b->dirty = 1;
+    return i;
+}
+
 
 void func_8010A158_baby_bowser_broadside(s8 id, void *buf) {
     memset(buf, 0, 0x44);
@@ -1189,7 +1211,20 @@ s16 func_8010E9FC_baby_bowser_broadside(PuddlePlane *p, Vec *pos) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010ED1C_baby_bowser_broadside);
+f32 func_8010ED1C_baby_bowser_broadside(BroadsideMover *mover, Vec *pos) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+    Vec n;
+    f32 len;
+
+    n.x = mover->dir.x;
+    n.y = mover->dir.y;
+    n.z = mover->dir.z;
+    len = HuSqrtf(n.x * n.x + n.y * n.y + n.z * n.z);
+    return (x * n.x + y * n.y + z * n.z - mover->dist) / len;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010EDC0_baby_bowser_broadside);
 

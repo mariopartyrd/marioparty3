@@ -62,7 +62,37 @@ extern f32 D_800EB764_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
+typedef struct MinigameD8778Obj {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 unk04;
+} MinigameD8778Obj;
+
+typedef struct MinigameD8778Work {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 height;
+    /* 0x38 */ char unk38[0x1E];
+    /* 0x56 */ u8 unk56;
+    /* 0x57 */ char unk57[0x35];
+    /* 0x8C */ f32 floorY;
+} MinigameD8778Work;
+
+f32 func_800D8778_minigame(omObjData *obj, MinigameD8778Work *work, f32 y, f32 floor, Vec *vel) {
+    MinigameD8778Obj *data = obj->data;
+    Vec pos; // set but never read; needed to match
+
+    if ((y < floor + work->height) & (floor < y)) {
+        if (vel->y < 0.0f) {
+            pos.x = 0.0f;
+            pos.y = y;
+            pos.z = 0.0f;
+            work->floorY = y;
+            work->unk56 = data->unk04;
+            return -65536.0f;
+        }
+    }
+    return y;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8818_minigame);
 
