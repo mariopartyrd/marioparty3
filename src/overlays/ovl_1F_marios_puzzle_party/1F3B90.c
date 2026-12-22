@@ -755,7 +755,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 extern s32 D_801160E4_marios_puzzle_party;
 void func_8010D290_marios_puzzle_party(s32 board, s32 x, s32 y);
-void func_80110000_marios_puzzle_party(s32 id);
 
 void func_80108BB0_marios_puzzle_party(void) {
     MpPieceArgs *args = HuPrcCurrentGet()->user_data;
