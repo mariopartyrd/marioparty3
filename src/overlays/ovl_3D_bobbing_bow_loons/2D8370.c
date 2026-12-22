@@ -273,7 +273,85 @@ void func_80105B64_bobbing_bow_loons(void) {
     Hu3DModelScaleSet(obj->model[2], 1.0f, 2.0f, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105D04_bobbing_bow_loons);
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097D0_bobbing_bow_loons);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097E4_bobbing_bow_loons);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097F8_bobbing_bow_loons);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_8010980C_bobbing_bow_loons);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109820_bobbing_bow_loons);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109834_bobbing_bow_loons);
+
+s16 func_80017AD8_main(s32);
+void func_80106260_bobbing_bow_loons(omObjData *);
+extern s16 D_80109B20_bobbing_bow_loons[2];
+
+void func_80105D04_bobbing_bow_loons(void) {
+    s32 altFiles[8] = { 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0x03 };
+    s32 bodyFiles[8] = { 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0x00 };
+    s32 motions[8][3] = {
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+        { 0x6E, 0x6F, 0x29 },
+    };
+    s32 balloonFiles[8] = { 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F };
+    s32 basketFiles[8] = { 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C };
+    s32 sprFiles[8] = { 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0x1B };
+    s32 animFiles[8] = { 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0x1C };
+    omObjData *obj;
+    BobbingBowLoonsPlayerWork *player;
+    s16 chr;
+    s32 dir;
+    s32 file;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            D_80109B0C_bobbing_bow_loons = i;
+            break;
+        }
+    }
+    obj = omAddObj(80, 4, 10, -1, func_80106260_bobbing_bow_loons);
+    obj->data = HuMemAllocTag(sizeof(BobbingBowLoonsPlayerWork), 0x7918);
+    D_80109B1C_bobbing_bow_loons = obj;
+    player = obj->data;
+    player->flags = 1;
+    player->scale = 1.0f;
+    player->flags = 1;
+    chr = GwPlayer[D_80109B0C_bobbing_bow_loons].chr;
+    dir = D_80109768_bobbing_bow_loons[chr] << 16;
+    file = dir | bodyFiles[chr];
+    obj->model[0] = func_8000B108_main(file, 0x6A9);
+    obj->model[2] = func_8000B108_main(basketFiles[chr] | 0x5E0000, 0x6BD);
+    obj->model[3] = func_8000B108_main(file, 0x6BD);
+    player->pos.x = 400.0f;
+    player->pos.y = 0.0f;
+    player->pos.z = 80.0f;
+    player->angle = 0.0f;
+    omSetTra(obj, player->pos.x, player->pos.y, player->pos.z);
+    omSetRot(obj, 0.0f, 270.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    Hu3DModelRotSet(obj->model[3], 0.0f, 270.0f, 0.0f);
+    D_80109B20_bobbing_bow_loons[0] = func_80017790_main(obj->model[0], 1, D_801097AA_bobbing_bow_loons[chr * 2], dir | sprFiles[chr]);
+    D_80109B20_bobbing_bow_loons[1] = func_80017AD8_main(dir | animFiles[chr]);
+    func_8001C514_main(obj->model[0]);
+    for (i = 0; i < 4; i++) {
+        func_8000B460_main(obj, i, func_80017BB8_main(chr, motions[chr][i]));
+    }
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_80017358_main(obj->model[2], D_80109788_bobbing_bow_loons[chr], obj->model[0], D_80109788_bobbing_bow_loons[chr]);
+    obj->model[1] = func_8000B108_main(balloonFiles[chr] | 0x5E0000, 0x6B9);
+    Hu3DModelPosSet(obj->model[1], player->pos.x + D_80109748_bobbing_bow_loons[GwPlayer[D_80109B0C_bobbing_bow_loons].chr], player->pos.y + 150.0f, player->pos.z + 0.0f);
+    Hu3DModelScaleSet(obj->model[1], 1.5f, 1.5f, 1.5f);
+}
 
 void func_80106260_bobbing_bow_loons(omObjData *obj) {
     BobbingBowLoonsPlayerWork *player = obj->data;
@@ -403,32 +481,6 @@ void func_80106A00_bobbing_bow_loons(void) {
         omOvlReturnEx(1);
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097D0_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097E4_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097F8_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_8010980C_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109820_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109834_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109844_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109864_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109884_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801098E4_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109904_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109924_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109944_bobbing_bow_loons);
 
 void func_80106A34_bobbing_bow_loons(omObjData *obj) {
     f32 hitFrames[8] = { 40.0f, 40.0f, 40.0f, 40.0f, 40.0f, 40.0f, 40.0f, 40.0f };
@@ -630,7 +682,76 @@ void func_80107368_bobbing_bow_loons(omObjData *obj) {
     func_8001C258_main(obj->model[6], 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801074CC_bobbing_bow_loons);
+typedef struct BblSprSlot {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ char unk02[0x22];
+} BblSprSlot; // sizeof 0x24
+extern BblSprSlot *D_800CBB60_main;
+extern u16 D_800A11D0_main[];
+extern u16 D_800A11DC_main[];
+extern s32 D_80109B14_bobbing_bow_loons;
+void func_80107830_bobbing_bow_loons(omObjData *);
+
+void func_801074CC_bobbing_bow_loons(void) {
+    s32 count[16];
+    s32 files[16] = {
+        0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C
+    };
+    omObjData *obj;
+    BobbingBowLoonsShotWork *shot;
+    BblBalloons *balloons;
+    void *data;
+    s32 item;
+    s32 total;
+    s16 spr;
+    s32 i;
+    s32 j;
+
+    obj = omAddObj(0xFE, 5, 0, -1, func_80107830_bobbing_bow_loons);
+    obj->data = HuMemAllocTag(sizeof(BobbingBowLoonsShotWork), 0x7918);
+    D_80109B38_bobbing_bow_loons = obj;
+    shot = obj->data;
+    balloons = D_80109B2C_bobbing_bow_loons->data;
+    for (i = 0; i < 16; i++) {
+        count[i] = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        item = D_800A11D0_main[4 - i];
+        count[item]++;
+        D_80109B40_bobbing_bow_loons[i] = item;
+        data = DataRead(files[item] | 0x210000);
+        spr = HmfSprModelCreate(data, 0x699, 8);
+        DataClose(data);
+        obj->model[i] = D_800CBB60_main[spr].model;
+        shot->x[i] = balloons->x[i];
+        shot->y[i] = balloons->y[i];
+        shot->z[i] = balloons->z[i] - 2.0f;
+        if (i == 0) {
+            omSetTra(obj, shot->x[0], shot->y[0], shot->z[0]);
+            omSetSca(obj, 1.8f, 1.8f, 1.8f);
+        } else {
+            Hu3DModelPosSet(obj->model[i], shot->x[i], shot->y[i], shot->z[i]);
+            Hu3DModelScaleSet(obj->model[i], 1.8f, 1.8f, 1.8f);
+        }
+        shot->flags[i] = 1;
+    }
+    shot->angle = 0.0f;
+    shot->ropeX = 0.0f;
+    shot->ropeY = 0.0f;
+    if (GwPlayer[D_80109B0C_bobbing_bow_loons].stat & 1) {
+        item = (u8)(rand8() % 100);
+        for (j = 0, total = 0; j < 5; j++) {
+            if (item >= total && item < total + D_800A11DC_main[j]) {
+                break;
+            }
+            total += D_800A11DC_main[j];
+        }
+        if (j == 5) {
+            j = 4;
+        }
+        D_80109B14_bobbing_bow_loons = j;
+    }
+}
 
 void func_80107830_bobbing_bow_loons(omObjData *obj) {
     BobbingBowLoonsShotWork *shot = obj->data;
@@ -788,8 +909,6 @@ void func_80107F94_bobbing_bow_loons(void) {
     func_8003F5C0_main();
     omDelPrcObj(NULL);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801099A8_bobbing_bow_loons);
 
 void func_8010805C_bobbing_bow_loons(void) {
     omObjData *obj;
