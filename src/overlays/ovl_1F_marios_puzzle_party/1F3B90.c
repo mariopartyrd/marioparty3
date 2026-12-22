@@ -495,7 +495,33 @@ s32 func_80106A44_marios_puzzle_party(s32 board, s32 col, s32 state, s32 x, s32 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106ACC_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106BB0_marios_puzzle_party);
+typedef struct MpDropPair {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 typeA;
+    /* 0x0C */ s32 typeB;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 row;
+    /* 0x18 */ s32 col;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ char unk24[8];
+    /* 0x2C */ f32 x;
+    /* 0x30 */ f32 y;
+} MpDropPair;
+
+s32 func_80106BB0_marios_puzzle_party(s32 board, MpDropPair *pair, s32 dir) {
+    MarioPuzzleCell *cell;
+    s32 hit = TRUE;
+    s32 off = (dir > 0) ? 14 : -28;
+    s32 row = (off + pair->x - D_80110080_marios_puzzle_party[board][0]) / 14.0f;
+    s32 col = (D_80110080_marios_puzzle_party[board][1] - (pair->y + 14.0f)) / 7.0f;
+
+    cell = &D_801102E0_marios_puzzle_party[board][row][col];
+    if (cell->state == 0) {
+        hit = FALSE;
+    }
+    return hit;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106C98_marios_puzzle_party);
 
@@ -788,20 +814,6 @@ void func_80108568_marios_puzzle_party(s32 board, s32 arg1) {
         }
     }
 }
-
-typedef struct MpDropPair {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ s32 typeA;
-    /* 0x0C */ s32 typeB;
-    /* 0x10 */ char unk10[4];
-    /* 0x14 */ s32 row;
-    /* 0x18 */ s32 col;
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ char unk24[8];
-    /* 0x2C */ f32 x;
-    /* 0x30 */ f32 y;
-} MpDropPair;
 
 void func_80108568_marios_puzzle_party(s32 board, s32 arg1);
 
