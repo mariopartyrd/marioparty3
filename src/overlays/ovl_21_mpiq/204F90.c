@@ -402,7 +402,93 @@ s16 func_80106658_mpiq(void) {
     return D_8010C9C2_mpiq;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106664_mpiq);
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C718_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C738_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C758_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C778_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C798_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7B8_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7D8_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7F8_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C818_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C838_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C858_mpiq);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
+
+extern s16 D_8010CA38_mpiq[];
+extern s16 D_8010CA4C_mpiq;
+extern s32 D_8010CA50_mpiq[];
+s16 func_8005B5EC_main(u8 *str);
+
+void func_80106664_mpiq(s32 player) {
+    s16 buttons[3] = { 0x8000, 0x4000, 0x2000 };
+    s32 skill = 0;
+    void *data = func_800364DC_main(D_8010CA50_mpiq[D_8010CA4C_mpiq]);
+    s32 length = func_8005B5EC_main(data) * 5 - 40;
+    s32 base = 0;
+    s32 spread = 0;
+    s32 delay = 0;
+    s32 range = 0;
+    s32 pick;
+
+    D_8010CA08_mpiq[player].button = 0;
+    switch (GwPlayer[player].cpu_difficulty) {
+        case 0:
+            range = 60;
+            delay = 90;
+            spread = 2;
+            base = 8;
+            skill = 1;
+            break;
+        case 1:
+            range = 75;
+            delay = 60;
+            spread = 6;
+            base = 4;
+            skill = 3;
+            break;
+        case 2:
+            range = 90;
+            delay = 30;
+            spread = 8;
+            base = 2;
+            skill = 5;
+            break;
+        case 3:
+            range = 105;
+            delay = 0;
+            spread = 9;
+            base = 1;
+            skill = 8;
+            break;
+    }
+    D_8010CA08_mpiq[player].jumpDelay = length + delay + (rand8() % (range + 1) - (range >> 1));
+    if (D_8010CA08_mpiq[player].jumpDelay <= 30) {
+        D_8010CA08_mpiq[player].jumpDelay = 30;
+    }
+    D_8010CA08_mpiq[player].pressDelay = (rand8() % spread + base) * 10;
+    if ((u8)(rand8() % 10) == 0 ? skill > 1 : skill > 0) {
+        D_8010CA08_mpiq[player].button = buttons[D_8010CA38_mpiq[D_8010CA4C_mpiq]];
+    } else {
+        pick = (u8)(rand8() % 3);
+        if (pick == D_8010CA38_mpiq[D_8010CA4C_mpiq]) {
+            pick = (pick + 1) % 3;
+        }
+        D_8010CA08_mpiq[player].button = buttons[pick];
+    }
+    func_800365E8_main(data);
+}
 
 void func_801069F8_mpiq(s32 player) {
     MpiqInputWork *work = D_800EC598_minigame[player]->data;
@@ -545,32 +631,6 @@ void func_80107114_mpiq(void) {
     obj->data = work;
     *work = 0;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C718_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C738_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C758_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C778_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C798_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7B8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7D8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7F8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C818_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C838_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C858_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C898_mpiq);
 
 void func_80107168_mpiq(omObjData *obj) {
     f32 *angle = obj->data;
