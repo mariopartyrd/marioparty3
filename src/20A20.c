@@ -320,7 +320,110 @@ void func_80020B48_main(UnkCam20A20 *cam, HmfModel *model) {
     MTXBufNum++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80020E94_main);
+typedef struct UnkCone20A20 {
+    /* 0x00 */ f32 rot;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 fov;
+    /* 0x10 */ f32 len;
+    /* 0x14 */ f32 dist;
+} UnkCone20A20; // size: 0x18
+
+s32 func_80021550_main(f32 x, f32 z, UnkVec3s_8002048C *tri);
+
+#define CLAMP_S16(dst, expr)          \
+    {                                 \
+        s32 _v = (expr);              \
+                                      \
+        if (_v > 0x7FFF) {            \
+            _v = 0x7FFF;              \
+        } else if (_v < -0x8000) {    \
+            _v = -0x8000;             \
+        }                             \
+        dst = _v;                     \
+    }
+
+void func_80020E94_main(UnkCone20A20 *cam, HmfModel *model) {
+    UnkVec3s_8002048C tri[3];
+    f32 mf[4][4];
+    f32 ident[4][4];
+    f32 *cone;
+    s16 id;
+    s32 i;
+    s32 j;
+    s32 idx;
+    s32 n;
+    f32 x0;
+    f32 x1;
+    f32 z0;
+    f32 z1;
+
+    cone = &cam->fov;
+    model->hmf->unkD0 = (s32)model->unkB4;
+    if (model->unkB4 != NULL) {
+        func_80019668_main(model->unkB4);
+    }
+    id = model->unk10;
+    func_8002087C_main(model, mf);
+    guMtxIdentF(ident);
+    x0 = D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f + cam->x + sindf(cam->rot) * cone[2];
+    z0 = D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f + cam->z + cosdf(cam->rot) * cone[2];
+    tri[0].y = tri[1].y = tri[2].y = 0;
+    CLAMP_S16(tri[0].x, D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f + cam->x + sindf(cam->rot) * cone[2]);
+    CLAMP_S16(tri[0].z, D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f + cam->z + cosdf(cam->rot) * cone[2]);
+    CLAMP_S16(tri[1].x, tri[0].x - sindf(cone[0] / 2.0f + cam->rot) * cone[1]);
+    CLAMP_S16(tri[1].z, tri[0].z - cosdf(cone[0] / 2.0f + cam->rot) * cone[1]);
+    CLAMP_S16(tri[2].x, tri[0].x - sindf(cam->rot - cone[0] / 2.0f) * cone[1]);
+    CLAMP_S16(tri[2].z, tri[0].z - cosdf(cam->rot - cone[0] / 2.0f) * cone[1]);
+    for (i = 0; i < D_800D1104_main[id].unk04; i++) {
+        z0 = i * D_800D1104_main[id].unk0C + model->pos.z;
+        z1 = z0 + D_800D1104_main[id].unk0C;
+        for (j = 0; j < D_800D1104_main[id].unk00; j++) {
+            idx = i * D_800D1104_main[id].unk00 + j;
+            x0 = j * D_800D1104_main[id].unk08 + model->pos.x;
+            x1 = x0 + D_800D1104_main[id].unk08;
+            n = D_800D1104_main[id].unk14[idx];
+            if (n != -1) {
+                if (func_80021550_main(x0, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)ident);
+                } else if (func_80021550_main(x1, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)ident);
+                } else if (func_80021550_main(x0, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)ident);
+                } else if (func_80021550_main(x1, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)ident);
+                }
+            }
+            n = D_800D1104_main[id].unk18[idx];
+            if (n != -1) {
+                if (func_80021550_main(x0, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x1, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x0, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x1, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                }
+            }
+            n = D_800D1104_main[id].unk1C[idx];
+            if (n != -1) {
+                if (func_80021550_main(x0, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x1, z0, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x0, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                } else if (func_80021550_main(x1, z1, tri) == 1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                }
+            }
+        }
+    }
+    MTXBufNum++;
+}
+
+#undef CLAMP_S16
 
 s32 func_80021550_main(f32 x, f32 z, UnkVec3s_8002048C *tri) {
     s32 i;
