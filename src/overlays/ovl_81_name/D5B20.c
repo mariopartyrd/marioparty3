@@ -736,7 +736,23 @@ void func_800EFEAC_name_81(s32 arg0, Vec *arg1, f32 arg2) {
     func_800EFEC8_name_81(arg0, arg1, arg2, (s32)buf);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEC8_name_81);
+s32 func_800EFEC8_name_81(s32 arg0, Vec *target, f32 speed, s32 arg3) {
+    f32 dist = HuVecDistance(&((Object *)arg0)->coords, target);
+
+    if (dist == 0.0f) {
+        return 1;
+    }
+    func_800EB708_name_81(&((Object *)arg0)->coords, target, (Vec *)arg3);
+    if (speed <= dist) {
+        ((Object *)arg0)->coords.x += speed * ((Vec *)arg3)->x;
+        ((Object *)arg0)->coords.y += speed * ((Vec *)arg3)->y;
+        ((Object *)arg0)->coords.z += speed * ((Vec *)arg3)->z;
+        return 0;
+    }
+    HuVecCopy3F(&((Object *)arg0)->coords, target);
+    return 1;
+}
+
 
 typedef struct Name81Alloc {
     /* 0x00 */ s32 unk00;

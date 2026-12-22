@@ -1394,7 +1394,22 @@ void func_8010AAE0_crazy_cogs(void) {
 void func_8010AAE8_crazy_cogs(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010AAF0_crazy_cogs);
+void func_8010AAF0_crazy_cogs(omObjData *obj) {
+    if (D_8010DEB0_crazy_cogs->obj->trans.y >= 1500.0f) {
+        D_8010DEB0_crazy_cogs->obj->trans.x = 0.0f;
+        D_8010DEB0_crazy_cogs->obj->trans.y = 2400.0f;
+        D_8010DEB0_crazy_cogs->obj->trans.z = 560.0f;
+        D_8010DEB0_crazy_cogs->obj->rot.x = D_8010DEB0_crazy_cogs->unk50.x;
+        D_8010DEB0_crazy_cogs->obj->rot.y = D_8010DEB0_crazy_cogs->unk50.y;
+        D_8010DEB0_crazy_cogs->obj->rot.z = D_8010DEB0_crazy_cogs->unk50.z;
+        D_8010DE88_crazy_cogs[D_8010DEB0_crazy_cogs->obj->work[0]] = 0.2f;
+        obj->func = (void *)func_8010AAE8_crazy_cogs;
+    } else {
+        D_8010DEB0_crazy_cogs->obj->trans.y += 42.0f;
+        D_8010DEB0_crazy_cogs->obj->trans.z += 14.0f;
+    }
+}
+
 
 void func_8010ABE0_crazy_cogs(omObjData *obj) {
     omObjData *cog = D_8010DEB0_crazy_cogs->obj;
