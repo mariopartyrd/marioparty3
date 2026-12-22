@@ -2289,7 +2289,28 @@ void func_8010BD80_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010BF14_pump_pump_away);
+void func_8010BF14_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot34 *first;
+    PumpPumpAwaySlot34 *second;
+
+    if (D_80111978_pump_pump_away[obj->work[1]].unk_00 == 99 && player->unk_0C == 0) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
+        player->unk_08 = 4;
+        player->unk_0C = 1;
+    }
+    first = &D_80111978_pump_pump_away[0];
+    second = &D_80111978_pump_pump_away[1];
+    if (first->unk_18 - second->unk_18 > 0.0f) {
+        obj->trans.y -= first->unk_20;
+    } else {
+        obj->trans.y -= second->unk_20;
+    }
+    if (obj->trans.y < -3000.0f) {
+        obj->trans.y = -3000.0f;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C060_pump_pump_away);
 

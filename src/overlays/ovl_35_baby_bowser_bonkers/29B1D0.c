@@ -29,7 +29,8 @@ typedef struct BonkersEntry {
     /* 0x12 */ s16 unk12;
     /* 0x14 */ f32 unk14;
     /* 0x18 */ f32 unk18;
-    /* 0x1C */ char unk1C[0x10];
+    /* 0x1C */ Vec pos;
+    /* 0x28 */ void (*prev)();
     /* 0x2C */ void (*func)();
 } BonkersEntry;
 extern BonkersEntry *D_8010BC60_baby_bowser_bonkers;
@@ -423,7 +424,42 @@ void func_80108160_baby_bowser_bonkers(void) {
     func_80109704_baby_bowser_bonkers();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801081C0_baby_bowser_bonkers);
+extern Vec D_8010B400_baby_bowser_bonkers[];
+void func_8010831C_baby_bowser_bonkers(void);
+void func_801089CC_baby_bowser_bonkers(BonkersEntry *entry);
+
+void func_801081C0_baby_bowser_bonkers(omObjData *obj) {
+    BonkersEntry *entry;
+    s32 i;
+
+    obj->func = func_8010831C_baby_bowser_bonkers;
+    entry = D_8010BC60_baby_bowser_bonkers;
+    for (i = 0; i < 14; i++, entry++) {
+        if (i == 0) {
+            entry->model = func_8000B0A0_main(0x560003, 0x299);
+        } else {
+            entry->model = Hu3DModelLink(D_8010BC60_baby_bowser_bonkers->model);
+        }
+        entry->id = i;
+        entry->unk04 = -1;
+        entry->unk08 = 0;
+        entry->unk0E = 0;
+        entry->unk0C = 0;
+        entry->unk0A = 0;
+        entry->unk06 = 0;
+        entry->unk10 = 0;
+        entry->unk12 = 0;
+        entry->unk14 = 0;
+        entry->unk18 = 0;
+        entry->pos.x = D_8010B400_baby_bowser_bonkers[i].y - 110.000002384185791;
+        entry->pos.y = 65.0f;
+        entry->pos.z = 70.0f;
+        entry->prev = func_801089CC_baby_bowser_bonkers;
+        entry->func = func_801089CC_baby_bowser_bonkers;
+        Hu3DModelPosSet(entry->model, D_8010B400_baby_bowser_bonkers[i].x, D_8010B400_baby_bowser_bonkers[i].y, D_8010B400_baby_bowser_bonkers[i].z - 20.0000002980232239);
+    }
+}
+
 
 s16 func_80108454_baby_bowser_bonkers();
 void func_80108E90_baby_bowser_bonkers();
