@@ -6881,7 +6881,233 @@ void func_80118E2C_ChillyWaters() {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_ChillyWaters/31B9F0", MB1Ev_SnowmanRoll);
+Process *func_80119C54_ChillyWaters(Vec *, Vec *, Vec *, f32);
+extern DecisionTreeNonLeafNode *D_8011E5BC_ChillyWaters[];
+
+void MB1Ev_SnowmanRoll(void) {
+    Vec pos;
+    Vec ballPos;
+    SnowmanRollWork *work = HuPrcCurrentGet()->user_data;
+    f32 width = 20.0f;
+    Object *ball = D_8011FAE4_ChillyWaters;
+    GW_PLAYER *player = MBPlayerGet(work->playerNo);
+    Object *obj = player->player_obj;
+    s32 order = work->order;
+    s32 path = work->path;
+    s16 *list = D_8011E63C_ChillyWaters[path];
+    Process *proc = HuPrcCurrentGet();
+    UnkVibrateProcess *vibrate;
+    SpaceData *space;
+    s32 state;
+    s32 frames;
+    s32 count;
+    s32 idx;
+    s32 next;
+    u16 *temp;
+    s32 i;
+    s32 no;
+    f32 dist;
+    f32 y;
+    f32 speed;
+    f32 grav;
+
+    MBPlayerMotionLoad(work->playerNo, 6, 0x70);
+    if (path & 1) {
+        width = 15.0f;
+    }
+    vibrate = MBPlayerVibrateObjCreate(work->playerNo, 0, 5);
+    state = 0;
+    while (TRUE) {
+        space = MBMasuGet(MBMasuLinkMasuIdGet(player->clink, player->cidx));
+        HuVecCopy3F(&pos, &obj->coords);
+        HuVecCopy3F(&ballPos, &ball->coords);
+        if (path & 1) {
+            pos.x = ballPos.x = 0.0f;
+        } else {
+            pos.z = ballPos.z = 0.0f;
+        }
+        if (HuVecDistance(&pos, &ballPos) < 2.0f * D_8011FADC_ChillyWaters + 100.0f + order * width && state == 0) {
+            D_8011FAF8_ChillyWaters[work->playerNo] = 2;
+        }
+        if (HuVecDistance(&pos, &ballPos) < order * width + 100.0f) {
+            if ((D_800C9520_main[GwPlayer[work->playerNo].pad] & 0x8000) && state != 0) {
+                if (state != 2) {
+                    D_8011FAF8_ChillyWaters[work->playerNo] = 4;
+                    if (work->playerNo == GwSystem.current_player_index) {
+                        MBPlayerMotionSet(-1, 4, 2);
+                    } else {
+                        MBMotionSet(obj, 4, 2);
+                    }
+                }
+                state = 2;
+            }
+            if ((D_800C9520_main[GwPlayer[work->playerNo].pad] & 0x8000) && state == 0) {
+                state = 1;
+            }
+        } else {
+            if ((D_800C9520_main[GwPlayer[work->playerNo].pad] & 0x8000) && state == 0) {
+                if (state != 2) {
+                    D_8011FAF8_ChillyWaters[work->playerNo] = 4;
+                    if (work->playerNo == GwSystem.current_player_index) {
+                        MBPlayerMotionSet(-1, 4, 2);
+                    } else {
+                        MBMotionSet(obj, 4, 2);
+                    }
+                }
+                state = 2;
+            }
+        }
+        if (HuVecDistance(&pos, &ballPos) < order * width + 31.0f) {
+            break;
+        }
+        MBVecDirGet(&obj->coords, &ball->coords, &obj->rot);
+        HuPrcVSleep();
+    }
+    if (MBPlayerComCheck(work->playerNo) && MBComTreeExec(D_8011E5BC_ChillyWaters[path])) {
+        state = 1;
+    }
+    if (state == 1) {
+        MBPlayerVibrateObjKill(vibrate);
+        D_8011FAF8_ChillyWaters[work->playerNo] = 3;
+        if (work->playerNo == GwSystem.current_player_index) {
+            MBPlayerMotionSet(-1, 2, 0);
+        } else {
+            MBMotionSet(obj, 2, 0);
+        }
+        func_8004ACE0_main(0x274, work->playerNo);
+        func_8004ACE0_main(0x3A, work->playerNo);
+        dist = HuVecDistance(&pos, &ballPos);
+        if (D_8011FADC_ChillyWaters > D_8011FAE0_ChillyWaters) {
+            frames = (dist + 50.0f) / D_8011FADC_ChillyWaters;
+        } else {
+            frames = (dist + 40.0f) / D_8011FADC_ChillyWaters;
+        }
+        grav = -0.5f;
+        do {
+            for (y = 0.0f, speed = 7.0f, count = 0; y >= 0.0f; count++) {
+                speed += grav;
+                y += speed;
+            }
+            if (frames < count) {
+                break;
+            }
+            grav += 0.05f;
+        } while (grav < -0.2f);
+        func_800EE688_shared_board(obj, 7.0f, grav);
+        func_800EE6C0_shared_board(obj);
+        func_8004ACE0_main(0x31, work->playerNo);
+        func_800F2388_shared_board(work->playerNo, -1, 0, 5, 2);
+        if (work->playerNo == GwSystem.current_player_index) {
+            MBPlayerMotionSet(-1, -1, 2);
+        } else {
+            MBMotionSet(obj, -1, 2);
+        }
+    } else {
+        D_8011FAF8_ChillyWaters[work->playerNo] = 4;
+        if (work->playerNo == GwSystem.current_player_index) {
+            MBPlayerMotionSet(-1, 6, 2);
+        } else {
+            MBMotionSet(obj, 1, 2);
+        }
+        while (*list != -1) {
+            space = MBMasuGet(*list);
+            list++;
+        }
+        HuVecCopy3F(&pos, &space->coords);
+        MBVecDirGet(&obj->coords, &pos, &obj->rot);
+        func_8004ACE0_main(0x286, work->playerNo);
+        HuPrcChildLink(proc, func_80119C54_ChillyWaters(&obj->coords, &pos, &obj->coords, D_8011FAE0_ChillyWaters));
+        HuPrcChildWait();
+        HuVecCopy3F(&pos, &MBMasuGet(D_8011E64C_ChillyWaters[path])->coords);
+        idx = order + 1;
+        idx -= work->count;
+        next = order + 1;
+        if (next - work->count < 0) {
+            idx = work->count - next;
+        }
+        switch (work->count) {
+            case 2:
+                pos.x += D_8011E664_ChillyWaters[idx][0];
+                pos.z += D_8011E664_ChillyWaters[idx][1];
+                break;
+            case 3:
+                pos.x += D_8011E674_ChillyWaters[idx][0];
+                pos.z += D_8011E674_ChillyWaters[idx][1];
+                break;
+            case 4:
+                pos.x += D_8011E68C_ChillyWaters[idx][0];
+                pos.z += D_8011E68C_ChillyWaters[idx][1];
+                break;
+        }
+        if (path == 1) {
+            pos.x -= 20.0f;
+        }
+        MBVecDirGet(&obj->coords, &pos, &obj->rot);
+        HuPrcChildLink(proc, func_800ED5E0_shared_board(&obj->coords, &pos, &obj->coords, D_8011FADC_ChillyWaters));
+        HuPrcChildWait();
+        if (!(path & 1)) {
+            pos.z += 35.0f;
+            MBVecDirGet(&obj->coords, &pos, &obj->rot);
+            HuPrcChildLink(proc, func_800ED5E0_shared_board(&obj->coords, &pos, &obj->coords, D_8011FADC_ChillyWaters));
+            HuPrcChildWait();
+        }
+        MBPlayerVibrateObjKill(vibrate);
+        if (work->playerNo == GwSystem.current_player_index) {
+            MBPlayerMotionSet(-1, -1, 2);
+        } else {
+            MBMotionSet(obj, -1, 2);
+        }
+        if (!(path & 1)) {
+            func_800ED20C_shared_board(work->playerNo, 0xA, D_8011E654_ChillyWaters[path]);
+        }
+        switch (path) {
+            case 0:
+                player->clink = 12;
+                player->cidx = 1;
+                player->nlink = 12;
+                player->nidx = 2;
+                player->blink = 10;
+                player->bidx = 11;
+                break;
+            case 1:
+                player->clink = 1;
+                player->cidx = 1;
+                player->nlink = 1;
+                player->nidx = 2;
+                player->blink = 1;
+                player->bidx = 0;
+                break;
+            case 2:
+                player->clink = 5;
+                player->cidx = 7;
+                player->nlink = 5;
+                player->nidx = 8;
+                player->blink = 5;
+                player->bidx = 6;
+                break;
+            default:
+                player->clink = 3;
+                player->cidx = 0;
+                player->nlink = 3;
+                player->nidx = 1;
+                player->blink = 15;
+                player->bidx = 10;
+                break;
+        }
+        if (GwSystem.current_player_index == work->playerNo && (player->rev & 0x80)) {
+            no = player->nlink;
+            player->nlink = player->blink;
+            player->blink = no;
+            no = player->nidx;
+            player->nidx = player->bidx;
+            player->bidx = no;
+        }
+    }
+    for (temp = (u16 *)D_80101734_shared_board[0], i = 7; i != 0; i--, temp += 2) {
+    }
+    MBPlayerMotionLoad(work->playerNo, 6, temp[1]);
+    omDelPrcObj(NULL);
+}
 
 s32 MB1Ev_SnowmanPathGet(s32 path) {
     GW_PLAYER *player;
