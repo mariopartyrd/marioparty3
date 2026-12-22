@@ -418,7 +418,7 @@ void func_80106A10_selmenu(omObjData *obj) {
     game = &D_80108C90_selmenu[D_8010A070_selmenu * 10];
     for (i = 0; i < 10; i++, game++) {
         sprintf(D_800D5218_main, game->name);
-        x = strlen(D_800D5218_main);
+        x = strlen(D_800D5218_main); // never used, but needed to match
         x = 0x40;
         pal = (D_80108C90_selmenu[D_8010A070_selmenu * 10 + i].unk00 == 0) ? D_80109754_selmenu[0] : D_80109754_selmenu[1];
         if (D_8010A072_selmenu == i) {
