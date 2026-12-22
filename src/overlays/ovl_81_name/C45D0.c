@@ -149,7 +149,6 @@ Process *func_800DCC8C_name_81(s32 type, Vec *start, Vec *end, f32 scale, s32 fl
     return process;
 }
 
-
 void func_800DCE10_name_81(s32 arg0, Vec *arg1, Vec *arg2, f32 arg3, s32 arg4) {
     func_800DCC8C_name_81(arg0, arg1, arg2, arg3, arg4, 1.0f);
 }
@@ -158,7 +157,48 @@ void func_800DCE40_name_81(s32 arg0, Vec *arg1, Vec *arg2, f32 arg3) {
     func_800DCC8C_name_81(arg0, arg1, arg2, arg3, 0, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCE6C_name_81);
+void func_800DCE6C_name_81(s16 modelId) {
+    HmfModelData_UnkBC_Struct *st;
+    HmfData *hmf;
+    HmfModelData_UnkBC_Unk58_Struct *p;
+    u16 n;
+    s16 i;
+    s16 side;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = HmfModelData[modelId].unkBC;
+    if (st->unk00 == -1) {
+        n = hmf->unk1A;
+    } else {
+        n = hmf->unk60[st->unk00].unk2E;
+    }
+    if (st->unk02 == 0) {
+        st->unk04 &= ~4;
+        side = HuSqrtf(hmf->unk1A);
+        for (i = 0, p = st->unk58; i < (s16)n; i++, p++) {
+            p->unk0C = p->unk10 = p->unk14 = 0.0f;
+            p->unk24 = sindf(360.0f / side * (i % side)) * sindf(180.0f / side * (i / side));
+            p->unk28 = cosdf(180.0f / side * (i / side));
+            p->unk2C = cosdf(360.0f / side * (i % side)) * sindf(180.0f / side * (i / side));
+            p->unk0C = p->unk24 * 50.0f;
+            p->unk10 = p->unk28 * 50.0f;
+            p->unk14 = p->unk2C * 50.0f;
+            p->unk04 = (rand8() & 0xF) + 5;
+            p->unk08 = 3.0f;
+        }
+    }
+    p = st->unk58;
+    for (i = 0; i < (s16)n; i++, p++) {
+        p->unk0C += p->unk24 * p->unk04;
+        p->unk10 += p->unk28 * p->unk04;
+        p->unk14 += p->unk2C * p->unk04;
+        p->unk04 *= 0.98f;
+        p->unk08 *= 0.9f;
+    }
+    if (++st->unk02 > 100) {
+        st->unk04 |= 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD1E0_name_81);
 
