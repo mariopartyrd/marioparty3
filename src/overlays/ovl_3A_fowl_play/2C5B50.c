@@ -1833,7 +1833,83 @@ f32 func_8010AC88_fowl_play(Vec *point, Vec *start, Vec *end, Vec *out) {
     return func_8010AA64_fowl_play(point, out);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AE10_fowl_play);
+f32 func_8010AE10_fowl_play(Vec *posA, Vec *dirA, Vec *posB, Vec *dirB) {
+    f32 none = -1.0f;
+    f32 x = dirB->x < 0.0f ? -dirB->x : dirB->x;
+    f32 y = dirB->y < 0.0f ? -dirB->y : dirB->y;
+    f32 z = dirB->z < 0.0f ? -dirB->z : dirB->z;
+    f32 det;
+    f32 result;
+    s32 axis;
+
+    if (x >= y) {
+        axis = x >= z ? 1 : 0x100;
+    } else {
+        axis = y >= z ? 0x10 : 0x100;
+    }
+    if (axis & 3) {
+        if (dirA->x != 0.0f || dirA->z != 0.0f) {
+            det = dirB->x * dirA->z - dirB->z * dirA->x;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->z * (posA->x - posB->x);
+                result -= dirB->x * (posA->z - posB->z);
+                result /= det;
+            }
+        } else {
+            det = dirB->y * dirA->x - dirB->x * dirA->y;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->x * (posA->y - posB->y);
+                result -= dirB->y * (posA->x - posB->x);
+                result /= det;
+            }
+        }
+    } else if (axis & 0x30) {
+        if (dirA->x != 0.0f || dirA->y != 0.0f) {
+            det = dirB->y * dirA->x - dirB->x * dirA->y;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->x * (posA->y - posB->y);
+                result -= dirB->y * (posA->x - posB->x);
+                result /= det;
+            }
+        } else {
+            det = dirB->z * dirA->y - dirB->y * dirA->z;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->y * (posA->z - posB->z);
+                result -= dirB->z * (posA->y - posB->y);
+                result /= det;
+            }
+        }
+    } else {
+        if (dirA->x != 0.0f || dirA->z != 0.0f) {
+            det = dirB->x * dirA->z - dirB->z * dirA->x;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->z * (posA->x - posB->x);
+                result -= dirB->x * (posA->z - posB->z);
+                result /= det;
+            }
+        } else {
+            det = dirB->z * dirA->y - dirB->y * dirA->z;
+            if (det == 0.0f) {
+                return none;
+            } else {
+                result = dirB->y * (posA->z - posB->z);
+                result -= dirB->z * (posA->y - posB->y);
+                result /= det;
+            }
+        }
+    }
+    return result;
+}
 
 void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
 void func_80088800_main(f32 (*)[4], f32, f32, f32);

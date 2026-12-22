@@ -31,7 +31,7 @@ void func_80108374_game_guys_lucky_7(void);
 
 extern s16 D_8010D804_game_guys_lucky_7;
 extern s16 D_8010D798_game_guys_lucky_7[];
-void func_8010B528_game_guys_lucky_7(s16);
+void func_8010B528_game_guys_lucky_7(s16 model);
 
 void func_80105AC0_game_guys_lucky_7(void);
 void func_80105AC8_game_guys_lucky_7(void);
@@ -1977,7 +1977,32 @@ void func_8010B498_game_guys_lucky_7(void) {
     D_8010D804_game_guys_lucky_7++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010B528_game_guys_lucky_7);
+void func_8010B528_game_guys_lucky_7(s16 model) {
+    FallParticle *p;
+    HmfData *hmf;
+    s16 n;
+    s16 i;
+    f32 x;
+
+    hmf = HmfModelData[model].hmf;
+    p = ((FallParticleOwner *)HmfModelData[model].unkBC)->list;
+    n = hmf->unk1A;
+    for (i = 0; i < n; i++, p++) {
+        x = p->pos.y;
+        if (x <= 0.0f) {
+            x = (u8)(rand8() % 200) + -450.0f;
+            p->pos.x = x;
+            p->pos.y = 1000.0f;
+            p->pos.z = (rand8() * 125 >> 5) - 500;
+            x = ((s32)((u32)(rand8() * 5) >> 7) - 5);
+            p->vel.x = x / 2.0f;
+            p->vel.y = 0.0f;
+            p->vel.z = ((s32)((u32)(rand8() * 5) >> 7) - 5) / 2.0f;
+            p->life = 5.0f;
+            return;
+        }
+    }
+}
 
 void func_8010B6E0_game_guys_lucky_7(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
