@@ -1368,7 +1368,24 @@ void func_8010C988_cheep_cheep_chase(CheepChaseWork40 *work) {
     func_8010C8EC_cheep_cheep_chase(work->timer, work->unk1E, work->endFrame, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010CAD4_cheep_cheep_chase);
+void func_8010CAD4_cheep_cheep_chase(CheepChaseWork40 *work) {
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        switch (work->unk01) {
+        case 0:
+            work->endFrame = D_800CCF58_main[HmfModelData[work->model].unk02].unk02;
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (HmfModelData[work->model].unk40 >= work->endFrame) {
+                HmfModelData[work->model].unk40 = 0.0f;
+            }
+            break;
+        case 2: // done; the empty case is needed to match
+            break;
+        }
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010CBBC_cheep_cheep_chase);
 

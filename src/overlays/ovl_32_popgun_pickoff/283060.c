@@ -1649,7 +1649,27 @@ void *func_8010AFF4_popgun_pickoff(s16 id) {
     return work->unk_04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B038_popgun_pickoff);
+s32 func_8010B038_popgun_pickoff(s16 id, s16 x, s16 y) {
+    MgEntityWork *work;
+    Vtx *vtx;
+
+    if (id == -1) {
+        return FALSE;
+    }
+    work = &D_8010DDD8_popgun_pickoff[id];
+    if (work->unk_18 != 3) {
+        return FALSE;
+    }
+    work->unk_28 |= 0x80000000;
+    vtx = &work->unk_04[4];
+    vtx->v.ob[0] = x;
+    vtx->v.ob[1] = -y;
+    vtx->v.ob[2] = 0;
+    vtx->v.tc[0] = x * 64;
+    vtx->v.tc[1] = y * 64;
+    return TRUE;
+}
+
 
 void func_8010B0D4_popgun_pickoff(s16 id, s32 r, s32 g, s32 b, u16 a) {
     MgEntityWork *work;

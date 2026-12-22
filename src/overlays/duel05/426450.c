@@ -4727,7 +4727,34 @@ void func_8011544C_duel05(void) {
     func_8010E96C_duel05();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115468_duel05);
+extern s16 D_800D124C_main;
+extern s16 D_800CE1D0_main;
+extern s16 D_80101A50_name_81;
+
+void func_80115468_duel05(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if (mbWalkNum != 0) {
+        if (GwSystem.current_turn & 1) {
+            func_800E9F4C_name_81(0x25, &player->nnlink, &player->nnidx);
+        } else {
+            func_800E9F4C_name_81(0x24, &player->nnlink, &player->nnidx);
+        }
+    } else if ((player->stats.partners.frontID == 7 || player->stats.partners.backID == 7)
+               && D_800D124C_main == 0 && D_800CE1D0_main == 0) {
+        if (func_800EFE20_name_81(100.0f) < 50) {
+            D_80101A50_name_81 = 1;
+            if (GwSystem.current_turn & 1) {
+            func_800E9F4C_name_81(0x25, &player->nnlink, &player->nnidx);
+        } else {
+            func_800E9F4C_name_81(0x24, &player->nnlink, &player->nnidx);
+        }
+        } else {
+            D_80101A50_name_81 = -1;
+        }
+    }
+}
+
 
 typedef struct DuelCameraPoints {
     /* 0x00 */ Vec center;

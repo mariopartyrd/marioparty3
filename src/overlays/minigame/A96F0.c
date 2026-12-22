@@ -17,12 +17,15 @@ typedef struct MinigameScrollWork {
     /* 0x50 */ u16 flags;
     /* 0x52 */ u8 unk52;
     /* 0x53 */ s8 target;
-    /* 0x54 */ char unk54[4];
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ char unk55[3];
     /* 0x58 */ f32 unk58;
     /* 0x5C */ f32 unk5C;
     /* 0x60 */ f32 unk60;
     /* 0x64 */ f32 unk64;
-    /* 0x68 */ char unk68[0x18];
+    /* 0x68 */ char unk68[0x10];
+    /* 0x78 */ s32 timer;
+    /* 0x7C */ s32 limit;
     /* 0x80 */ s32 unk80;
     /* 0x84 */ s32 (*updateFunc)(omObjData *);
     /* 0x88 */ void (*endFunc)(omObjData *);
@@ -31,6 +34,7 @@ typedef struct MinigameScrollWork {
     /* 0x94 */ s32 (*landFunc)(omObjData *);
     /* 0x98 */ s32 (*hitFunc)(omObjData *);
     /* 0x9C */ s32 (*followFunc)(omObjData *);
+    /* 0xA0 */ s32 (*timerFunc)(omObjData *);
 } MinigameScrollWork;
 
 typedef struct MinigameTargetWork {
@@ -522,7 +526,34 @@ void func_800D7FA8_minigame(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D80DC_minigame);
+void func_800D80DC_minigame(omObjData *obj) {
+    MinigameScrollWork *work = obj->data;
+    s32 left;
+
+    work->timer++;
+    if (work->timerFunc != NULL && work->timerFunc(obj) == 1) {
+        return;
+    }
+    if (work->limit > 0) {
+        left = work->limit - work->timer;
+        if (left < 45) {
+            switch (left & 2) {
+            case 0:
+                func_8001C258_main(obj->model[0], 4, 4);
+                break;
+            case 2:
+                func_8001C258_main(obj->model[0], 4, 0);
+                break;
+            }
+            if (work->limit <= work->timer) {
+                work->unk54 = 0;
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C258_main(obj->model[1], 4, 4);
+            }
+        }
+    }
+}
+
 
 void func_800D81C8_minigame(omObjData *playerObj, omObjData *obj) {
     MinigameItemWork *work = obj->data;

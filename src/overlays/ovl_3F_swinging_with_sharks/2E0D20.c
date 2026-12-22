@@ -598,7 +598,21 @@ void func_80107628_swinging_with_sharks(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801076DC_swinging_with_sharks);
+void func_801076DC_swinging_with_sharks(omObjData *obj) {
+    if (D_8010B9D0_swinging_with_sharks > 0.0f) {
+        D_8010ACE4_swinging_with_sharks = sindf(D_8010ACE8_swinging_with_sharks) * D_8010B9D0_swinging_with_sharks;
+        D_8010ACE8_swinging_with_sharks += 5.0f;
+        if (D_8010ACE8_swinging_with_sharks > 360.0f) {
+            D_8010ACE8_swinging_with_sharks -= 360.0f;
+        }
+        D_8010B9D0_swinging_with_sharks -= 0.5f;
+        if (D_8010B9D0_swinging_with_sharks <= 0.0f) {
+            D_8010B9D0_swinging_with_sharks = 0.0f;
+        }
+        func_80108C08_swinging_with_sharks(D_8010ACE4_swinging_with_sharks);
+    }
+}
+
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C0_swinging_with_sharks);
 
