@@ -1352,4 +1352,29 @@ void func_80109E1C_dorrie_dip(s32 index) {
     func_8001C814_main(D_8010A260_dorrie_dip->model[index], 2, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109F00_dorrie_dip);
+typedef struct DorrieDipCountdown {
+    /* 0x00 */ s32 timer;
+    /* 0x04 */ s32 index;
+    /* 0x08 */ s32 active;
+} DorrieDipCountdown;
+extern DorrieDipCountdown D_8010A254_dorrie_dip;
+
+void func_80109F00_dorrie_dip(void) {
+    DorriePlayerWork *work = D_800EC598_minigame[0]->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+
+    if (D_8010A254_dorrie_dip.active == 0) {
+        if (angles->angle[D_8010A254_dorrie_dip.index] >= 175.0f && angles->angle[D_8010A254_dorrie_dip.index] < 185.0f) {
+            D_800CDA7C_main[work->pad] |= 0x8000;
+            D_800D5558_main[work->pad] |= 0x8000;
+            D_8010A254_dorrie_dip.active++;
+        }
+    }
+    if (D_8010A254_dorrie_dip.active != 0) {
+        if (--D_8010A254_dorrie_dip.timer == 0) {
+            D_800CDA7C_main[work->pad] |= 0x2000;
+            D_800D5558_main[work->pad] |= 0x2000;
+        }
+    }
+}
+

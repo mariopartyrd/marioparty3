@@ -178,7 +178,27 @@ void func_800E4C2C_minigame(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4C88_minigame);
+void func_800E4C88_minigame(omObjData *obj, u8 part, f32 x, f32 y, f32 z, f32 rx, f32 ry) {
+    u8 mdl = obj->model[part];
+    f32 frame;
+
+    if (obj->mdlcnt <= part) {
+        return;
+    }
+    if (mdl != 0) {
+        frame = HmfModelData[mdl].unk40;
+        if (frame >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02) {
+            if (HmfModelData[mdl].hmf->unk98 != NULL) {
+                HmfModelData[mdl].hmf->unk98->unk08 = 0.0f;
+            }
+            func_8001C6A8_main(mdl, 0.0f);
+        }
+        func_8001C258_main(mdl, 4, 0);
+        Hu3DModelPosSet(mdl, x, y, z);
+        Hu3DModelRotSet(mdl, rx, ry, 0.0f);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4D9C_minigame);
 
@@ -450,6 +470,47 @@ s16 func_800E5A98_minigame(omObjData *obj, s32 dataNum) {
     return func_80017AD8_main(dataNum);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5B08_minigame);
+extern s32 D_800EB820_minigame[][7];
+extern s32 D_800A178C_main[][6];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5C18_minigame);
+void func_800E5B08_minigame(omObjData *obj, u16 index, s32 dataNum, s16 attr, u16 arg4, s32 slot) {
+    s16 motion = func_8000B13C_main(dataNum);
+    func_800E1BA8_minigame_ObjData *data;
+    func_800E1BA8_minigame_UnkE8_ObjData *entry;
+    s32 chr;
+    s32 file;
+
+    if (motion >= 0) {
+        data = obj->data;
+        obj->motion[index] = motion;
+        entry = &data->unkE8[index];
+        entry->unk00 = attr;
+        entry->unk02 = arg4;
+        chr = GwPlayer[data->unk59].chr;
+        file = D_800EB820_minigame[chr][(s16)slot] | D_800A178C_main[chr][0];
+        entry->unk04 = func_800E5A98_minigame(obj, file);
+        entry->unk08 = file;
+    }
+}
+
+
+void func_800E5C18_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, u16 arg4, s32 slot) {
+    s16 motion = func_8001F1FC_main(DataRead(dataNum), 0x18);
+    func_800E1BA8_minigame_ObjData *data;
+    func_800E1BA8_minigame_UnkE8_ObjData *entry;
+    s32 chr;
+    s32 file;
+
+    if (motion >= 0) {
+        data = obj->data;
+        obj->motion[index] = motion;
+        entry = &data->unkE8[index];
+        entry->unk00 = attr | 4;
+        entry->unk02 = arg4;
+        chr = GwPlayer[data->unk59].chr;
+        file = D_800EB820_minigame[chr][(s16)slot] | D_800A178C_main[chr][0];
+        entry->unk04 = func_800E5A98_minigame(obj, file);
+        entry->unk08 = file;
+    }
+}
+

@@ -192,7 +192,7 @@ void func_80088910_main(f32 *, f32, f32, f32);
 extern u16 D_8010DB68_aces_high[];
 
 void func_800335BC_main(char *, u16 *);
-extern u16 D_8010DE50_aces_high;
+extern u16 D_8010DE50_aces_high[2];
 extern f32 D_8010DE54_aces_high[2];
 extern s16 D_8010DE92_aces_high;
 extern s16 D_8010DE94_aces_high;
@@ -360,12 +360,29 @@ void func_80105FC8_aces_high(omObjData *obj) {
     func_8000BBD4_main(sprite, 160, 120);
     func_8000BCC8_main(sprite, 0x8096);
     D_8010DE54_aces_high[0] = D_8010DE54_aces_high[1] = 0.0f;
-    func_800335BC_main("m223_03kaze_IA88", &D_8010DE50_aces_high);
+    func_800335BC_main("m223_03kaze_IA88", D_8010DE50_aces_high);
     func_8001C954_main(obj->model[3]);
     obj->func = func_801061E0_aces_high;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801061E0_aces_high);
+extern u8 D_800D6A90_main;
+extern f32 D_8010DE58_aces_high[];
+extern f32 D_8010DC0C_aces_high;
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+
+void func_801061E0_aces_high(omObjData *obj) {
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010DE58_aces_high[0] += 2.0f;
+        D_8010DC0C_aces_high -= 0.0f;
+        if (D_8010DC0C_aces_high < 0.0f) {
+            D_8010DC0C_aces_high += 360.0f;
+        }
+    }
+    func_8001E888_main(obj->model[3], D_8010DE54_aces_high[0], D_8010DE54_aces_high[1], D_8010DE50_aces_high[0],
+                       D_8010DE50_aces_high[1], "m223_4-cyl11", 0);
+    Hu3DModelRotSet(obj->model[3], 0.0f, D_8010DC0C_aces_high, 0.0f);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801062DC_aces_high);
 
