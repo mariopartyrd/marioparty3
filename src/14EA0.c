@@ -1041,7 +1041,69 @@ void func_80018978_main(f32 mtx[4][4], f32 x, f32 y, f32 z) {
     mtx[3][3] = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018ACC_main);
+f32 func_80018ACC_main(f32 *v, f32 *t, f32 x) {
+    f32 d[2];
+    f32 tm;
+    f32 dd;
+    f32 m;
+    f32 u;
+    f32 a;
+    f32 dt;
+    f32 ym;
+    f32 km;
+    f32 s;
+    f32 e;
+    f32 y0;
+    f32 y1;
+    f32 k0;
+    f32 k1;
+    f32 dk;
+    s32 i;
+    s32 flag;
+    if (v[0] == v[1] && v[0] == v[2] && v[0] == v[3]) {
+        return v[0];
+    }
+    for (i = 1; i < 3; i++) {
+        d[i - 1] = ((v[i] - v[i - 1]) / (t[i] - t[i - 1]) + (v[i + 1] - v[i]) / (t[i + 1] - t[i])) * 0.5f;
+    }
+    flag = 0;
+    tm = (t[2] + t[1]) * 0.5f;
+    dd = d[1] - d[0];
+    if (dd != 0.0f) {
+        m = (d[1] * t[2] - d[0] * t[1] - (v[2] - v[1])) / dd;
+        if (t[1] <= m && m <= t[2]) {
+            flag = 1;
+        }
+    }
+    if (flag == 1) {
+        u = tm - t[1];
+        a = (v[2] - v[1]) / (t[2] - t[1]) - (d[1] - d[0]) / 2.0f;
+        ym = (d[1] - d[0]) / ((t[2] - t[1]) * 2) * u * u + a * u + v[1];
+        km = (d[1] - d[0]) / (t[2] - t[1]) * u + a;
+    } else {
+        u = tm - t[1];
+        ym = (v[2] + v[1]) * (u / (t[2] - t[1]));
+        km = (v[2] - v[1]) * 2 / (t[2] - t[1]) - (d[1] + d[0]) * (u / (t[2] - t[1]));
+    }
+    if (x < tm) {
+        e = tm;
+        s = t[1];
+        y0 = v[1];
+        y1 = ym;
+        k0 = d[0];
+        k1 = km;
+    } else {
+        s = tm;
+        y0 = ym;
+        k0 = km;
+        e = t[2];
+        y1 = v[2];
+        k1 = d[1];
+    }
+    dk = k1 - k0;
+    dt = e - s;
+    return dk / (dt * 2) * (x - s) * (x - s) + ((y1 - y0) / dt - dk / 2.0f) * (x - s) + y0;
+}
 
 f32 func_80018D68_main(f32 *m) {
     f32 m3 = m[3];
