@@ -44,12 +44,12 @@ typedef struct CrowdCoverEntity {
     /* 0x20 */ f32 unk20;
     /* 0x24 */ char unk24[4];
     /* 0x28 */ f32 velX;
-    /* 0x2C */ char unk2C[4];
+    /* 0x2C */ f32 velY;
     /* 0x30 */ f32 velZ;
     /* 0x34 */ f32 unk34;
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 unk3C;
-    /* 0x40 */ char unk40[4];
+    /* 0x40 */ f32 unk40;
 } CrowdCoverEntity; // sizeof 0x44
 
 extern CrowdCoverEntity D_8010CFE0_crowd_cover[];
@@ -270,11 +270,267 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CAF8
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB00_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80106144_crowd_cover);
+typedef struct CrowdSpr3 {
+    u16 v[3];
+} CrowdSpr3;
+
+typedef struct CrowdSprTbl {
+    s16 v[6][3];
+} CrowdSprTbl;
+
+typedef struct CrowdPt {
+    s16 x;
+    s16 y;
+} CrowdPt;
+
+extern CrowdSpr3 D_8010CAF0_crowd_cover;
+extern CrowdSpr3 D_8010CAF8_crowd_cover;
+extern CrowdSprTbl D_8010CB00_crowd_cover;
+extern CrowdPt D_8010C6C4_crowd_cover[];
+extern s16 D_8010CF88_crowd_cover[];
+extern s16 D_8010CFA8_crowd_cover[];
+extern s16 D_8010D862_crowd_cover;
+void func_80106580_crowd_cover(omObjData *);
+s16 func_801091FC_crowd_cover(s32);
+s16 func_80109244_crowd_cover(s16, s16);
+
+void func_80106144_crowd_cover(omObjData *obj) {
+    CrowdSpr3 file = D_8010CAF0_crowd_cover;
+    CrowdSpr3 file2 = D_8010CAF8_crowd_cover;
+    CrowdSprTbl tbl = D_8010CB00_crowd_cover;
+    s32 pad[8];
+    s32 i;
+    s16 k;
+
+    omSetStatBit(obj, 0xA0);
+    D_8010CF88_crowd_cover[0] = func_801091FC_crowd_cover(0x590000);
+    D_8010CFA8_crowd_cover[0] = func_80109244_crowd_cover(D_8010CF88_crowd_cover[0], 1);
+    func_80054904_main(D_8010CFA8_crowd_cover[0], 0, 160, 120);
+    HuSprAttrSet(D_8010CFA8_crowd_cover[0], 0, 0x4000);
+    D_8010CF88_crowd_cover[3] = func_801091FC_crowd_cover(0x59000A);
+    D_8010CFA8_crowd_cover[4] = func_80109244_crowd_cover(D_8010CF88_crowd_cover[3], 1);
+    func_80054904_main(D_8010CFA8_crowd_cover[4], 0, 160, 198);
+    HuSprAttrSet(D_8010CFA8_crowd_cover[4], 0, 0x100C);
+    D_8010CF88_crowd_cover[2] = func_801091FC_crowd_cover(file2.v[D_8010D860_crowd_cover] | 0x590000);
+    D_8010CFA8_crowd_cover[2] = func_80109244_crowd_cover(D_8010CF88_crowd_cover[2], 3);
+    k = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 6.0);
+    for (i = 0; i < 3; i++) {
+        func_80054904_main(D_8010CFA8_crowd_cover[2], i, D_8010C6C4_crowd_cover[i].x, D_8010C6C4_crowd_cover[i].y);
+        HuSprAttrSet(D_8010CFA8_crowd_cover[2], i, 0x1008);
+        func_80054FF8_main(D_8010CFA8_crowd_cover[2], i, tbl.v[k][i]);
+    }
+    D_8010CF88_crowd_cover[1] = func_801091FC_crowd_cover(file.v[D_8010D860_crowd_cover] | 0x590000);
+    D_8010CFA8_crowd_cover[1] = func_80109244_crowd_cover(D_8010CF88_crowd_cover[1], 1);
+    func_80054904_main(D_8010CFA8_crowd_cover[1], 0, 160, 110);
+    D_8010D862_crowd_cover = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0);
+    func_80054FF8_main(D_8010CFA8_crowd_cover[1], 0, tbl.v[k][D_8010D862_crowd_cover]);
+    HuSprAttrSet(D_8010CFA8_crowd_cover[1], 0, 0x405808);
+    D_8010CF88_crowd_cover[4] = func_801091FC_crowd_cover(0x59000B);
+    D_8010CFA8_crowd_cover[5] = func_80109244_crowd_cover(D_8010CF88_crowd_cover[4], 1);
+    func_80054904_main(D_8010CFA8_crowd_cover[5], 0, 160, 110);
+    HuSprScaleSet(D_8010CFA8_crowd_cover[5], 0, 1.2f, 1.2f);
+    HuSprAttrSet(D_8010CFA8_crowd_cover[5], 0, 0x940C);
+    obj->func = func_80106580_crowd_cover;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB48_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80106580_crowd_cover);
+typedef struct CrowdSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ u8 unk2B;
+    /* 0x2C */ u8 unk2C;
+    /* 0x2D */ u8 unk2D;
+    /* 0x2E */ u8 unk2E;
+    /* 0x2F */ u8 unk2F;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ u8 unk31;
+    /* 0x32 */ s16 unk32;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36;
+} CrowdSetupEnt;
+
+typedef struct CrowdSetupWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[0x118];
+    /* 0x158 */ CrowdSetupEnt *unk158;
+} CrowdSetupWork;
+
+typedef struct CrowdSnd3 {
+    s16 v[3];
+} CrowdSnd3;
+
+#define CROWD_ENT(n) (((CrowdSetupWork *)D_800EC598_minigame[n]->data)->unk158)
+
+extern CrowdSnd3 D_8010CB48_crowd_cover;
+extern s16 D_8010CF80_crowd_cover;
+extern s16 D_8010CF82_crowd_cover;
+extern s32 D_8010C6D0_crowd_cover;
+extern s32 D_8010C6D4_crowd_cover;
+extern s32 D_8010C6D8_crowd_cover;
+extern u16 D_800D530C_main;
+void func_8010BB4C_crowd_cover();
+extern s8 HmfPauseF;
+void func_8010C61C_crowd_cover(void);
+
+void func_80106580_crowd_cover(omObjData *obj) {
+    CrowdSnd3 snd = D_8010CB48_crowd_cover;
+
+    if (HmfPauseF != 0) {
+        HuSprAttrSet(D_8010CFA8_crowd_cover[1], 0, 0x8000);
+        return;
+    }
+    HuSprAttrReset(D_8010CFA8_crowd_cover[1], 0, 0x8000);
+    switch (D_8010CFD8_crowd_cover) {
+        case 0:
+            func_8001AC8C_main(0xC0, func_8010BB4C_crowd_cover, 2);
+            D_8010CF80_crowd_cover = 0;
+            func_80055458_main(D_8010CFA8_crowd_cover[1], 0, 0);
+            GMesCreate(6);
+            D_8010C6C0_crowd_cover = 900;
+            D_8010CFD8_crowd_cover++;
+            HuAudFXPlay(snd.v[D_8010D860_crowd_cover]);
+            D_8010CF82_crowd_cover = 45;
+        case 1:
+            if (--D_8010CF82_crowd_cover == 0) {
+                HuAudSeqPlay(0x31);
+            }
+            if (GMesStatGet() == 0) {
+                D_8010CFD8_crowd_cover++;
+                GMesCreate(0x1A, (D_8010C6C0_crowd_cover + 29) / 30, 160, 32);
+                HuAudFXPlay(0xE);
+            }
+            break;
+        case 2:
+            if (D_8010CF80_crowd_cover < 0x100) {
+                D_8010CF80_crowd_cover += 8;
+                func_80055458_main(D_8010CFA8_crowd_cover[1], 0, D_8010CF80_crowd_cover);
+            } else {
+                func_80055458_main(D_8010CFA8_crowd_cover[1], 0, 0x100);
+            }
+            D_8010C6C0_crowd_cover--;
+            func_8003F578_main((D_8010C6C0_crowd_cover + 29) / 30);
+            if (D_8010C6C0_crowd_cover == 0) {
+                D_8010CFD8_crowd_cover = 3;
+            }
+            if (CROWD_ENT(0)->unk32 | CROWD_ENT(1)->unk32) {
+                D_8010CFD8_crowd_cover = 3;
+                if (CROWD_ENT(0)->unk32 != 0 && CROWD_ENT(1)->unk32 != 0) {
+                    CROWD_ENT(func_80108F1C_crowd_cover() & 1)->unk32 = 0;
+                }
+            }
+            break;
+        case 3:
+            if (CROWD_ENT(0)->unk32 != 0) {
+                if (CROWD_ENT(0)->unk32 == D_8010D862_crowd_cover + 1) {
+                    D_8010C6D4_crowd_cover = 0;
+                    CROWD_ENT(0)->unk2C = 1;
+                    CROWD_ENT(1)->unk2C = 0;
+                } else {
+                    D_8010C6D4_crowd_cover = 1;
+                    D_8010C6D8_crowd_cover = CROWD_ENT(0)->unk32;
+                    CROWD_ENT(0)->unk2C = 0;
+                    CROWD_ENT(1)->unk2C = 1;
+                }
+                D_8010C6D0_crowd_cover = 36;
+            } else if (CROWD_ENT(1)->unk32 != 0) {
+                if (CROWD_ENT(1)->unk32 == D_8010D862_crowd_cover + 1) {
+                    D_8010C6D4_crowd_cover = 1;
+                    CROWD_ENT(0)->unk2C = 0;
+                    CROWD_ENT(1)->unk2C = 1;
+                } else {
+                    D_8010C6D4_crowd_cover = 0;
+                    D_8010C6D8_crowd_cover = CROWD_ENT(1)->unk32;
+                    CROWD_ENT(0)->unk2C = 1;
+                    CROWD_ENT(1)->unk2C = 0;
+                }
+            } else {
+                D_8010C6D4_crowd_cover = -1;
+            }
+            D_8010C6D0_crowd_cover = 15;
+            func_8003F5C0_main();
+            GMesCreate(0x11);
+            HuAudSeqFadeOut(120);
+            D_8010CFD8_crowd_cover++;
+            break;
+        case 4:
+            if (D_8010CF80_crowd_cover < 0x100) {
+                D_8010CF80_crowd_cover += 8;
+                func_80055458_main(D_8010CFA8_crowd_cover[1], 0, D_8010CF80_crowd_cover);
+            } else {
+                func_80055458_main(D_8010CFA8_crowd_cover[1], 0, 0x100);
+            }
+            D_8010C6C0_crowd_cover -= 10;
+            if (D_8010C6C0_crowd_cover <= 0) {
+                D_8010C6C0_crowd_cover = 0;
+                if (GMesStatGet() == 0) {
+                    if (D_8010C6D0_crowd_cover == 15) {
+                        HuSprAttrReset(D_8010CFA8_crowd_cover[5], 0, 0x8000);
+                        if (D_8010C6D8_crowd_cover == 0) {
+                            HuAudFXPlay((D_8010C6D4_crowd_cover == -1) ? 0x4B6 : 0x4B5);
+                            func_80054904_main(D_8010CFA8_crowd_cover[5], 0, D_8010C6C4_crowd_cover[D_8010D862_crowd_cover].x, D_8010C6C4_crowd_cover[D_8010D862_crowd_cover].y);
+                        } else {
+                            HuAudFXPlay(0x4B6);
+                            func_80054FF8_main(D_8010CFA8_crowd_cover[5], 0, 1);
+                            func_80054904_main(D_8010CFA8_crowd_cover[5], 0, D_8010C6C4_crowd_cover[D_8010C6D8_crowd_cover - 1].x, D_8010C6C4_crowd_cover[D_8010C6D8_crowd_cover - 1].y);
+                        }
+                    }
+                    if (--D_8010C6D0_crowd_cover == 0) {
+                        if (D_8010C6D4_crowd_cover == -1) {
+                            GMesCreate(0x20);
+                            HuAudSeqPlay(0x6C);
+                        } else {
+                            GMesCreate(0x16, CROWD_ENT(D_8010C6D4_crowd_cover)->unk29);
+                            HuAudSeqPlay(0x67);
+                        }
+                        D_8010C6D0_crowd_cover = 15;
+                        D_8010CFD8_crowd_cover++;
+                    }
+                }
+            }
+            break;
+        case 5:
+            if (GMesStatGet() == 0) {
+                if (--D_8010C6D0_crowd_cover == 0) {
+                    D_8010CFD8_crowd_cover++;
+                }
+            }
+            break;
+        case 6:
+            if (D_8010C6D0_crowd_cover != 0) {
+                if (--D_8010C6D0_crowd_cover == 0) {
+                    D_8010CFD8_crowd_cover++;
+                }
+            } else {
+                D_8010C6D0_crowd_cover = 16;
+                WipeCreateOut(0, D_8010C6D0_crowd_cover);
+                HuAudSeqFadeOut(D_8010C6D0_crowd_cover);
+                func_8004AB0C_main(D_8010C6D0_crowd_cover);
+            }
+            break;
+        case 7:
+            func_8004A950_main();
+            omOvlReturnEx(1);
+            func_8010C61C_crowd_cover();
+            break;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010C6D0_crowd_cover = 0;
+        D_8010CFD8_crowd_cover = 6;
+    }
+}
 
 void func_80106CB8_crowd_cover(void) {
     s32 i;
@@ -305,36 +561,6 @@ typedef struct CrowdMot3 {
 typedef struct CrowdMdl3 {
     s16 v[3];
 } CrowdMdl3;
-
-typedef struct CrowdSetupEnt {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-    /* 0x0C */ char unk0C[8];
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ f32 unk1C;
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[2];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ u8 unk28;
-    /* 0x29 */ u8 unk29;
-    /* 0x2A */ u8 unk2A;
-    /* 0x2B */ u8 unk2B;
-    /* 0x2C */ u8 unk2C;
-    /* 0x2D */ u8 unk2D;
-    /* 0x2E */ u8 unk2E;
-    /* 0x2F */ u8 unk2F;
-    /* 0x30 */ u8 unk30;
-    /* 0x31 */ u8 unk31;
-} CrowdSetupEnt;
-
-typedef struct CrowdSetupWork {
-    /* 0x000 */ char unk000[0x3C];
-    /* 0x03C */ f32 unk3C;
-    /* 0x040 */ char unk040[0x118];
-    /* 0x158 */ CrowdSetupEnt *unk158;
-} CrowdSetupWork;
 
 extern s32 D_800A178C_main[][6];
 extern u8 D_8010C6E4_crowd_cover;
@@ -521,7 +747,141 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC00
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC08_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107554_crowd_cover);
+typedef struct CrowdS16x4 {
+    s16 v[4];
+} CrowdS16x4;
+
+extern CrowdS16x4 D_8010CBF8_crowd_cover;
+extern CrowdS16x4 D_8010CC00_crowd_cover;
+extern CrowdSnd3 D_8010CC08_crowd_cover;
+u16 func_80107C5C_crowd_cover(omObjData *);
+void func_801090CC_crowd_cover(s16 model, char *name, s16 part, Vec *out);
+void func_80045F1C_main(s32, s32, s32);
+void func_8008A120_main(f32 (*)[4], f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_800E4A90_minigame(omObjData *);
+void func_800E4E30_minigame(omObjData *);
+void func_800E5690_minigame(omObjData *, s32);
+
+void func_80107554_crowd_cover(omObjData *obj) {
+    CrowdIdx8 idx = D_8010CB70_crowd_cover;
+    CrowdS16x4 wait = D_8010CBF8_crowd_cover;
+    CrowdS16x4 unused = D_8010CC00_crowd_cover;
+    CrowdSnd3 ans = D_8010CC08_crowd_cover;
+    s32 pad[3];
+    Vec pos;
+    CrowdCoverInitWork *work;
+    CrowdSetupEnt *e;
+    f32(*mtx)[4];
+    f32 rot;
+    s8 port;
+    u16 btn;
+    s32 mdl;
+
+    work = obj->data;
+    e = work->unk158;
+    port = work->unk57;
+    rot = work->unk3C;
+    func_800E4A90_minigame(obj);
+    switch (D_8010CFD8_crowd_cover) {
+        case 0:
+            if (e->unk2D != 0) {
+                e->unk34 = wait.v[e->unk2B] + (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * wait.v[e->unk2B]);
+                if ((s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 100.0) < (e->unk2B + 1) * 20) {
+                    e->unk36 = ans.v[D_8010D862_crowd_cover];
+                } else {
+                    e->unk36 = ans.v[(s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0)];
+                }
+            }
+            break;
+        case 2:
+            if (e->unk2D == 0) {
+                btn = D_800D5558_main[port];
+            } else {
+                btn = func_80107C5C_crowd_cover(obj);
+            }
+            if (btn & 0xE000) {
+                if (btn & 0x8000) {
+                    e->unk32 = 3;
+                } else if (btn & 0x4000) {
+                    e->unk32 = 2;
+                } else if (btn & 0x2000) {
+                    e->unk32 = 1;
+                }
+            }
+            break;
+        case 3:
+            if (e->unk32 != 0) {
+                HuAudFXPlay(0x4B4);
+                func_8001C258_main(obj->model[2], 4, 4);
+                func_8001C258_main(obj->model[e->unk32 + 1], 4, 0);
+            } else {
+                func_800E5690_minigame(obj, 0);
+                mdl = obj->model[9];
+                func_801090CC_crowd_cover(obj->model[0], D_8010CBE0_crowd_cover, (s32)HmfModelData[obj->model[0]].unk40, &pos);
+                func_8001C258_main(mdl, 4, 0);
+                Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z + 10.0);
+                Hu3DModelScaleSet(mdl, 0.4f, 0.4f, 0.4f);
+                func_8001C6A8_main(mdl, 0.0f);
+                func_8001C92C_main(mdl, 2.0f);
+                func_8001C814_main(mdl, 1, 0);
+                func_8001C258_main(obj->model[2], 4, 4);
+            }
+        case 4:
+            if (rot > 0.0) {
+                rot -= 30.0;
+            } else if (e->unk32 != 0) {
+                rot = 0.0f;
+                func_800E5690_minigame(obj, 0x27);
+                if (HmfModelData[obj->model[0]].unk40 == D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 - 2.0) {
+                    omVibrate((s8)work->unk59, 2, 3, 10);
+                }
+            }
+            break;
+        case 5:
+            if (e->unk20 == 0) {
+                if (e->unk32 != 0) {
+                    mdl = obj->model[9];
+                    func_801090CC_crowd_cover(obj->model[0], D_8010CBE0_crowd_cover, (s32)HmfModelData[obj->model[0]].unk40, &pos);
+                    func_8001C258_main(mdl, 4, 0);
+                    Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z + 10.0);
+                    Hu3DModelScaleSet(mdl, 0.4f, 0.4f, 0.4f);
+                    func_8001C6A8_main(mdl, 0.0f);
+                    func_8001C92C_main(mdl, 2.0f);
+                    func_8001C814_main(mdl, 1, 0);
+                    func_8001C258_main(obj->model[e->unk32 + 1], 4, 4);
+                }
+                if (e->unk2C != 0) {
+                    GwPlayer[(s8)work->unk59].bonusCoin += 10;
+                    func_80017954_main(obj->model[0], 2, idx.v[e->unk29], e->unk2F);
+                    func_800E5690_minigame(obj, 0xD);
+                    func_80045F1C_main(e->unk24, -1, e->unk2A);
+                } else {
+                    func_80017954_main(obj->model[0], 2, idx.v[e->unk29], e->unk30);
+                    func_800E5690_minigame(obj, 0xE);
+                }
+                e->unk20++;
+            }
+            break;
+        case 6:
+            if (work != NULL) {
+                HuMemFree(work->unkE8);
+                HuMemFree(work->unk158);
+                HuMemFree(work);
+                obj->data = NULL;
+                obj->func = NULL;
+            }
+            return;
+        case 7:
+            return;
+    }
+    mtx = HmfModelData[obj->model[0]].mtx;
+    guMtxIdentF(mtx);
+    func_8008A120_main(mtx, -50.0f);
+    func_80017D24_main(mtx, 0.0f, rot, 0.0f);
+    work->unk3C = rot;
+    func_800E4E30_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C_crowd_cover);
 
@@ -561,7 +921,73 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC84
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CDEC_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107E40_crowd_cover);
+typedef struct CrowdPos30 {
+    Vec v[30];
+} CrowdPos30;
+
+typedef struct CrowdFile3 {
+    u16 v[3];
+} CrowdFile3;
+
+extern CrowdPos30 D_8010CC84_crowd_cover;
+extern CrowdFile3 D_8010CDEC_crowd_cover;
+extern s16 D_8010D864_crowd_cover;
+void func_80108238_crowd_cover(omObjData *);
+s16 func_801091FC_crowd_cover(s32);
+s16 func_8010A12C_crowd_cover(s16 index, s32 flags);
+void func_8010ADBC_crowd_cover(s16 id, f32 x, f32 y, f32 z);
+
+void func_80107E40_crowd_cover(omObjData *obj) {
+    CrowdPos30 pos = D_8010CC84_crowd_cover;
+    s16 order[30];
+    CrowdFile3 file = D_8010CDEC_crowd_cover;
+    CrowdCoverEntity *e;
+    s32 i;
+    s16 j;
+    s16 tmp;
+
+    D_8010D864_crowd_cover = func_801091FC_crowd_cover(file.v[D_8010D860_crowd_cover] | 0x590000);
+    D_8010D866_crowd_cover = 30;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.8f;
+    for (i = 0; i < D_8010D866_crowd_cover; i++) {
+        order[i] = i;
+    }
+    for (i = D_8010D866_crowd_cover; i > 0; i--) {
+        j = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * i);
+        tmp = order[i - 1];
+        order[i - 1] = order[j];
+        order[j] = tmp;
+    }
+    e = D_8010CFE0_crowd_cover;
+    for (i = 0; i < D_8010D866_crowd_cover; i++, e++) {
+        e->id = func_8010A12C_crowd_cover(D_8010D864_crowd_cover, 0x401808);
+        e->model = func_8000B0D4_main(9, 0x2C9);
+        func_8001FA68_main(e->model);
+        func_8001F9E4_main(e->model, 0xFF);
+        e->pos.x = pos.v[order[i]].x;
+        e->pos.y = pos.v[order[i]].y;
+        e->pos.z = pos.v[order[i]].z;
+        e->state = 1;
+        e->dir = 0;
+        e->timer = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 30.0) + 1;
+        e->velX = e->velY = e->velZ = 0.0f;
+        e->unk06 = e->unk07 = 0;
+        e->unk0C = 0.0f;
+        e->unk34 = (f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 360.0;
+        e->unk38 = e->unk3C = e->unk40 = 0.0f;
+        if (D_8010D860_crowd_cover == 1) {
+            e->unk34 = (u16)func_8000B0A0_main(0x10013, 0x2DD);
+        } else if (D_8010D860_crowd_cover == 2) {
+            e->unk3C = e->dir * 4;
+        }
+        func_8010ADBC_crowd_cover(e->id, 16.0f, 32.0f, 0.0f);
+        func_8010AE5C_crowd_cover(e->id, e->pos.x, e->pos.y, e->pos.z);
+        func_8010AF14_crowd_cover(e->id, 2.5f, 2.5f, 1.0f);
+        Hu3DModelScaleSet(e->model, 0.45f, 0.45f, 0.45f);
+    }
+    obj->func = func_80108238_crowd_cover;
+}
 
 void func_80108238_crowd_cover(omObjData *obj) {
     CrowdCoverEntity *e;
