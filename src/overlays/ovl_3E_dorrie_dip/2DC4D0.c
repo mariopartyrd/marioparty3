@@ -2,10 +2,10 @@
 
 typedef struct {
     /* 0x00 */ Vec pos;
-    /* 0x0C */ s32 unk0C;
+    /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ s32 unk14;
-    /* 0x18 */ char unk18[4];
+    /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
 } func_80108128_dorrie_dip_ObjData;
 
@@ -69,10 +69,10 @@ typedef struct DorrieDipFishWork {
     /* 0x00 */ f32 x[5];
     /* 0x14 */ f32 dist[5];
     /* 0x28 */ f32 z[5];
-    /* 0x3C */ s32 timer[5];
-    /* 0x50 */ char unk50[0x14];
+    /* 0x3C */ f32 timer[5];
+    /* 0x50 */ f32 scale[5];
     /* 0x64 */ f32 unk64[5];
-    /* 0x78 */ s32 unk78[5];
+    /* 0x78 */ f32 unk78[5];
     /* 0x8C */ f32 unk8C[5];
     /* 0xA0 */ u32 flags[5];
     /* 0xB4 */ s32 slot[5];
@@ -151,6 +151,8 @@ void func_80108EA0_dorrie_dip(s32);
 extern s16 D_8010A1FA_dorrie_dip;
 void *HuMemAllocTag(s32 size, s16 tag);
 void func_800E6F0C_minigame(s32);
+
+void func_8000CFA4_main(s16, f32, f32, f32);
 
 void func_801059A0_dorrie_dip(void) {
     omObjData *obj;
@@ -344,7 +346,46 @@ void func_8010601C_dorrie_dip(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106210_dorrie_dip);
+void func_80106210_dorrie_dip(omObjData *obj) {
+    DorrieDipAngleData *angles = obj->data;
+    s32 i;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    for (i = 0; i < 6; i++) {
+        x = sindf(angles->angle[i]) * 450.0f;
+        y = D_8010A22C_dorrie_dip;
+        z = cosdf(angles->angle[i]) * 450.0f;
+        if (i == 0) {
+            omSetTra(obj, x, y, z);
+            omSetRot(obj, 0.0f, angles->angle[0], 0.0f);
+        } else {
+            Hu3DModelPosSet(obj->model[i], x, y, z);
+            Hu3DModelRotSet(obj->model[i], 0.0f, angles->angle[i], 0.0f);
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        Hu3DModelPosSet(obj->model[i + 6], sindf(angles->angle[i]) * 450.0f, 0.0f, cosdf(angles->angle[i]) * 450.0f);
+        Hu3DModelRotSet(obj->model[i + 6], 0.0f, angles->angle[i], 0.0f);
+    }
+    for (i = 0; i < 6; i++) {
+        if (angles->flags[i] & 1) {
+            angles->angle[i] -= angles->unk30[i];
+            if (angles->angle[i] <= 0.0f) {
+                angles->angle[i] += 360.0f;
+            }
+            angles->unk30[i] += 0.2f;
+            if (angles->unk30[i] > 4.8f) {
+                angles->unk30[i] = 4.8f;
+            }
+            if (angles->unk30[i] >= 4.0f && angles->unk30[i] < 4.2f) {
+                func_8001C258_main(D_8010A230_dorrie_dip->model[i + 6], 4, 0);
+                func_8001C814_main(D_8010A230_dorrie_dip->model[i + 6], 2, 2);
+            }
+        }
+    }
+}
 
 void func_801064FC_dorrie_dip(void) {
     DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
@@ -573,7 +614,7 @@ void func_80107690_dorrie_dip(void) {
             work->slot[n] = i;
             work->unk64[n] = 30.0f;
             work->unk8C[n] = 0.0f;
-            work->unk78[n] = 0;
+            work->unk78[n] = 0.0f;
             if (n == 0) {
                 omSetTra(obj, work->x[0], work->dist[0], work->z[0]);
                 omSetSca(obj, 3.0f, 3.0f, 3.0f);
@@ -592,7 +633,55 @@ void func_80107690_dorrie_dip(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801079D4_dorrie_dip);
+void func_801079D4_dorrie_dip(omObjData *obj) {
+    DorrieDipFishWork *work = obj->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    DorrieDipWork *base = D_8010A238_dorrie_dip->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        if (i == 0) {
+            omSetTra(obj, work->x[i], work->dist[i], work->z[i]);
+        } else {
+            Hu3DModelPosSet(obj->model[i], work->x[i], work->dist[i], work->z[i]);
+        }
+        Hu3DModelPosSet(obj->model[i + 5], work->x[i], work->unk64[i], work->z[i]);
+        if (work->flags[i] & 4) {
+            work->scale[i] = 1.0f;
+        } else {
+            work->scale[i] = (1440.0f - work->dist[i]) / 1440.0f;
+        }
+        Hu3DModelScaleSet(obj->model[i + 5], work->scale[i], 1.0f, work->scale[i]);
+        if (work->flags[i] & 1) {
+            work->x[i] = sindf(angles->angle[work->slot[i]]) * 450.0f;
+            work->dist[i] = D_8010A22C_dorrie_dip + 60.0f;
+            work->z[i] = cosdf(angles->angle[work->slot[i]]) * 450.0f;
+        }
+        if (work->flags[i] & 2) {
+            work->dist[i] += work->timer[i];
+            work->timer[i] -= 3.0f;
+            if (work->dist[i] <= 60.0f) {
+                work->dist[i] = 60.0f;
+                work->flags[i] &= ~2;
+                work->flags[i] |= 1;
+            }
+        }
+        if (work->flags[i] & 4) {
+            work->x[i] = base->pos.x;
+            work->dist[i] = base->pos.y + 80.0f;
+            work->z[i] = base->pos.z;
+            work->unk64[i] = base->pos.y + 30.0f;
+        }
+        if (work->flags[i] & 8) {
+            work->dist[i] = sindf(work->unk78[i]) * 50.0f + work->unk8C[i];
+            work->unk78[i] += 5.0f;
+            if (work->unk78[i] >= 360.0f) {
+                work->unk78[i] -= 360.0f;
+            }
+            func_8000CFA4_main(D_8010A1FA_dorrie_dip, work->x[i], work->dist[i], work->z[i]);
+        }
+    }
+}
 
 void func_80107D08_dorrie_dip(void) {
     DorrieDipFishWork *work = D_8010A23C_dorrie_dip->data;
@@ -600,7 +689,7 @@ void func_80107D08_dorrie_dip(void) {
 
     for (i = 0; i < 5; i++) {
         work->flags[i] |= 2;
-        work->timer[i] = 0;
+        work->timer[i] = 0.0f;
         work->dist[i] = 1500.0f;
     }
 }
@@ -629,13 +718,49 @@ void func_80107D58_dorrie_dip(void) {
     omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107EE0_dorrie_dip);
+void func_80107EE0_dorrie_dip(omObjData *obj) {
+    func_80108128_dorrie_dip_ObjData *work = obj->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    DorrieDipWork *base = D_8010A238_dorrie_dip->data;
+
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    omSetRot(obj, 0.0f, work->unk10, 0.0f);
+    Hu3DModelPosSet(obj->model[1], work->pos.x, work->unk1C, work->pos.z);
+    if (work->unk14 & 4) {
+        work->unk18 = 1.0f;
+    } else {
+        work->unk18 = (1440.0f - work->pos.y) / 1440.0f;
+    }
+    Hu3DModelScaleSet(obj->model[1], work->unk18, 1.0f, work->unk18);
+    if (work->unk14 & 2) {
+        work->pos.x = sindf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+        work->pos.y = 50.0f;
+        work->pos.z = cosdf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+        work->unk10 = angles->angle[D_8010A200_dorrie_dip];
+    }
+    if (work->unk14 & 1) {
+        work->pos.y += work->unk0C;
+        work->unk0C -= 3.0f;
+        work->unk10 = angles->angle[D_8010A200_dorrie_dip];
+        if (work->pos.y <= 60.0f) {
+            work->pos.y = 60.0f;
+            work->unk14 &= ~1;
+            work->unk14 |= 2;
+        }
+    }
+    if (work->unk14 & 4) {
+        work->pos.x = base->pos.x;
+        work->pos.y = base->pos.y + 60.0f;
+        work->pos.z = base->pos.z;
+        work->unk1C = base->pos.y + 30.0f;
+    }
+}
 
 void func_80108128_dorrie_dip(void) {
     func_80108128_dorrie_dip_ObjData *temp_data = D_8010A234_dorrie_dip->data;
 
     temp_data->unk14 |= 1;
-    temp_data->unk0C = 0;
+    temp_data->unk0C = 0.0f;
 }
 
 void func_80108148_dorrie_dip(void) {
@@ -653,7 +778,50 @@ void func_801081A8_dorrie_dip(void) {
     omAddPrcObj(func_801081D4_dorrie_dip, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801081D4_dorrie_dip);
+void func_801081D4_dorrie_dip(void) {
+    func_80108128_dorrie_dip_ObjData *work = D_8010A234_dorrie_dip->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    f32 radius;
+    f32 speed;
+    s32 falling;
+
+    work->unk14 &= ~2;
+    if (D_8010A220_dorrie_dip == D_8010A200_dorrie_dip) {
+        while (work->unk10 != 0.0f) {
+            work->unk10 += 9.0f;
+            if (work->unk10 >= 360.0f) {
+                work->unk10 = 0.0f;
+            }
+            HuPrcVSleep();
+        }
+        func_8001C5B4_main(D_8010A234_dorrie_dip->model[0], D_8010A234_dorrie_dip->motion[1]);
+        func_8001C814_main(D_8010A234_dorrie_dip->model[0], 2, 2);
+        HuAudFXPlay(0x4E2);
+        omDelPrcObj(NULL);
+    }
+    radius = 450.0f;
+    speed = 90.0f;
+    falling = 0;
+    work->unk10 = angles->angle[D_8010A200_dorrie_dip];
+    func_8001C5B4_main(D_8010A234_dorrie_dip->model[0], D_8010A234_dorrie_dip->motion[1]);
+    do {
+        work->pos.x = radius * sindf(angles->angle[D_8010A200_dorrie_dip]);
+        work->pos.y += speed;
+        speed -= 10.0f;
+        radius += 30.0f;
+        if (work->pos.y < 80.0f) {
+            work->pos.y = 80.0f;
+            if (falling == 0) {
+                falling = 1;
+                func_8001C5B4_main(D_8010A234_dorrie_dip->model[0], D_8010A234_dorrie_dip->motion[2]);
+                func_8001C814_main(D_8010A234_dorrie_dip->model[0], 2, 2);
+            }
+        }
+        work->pos.z = radius * cosdf(angles->angle[D_8010A200_dorrie_dip]);
+        HuPrcVSleep();
+    } while (radius < 1050.0f);
+    omDelPrcObj(NULL);
+}
 
 void func_80108458_dorrie_dip(void) {
     omAddPrcObj(func_80108484_dorrie_dip, 80, 0, 0);
