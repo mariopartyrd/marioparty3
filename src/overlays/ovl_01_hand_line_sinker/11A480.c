@@ -1727,13 +1727,48 @@ f32 func_8010AAEC_hand_line_sinker(f32 x) {
     return x;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010ABD4_hand_line_sinker);
-
 extern f32 D_8010C130_hand_line_sinker;
 extern f32 D_8010C134_hand_line_sinker;
 extern f32 D_8010C138_hand_line_sinker;
 extern f32 D_8010C13C_hand_line_sinker;
 extern f32 D_8010C140_hand_line_sinker;
+
+// The C below does the same thing, but it does not match: the ROM has one more nop
+// after the second logf call. The normal build uses the assembly.
+#ifdef NON_MATCHING
+f32 func_8010ABD4_hand_line_sinker(f32 a) {
+    f32 b;
+    f32 t;
+    f32 s;
+    f32 lo;
+    f32 hi;
+    f32 result;
+
+    b = (D_8010C140_hand_line_sinker - D_8010C138_hand_line_sinker) / (D_8010C13C_hand_line_sinker - D_8010C134_hand_line_sinker) - a * (D_8010C134_hand_line_sinker + D_8010C13C_hand_line_sinker);
+    t = 2.0f * a * D_8010C134_hand_line_sinker + b;
+    s = HuSqrtf(t * t + 1.0f);
+    if (t + s > 0.0f) {
+        lo = t * s + logf(t + s);
+    } else {
+        lo = t * s - 1.0f;
+    }
+    t = 2.0f * a * D_8010C13C_hand_line_sinker + b;
+    s = HuSqrtf(t * t + 1.0f);
+    if (t + s > 0.0f) {
+        hi = t * s + logf(t + s);
+    } else {
+        hi = t * s - 1.0f;
+    }
+    if (a != 0.0f) {
+        result = (hi - lo) / (a * 4.0f) - D_8010C130_hand_line_sinker;
+    } else {
+        result = -D_8010C130_hand_line_sinker;
+    }
+    return result;
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010ABD4_hand_line_sinker);
+#endif
 
 void func_8010AD7C_hand_line_sinker(omObjData *obj, f32 length, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
     HlsLineData *work = obj->data;
