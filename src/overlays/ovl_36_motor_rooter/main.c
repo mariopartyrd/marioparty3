@@ -31,32 +31,64 @@ enum {
 
 typedef struct {
     /* 0x00 */ omObjData *unk00;
-    /* 0x04 */ char unk04[0x48];
+    /* 0x04 */ s16 unk04[21];
+    /* 0x2E */ s16 unk2E[3];
+    /* 0x34 */ s16 unk34[3][3];
+    /* 0x46 */ s16 unk46[3];
     /* 0x4C */ s16 unk4C[10];
     /* 0x60 */ s16 unk60[10];
     /* 0x74 */ s16 unk74[10];
     /* 0x88 */ char unk88[2];
     /* 0x8A */ s16 unk8A;
     /* 0x8C */ omObjData *unk8C;
-    /* 0x90 */ char unk90[0x64];
+    /* 0x90 */ s16 unk90[15];
+    /* 0xAE */ s16 unkAE;
+    /* 0xB0 */ char unkB0[0x44];
 } PlayerView; // Size 0xF4
 
 typedef struct {
+    /* 0x00 */ s8 unk00[0x20];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0xC];
+} MinigameData_Unk1A4; // Size 0x30
+
+typedef struct {
     /* 0x000 */ PlayerView *views;
-    /* 0x004 */ char unk04[8];
+    /* 0x004 */ f32 unk04;
+    /* 0x008 */ f32 unk08;
     /* 0x00C */ s16 unk0C;
-    /* 0x00E */ char unk0E[0x196];
-    /* 0x1A4 */ u8 unk1A4[0x30]; // mtx?
-} MinigameData;                  // Size 0x1D4
+    /* 0x00E */ s16 unk0E;
+    /* 0x010 */ f32 unk10;
+    /* 0x014 */ s16 unk14[100];
+    /* 0x0DC */ s16 unkDC[100];
+    /* 0x1A4 */ MinigameData_Unk1A4 unk1A4;
+} MinigameData; // Size 0x1D4
 
 typedef struct {
     /* 0x00 */ omObjData *unk00;
-    /* 0x04 */ char unk04[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ f32 unk0C;
-    /* 0x10 */ char unk10[0xC];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ s8 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ f32 unk18;
     /* 0x1C */ s16 unk1C;
-    /* 0x1E */ char unk1E[0x6E];
+    /* 0x1E */ s16 unk1E[5];
+    /* 0x28 */ s16 unk28[5];
+    /* 0x32 */ u8 unk32;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[0x12];
+    /* 0x48 */ s16 unk48;
+    /* 0x4A */ s16 unk4A;
+    /* 0x4C */ s16 unk4C;
+    /* 0x4E */ char unk4E[0xA];
+    /* 0x58 */ Vec unk58;
+    /* 0x64 */ char unk64[0x10];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ u16 unk78;
+    /* 0x7A */ char unk7A[0x12];
 } D_801137C8_motor_rooter_Struct; // Size 0x8C
 
 typedef struct {
@@ -162,6 +194,16 @@ typedef struct MotorRooterEngine {
 extern s16 D_801137D8_motor_rooter;
 extern s16 D_8011345A_motor_rooter[];
 extern s16 D_8011349E_motor_rooter[];
+
+void func_80106B7C_motor_rooter(omObjData *);
+void func_8010A174_motor_rooter(FuncContext *ctx);
+
+typedef struct MotorModelTbl {
+    /* 0x00 */ s32 file[2][2];
+} MotorModelTbl;
+extern MotorModelTbl D_80113608_motor_rooter;
+
+void func_801064EC_motor_rooter(omObjData *);
 
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
@@ -294,7 +336,7 @@ void func_80106044_motor_rooter(omObjData *object) {
         omAddObj(800, 5, 0, -1, func_801079E8_motor_rooter);
         D_800EC598_minigame[i] = D_801137C8_motor_rooter[i].unk00 = omAddObj(300, 11, 40, -1, func_80106BAC_motor_rooter);
     }
-    memset(m254_minigame->unk1A4, 0, sizeof(m254_minigame->unk1A4));
+    memset(&m254_minigame->unk1A4, 0, sizeof(m254_minigame->unk1A4));
     m254_SetFunc(FGRP_CAMERA, 0, -1, NULL, m254_InitCamera, 0, FALSE);
     m254_SetFunc(1, 0, -1, NULL, func_80108BF0_motor_rooter, 0, FALSE);
     WipeCreateIn(0xFF, 0x10);
@@ -306,7 +348,33 @@ void func_80106298_motor_rooter(omObjData *object) {
     func_80105F04_motor_rooter();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801062BC_motor_rooter);
+void func_801062BC_motor_rooter(omObjData *object) {
+    s32 heap = 0x99;
+    MotorModelTbl tbl = D_80113608_motor_rooter;
+    s16 count[2] = { 2, 2 };
+    s16 i;
+    s16 v;
+
+    object->work[0] = m254_minigame->unk1A4.unk00[0];
+    for (i = 0; i < count[D_801137CE_motor_rooter]; i++) {
+        if (object->work[0] == 0) {
+            object->model[i] = func_8000B108_main(tbl.file[D_801137CE_motor_rooter][i] | 0x570000, heap);
+        } else {
+            object->model[i] = Hu3DModelLink(D_800EC1C0_minigame[0]->model[i]);
+        }
+        Hu3DModelPosSet(object->model[i], 0.0f, 0.0f, 0.0f);
+    }
+    m254_SyncWithModel(object);
+    v = 2;
+    if (object->work[0] == 0) {
+        v = 1;
+    }
+    for (i = 0; i < count[D_801137CE_motor_rooter]; i++) {
+        func_8001C8A8_main(object->model[i], v);
+    }
+    m254_minigame->unk1A4.unk00[0]++;
+    object->func = func_801064EC_motor_rooter;
+}
 
 void func_801064EC_motor_rooter(omObjData *arg0) {
     m254_SyncWithModel(arg0);
@@ -319,7 +387,35 @@ void func_80106968_motor_rooter(omObjData *arg0) {
     m254_SyncWithModel(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80106998_motor_rooter);
+void func_80106998_motor_rooter(omObjData *object) {
+    s32 heap = 0x99;
+    PlayerView *view;
+    s16 i;
+    s16 v;
+
+    object->work[0] = m254_minigame->unk1A4.unk00[3];
+    view = &m254_minigame->views[object->work[0]];
+    for (i = 0; i < 15; i++) {
+        if (object->work[0] == 0) {
+            object->model[i] = func_8000B108_main(0x570002, heap);
+        } else {
+            object->model[i] = Hu3DModelLink(m254_minigame->views->unk8C->model[i]);
+        }
+        view->unk90[i] = view->unkAE++;
+        Hu3DModelScaleSet(object->model[i], 0.7f, 0.7f, 0.7f);
+    }
+    m254_SyncWithModel(object);
+    v = 2;
+    if (object->work[0] == 0) {
+        v = 1;
+    }
+    for (i = 0; i < 15; i++) {
+        func_8001C8A8_main(object->model[i], v);
+    }
+    m254_minigame->unk1A4.unk00[3]++;
+    m254_SetFunc(3, 5, -1, object, func_8010A174_motor_rooter, 0, 0);
+    object->func = func_80106B7C_motor_rooter;
+}
 
 void func_80106B7C_motor_rooter(omObjData *arg0) {
     m254_UpdateFuncGroup(3);
