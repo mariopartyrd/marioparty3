@@ -32,6 +32,7 @@ The permuter directories on the build PC (`~/perm*`) hold the full `base.c` with
 | func_8010BE24_end_of_the_line | perm-ov/func_8010BE24_end_of_the_line | 16 lines | sprite index address computed later than in the target | scale forms, pointer, index type |
 | func_8003D890_main | perm/func_8003D890_main | 22 lines | `k = (s16)(i + 1)` goes through v0; the array base is hoisted into s5 | s16 `k`, reusing `m`. Permuter best (35) duplicates an else branch |
 | func_8010B644_cosmic_coaster | perm-c/func_8010B644_cosmic_coaster | 42 lines | register and constant order. The `if (&obj->trans)` in base.c is junk; use the plain switch from queue.md | case layouts |
+| func_8011035C_msetup | perm-c/func_8011035C_msetup | 5 words (real file) | in the `cur != w->sel` check the target loads w->sel into a0 and copies it through v1; ours uses v1 then a0 | base.c with the spr2/spr store order swapped; `sel` temp, assign-in-if, `file[cur]`, s32 `cur`, swapped compare |
 | func_8010662C_storm_chasers | perm-ms (see queue.md) | 10 lines | not a register issue: the target stores func_8001AC8C_main's result without sign extension, but its definition returns s16 | blocked on that type |
 
 Not in this list:
