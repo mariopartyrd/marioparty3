@@ -850,23 +850,125 @@ void func_80108328_bobbing_bow_loons(void) {
     omAddPrcObj(func_80108354_bobbing_bow_loons, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108354_bobbing_bow_loons);
+void func_80109568_bobbing_bow_loons(void);
+void func_801096E8_bobbing_bow_loons(void);
+
+void func_80108354_bobbing_bow_loons(void) {
+    f32 ofsX[8] = { -20.0f, 0.0f, -15.0f, 31.5f, 5.0f, 19.2f, -15.0f, 0.0f };
+    f32 ofsY[8] = { 100.0f, -19.0f, 70.0f, -106.2f, -18.0f, -107.1f, 70.0f, -16.0f };
+    f32 ofsZ[8] = { 15.0f, -2.5f, 0.0f, 20.5f, 0.0f, 36.2f, 0.0f, 3.0f };
+    BbHookWork *hook = D_80109B30_bobbing_bow_loons->data;
+    BobbingBowLoonsPlayerWork *player = D_80109B1C_bobbing_bow_loons->data;
+    BblBalloons *balloons = D_80109B2C_bobbing_bow_loons->data;
+    f32 speed;
+    s32 i;
+
+    if (D_80109B04_bobbing_bow_loons != 2) {
+        func_801091FC_bobbing_bow_loons();
+    }
+    for (i = 0; i < 5; i++) {
+        balloons->flags[i] &= ~1;
+    }
+    omSetTra(D_80109B58_bobbing_bow_loons, hook->x + 30.0f, hook->y - 30.0f, hook->z);
+    func_801096E8_bobbing_bow_loons();
+    HuAudFXPlay(0x4DE);
+    hook->rot = 150.0f;
+    while (hook->y < 400.0f) {
+        hook->x = sindf(30.0f) * 23.0f + hook->x;
+        hook->y = cosdf(30.0f) * 23.0f + hook->y;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(15);
+    hook->rot = 180.0f;
+    hook->x = D_80109B1C_bobbing_bow_loons->trans.x;
+    while (hook->y >= D_80109B1C_bobbing_bow_loons->trans.y + 300.0f) {
+        hook->y -= 23.0f;
+        HuPrcVSleep();
+    }
+    hook->y = D_80109B1C_bobbing_bow_loons->trans.y - 200.0f;
+    func_8001C258_main(D_80109B30_bobbing_bow_loons->model[0], 4, 4);
+    func_8001C258_main(D_80109B34_bobbing_bow_loons->model[5], 4, 4);
+    func_8001C258_main(D_80109B1C_bobbing_bow_loons->model[1], 4, 4);
+    func_80108F2C_bobbing_bow_loons(player->pos.x + D_80109748_bobbing_bow_loons[GwPlayer[D_80109B0C_bobbing_bow_loons].chr], player->pos.y + 230.0f);
+    HuAudFXPlay(0x4DF);
+    HuAudFXPlay(GwPlayer[D_80109B0C_bobbing_bow_loons].chr + 0x2AC);
+    player->flags &= ~1;
+    player->pos.x -= ofsX[GwPlayer[D_80109B0C_bobbing_bow_loons].chr];
+    player->pos.y -= ofsY[GwPlayer[D_80109B0C_bobbing_bow_loons].chr];
+    player->pos.z -= ofsZ[GwPlayer[D_80109B0C_bobbing_bow_loons].chr];
+    func_801064C0_bobbing_bow_loons();
+    HuPrcSleep(30);
+    func_8004AC98_main(GwPlayer[D_80109B0C_bobbing_bow_loons].chr + 0x287, D_80109B0E_bobbing_bow_loons);
+    func_8001C814_main(D_80109B1C_bobbing_bow_loons->model[3], 1, 1);
+    speed = -20.0f;
+    while (player->pos.y >= -500.0f) {
+        player->pos.y += speed;
+        speed -= 5.0f;
+        HuPrcVSleep();
+    }
+    func_80109568_bobbing_bow_loons();
+    func_800E6F0C_minigame(3);
+    omDelPrcObj(NULL);
+}
 
 void func_80108894_bobbing_bow_loons(void) {
     omAddPrcObj(func_801088C0_bobbing_bow_loons, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801088C0_bobbing_bow_loons);
+extern s32 D_80109B14_bobbing_bow_loons;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801099F4_bobbing_bow_loons);
+void func_801088C0_bobbing_bow_loons(void) {
+    f32 angle[5];
+    f32 low[5] = { 120.0f, 300.0f, 120.0f, 320.0f, 160.0f };
+    f32 high[5] = { 140.0f, 320.0f, 140.0f, 340.0f, 180.0f };
+    f32 aim[5];
+    s32 done = FALSE;
+    BblBalloons *balloons = D_80109B2C_bobbing_bow_loons->data;
+    s32 range;
+    s32 hit;
+    s32 blocked;
+    f32 y;
+    s32 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109A14_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109A34_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109A54_bobbing_bow_loons);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109A68_bobbing_bow_loons);
+    while (!done) {
+        if (GwPlayer[D_80109B0C_bobbing_bow_loons].stat & 1) {
+            range = (4 - GwPlayer[D_80109B0C_bobbing_bow_loons].cpu_difficulty) * 5;
+            for (i = 0; i < 5; i++) {
+                aim[i] = rand8() % (range * 2) - range + low[i];
+            }
+            hit = 0;
+            angle[D_80109B14_bobbing_bow_loons] = balloons->angle[D_80109B14_bobbing_bow_loons];
+            if (high[D_80109B14_bobbing_bow_loons] < 360.0f) {
+                if (angle[D_80109B14_bobbing_bow_loons] >= aim[D_80109B14_bobbing_bow_loons] && angle[D_80109B14_bobbing_bow_loons] < high[D_80109B14_bobbing_bow_loons]) {
+                    hit = 1;
+                }
+            } else {
+                if ((angle[D_80109B14_bobbing_bow_loons] >= 0.0f && angle[D_80109B14_bobbing_bow_loons] < high[D_80109B14_bobbing_bow_loons] - 360.0f) || (angle[D_80109B14_bobbing_bow_loons] >= low[D_80109B14_bobbing_bow_loons] && angle[D_80109B14_bobbing_bow_loons] < 360.0f)) {
+                    hit++;
+                }
+            }
+            if (hit != 0) {
+                blocked = 0;
+                y = balloons->y[D_80109B14_bobbing_bow_loons];
+                for (i = D_80109B14_bobbing_bow_loons + 1; i < 5; i++) {
+                    if (balloons->y[i] >= y - 20.0f && balloons->y[i] < y + 20.0f) {
+                        blocked++;
+                        break;
+                    }
+                }
+                if (blocked == 0) {
+                    D_80109B04_bobbing_bow_loons = 3;
+                    break;
+                }
+            }
+        } else if (D_800D5558_main[GwPlayer[D_80109B0C_bobbing_bow_loons].pad] & 0x8000) {
+            D_80109B04_bobbing_bow_loons = 3;
+            break;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80108C18_bobbing_bow_loons(s32 big) {
     omObjData *obj = omAddObj(0xFF, 2, 0, -1, func_80108E5C_bobbing_bow_loons);

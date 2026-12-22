@@ -44,7 +44,9 @@ typedef struct MinigameSetupInfo {
 extern s16 D_800EB932_minigame;
 
 typedef struct AllFiredUpPlayerData {
-    /* 0x00 */ char unk00[0x59];
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x1D];
     /* 0x59 */ s8 player;
 } AllFiredUpPlayerData;
 extern s16 D_801099C0_all_fired_up[];
@@ -664,7 +666,109 @@ void func_80107440_all_fired_up(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107578_all_fired_up);
+extern f32 D_80109A00_all_fired_up;
+extern s8 D_80109A04_all_fired_up;
+
+void func_80107578_all_fired_up(omObjData *obj) {
+    AllFiredUpFormation *work = obj->data;
+    AllFiredUpPlayerData *player;
+    s32 i;
+
+    if (D_801099C9_all_fired_up >= work->index) {
+        if (work->index == 0) {
+            switch (D_80109C54_all_fired_up) {
+                case 0:
+                    for (i = 0; i < 4; i++) {
+                        player = D_800EC598_minigame[i]->data;
+                        if ((GwPlayer[player->player].stat & 1) && player->unk38 != 1000.0f) {
+                            D_80109A04_all_fired_up = 1;
+                            break;
+                        }
+                    }
+                    if (D_801099CC_all_fired_up == 0.0f || D_801099CC_all_fired_up == 700.0f) {
+                        D_80109C59_all_fired_up ^= 1;
+                    } else if (D_80109A04_all_fired_up != 0) {
+                        if (func_800E6E9C_minigame() % 15 == 0 && ((u8)rand8() * 2) >> 8) {
+                            D_80109C59_all_fired_up ^= 1;
+                        }
+                    }
+                    break;
+                case 2:
+                    D_80109C59_all_fired_up = 0;
+                    break;
+                default:
+                    if (func_800E6E9C_minigame() % 15 == 0 && ((u8)rand8() * 2) >> 8) {
+                        D_80109C59_all_fired_up ^= 1;
+                    }
+                    break;
+            }
+        }
+        switch (D_80109C54_all_fired_up) {
+            case 0:
+                if (D_80109C59_all_fired_up == 0) {
+                    if (D_801099D0_all_fired_up == 0 && (rand8() & 1)) {
+                        D_80109C59_all_fired_up = 1;
+                    }
+                }
+                if (D_80109C59_all_fired_up != 0) {
+                    D_801099CC_all_fired_up += 0.5f;
+                    if (D_801099CC_all_fired_up > 700.0f) {
+                        D_801099CC_all_fired_up = 700.0f;
+                        D_801099D0_all_fired_up = 1;
+                    }
+                } else {
+                    D_801099CC_all_fired_up -= 0.5f;
+                    if (D_801099CC_all_fired_up < 0.0f) {
+                        D_801099CC_all_fired_up = 0.0f;
+                    }
+                }
+                work->angle += 1.5f;
+                if (work->angle >= 360.0f) {
+                    work->angle -= 360.0f;
+                }
+                obj->trans.x = sindf(work->angle) * D_801099CC_all_fired_up;
+                obj->trans.z = cosdf(work->angle) * D_801099CC_all_fired_up;
+                break;
+            case 1:
+                if (work->index == 0 && func_800E6E9C_minigame() % 15 == 0) {
+                    D_80109A00_all_fired_up = (u8)(rand8() % 15) / 10.0f + 1.0f;
+                }
+                if (D_80109C59_all_fired_up != 0) {
+                    work->angle += D_80109A00_all_fired_up;
+                    if (work->angle >= 360.0f) {
+                        work->angle -= 360.0f;
+                    }
+                } else {
+                    work->angle -= D_80109A00_all_fired_up;
+                    if (work->angle < 0.0f) {
+                        work->angle += 360.0f;
+                    }
+                }
+                obj->trans.x = sindf(work->angle) * work->unk14;
+                obj->trans.z = cosdf(work->angle) * work->unk14;
+                break;
+            case 2:
+                if (work->index == 0 && func_800E6E9C_minigame() % 5 == 0) {
+                    D_80109A00_all_fired_up = (u8)(rand8() % 15) / 10.0f + 1.0f;
+                }
+                work->angle -= D_80109A00_all_fired_up;
+                if (work->angle < 0.0f) {
+                    work->angle += 360.0f;
+                }
+                obj->trans.x = sindf(work->angle) * work->unk14;
+                obj->trans.z = cosdf(work->angle) * work->unk14;
+                work->unk10 += 2.0f;
+                if (work->unk10 >= 180.0f) {
+                    work->unk10 -= 180.0f;
+                }
+                obj->trans.y = sindf(work->unk10) * 350.0f;
+                work->scale = 1.0f - sindf(work->unk10) * 0.6f;
+                Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+                break;
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 void func_80107BD4_all_fired_up(omObjData *obj) {
     s32 i;
