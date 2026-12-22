@@ -883,7 +883,35 @@ s32 func_800E2FD8_minigame(MinigameArea *area, Vec *pos, f32 margin) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E30B8_minigame);
+typedef struct MinigameE30B8Work {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0x94];
+    /* 0x9C */ f32 radius;
+    /* 0xA0 */ f32 minX;
+    /* 0xA4 */ f32 minZ;
+    /* 0xA8 */ f32 maxX;
+    /* 0xAC */ f32 maxZ;
+} MinigameE30B8Work;
+
+s32 func_800E30B8_minigame(Vec *pos, MinigameE30B8Work *work) {
+    f32 x;
+    f32 z;
+
+    if (!(work->flags & 0x50)) {
+        return TRUE;
+    }
+    x = pos->x;
+    z = pos->z;
+    if (work->flags & 0x10) {
+        if (work->minX <= x && x <= work->maxX && work->minZ <= z && z <= work->maxZ) {
+            return TRUE;
+        }
+    } else if (HuSqrtf(x * x + z * z) <= work->radius) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
 void func_800E317C_minigame(omObjData *obj, f32 x, f32 z) {
     MinigameSeWork *work = obj->data;
