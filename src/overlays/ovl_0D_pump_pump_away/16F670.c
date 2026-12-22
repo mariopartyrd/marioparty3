@@ -376,7 +376,7 @@ typedef struct PumpPumpAwayTimer {
     /* 0x08 */ s16 group;
     /* 0x0A */ s16 icon;
     /* 0x0C */ s32 digit[3];
-    /* 0x18 */ char unk18[4];
+    /* 0x18 */ s32 unk18;
     /* 0x1C */ u16 unk1C;
     /* 0x1E */ char unk1E[2];
     /* 0x20 */ s32 size;
@@ -388,6 +388,7 @@ void func_8000BE5C_main(u16, f32, f32);
 void func_8000BC48_main(u16, s32);
 s32 func_8010CCBC_pump_pump_away(void);
 void func_8010CDF4_pump_pump_away(omObjData *obj);
+extern s16 D_801135CC_pump_pump_away;
 void func_8010CEE8_pump_pump_away(omObjData *obj);
 
 extern f32 D_8011102C_pump_pump_away[];
@@ -2314,7 +2315,32 @@ void func_8010CBF0_pump_pump_away(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CCBC_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CDF4_pump_pump_away);
+u16 GWMgRecordGet(s16);
+
+void func_8010CDF4_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayTimer *timer = &D_801135B0_pump_pump_away;
+    s32 time;
+
+    if (D_801116F4_pump_pump_away < 9) {
+        time = GWMgRecordGet(0);
+        D_801135CC_pump_pump_away = time;
+    } else {
+        time = GWMgRecordGet(0);
+    }
+    timer->digit[0] = time / 100;
+    time %= 100;
+    if (timer->digit[0] == 0) {
+        timer->digit[0] = -1;
+    }
+    timer->digit[1] = time / 10;
+    time %= 10;
+    if (timer->digit[1] == 0 && timer->digit[0] == -1) {
+        timer->digit[1] = -1;
+    }
+    timer->digit[2] = time;
+    timer->unk18 = 12;
+}
+
 
 void func_8010CEE8_pump_pump_away(omObjData *obj) {
     PumpPumpAwayTimer *timer = &D_801135B0_pump_pump_away;
@@ -2431,7 +2457,6 @@ void func_8010D48C_pump_pump_away(omObjData *obj) {
     }
 }
 
-extern s16 D_801135CC_pump_pump_away;
 void func_8010D48C_pump_pump_away(omObjData *obj);
 
 void func_8010D620_pump_pump_away(omObjData *obj) {
@@ -2968,7 +2993,30 @@ s32 func_8010FAA8_pump_pump_away(void) {
     return timer->unk1C < v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FB70_pump_pump_away);
+
+
+void func_8010FB70_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *player;
+    u8 chr[2];
+    s32 side;
+    s32 i;
+    s32 n;
+
+    side = 1;
+    if (D_80111990_pump_pump_away > D_80111978_pump_pump_away[1].unk_18) {
+        side = 0;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        player = &D_80113438_pump_pump_away[i];
+        if (player->unk_04->work[1] == side) {
+            chr[n++] = GwPlayer[player->unk_04->work[0]].chr;
+            GwPlayer[player->unk_04->work[0]].bonusCoin = 10;
+        }
+    }
+    GMesCreate(0x1E, chr[0], chr[1]);
+    HuAudSeqPlay(func_8010FAA8_pump_pump_away() == 0 ? 0x66 : 0x6A);
+}
+
 
 void func_8010FC64_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
