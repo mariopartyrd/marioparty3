@@ -950,8 +950,8 @@ void func_80024814_main(HmfData *hmf, s16 idx, UnkHmfDrawArg *arg2) {
     if (model->unk50 & 0x40000) {
         func_80033694_main(hmf);
     }
-    if (model->unk20 != -1 || (hmf->unk98 != NULL && (hmf->unk88[*(s16 *)model->unk1E].unk09 & 4))) {
-        color = &hmf->unk88[*(s16 *)model->unk1E];
+    if (model->unk20 != -1 || (hmf->unk98 != NULL && (hmf->unk88[model->unk1E].unk09 & 4))) {
+        color = &hmf->unk88[model->unk1E];
         gDPSetPrimColor(gMainGfxPos++, 0, 0, color->unk05, color->unk06, color->unk07, model->unk20);
     }
     if (D_800C9940_main & 0x10000) {
@@ -1407,7 +1407,7 @@ extern u32 D_800CD2FC_main;
 extern u32 D_800D1FFC_main;
 extern u32 D_800D6A20_main;
 extern u32 D_800C952C_main;
-void func_8002A358_main(HmfData_Unk88_Entry *mat, HmfData_Unk84_Entry *tex, s32 flags);
+void func_8002A358_main(HmfData_Unk88_Entry *mat, HmfData_Unk84_Entry *tex, u32 flags);
 void func_8002D094_main(Gfx **gfx, s16 n, u32 color);
 
 #ifndef TEX_MASK
@@ -1834,7 +1834,229 @@ void func_80029FB4_main(HmfData *hmf, s16 idx) {
     gSPCullDisplayList(gMainGfxPos++, 0, 7);
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002A358_main);
+#define RM_BLEND(m1b, m2a, m2b, flags, mode)                  \
+    ((GBL_c1(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)) | \
+     (GBL_c2(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)))
+#define RM_BLEND_FOG(m1b, m2a, m2b, flags, mode) \
+    (G_RM_FOG_SHADE_A | (GBL_c2(G_BL_CLR_IN, m1b, m2a, m2b) | (flags) | (mode)))
+#define RM_XLU(flags, mode) RM_BLEND(G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA, flags, mode)
+#define RM_OPA(flags, mode) RM_BLEND(G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM, flags, mode)
+#define RM_PASS(flags, mode) RM_BLEND(G_BL_0, G_BL_CLR_IN, G_BL_1, flags, mode)
+#define RM_FOG_XLU(flags, mode) RM_BLEND_FOG(G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA, flags, mode)
+#define RM_FOG_OPA(flags, mode) RM_BLEND_FOG(G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM, flags, mode)
+#define RM_FOG_PASS(flags, mode) RM_BLEND_FOG(G_BL_0, G_BL_CLR_IN, G_BL_1, flags, mode)
+
+#define SET_COMBINE(hi, lo)   \
+    {                         \
+        cc = (u64)(hi) << 32; \
+        cc |= (lo);           \
+    }
+
+void func_8002A358_main(HmfData_Unk88_Entry *mat, HmfData_Unk84_Entry *tex, u32 flags) {
+    u8 mflags;
+    s32 xlu;
+    u64 cc;
+    u64 om;
+    s16 cvg;
+    s32 zbits;
+    Gfx *g;
+
+    mflags = mat->unk09;
+    if ((D_800C9940_main & 0x180) == 0x100) {
+        xlu = ((flags >> 24) ^ 1) & 1;
+    } else {
+        xlu = D_800C9940_main & 0x180;
+    }
+    if (flags & 0x80000) {
+        return;
+    }
+    if (D_800C9940_main & 0x80000) {
+        SET_COMBINE(0xFCFFFFFF, 0xFFFFFFFF);
+    } else if (D_800C9940_main & 0x10000) {
+        SET_COMBINE(0xFC127E24, 0x55FDF2F9);
+    } else if (flags & 0x200000) {
+        SET_COMBINE(0xFCFFFFFF, 0xFFFE793C);
+    } else if (tex == (HmfData_Unk84_Entry *)-1) {
+        if (mat->unk09 & 1) {
+            SET_COMBINE(0xFC327E64, 0xFFFFF7FB);
+        } else {
+            if (!(mflags & 4)) {
+                gDPSetPrimColor(gMainGfxPos++, 0, 0, mat->unk05, mat->unk06, mat->unk07, 1);
+            }
+            if (!D_800CE1C6_main) {
+                SET_COMBINE(0xFC327E64, 0xFFFFFDFE);
+            } else {
+                SET_COMBINE(0xFC327FFF, 0xFFFFFC38);
+            }
+        }
+    } else if (tex->unkC->unk_1C == 3) {
+        if (!D_800CE1C6_main) {
+            SET_COMBINE(0xFC119623, 0xFF2FFFFF);
+        } else {
+            SET_COMBINE(0xFC1197FF, 0xFFFFFE38);
+        }
+        mflags |= 1;
+    } else if (tex->unkC->unk_1C == 4) {
+        if (!D_800CE1C6_main) {
+            SET_COMBINE(0xFCFF97FF, 0xFF2DFEFF);
+        } else {
+            SET_COMBINE(0xFCFF97FF, 0xFFFDFE38);
+        }
+        mflags |= 1;
+    } else if (tex->unkC->unk_1D == 3) {
+        if (!D_800CE1C6_main) {
+            SET_COMBINE(0xFC121624, 0xFF2FFFFF);
+        } else {
+            SET_COMBINE(0xFC1217FF, 0xFFFFFE38);
+        }
+        mflags |= 1;
+    } else if (mflags & 1) {
+        if (!D_800CE1C6_main) {
+            SET_COMBINE(0xFC121624, 0xFF2FFFFF);
+        } else {
+            SET_COMBINE(0xFC1217FF, 0xFFFFFE38);
+        }
+    } else {
+        if (!D_800CE1C6_main) {
+            SET_COMBINE(0xFC127E24, 0xFFFFF3F9);
+        } else {
+            SET_COMBINE(0xFC127FFF, 0xFFFFF238);
+        }
+    }
+    zbits = D_800C9940_main & 0x60;
+    if (zbits == 0x20) {
+        cvg = IM_RD | AA_EN;
+    } else if (zbits == 0x40) {
+        cvg = AA_EN;
+    } else {
+        cvg = 0;
+    }
+    if (D_800C9940_main & 0x80000) {
+        om = RM_OPA(FORCE_BL | CVG_X_ALPHA | CVG_DST_SAVE | CLR_ON_CVG | IM_RD | Z_UPD | Z_CMP, 0);
+    } else if (flags & 0x8000) {
+        gDPSetBlendColor(gMainGfxPos++, 0, 0, 0, 1);
+        gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+        if (!(mflags & 4)) {
+            gDPSetPrimColor(gMainGfxPos++, 0, 0, mat->unk05, mat->unk06, mat->unk07, mat->unk0A);
+        }
+        om = tex == (HmfData_Unk84_Entry *)-1 ? 0x50007B : 0x50307B;
+        D_800CE2F0_main = 0;
+    } else if (flags & 0x200000) {
+        om = RM_XLU(FORCE_BL | ALPHA_CVG_SEL | CVG_X_ALPHA | ZMODE_XLU | IM_RD | Z_CMP | AA_EN, 0);
+    } else if ((s32)flags < 0) {
+        if (mflags & 1) {
+            gDPSetBlendColor(gMainGfxPos++, 0, 0, 0, 1);
+            gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+            if (!(mflags & 4)) {
+                gDPSetPrimColor(gMainGfxPos++, 0, 0, mat->unk05, mat->unk06, mat->unk07, mat->unk0A);
+            }
+            if (!D_800CE1C6_main) {
+                om = RM_XLU(FORCE_BL | ZMODE_DEC | CVG_DST_WRAP | CLR_ON_CVG | IM_RD | Z_CMP | AA_EN, 0);
+            } else {
+                om = RM_FOG_XLU(FORCE_BL | ZMODE_DEC | CVG_DST_WRAP | CLR_ON_CVG | IM_RD | Z_CMP | AA_EN, 0);
+            }
+        } else {
+            gDPSetAlphaCompare(gMainGfxPos++, G_AC_NONE);
+            if (!D_800CE1C6_main) {
+                om = RM_OPA(ALPHA_CVG_SEL | CVG_X_ALPHA | ZMODE_DEC | CVG_DST_WRAP | Z_CMP | AA_EN, cvg);
+            } else {
+                om = RM_FOG_OPA(ALPHA_CVG_SEL | CVG_X_ALPHA | ZMODE_DEC | CVG_DST_WRAP | Z_CMP | AA_EN, cvg);
+            }
+        }
+        D_800B19F0_main->unk1E = mat->unk00;
+    } else if (mflags & 1) {
+        gDPSetBlendColor(gMainGfxPos++, 0, 0, 0, 1);
+        gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+        if (!(mflags & 4)) {
+            gDPSetPrimColor(gMainGfxPos++, 0, 0, mat->unk05, mat->unk06, mat->unk07, mat->unk0A);
+        }
+        if (cvg != 0) {
+            cvg |= CVG_DST_WRAP | CLR_ON_CVG;
+        } else {
+            cvg |= CVG_DST_FULL;
+        }
+        if (xlu) {
+            if (!D_800CE1C6_main) {
+                om = RM_XLU(FORCE_BL | ZMODE_XLU | IM_RD | Z_CMP, cvg);
+            } else {
+                om = RM_FOG_XLU(FORCE_BL | ZMODE_XLU | IM_RD | Z_CMP, cvg);
+            }
+        } else {
+            if (!D_800CE1C6_main) {
+                om = RM_XLU(FORCE_BL | IM_RD, cvg);
+            } else {
+                om = RM_FOG_XLU(FORCE_BL | IM_RD, cvg);
+            }
+        }
+        D_800B19F0_main->unk1E = mat->unk00;
+    } else {
+        gDPSetAlphaCompare(gMainGfxPos++, G_AC_NONE);
+        if (tex == (HmfData_Unk84_Entry *)-1) {
+            if (cvg == 0) {
+                cvg |= CVG_DST_FULL;
+            }
+            if (xlu) {
+                if (!D_800CE1C6_main) {
+                    om = RM_OPA(ALPHA_CVG_SEL | Z_UPD | Z_CMP, cvg);
+                } else {
+                    om = RM_FOG_OPA(ALPHA_CVG_SEL | Z_UPD | Z_CMP, cvg);
+                }
+            } else {
+                if (!D_800CE1C6_main) {
+                    om = RM_OPA(ALPHA_CVG_SEL, cvg);
+                } else {
+                    om = RM_FOG_OPA(ALPHA_CVG_SEL, cvg);
+                }
+            }
+        } else if (D_800C9940_main & 0x20000) {
+            if (cvg == 0) {
+                cvg |= CVG_DST_FULL;
+            }
+            if (xlu) {
+                if (!D_800CE1C6_main) {
+                    om = RM_OPA(ALPHA_CVG_SEL | Z_UPD | Z_CMP, cvg);
+                } else {
+                    om = RM_FOG_OPA(ALPHA_CVG_SEL | Z_UPD | Z_CMP, cvg);
+                }
+            } else {
+                if (!D_800CE1C6_main) {
+                    om = RM_OPA(ALPHA_CVG_SEL, cvg);
+                } else {
+                    om = RM_FOG_OPA(ALPHA_CVG_SEL, cvg);
+                }
+            }
+        } else {
+            if (xlu) {
+                if (!D_800CE1C6_main) {
+                    om = RM_OPA(ALPHA_CVG_SEL | CVG_X_ALPHA | Z_UPD | Z_CMP | AA_EN, cvg);
+                } else {
+                    om = RM_FOG_OPA(ALPHA_CVG_SEL | CVG_X_ALPHA | Z_UPD | Z_CMP | AA_EN, cvg);
+                }
+            } else {
+                if (!D_800CE1C6_main) {
+                    om = RM_PASS(FORCE_BL | ALPHA_CVG_SEL | CVG_X_ALPHA | AA_EN, cvg);
+                } else {
+                    om = RM_FOG_PASS(FORCE_BL | ALPHA_CVG_SEL | CVG_X_ALPHA | AA_EN, cvg);
+                }
+            }
+        }
+    }
+    if (D_800D1FD0_main != cc || D_800CE2F0_main != om) {
+        gDPPipeSync(gMainGfxPos++);
+        if (D_800D1FD0_main != cc) {
+            D_800D1FD0_main = cc;
+            g = gMainGfxPos++;
+            g->words.w0 = cc >> 32;
+            g->words.w1 = cc;
+        }
+        if (D_800CE2F0_main != om) {
+            gSPSetOtherMode(gMainGfxPos++, G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, om);
+            D_800CE2F0_main = om;
+        }
+    }
+}
+
+#undef SET_COMBINE
 
 extern s16 D_800A0AE0_main[];
 extern u8 D_800CD2A0_main;
@@ -3312,7 +3534,7 @@ s32 func_8002F60C_main(HmfData *hmf) {
             alpha = ent->unkC[j][3];
         }
         for (k = 0; k < hmf->unk10; k++) {
-            if (*(s16 *)hmf->unk60[k].unk1E == ent->unk0) {
+            if (hmf->unk60[k].unk1E == ent->unk0) {
                 hmf->unk60[k].unk20 = alpha;
             }
         }

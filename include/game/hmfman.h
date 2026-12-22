@@ -29,7 +29,7 @@ typedef struct {
     char unk00[0x1C];
     u8 unk1C;
     u8 unk1D;
-    char unk1E[2];
+    s16 unk1E;
     s16 unk20;
     s16 unk22;
     s16 unk24;
