@@ -1010,7 +1010,24 @@ void func_80108D14_slot_synch(s16 arg0, s16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108D3C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801091D8_slot_synch);
+extern u8 D_800D6A90_main;
+
+void func_801091D8_slot_synch(void) {
+    UnkSlotSynch20b *work = D_8010DF80_slot_synch;
+    s32 i;
+
+    for (i = 0; i < 2; i++, work++) {
+        if (func_80049F98_main() + D_800D6A90_main == 0 && work->unk_04 == 1) {
+            work->unk_08 += work->unk_14;
+            if (work->unk_08 >= 359.999990463256836 || work->unk_08 <= -120.000004768371582) {
+                work->unk_14 = 0.0f;
+                work->unk_04 = 0;
+            }
+        }
+        func_801092B8_slot_synch(work);
+    }
+}
+
 
 void func_801092B8_slot_synch(UnkSlotSynch20b *work) {
     SlotSynchVtxGroup *group = work->groups;
@@ -1383,7 +1400,30 @@ void func_8010A308_slot_synch(s16 arg0, s16 arg1, f32 arg2, f32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A39C_slot_synch);
+extern s16 D_8010D838_slot_synch[][2];
+void func_8010A7D0_slot_synch(void);
+
+void func_8010A39C_slot_synch(void) {
+    UnkSlotSynch10 *spr;
+    s32 i;
+
+    D_8010DF8C_slot_synch[10] = func_8010A2C4_slot_synch(0x35000C);
+    D_8010DF8C_slot_synch[11] = func_8010A2C4_slot_synch(0x35000B);
+    D_8010DF8C_slot_synch[12] = func_8010A2C4_slot_synch(0x2D);
+    spr = D_8010DF90_slot_synch = HuMemAllocTag(2 * sizeof(UnkSlotSynch10), 31000);
+    for (i = 0; i < 2; i++, spr++) {
+        spr->group = -1;
+        spr->x = D_8010D838_slot_synch[i][0];
+        spr->y = D_8010D838_slot_synch[i][1];
+        spr->offsets[0] = 0;
+        spr->offsets[1] = 0;
+        spr->value = 0;
+        spr->unk_0C = 0;
+        spr->timer = 0;
+    }
+    omAddObj(30, 0, 0, -1, func_8010A7D0_slot_synch);
+}
+
 
 extern s32 D_8010DA40_slot_synch[];
 void func_8010AA9C_slot_synch(s16 arg0, s16 arg1);
