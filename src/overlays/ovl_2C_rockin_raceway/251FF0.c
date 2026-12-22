@@ -124,7 +124,17 @@ void func_8010CADC_rockin_raceway(Vec *, f32);
 
 extern s16 D_80111B54_rockin_raceway;
 
-extern f32 (*D_80111C4C_rockin_raceway)[4];
+typedef struct RacewayTarget {
+    /* 0x00 */ f32 pos[3];
+    /* 0x0C */ f32 weight;
+} RacewayTarget;
+extern RacewayTarget *D_80111C4C_rockin_raceway;
+
+typedef struct RacewayFocus {
+    /* 0x00 */ f32 center[4];
+    /* 0x10 */ f32 zoom;
+} RacewayFocus;
+extern RacewayFocus D_80111C38_rockin_raceway;
 
 typedef struct RacewayModelSave {
     u16 unk0;
@@ -168,10 +178,10 @@ typedef struct RrRacer70 {
     /* 0x06 */ s16 unk06;
     /* 0x08 */ char unk08[2];
     /* 0x0A */ u16 unk0A;
-    /* 0x0C */ s16 unk0C;
+    /* 0x0C */ u16 unk0C;
     /* 0x0E */ s16 unk0E;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
+    /* 0x10 */ u16 unk10; /* 0x12 */
+    u16 unk12;
     /* 0x14 */ u16 unk14;
     /* 0x16 */ s16 unk16;
     /* 0x18 */ u16 unk18;
@@ -312,6 +322,36 @@ typedef struct RacewayResults {
     /* 0x00 */ RacewayResult entry[4];
 } RacewayResults; // sizeof 0xA0
 extern RacewayResults *D_80111B3C_rockin_raceway;
+
+extern RacewayVtxQuad D_801114D8_rockin_raceway;
+extern RacewayVtxQuad D_80111518_rockin_raceway;
+extern s32 D_8011159C_rockin_raceway[];
+extern RGBA D_801115B4_rockin_raceway;
+s32 func_8010FFB8_rockin_raceway(HuSprite_Unk84_Struct *arg0, RacewayVtxQuad *arg1);
+void func_80109CF8_rockin_raceway(void);
+
+void func_8010CC10_rockin_raceway(void);
+void func_8010D134_rockin_raceway(s32 camIndex);
+void func_8010D288_rockin_raceway(s32 cam, Vec *pos, f32 *screen, f32 *ratio);
+
+extern u16 D_80111562_rockin_raceway[][2];
+extern s32 D_80111570_rockin_raceway[];
+extern f32 D_80111B44_rockin_raceway;
+void func_8010A5E4_rockin_raceway(s16 track, s16 chr);
+void func_8010EC0C_rockin_raceway(omObjData *arg0, u32 color);
+void func_80106DC8_rockin_raceway(omObjData *obj);
+
+extern f32 D_80111300_rockin_raceway[][2];
+extern s32 D_80111320_rockin_raceway[];
+s32 func_8010A48C_rockin_raceway(u16 track, u16 index);
+
+extern s16 D_80111340_rockin_raceway[];
+extern s32 D_801115D8_rockin_raceway[];
+extern s32 D_80111B00_rockin_raceway[];
+extern s16 D_80111B76_rockin_raceway[];
+
+f32 func_8010E7E0_rockin_raceway(f32 a, f32 b, f32 c);
+void func_8010E8A0_rockin_raceway(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out);
 
 void func_801059A0_rockin_raceway(void) {
     u8 cam;
@@ -763,13 +803,126 @@ void func_80106A5C_rockin_raceway(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80106A80_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80106B28_rockin_raceway);
+void func_80106B28_rockin_raceway(void) {
+    RrRacer70 *racer;
+    s32 j;
+    s32 i;
+    RaceTrackEntry *entry;
+
+    D_80111B30_rockin_raceway = HuMemAllocTag(4 * sizeof(RrRacer70), 31000);
+    D_80111B34_rockin_raceway = -1;
+    D_80111B3A_rockin_raceway = 0;
+    D_80111B3C_rockin_raceway = HuMemAllocTag(2 * sizeof(RacewayResults), 31000);
+    memset(D_80111B3C_rockin_raceway, 0, 2 * sizeof(RacewayResults));
+    for (i = 0, racer = D_80111B30_rockin_raceway; i < 4; i++, racer++) {
+        memset(racer, 0, sizeof(RrRacer70));
+        racer->unk00 = i;
+        racer->unk0A = D_80111562_rockin_raceway[i][0];
+        racer->unk0C = GwPlayer[racer->unk0A].pad;
+        racer->unk0E = GwPlayer[racer->unk0A].chr;
+        if (GwPlayer[racer->unk0A].stat & 1) {
+            racer->unk10 = 1;
+        } else {
+            racer->unk10 = 0;
+        }
+        racer->unk12 = GwPlayer[racer->unk0A].cpu_difficulty;
+        racer->unk2E = GwPlayer[racer->unk0A].group;
+        for (j = 0; j < 4; j++) {
+            if (D_80111570_rockin_raceway[racer->unk2E] == -1) {
+                D_80111570_rockin_raceway[racer->unk2E] = racer->unk2E;
+                break;
+            }
+            racer->unk2E++;
+            if (racer->unk2E >= 4) {
+                racer->unk2E -= 4;
+            }
+        }
+        entry = &D_80111B40_rockin_raceway[racer->unk2E];
+        racer->unk30 = entry->unk08 - D_80111B44_rockin_raceway;
+        if (racer->unk30 < 0.0f) {
+            racer->unk30 = 0.0f;
+        }
+        func_8010A5E4_rockin_raceway(racer->unk2E, racer->unk0E);
+        D_800EC598_minigame[(u16)D_800EC280_minigame] = omAddObj(i + 0x10, 10, 60, -1, func_80106DC8_rockin_raceway);
+        func_8010EC0C_rockin_raceway(D_800EC598_minigame[(u16)D_800EC280_minigame], (u32)&D_80111B30_rockin_raceway[i]);
+        D_800EC280_minigame++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80106DC8_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801071D8_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010769C_rockin_raceway);
+void func_8010769C_rockin_raceway(omObjData *obj) {
+    s32 jump = 0;
+    RrRacer70 *racer = (RrRacer70 *)func_8010EC38_rockin_raceway(obj);
+    s32 level;
+
+    switch (racer->unk12) {
+        case 0:
+            level = 0;
+            break;
+        case 1:
+            level = 1;
+            break;
+        case 2:
+            level = 2;
+            break;
+        default:
+            level = 3;
+            break;
+    }
+    switch (func_8010A48C_rockin_raceway(racer->unk2E, racer->unk4C)) {
+        case 1:
+            if (racer->unk28 >= 0.5f) {
+                racer->unk1A = 1;
+            }
+            break;
+        case 2:
+            racer->unk1A = 1;
+            break;
+    }
+    if (racer->unk1A == 0) {
+        if (racer->unk16 < 0 && racer->unk02 != 2) {
+            racer->unk16++;
+            if (racer->unk16 == 0) {
+                racer->unk16 = 0;
+            } else {
+                D_800D5558_main[racer->unk0C] = 0;
+                return;
+            }
+        } else {
+            if (D_80111AD0_rockin_raceway > 60) {
+                racer->unk16 += (rand8() & 3) + 2;
+            }
+            if (racer->unk16 >= racer->unk14) {
+                racer->unk16 = -(rand16() % 30 + 30);
+            }
+        }
+        if (racer->unk38 < D_80111300_rockin_raceway[level][0]) {
+            racer->unk1A = 1;
+        } else if (racer->unk02 == 2) {
+            racer->unk1A = 1;
+        } else if (racer->unk38 < D_80111300_rockin_raceway[level][1] && (rand8() & 0x3F) == 0) {
+            racer->unk1A = 1;
+        }
+    }
+    if (racer->unk1A != 0) {
+        racer->unk18++;
+        if (racer->unk18 > D_80111320_rockin_raceway[level]) {
+            racer->unk18 = 0;
+            racer->unk1A = 0;
+            jump = 1;
+        }
+    }
+    if (jump) {
+        if (racer->unk1E == 0x8000) {
+            D_800D5558_main[racer->unk0C] = 0x8000;
+        } else {
+            D_800D5558_main[racer->unk0C] = 0x6000;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107958_rockin_raceway);
 
@@ -1389,7 +1542,47 @@ void func_801099AC_rockin_raceway(void) {
     D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109A04_rockin_raceway);
+void func_80109A04_rockin_raceway(omObjData *obj) {
+    s16 group;
+    s32 i;
+
+    obj->func = (omObjFunc)func_80109CF8_rockin_raceway;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->model[0] = func_8000B0A0_main(0x4D0000, 0x99);
+    obj->model[1] = func_8000B0A0_main(0x4D000A, 0xB9);
+    obj->model[2] = func_8000B0A0_main(0x4D000B, 0xB9);
+    D_80111B68_rockin_raceway->unk06 = func_8010A4C0_rockin_raceway(0x4D0010);
+    D_80111B68_rockin_raceway->unk08 = func_8010A4C0_rockin_raceway(0x4D0011);
+    for (i = 0; i < 4; i++) {
+        if (i == 0) {
+            obj->model[3] = func_8010FFB8_rockin_raceway(func_80055194_main(D_80111B68_rockin_raceway->unk06), &D_801114D8_rockin_raceway);
+        } else {
+            obj->model[i + 3] = func_8010F874_rockin_raceway(func_80055194_main(D_80111B68_rockin_raceway->unk06), obj->model[3], &D_801115B4_rockin_raceway);
+        }
+    }
+    for (i = 0; i < 12; i++) {
+        if (i == 0) {
+            obj->model[7] = func_8010FFB8_rockin_raceway(func_80055194_main(D_80111B68_rockin_raceway->unk08), &D_80111518_rockin_raceway);
+        } else {
+            obj->model[i + 7] = func_8010F874_rockin_raceway(func_80055194_main(D_80111B68_rockin_raceway->unk08), obj->model[7], &D_801115B4_rockin_raceway);
+        }
+    }
+    func_80110C38_rockin_raceway(&obj->model[3], func_80055194_main(D_80111B68_rockin_raceway->unk06), (s32)D_8011159C_rockin_raceway);
+    D_8011159C_rockin_raceway[5] = D_80111AE8_rockin_raceway;
+    func_8010B5DC_rockin_raceway(&D_8011159C_rockin_raceway[4]);
+    func_80110D90_rockin_raceway(&obj->model[7], func_80055194_main(D_80111B68_rockin_raceway->unk08), (s32)&D_8011159C_rockin_raceway[4]);
+    D_80111B68_rockin_raceway->unk00 = func_8010A4C0_rockin_raceway(0x4D000E);
+    group = HuSprGrpCreate(1, 0);
+    func_80055024_main(group, 0, D_80111B68_rockin_raceway->unk00, 0);
+    HuSprAttrSet(group, 0, 0x4000);
+    HuSprScaleSet(group, 0, 1.0f, 1.0f);
+    func_80054904_main(group, 0, 160, 120);
+    HuSprPriSet(group, 0, 0xFFFF);
+    func_800550F4_main(group, 0, 0);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80109CF8_rockin_raceway(void) {
 }
@@ -1408,9 +1601,59 @@ void func_80109D54_rockin_raceway(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109DA8_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A258_rockin_raceway);
+f32 func_8010A258_rockin_raceway(u16 track, f32 dist, f32 ofs, f32 ofs2, s16 *index, f32 *ratio, Vec *pos, f32 *rot) {
+    RaceTrackEntry *entry = &D_80111B40_rockin_raceway[track];
+    f32 total;
+    f32 d;
+    f32 rest;
+    f32 t;
+    s32 next;
+    s32 cur;
+    s32 i;
 
-u16 func_8010A48C_rockin_raceway(u16 track, u16 index) {
+    total = ofs + ofs2;
+    if (total >= entry->unk04) {
+        total = entry->unk04;
+    } else if (total <= 0.0f) {
+        total = 0.0f;
+    }
+    d = total + dist;
+    if (d >= entry->unk04) {
+        d = entry->unk04;
+    } else if (d <= 0.0f) {
+        d = 0.0f;
+    }
+    rest = d;
+    for (i = 0; i < entry->unk02; i++) {
+        if (d <= entry->unk18[i + 1]) {
+            break;
+        }
+        rest = d - entry->unk18[i + 1];
+    }
+    if (i > entry->unk02 - 1) {
+        i = entry->unk02 - 1;
+    }
+    if (index != NULL) {
+        *index = i;
+    }
+    t = (rest != 0.0f && entry->unk14[i] != 0.0f) ? rest / entry->unk14[i] : 0.0f;
+    if (ratio != NULL) {
+        *ratio = t;
+    }
+    if (i < entry->unk02 - 1) {
+        next = i + 1;
+        cur = i;
+    } else {
+        next = 0;
+        cur = i;
+    }
+    func_8010E8A0_rockin_raceway(t, &entry->unk0C[cur * 3], &entry->unk10[cur * 3], &entry->unk0C[next * 3], (f32 *)pos);
+    rot[0] = func_8010E7E0_rockin_raceway(t, entry->unk1C[cur * 3], entry->unk1C[next * 3]);
+    rot[1] = func_8010E7E0_rockin_raceway(t, entry->unk1C[cur * 3 + 1], entry->unk1C[next * 3 + 1]);
+    return total;
+}
+
+s32 func_8010A48C_rockin_raceway(u16 track, u16 index) {
     RaceTrackEntry *entry = &D_80111B40_rockin_raceway[track];
 
     return entry->unk20[index];
@@ -1535,7 +1778,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B124_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B2B8_rockin_raceway);
+void func_8010B2B8_rockin_raceway(void) {
+    f32 scale = 1.0f;
+    s16 group;
+    s32 i;
+    s32 j;
+    s32 *digits;
+
+    if (D_80111AD8_rockin_raceway == 5) {
+        for (i = 0; i < 2; i++) {
+            group = D_80111B76_rockin_raceway[i];
+            for (j = 0; j < 8; j++) {
+                HuSprAttrSet(group, j, 0x8000);
+            }
+        }
+        return;
+    }
+    digits = D_80111B00_rockin_raceway;
+    for (i = 0; i < 2; i++) {
+        group = D_80111B76_rockin_raceway[i];
+        for (j = 0; j < 8; j++) {
+            HuSprAttrReset(group, j, 0x8000);
+        }
+    }
+    if (D_80111B7A_rockin_raceway != 0) {
+        scale = sindf(D_80111B7A_rockin_raceway / 15.0f * 180.0f) + 1.0f;
+        if (--D_80111B7A_rockin_raceway == 1) {
+            scale = 1.0f;
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        group = D_80111B76_rockin_raceway[i];
+        for (j = 0; j < 6; j++) {
+            if (digits[i * 6 + j] >= 10) {
+                digits[i * 6 + j] = 9;
+            } else if (digits[i * 6 + j] < 0) {
+                digits[i * 6 + j] = 0;
+            }
+            func_80054FF8_main(group, D_801115D8_rockin_raceway[j], (s16)digits[i * 6 + j]);
+        }
+        if (D_80111B7A_rockin_raceway != 0 && i == 1) {
+            for (j = 0; j < 8; j++) {
+                func_80054904_main(group, j, (D_80111340_rockin_raceway[j] - 156) * scale + 156.0f, i * 12 + 28);
+                HuSprScaleSet(group, j, scale, scale);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B5DC_rockin_raceway);
 
@@ -1874,10 +2163,10 @@ void func_8010CA1C_rockin_raceway(void) {
 
 void func_8010CADC_rockin_raceway(Vec *pos, f32 w) {
     if (D_80111C30_rockin_raceway != NULL && D_80111C34_rockin_raceway < 16) {
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][0] = pos->x;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][1] = pos->y;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][2] = pos->z;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][3] = w;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[0] = pos->x;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[1] = pos->y;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[2] = pos->z;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].weight = w;
         D_80111C34_rockin_raceway++;
     }
 }
@@ -1896,9 +2185,101 @@ void func_8010CB5C_rockin_raceway(RockinPos58 *p, f32 arg1) {
     func_8010CADC_rockin_raceway(&v, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CC10_rockin_raceway);
+void func_8010CC10_rockin_raceway(void) {
+    f32 max[4];
+    f32 min[4];
+    s32 i;
+    s32 j;
+    f32 *pos;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CE90_rockin_raceway);
+    if (D_80111C34_rockin_raceway > 0) {
+        for (i = 0; i < 4; i++) {
+            D_80111C38_rockin_raceway.center[i] = 0.0f;
+        }
+        for (i = 0; i < D_80111C34_rockin_raceway; i++) {
+            D_80111C38_rockin_raceway.center[3] += D_80111C4C_rockin_raceway[i].weight;
+        }
+        for (i = 0; i < 3; i++) {
+            max[i] = D_80111C4C_rockin_raceway[0].pos[i];
+        }
+        for (i = 0; i < 3; i++) {
+            min[i] = D_80111C4C_rockin_raceway[0].pos[i];
+        }
+        for (i = 1; i < D_80111C34_rockin_raceway; i++) {
+            pos = D_80111C4C_rockin_raceway[i].pos;
+            for (j = 0; j < 3; j++) {
+                if (max[j] < pos[j]) {
+                    max[j] = pos[j];
+                }
+            }
+        }
+        for (i = 1; i < D_80111C34_rockin_raceway; i++) {
+            pos = D_80111C4C_rockin_raceway[i].pos;
+            for (j = 0; j < 3; j++) {
+                if (min[j] > pos[j]) {
+                    min[j] = pos[j];
+                }
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            D_80111C38_rockin_raceway.center[i] = (max[i] + min[i]) * 0.5f;
+        }
+        if (D_80111C38_rockin_raceway.center[3] >= 1.0f) {
+            D_80111C38_rockin_raceway.center[3] = 1.0f;
+        }
+    } else {
+        D_80111C38_rockin_raceway.center[0] = Center.x;
+        D_80111C38_rockin_raceway.center[1] = Center.y;
+        D_80111C38_rockin_raceway.center[2] = Center.z;
+        D_80111C38_rockin_raceway.center[3] = 0.0f;
+    }
+}
+
+void func_8010CE90_rockin_raceway(omObjData *obj) {
+    f32 ratio[2];
+    f32 max;
+    f32 scale;
+    s32 i;
+
+    max = 0.0f;
+    func_8010CC10_rockin_raceway();
+    Center.x = func_8010E7C8_rockin_raceway(D_80111C38_rockin_raceway.center[3], Center.x, D_80111C38_rockin_raceway.center[0]);
+    Center.y = func_8010E7C8_rockin_raceway(D_80111C38_rockin_raceway.center[3], Center.y, D_80111C38_rockin_raceway.center[1]);
+    Center.z = func_8010E7C8_rockin_raceway(D_80111C38_rockin_raceway.center[3], Center.z, D_80111C38_rockin_raceway.center[2]);
+    func_8010D134_rockin_raceway(0);
+    for (i = 0; i < D_80111C34_rockin_raceway; i++) {
+        func_8010D288_rockin_raceway(0, (Vec *)D_80111C4C_rockin_raceway[i].pos, NULL, ratio);
+        if (fabs(ratio[0]) > max) {
+            max = fabs(ratio[0]);
+        }
+        if (fabs(ratio[1]) > max) {
+            max = fabs(ratio[1]);
+        }
+    }
+    if (max != 0.0f) {
+        scale = max / 0.8f;
+    } else {
+        scale = 1.0f;
+    }
+    D_80111C38_rockin_raceway.zoom = scale * CZoom;
+    if (D_80111AD8_rockin_raceway == 2) {
+        if (D_80111C38_rockin_raceway.zoom < 1500.0f) {
+            D_80111C38_rockin_raceway.zoom = 1500.0f;
+        } else if (D_80111C38_rockin_raceway.zoom >= 5000.0f) {
+            D_80111C38_rockin_raceway.zoom = 5000.0f;
+        }
+    } else {
+        if (D_80111C38_rockin_raceway.zoom < 1000.0f) {
+            D_80111C38_rockin_raceway.zoom = 1000.0f;
+        } else if (D_80111C38_rockin_raceway.zoom >= 5000.0f) {
+            D_80111C38_rockin_raceway.zoom = 5000.0f;
+        }
+    }
+    CZoom = func_8010E7C8_rockin_raceway(D_80111C38_rockin_raceway.center[3] * 0.5f, CZoom, D_80111C38_rockin_raceway.zoom);
+    CRot.x = func_8010E608_rockin_raceway(318.38f, CRot.x, 10.0f);
+    CRot.y = func_8010E608_rockin_raceway(0.0f, CRot.y, 10.0f);
+    D_80111C34_rockin_raceway = 0;
+}
 
 void func_8010D104_rockin_raceway(void) {
     D_80111C30_rockin_raceway->func = NULL;

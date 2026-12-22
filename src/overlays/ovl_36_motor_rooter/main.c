@@ -230,6 +230,17 @@ extern const f64 D_80113658_motor_rooter;
 s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
 void func_80108E6C_motor_rooter(FuncContext *ctx);
 
+typedef struct MotorSprite {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ char unk02[4];
+    /* 0x06 */ s16 unk06;
+} MotorSprite; // sizeof 0x8
+extern MotorSprite *D_801137E0_motor_rooter;
+extern s8 D_80113468_motor_rooter[];
+extern s8 D_8011346C_motor_rooter[];
+void func_80055458_main(s16, s16, u16);
+
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
 }
@@ -553,7 +564,70 @@ void func_801070CC_motor_rooter(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80107210_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801076AC_motor_rooter);
+void func_801076AC_motor_rooter(void) {
+    D_801137C8_motor_rooter_Struct *player = D_801137C8_motor_rooter;
+    MotorSprite *sprite;
+    s16 busy;
+    s16 i;
+    s16 j;
+    s16 x;
+    s16 y;
+    for (i = 0; i < 2; i++, player++) {
+        busy = FALSE;
+        for (j = 0; j < 5; j++) {
+            if (player->unk28[j] != 0) {
+                busy = TRUE;
+            }
+        }
+        if (!busy && player->unk14 == 5) {
+            if (D_80113468_motor_rooter[i] == 0) {
+                for (j = 0; j < 5; j++) {
+                    sprite = &D_801137E0_motor_rooter[player->unk1E[j]];
+                    func_80055458_main(sprite->unk01, 0, 0);
+                }
+                if (++D_8011346C_motor_rooter[i] >= 3) {
+                    D_8011346C_motor_rooter[i] = 0;
+                    D_80113468_motor_rooter[i] = 1;
+                }
+            } else {
+                for (j = 0; j < 5; j++) {
+                    sprite = &D_801137E0_motor_rooter[player->unk1E[j]];
+                    func_80055458_main(sprite->unk01, 0, 0xFF);
+                }
+                if (++D_8011346C_motor_rooter[i] >= 3) {
+                    D_8011346C_motor_rooter[i] = 0;
+                    D_80113468_motor_rooter[i] = 0;
+                }
+            }
+        } else {
+            for (j = 0; j < 5; j++) {
+                sprite = &D_801137E0_motor_rooter[player->unk1E[j]];
+                if (player->unk28[j] == 0) {
+                    func_80055458_main(sprite->unk01, 0, (u8)sprite->unk06);
+                } else if (player->unk28[j] == 1) {
+                    sprite->unk06 += 10;
+                    if (sprite->unk06 >= 0xFF) {
+                        sprite->unk06 = 0xFF;
+                        player->unk28[j] = 0;
+                    }
+                    func_80055458_main(sprite->unk01, 0, (u8)sprite->unk06);
+                } else {
+                    sprite->unk06 -= 10;
+                    if (sprite->unk06 <= 0) {
+                        sprite->unk06 = 0;
+                        player->unk28[j] = 0;
+                    }
+                    func_80055458_main(sprite->unk01, 0, (u8)sprite->unk06);
+                }
+            }
+        }
+        if (!(player->unk08 & 0x40)) {
+            y = 0xDC - (s32)((player->unk0C / m254_minigame->unk08) * 180.0f);
+            x = i * 16 + 0x98;
+            m254_SetSpriteDispOn(player->unk4A, x, y);
+        }
+    }
+}
 
 extern u8 D_80113470_motor_rooter[];
 s16 func_8000B838_main(s32);
