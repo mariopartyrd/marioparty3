@@ -11,7 +11,7 @@ void func_80107F58_chancetime(omObjData *);
 extern s32 D_8010FB04_chancetime;
 extern s32 D_8010FB60_chancetime;
 void func_80107A98_chancetime(omObjData *);
-extern void (*D_801100D8_chancetime)(void);
+extern void (*D_801100D8_chancetime)();
 extern s32 D_8010FB00_chancetime;
 
 void func_80108414_chancetime(omObjData *);
@@ -82,7 +82,115 @@ extern f32 D_8010FB6C_chancetime;
 extern f32 D_8010FB70_chancetime;
 void func_8010827C_chancetime(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
+typedef struct SprModelEntry {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk_02[0x22];
+} SprModelEntry; // sizeof 0x24
+extern SprModelEntry *D_800CBB60_main;
+void func_80107A90_chancetime(void);
+extern s32 D_8010FE84_chancetime[2];
+extern s32 D_8010FE8C_chancetime;
+extern s16 D_8010FE80_chancetime[];
+s16 func_800329B4_main(void *);
+
+void func_80107300_chancetime(void) {
+    omObjData *obj;
+    void *data;
+    s32 anim;
+    u16 sprite;
+    s8 i;
+
+    D_801100D4_chancetime.obj = obj = omAddObj(20, 10, 16, -1, NULL);
+
+    obj->model[1] = func_8000B108_main(0xA0000, 0x2A9);
+    Hu3DModelPosSet(obj->model[1], -200.0f, 0.0f, -50.0f);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->model[2] = func_8000B108_main(9, 0x2B9);
+    Hu3DModelPosSet(obj->model[2], -200.0f, -5.0f, -50.0f);
+    func_8001C8A8_main(obj->model[2], 2);
+
+    data = DataRead(0xA002A);
+    D_8010FE84_chancetime[0] = (s16)HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8010FC80_chancetime);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_8010FE84_chancetime[0], 1, 0);
+    func_80032FF8_main((s16)D_8010FE84_chancetime[0], 0);
+    D_8010FE8C_chancetime =
+        func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8010FE84_chancetime[0], 0, D_8010FC80_chancetime);
+    data = DataRead(0xA002B);
+    D_8010FE84_chancetime[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+
+    obj->model[3] = func_8000B108_main(0xA0000, 0x2A9);
+    Hu3DModelPosSet(obj->model[3], 200.0f, 0.0f, -50.0f);
+    func_8001C8A8_main(obj->model[3], 2);
+    data = DataRead(0xA002A);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->model[3]].hmf, data, 0, D_8010FC80_chancetime);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[3]);
+    func_8001C514_main(obj->model[3]);
+    func_80032FC0_main(anim, 1, 0);
+    func_80032FF8_main(anim, 0);
+    obj->model[4] = Hu3DModelLink(obj->model[2]);
+    Hu3DModelPosSet(obj->model[4], 200.0f, -5.0f, -50.0f);
+    func_8001C8A8_main(obj->model[4], 2);
+
+    obj->model[5] = func_8000B108_main(0x1C0008, 0x2B9);
+    func_8001C8A8_main(obj->model[5], 2);
+    func_8001C258_main(obj->model[5], 0x4000, 0x4000);
+    func_8001C814_main(obj->model[5], 2, 2);
+    func_8001C258_main(obj->model[5], 4, 4);
+    func_8001C814_main(obj->model[5], 1, 1);
+    obj->model[6] = func_8000B108_main(0x1C0008, 0x2B9);
+    func_8001C8A8_main(obj->model[6], 2);
+    func_8001C258_main(obj->model[6], 0x4000, 0x4000);
+    func_8001C814_main(obj->model[6], 2, 2);
+    func_8001C258_main(obj->model[6], 4, 4);
+    func_8001C814_main(obj->model[6], 1, 1);
+
+    for (i = 0; i < 2; i++) {
+        data = DataRead(0xB);
+        sprite = HmfSprModelCreate(data, 0x6BD, 8);
+        HuMemMemoryFreePerm(data);
+        func_8001C258_main(D_800CBB60_main[sprite].model, 4, 4);
+        Hu3DModelPosSet(D_800CBB60_main[sprite].model, 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(D_800CBB60_main[sprite].model, 3.0f, 3.0f, 3.0f);
+        func_8001C814_main(D_800CBB60_main[sprite].model, 2, 0);
+        func_8001C2FC_main(D_800CBB60_main[sprite].model, 0x70000000, 0x70000000);
+        func_8001C8A8_main(D_800CBB60_main[sprite].model, 2);
+        obj->model[i + 7] = D_800CBB60_main[sprite].model;
+        D_8010FE80_chancetime[i] = sprite;
+    }
+
+    func_8000B460_main(obj, 0, 0xA0001);
+    func_8000B460_main(obj, 1, 0xA0006);
+    func_8000B460_main(obj, 2, 0xA000F);
+    func_8000B460_main(obj, 3, 0xA0010);
+    func_8000B460_main(obj, 4, 0xA0011);
+    func_8000B460_main(obj, 5, 0xA000C);
+    func_8000B460_main(obj, 6, 0xA000D);
+    func_8000B460_main(obj, 7, 0xA000E);
+    func_8000B460_main(obj, 8, 0xA001C);
+    func_8000B460_main(obj, 9, 0xA001D);
+    func_8000B460_main(obj, 10, 0xA001E);
+    func_8000B460_main(obj, 11, 0xA0016);
+    func_8000B460_main(obj, 12, 0xA0018);
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C5B4_main(obj->model[3], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 0);
+    func_8001C814_main(obj->model[3], 2, 0);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(obj->model[3], 0.0f, 0.0f, 0.0f);
+    omPrcSetDestructor(0, func_80107A90_chancetime);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+    func_8001C624_main(obj->model[3], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+    D_801100D8_chancetime = func_80107A88_chancetime;
+    while (TRUE) {
+        D_801100D8_chancetime(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80107A80_chancetime(void) {
 }
