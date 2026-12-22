@@ -2492,7 +2492,57 @@ void func_8010B6F4_filesel(s32 sel) {
     D_8011448C_filesel = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010B80C_filesel);
+typedef struct FileselNameState {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ s32 mode;
+    /* 0x08 */ s32 next;
+    /* 0x0C */ s32 col;
+    /* 0x10 */ s32 row;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s16 name[0x20];
+    /* 0x58 */ s32 len;
+} FileselNameState;
+
+extern FileselNameState D_80114478_filesel;
+
+void func_8010B80C_filesel(s32 sel) {
+    s32 count = (D_80114478_filesel.unk14 < 0) ? -D_80114478_filesel.unk14 : D_80114478_filesel.unk14;
+    s32 fadeIn = D_80114478_filesel.unk14 >= 0;
+    f32 rate;
+    u8 alpha;
+
+    count++;
+    do {
+        rate = 1.0f; // the do-while (probably a macro) stops gcc from folding the 1.0f into the code below
+    } while (0);
+    if (fadeIn) {
+        alpha = rate * 255.0f;
+    } else {
+        alpha = (1.0f - rate) * 255.0f;
+    }
+    D_80114478_filesel.unk14 = count;
+    if (fadeIn < 0) {
+        D_80114478_filesel.unk14 = -count;
+    }
+    if (sel != -1) {
+        func_80106094_filesel(sel, alpha);
+    }
+    if (sel != 7) {
+        func_80106094_filesel(7, alpha);
+    }
+    if (sel != 8) {
+        func_80106094_filesel(8, alpha);
+    }
+    if (sel != 9) {
+        func_80106094_filesel(9, alpha);
+    }
+    if (sel != 10) {
+        func_80106094_filesel(10, alpha);
+    }
+    if (sel != 11) {
+        func_80106094_filesel(11, alpha);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B18_filesel);
 
@@ -2576,19 +2626,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D1C_filesel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D38_filesel);
 
-typedef struct FileselNameState {
-    /* 0x00 */ s32 active;
-    /* 0x04 */ s32 mode;
-    /* 0x08 */ s32 next;
-    /* 0x0C */ s32 col;
-    /* 0x10 */ s32 row;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ s16 name[0x20];
-    /* 0x58 */ s32 len;
-} FileselNameState;
-
 extern s32 D_80114470_filesel;
-extern FileselNameState D_80114478_filesel;
 void func_8010B6F4_filesel(s32);
 s32 func_801125E8_filesel(u8 *);
 
@@ -3098,7 +3136,6 @@ end3:
 }
 
 s32 func_80111A08_filesel(s32);
-void func_8010B80C_filesel(s32);
 
 const u8 D_80112D6C_filesel[] = "\x82\x6C\x82\x81\x82\x92\x82\x89\x82\x8F\0\0";
 const u8 D_80112D7C_filesel[] = "\x82\x6B\x82\x95\x82\x89\x82\x87\x82\x89\0\0";
