@@ -446,6 +446,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_12_etch_n_catch/19CEF0.c.o \
 	build/src/overlays/ovl_01_hand_line_sinker/120090.c.o \
 	build/src/overlays/ovl_11_puddle_paddle/191240.c.o \
+	build/src/overlays/ovl_11_puddle_paddle/1970C0.c.o \
 	build/src/overlays/ovl_0C_baby_bowser_broadside/165010.c.o \
 	build/src/overlays/ovl_0C_baby_bowser_broadside/169540.c.o \
 	build/src/overlays/ovl_01_hand_line_sinker/11A480.c.o \

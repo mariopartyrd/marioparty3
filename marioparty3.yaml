@@ -944,10 +944,13 @@ segments:
     name: puddle_paddle
     exclusive_ram_id: minigame # ovl_11
     bss_size: 0x30
+    subalign: 16 # 1970C0 .rodata is 16-aligned
     subsegments:
       - [0x191240, c]
+      - [0x1970C0, c]
       - [0x19CAC0, data, 191240] #80111220
-      - [0x19CEE0, .rodata, 191240] #80111640
+      - [0x19CED0, .rodata, 191240] #80111630
+      - [0x19CEE0, .rodata, 1970C0] #80111640
       - {0x19CEF0, type: bss, vram: 0x80111650, name: ovl_11_bss}
 
   - type: code
