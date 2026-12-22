@@ -993,7 +993,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010AD20_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010CF4C_marios_puzzle_party);
+void func_8010CF4C_marios_puzzle_party(void) {
+    s32 i = (s32)HuPrcCurrentGet()->user_data;
+    f32 speed = 0.0f;
+
+    D_801161C8_marios_puzzle_party[i] = 0;
+    while (D_801161C8_marios_puzzle_party[i] < 300) {
+        speed += 0.5f;
+        D_801161C8_marios_puzzle_party[i] += speed;
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010CFF8_marios_puzzle_party(omObjData *obj) {
     MpEffect *effect = &D_80114EF0_marios_puzzle_party[obj->work[0]];
