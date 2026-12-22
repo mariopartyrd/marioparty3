@@ -74,6 +74,14 @@ extern void (*D_8011008C_chancetime)(void);
 void func_80032FC0_main(s16, s32, s32);
 void func_80108EDC_chancetime(omObjData *);
 
+extern f32 D_8010FB74_chancetime;
+void func_80106B18_chancetime(void);
+void func_80107A88_chancetime(void);
+
+extern f32 D_8010FB6C_chancetime;
+extern f32 D_8010FB70_chancetime;
+void func_8010827C_chancetime(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -169,9 +177,48 @@ void func_80107F58_chancetime(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_801080EC_chancetime);
+void func_801080EC_chancetime(omObjData *obj) {
+    s8 done = 0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010827C_chancetime);
+    D_8010FB6C_chancetime += 8.0f;
+    if (D_8010FB6C_chancetime >= 45.0f) {
+        D_8010FB6C_chancetime = 45.0f;
+        done = 1;
+    }
+    Hu3DModelRotSet(obj->model[1], 0.0f, 45.0f - D_8010FB6C_chancetime, 0.0f);
+    D_8010FB70_chancetime += 8.0f;
+    if (D_8010FB70_chancetime >= 135.0f) {
+        D_8010FB70_chancetime = 135.0f;
+        done++;
+    }
+    Hu3DModelRotSet(obj->model[3], 0.0f, D_8010FB70_chancetime + -45.0f, 0.0f);
+    if (done >= 2) {
+        func_8001C624_main(obj->model[3], HmfModelData[obj->motion[1]].unk02, 0, 30, 2);
+        D_8010FB6C_chancetime = D_8010FB70_chancetime = 0.0f;
+        D_801100D8_chancetime = func_8010827C_chancetime;
+    }
+}
+
+void func_8010827C_chancetime(omObjData *obj) {
+    s8 done = 0;
+
+    D_8010FB74_chancetime += 30.0f;
+    if (D_8010FB74_chancetime >= 250.0f) {
+        D_8010FB74_chancetime = 250.0f;
+        done = 1;
+    }
+    Hu3DModelPosSet(obj->model[3], D_8010FB74_chancetime + 200.0f, 0.0f, -50.0f);
+    Hu3DModelPosSet(obj->model[4], D_8010FB74_chancetime + 200.0f, -5.0f, -50.0f);
+    if (done == 1) {
+        D_8010FB74_chancetime = 0.0f;
+        func_8001C258_main(obj->model[3], 4, 4);
+        func_8001C258_main(obj->model[4], 4, 4);
+        func_80106B18_chancetime();
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+        func_8001C624_main(obj->model[3], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+        D_801100D8_chancetime = func_80107A88_chancetime;
+    }
+}
 
 extern f32 D_8010FB78_chancetime;
 

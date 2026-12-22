@@ -681,7 +681,38 @@ void func_80107510_fridged_bridges(omObjData *obj) {
 void func_801075A4_fridged_bridges(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801075AC_fridged_bridges);
+void func_801075AC_fridged_bridges(omObjData *obj) {
+    f32 diff = -obj->rot.y;
+    f32 step;
+
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    if (diff < 180.0f) {
+        if (diff > 5.0f) {
+            obj->rot.y += 5.0f;
+        } else {
+            obj->rot.y += diff;
+        }
+    } else {
+        if (360.0f - diff > 5.0f) {
+            obj->rot.y -= 5.0f;
+        } else {
+            obj->rot.y -= 360.0f - diff;
+        }
+    }
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    if (obj->rot.y < 0.0f) {
+        obj->rot.y += 360.0f;
+    }
+    if (obj->rot.y < 0.0001f) {
+        obj->work[0] = 1;
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 6, 2);
+        obj->func = NULL;
+    }
+}
 
 void func_8010775C_fridged_bridges(omObjData *obj) {
     FbIce *work = obj->data;

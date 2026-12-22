@@ -356,6 +356,22 @@ extern s32 D_80119CC0_duel04[];
 extern Process *D_8011B504_duel04;
 void func_8010DB3C_duel04(void);
 
+extern u8 D_80119ED4_duel04[];
+extern u8 D_80119F04_duel04[];
+s32 func_800EFE20_name_81(f32);
+
+extern u8 D_80119EF4_duel04[];
+extern u8 D_80119F14_duel04[];
+s32 func_800EFE20_name_81(f32);
+
+extern u8 D_80119EFC_duel04[];
+extern u8 D_80119F1C_duel04[];
+s32 func_800EFE20_name_81(f32);
+
+extern u8 D_80119EDC_duel04[];
+extern u8 D_80119F0C_duel04[];
+s32 func_800EFE20_name_81(f32);
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -4446,7 +4462,44 @@ void func_801139D4_duel04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80113D74_duel04);
+s32 func_80113D74_duel04(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *rival = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+
+    s32 side;
+
+    switch (rival->clink) {
+        case 0:
+            return rival->rev & 1;
+        case 1:
+            if (walk < 6 && rival->cidx == D_80119ED4_duel04[walk]) {
+                return TRUE;
+            }
+            if (walk >= 6 || rival->cidx < D_80119ED4_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower != 0;
+                }
+                return TRUE;
+            }
+            side = rival->rev & 1;
+            return side == 0;
+        case 4:
+            if (walk < 3 && rival->cidx == D_80119F04_duel04[walk]) {
+                return FALSE;
+            }
+            if (walk >= 3 || rival->cidx < D_80119F04_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower == 0;
+                }
+                return FALSE;
+            }
+            return rival->rev & 1;
+        default:
+            return func_800EFE20_name_81(2.0f) != 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80113F04_duel04);
 
@@ -4472,7 +4525,6 @@ s32 func_801141DC_duel04(void) {
     return TRUE;
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114294_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801143F8_duel04);
@@ -4485,11 +4537,83 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114724_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114884_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114950_duel04);
+s32 func_80114950_duel04(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *rival = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    s32 side;
+
+    switch (rival->clink) {
+        case 2:
+            side = rival->rev & 1;
+            return side == 0;
+        case 1:
+            if (walk < 6 && rival->cidx == D_80119EDC_duel04[walk]) {
+                return TRUE;
+            }
+            if (walk >= 6 || rival->cidx > D_80119EDC_duel04[walk]) {
+                if (rival->rev & 1) {
+                    return player->stats.partners.frontPower != 0;
+                }
+                return TRUE;
+            }
+            return rival->rev & 1;
+        case 5:
+            if (walk < 3 && rival->cidx == D_80119F0C_duel04[walk]) {
+                return FALSE;
+            }
+            if (walk >= 3 || rival->cidx < D_80119F0C_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower == 0;
+                }
+                return FALSE;
+            }
+            return rival->rev & 1;
+        default:
+            return func_800EFE20_name_81(2.0f) != 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114AE4_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114C60_duel04);
+s32 func_80114C60_duel04(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *rival = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    s32 side;
+
+    switch (rival->clink) {
+        case 2:
+            return rival->rev & 1;
+        case 3:
+            if (walk < 6 && rival->cidx == D_80119EF4_duel04[walk]) {
+                return TRUE;
+            }
+            if (walk >= 6 || rival->cidx < D_80119EF4_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower != 0;
+                }
+                return TRUE;
+            }
+            side = rival->rev & 1;
+            return side == 0;
+        case 6:
+            if (walk < 3 && rival->cidx == D_80119F14_duel04[walk]) {
+                return FALSE;
+            }
+            if (walk >= 3 || rival->cidx < D_80119F14_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower == 0;
+                }
+                return FALSE;
+            }
+            return rival->rev & 1;
+        default:
+            return func_800EFE20_name_81(2.0f) != 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114DF4_duel04);
 
@@ -4514,7 +4638,6 @@ s32 func_801150D0_duel04(void) {
     }
     return TRUE;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80115188_duel04);
 
@@ -4546,8 +4669,43 @@ s32 func_80115780_duel04(void) {
     return FALSE;
 }
 
+s32 func_80115834_duel04(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *rival = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    s32 side;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80115834_duel04);
+    switch (rival->clink) {
+        case 0:
+            side = rival->rev & 1;
+            return side == 0;
+        case 3:
+            if (walk < 6 && rival->cidx == D_80119EFC_duel04[walk]) {
+                return TRUE;
+            }
+            if (walk >= 6 || rival->cidx > D_80119EFC_duel04[walk]) {
+                if (rival->rev & 1) {
+                    return player->stats.partners.frontPower != 0;
+                }
+                return TRUE;
+            }
+            return rival->rev & 1;
+        case 7:
+            if (walk < 3 && rival->cidx == D_80119F1C_duel04[walk]) {
+                return FALSE;
+            }
+            if (walk >= 3 || rival->cidx < D_80119F1C_duel04[walk]) {
+                if (!(rival->rev & 1)) {
+                    return player->stats.partners.frontPower == 0;
+                }
+                return FALSE;
+            }
+            return rival->rev & 1;
+        default:
+            return func_800EFE20_name_81(2.0f) != 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801159C4_duel04);
 
@@ -5289,7 +5447,6 @@ void func_80119840_duel04(void) {
     }
     func_800E9F4C_name_81(dest, &player->nlink, &player->nidx);
 }
-
 
 void func_801198EC_duel04(void) {
     func_80118D14_duel04();
