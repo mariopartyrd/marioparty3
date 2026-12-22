@@ -7224,7 +7224,119 @@ void func_80119A4C_w05(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119BC4_w05);
+extern Object *D_801207CC_w05;
+
+void func_80119BC4_w05(void) {
+    Vec pos;
+    s32 type;
+    s32 passed;
+    s32 masu;
+    f32 speed;
+    f32 a;
+    f32 b;
+    Object *obj;
+    Object *target;
+    SpaceData *space;
+
+    type = (s32)HuPrcCurrentGet()->user_data;
+    target = D_801207CC_w05;
+    switch (type) {
+        case 0:
+        case 1:
+            obj = D_801207C4_w05;
+            break;
+        default:
+            obj = D_801207C8_w05;
+            break;
+    }
+    HuVecCopy3F(&pos, &obj->coords);
+    pos.z = target->coords.z;
+    while (TRUE) {
+        switch (type) {
+            case 0:
+            case 2:
+                a = target->coords.x;
+                b = obj->coords.x;
+                break;
+            default:
+                a = obj->coords.x;
+                b = target->coords.x;
+                break;
+        }
+        if (a - b < -5.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&obj->coords, &pos, &obj->coords, 10));
+    passed = 0;
+    speed = 10.0f;
+    while (TRUE) {
+        obj->velocity.x = speed + obj->velocity.x;
+        if (passed != 0 && obj->velocity.x <= 7.5f) {
+            break;
+        }
+        if (obj->velocity.x > 7.5f) {
+            passed = 1;
+        }
+        HuPrcVSleep();
+        speed -= 2.0f;
+    }
+    obj->velocity.x = 7.5f;
+    HuAudFXPlay(0x1AE);
+    HuAudFXPlay(0x1AF);
+    switch (type) {
+        case 0:
+            masu = 0x80;
+            break;
+        case 1:
+            masu = 0x6E;
+            break;
+        case 2:
+            masu = 0x86;
+            break;
+        default:
+            masu = 0x72;
+            break;
+    }
+    space = MBMasuGet(masu);
+    HuVecCopy3F(&pos, &space->coords);
+    omAddPrcObj(func_80119A4C_w05, 0x4800, 0, 0)->user_data = (void *)type;
+    while (TRUE) {
+        switch (type) {
+            case 0:
+            case 2:
+                obj->coords.x -= 2.0f;
+                break;
+            default:
+                obj->coords.x += 2.0f;
+                break;
+        }
+        if ((space->coords.x - obj->coords.x < 0.0f ? -(space->coords.x - obj->coords.x) : space->coords.x - obj->coords.x) <= 2.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&obj->coords, &pos, &obj->coords, 10));
+    passed = 0;
+    speed = 8.0f;
+    while (TRUE) {
+        obj->velocity.x = speed + obj->velocity.x;
+        if (passed != 0 && obj->velocity.x <= 0.0f) {
+            break;
+        }
+        if (obj->velocity.x > 0.0f) {
+            passed = 1;
+        }
+        HuPrcVSleep();
+        speed -= 2.0f;
+    }
+    obj->velocity.x = 0.0f;
+    HuAudFXPlay(0x1AE);
+    HuAudFXPlay(0x1AF);
+    HuPrcChildWait();
+    omDelPrcObj(NULL);
+}
 
 void func_80119F04_w05(void) {
     s32 type = (s32)HuPrcCurrentGet()->user_data;

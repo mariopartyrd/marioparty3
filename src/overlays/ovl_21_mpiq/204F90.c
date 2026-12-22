@@ -399,7 +399,74 @@ void func_801069F8_mpiq(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106B5C_mpiq);
+typedef struct MpiqPadWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ s8 unk03;
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0xA8];
+} MpiqPadWork; // sizeof 0xB4
+extern omObjData *D_800EC1C0_minigame[];
+extern f32 D_8010C9B0_mpiq;
+extern u16 D_8010C9DC_mpiq[];
+extern u16 D_8010C9E2_mpiq;
+void func_800E1490_minigame(u16);
+void func_80107114_mpiq(void);
+
+void func_80106B5C_mpiq(void) {
+    omObjData *obj;
+    MpiqPadWork *work;
+    u16 sprite;
+
+    obj = omAddObj(5, 2, 0, -1, NULL);
+    work = HuMemAllocTag(sizeof(MpiqPadWork), 31000);
+    obj->data = work;
+    obj->model[0] = 0;
+    D_8010C9B0_mpiq = 1.0f;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    memset(obj->data, 0, sizeof(MpiqPadWork));
+    work->unk03 = 1;
+    work->unk08 = 0.5f;
+    work->unk04 = 0;
+    sprite = InitEspriteSlot(func_8000B838_main(0x420000), 0, 1);
+    func_8000BC48_main(sprite, 0x4008);
+    func_8000BBD4_main(sprite, 160, 120);
+    func_8000BB54_main(sprite);
+    func_8000BE5C_main(sprite, 1.0f, 1.0f);
+    func_8000BCC8_main(sprite, 0xFF);
+    D_8010C9DC_mpiq[0] = InitEspriteSlot(func_8000B838_main(0x42000C), 0, 1);
+    func_8000BC48_main(D_8010C9DC_mpiq[0], 0x4008);
+    func_8000BBD4_main(D_8010C9DC_mpiq[0], 158, 86);
+    func_8000BB94_main(D_8010C9DC_mpiq[0]);
+    func_8000BE5C_main(D_8010C9DC_mpiq[0], 1.0f, 1.0f);
+    func_8000BCC8_main(D_8010C9DC_mpiq[0], 3);
+    D_8010C9DC_mpiq[1] = InitEspriteSlot(func_8000B838_main(0x42000D), 0, 1);
+    func_8000BC48_main(D_8010C9DC_mpiq[1], 0x4008);
+    func_8000BBD4_main(D_8010C9DC_mpiq[1], 158, 86);
+    func_8000BB94_main(D_8010C9DC_mpiq[1]);
+    func_8000BE5C_main(D_8010C9DC_mpiq[1], 1.0f, 1.0f);
+    func_8000BCC8_main(D_8010C9DC_mpiq[1], 3);
+    D_8010C9E0_mpiq = InitEspriteSlot(func_8000B838_main(0x420001), 0, 1);
+    func_8000BC48_main(D_8010C9E0_mpiq, 0x4008);
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, -90);
+    func_8000BB54_main(D_8010C9E0_mpiq);
+    func_8000BE5C_main(D_8010C9E0_mpiq, 1.0f, 1.0f);
+    func_8000BCC8_main(D_8010C9E0_mpiq, 0xFE);
+    D_8010C9E2_mpiq = InitEspriteSlot(func_8000B838_main(0x420002), 0, 1);
+    func_8000BC48_main(D_8010C9E2_mpiq, 0x4008);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 160, -90);
+    func_8000BB54_main(D_8010C9E2_mpiq);
+    func_8000BE5C_main(D_8010C9E2_mpiq, 1.0f, 1.0f);
+    func_8000BBFC_main(D_8010C9E2_mpiq, 0xE6);
+    func_8000BCC8_main(D_8010C9E2_mpiq, 0xFF);
+    func_80107114_mpiq();
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106E98_mpiq);
 

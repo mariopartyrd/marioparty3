@@ -154,7 +154,8 @@ typedef struct TGPlayerWork {
     /* 0x00 */ char pad00[0x38];
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 unk3C;
-    /* 0x40 */ char pad40[8];
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char pad44[4];
     /* 0x48 */ f32 unk48;
     /* 0x4C */ char pad4C[0xB];
     /* 0x57 */ s8 unk57;
@@ -167,7 +168,7 @@ extern s16 D_8010B0D4_treadmill_grill;
 void func_800E149C_minigame(omObjData *, s32, s32);
 void func_800E3568_minigame(void *, s32, void *);
 void func_80107238_treadmill_grill(omObjData *obj);
-void func_80107454_treadmill_grill(omObjData *obj);
+void func_80107454_treadmill_grill(omObjData *obj, f32 *x, f32 *y, f32 *z);
 void func_80107798_treadmill_grill(omObjData *obj);
 
 void func_80106DA0_treadmill_grill(omObjData *obj, s32 arg1, s32 arg2, s32 arg3, f32 x, f32 y, f32 z) {
@@ -234,15 +235,99 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", D_8010B288_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80107454_treadmill_grill);
-
 typedef struct TGStageWork {
-    /* 0x00 */ char pad00[0xA0];
+    /* 0x00 */ char pad00[0x14];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char pad18[0x88];
     /* 0xA0 */ f32 unkA0;
     /* 0xA4 */ f32 unkA4;
     /* 0xA8 */ f32 unkA8;
     /* 0xAC */ f32 unkAC;
 } TGStageWork;
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB748_minigame;
+extern f32 D_800EB774_minigame;
+extern s32 D_8010B0D8_treadmill_grill[];
+void func_80108C64_treadmill_grill(omObjData *obj, f32 x, f32 y, f32 z);
+
+void func_80107454_treadmill_grill(omObjData *obj, f32 *x, f32 *y, f32 *z) {
+    TGPlayerWork *work = obj->data;
+    omObjData *stage = D_800EC1C0_minigame[1];
+    TGStageWork *sw;
+    f32 speed;
+    s32 se;
+    f32 sq;
+
+    if (HuSqrtf(*x * *x + *z * *z) > 2000.0f) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[10], 4, 4);
+        func_8001C258_main(obj->model[11], 4, 4);
+        func_8001C258_main(obj->model[12], 4, 4);
+        func_8001C258_main(obj->model[13], 4, 4);
+        return;
+    }
+    sw = stage->data;
+    work->unk3C = atan2df(*x - stage->trans.x, *z - stage->trans.z);
+    work->unk40 = 25.0f;
+    speed = work->unk38;
+    if (speed > D_800EB774_minigame) {
+        speed = D_800EB774_minigame;
+    }
+    sq = speed * speed;
+    *y += work->unk38 >= 0.0f ? sq * -35.0f : sq * 35.0f;
+    if (*x > sw->unkA0 && *x < sw->unkA8 && *z > sw->unkA4 && *z < sw->unkA8) {
+        if (*y <= sw->unk14) {
+            work->unk38 = -D_800EB744_minigame;
+            *y = sw->unk14;
+            switch (D_8010B0D8_treadmill_grill[work->unk59]) {
+                case 0:
+                    se = 0x39E;
+                    break;
+                case 1:
+                    se = 0x3A0;
+                    break;
+                case 2:
+                    se = 0x3A1;
+                    break;
+                case 3:
+                    se = 0x3A2;
+                    break;
+                case 4:
+                default:
+                    se = 0x3A3;
+                    break;
+            }
+            func_8004AC98_main(se, work->unk59);
+            D_8010B0D8_treadmill_grill[work->unk59]++;
+        }
+    } else if (*y <= 0.0f) {
+        work->unk38 = -D_800EB744_minigame;
+        *y = 0.0f;
+        switch (D_8010B0D8_treadmill_grill[work->unk59]) {
+            case 0:
+                se = 0x39E;
+                break;
+            case 1:
+                se = 0x3A0;
+                break;
+            case 2:
+                se = 0x3A1;
+                break;
+            case 3:
+                se = 0x3A2;
+                break;
+            case 4:
+            default:
+                se = 0x3A3;
+                break;
+        }
+        func_8004AC98_main(se, work->unk59);
+        D_8010B0D8_treadmill_grill[work->unk59]++;
+    }
+    work->unk38 += D_800EB748_minigame * 0.6f;
+    func_80108C64_treadmill_grill(obj, *x, *y, *z);
+}
+
 extern u8 D_8010AF84_treadmill_grill[];
 extern Vec D_8010B000_treadmill_grill[];
 extern s32 D_8010B030_treadmill_grill[];

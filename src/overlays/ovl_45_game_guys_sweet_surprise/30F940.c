@@ -571,7 +571,6 @@ void func_801077D4_game_guys_sweet_surprise(void) {
     D_8010CFE0_game_guys_sweet_surprise = 0;
 }
 
-
 void func_80107894_game_guys_sweet_surprise(void) {
     Vec2f pos;
     void *data;
@@ -800,7 +799,6 @@ void func_80108878_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CD70_game_guys_sweet_surprise);
 
 void func_80108AC4_game_guys_sweet_surprise(omObjData *obj) {
@@ -948,7 +946,56 @@ void func_801092F0_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80109AA8_game_guys_sweet_surprise);
+typedef struct SweetSurpriseFiles {
+    /* 0x00 */ s32 file[4];
+} SweetSurpriseFiles;
+extern SweetSurpriseFiles D_8010CDF8_game_guys_sweet_surprise;
+extern char D_8010CE08_game_guys_sweet_surprise[];
+extern SweetSurpriseFiles D_8010CE14_game_guys_sweet_surprise;
+extern s16 D_8010D004_game_guys_sweet_surprise;
+void func_80109DE4_game_guys_sweet_surprise(omObjData *obj);
+void func_80032FC0_main(s16, s32, s32);
+
+void func_80109AA8_game_guys_sweet_surprise(omObjData *obj) {
+    s16 i = 0;
+    SweetSurpriseFiles models = D_8010CE14_game_guys_sweet_surprise;
+    SweetSurpriseFiles motions = D_8010CDF8_game_guys_sweet_surprise;
+    void *data;
+    s16 anim;
+    s32 attr;
+
+    attr = 0x2A9;
+    obj->model[0] = Hu3DModelLink(D_8010D004_game_guys_sweet_surprise);
+    obj->model[1] = func_8000B108_main(models.file[1], attr);
+    omSetTra(obj, 195.0f, 0.0f, -100.0f);
+    omSetRot(obj, 0.0f, 270.0f, 0.0f);
+    omSetSca(obj, 0.3f, 0.3f, 0.3f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[1], 1.0f, 1.0f, 1.0f);
+    for (; i < 4; i++) {
+        func_8000B460_main(obj, i, motions.file[i]);
+    }
+    D_8010CFF6_game_guys_sweet_surprise = 0;
+    data = DataRead(0xA00E5);
+    anim = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, D_8010CE08_game_guys_sweet_surprise);
+    DataClose(data);
+    func_8001C448_main(obj->model[0]);
+    func_80032FF8_main(anim, 0);
+    func_80032FC0_main(anim, 1, 0);
+    for (i = 0; i < 4; i++) {
+        obj->model[i + 2] = func_8000B108_main(models.file[2], attr);
+    }
+    for (i = 0; i < 4; i++) {
+        Hu3DModelRotSet(obj->model[i + 2], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 2], 0.3f, 0.3f, 0.3f);
+    }
+    Hu3DModelPosSet(obj->model[2], 350.0f, 0.0f, -150.0f);
+    Hu3DModelPosSet(obj->model[3], 320.0f, 0.0f, -150.0f);
+    Hu3DModelPosSet(obj->model[4], 290.0f, 0.0f, -150.0f);
+    Hu3DModelPosSet(obj->model[5], 280.0f, 70.0f, -150.0f);
+    obj->func = func_80109DE4_game_guys_sweet_surprise;
+}
 
 extern s16 D_8010CC34_game_guys_sweet_surprise;
 extern s16 D_8010CC36_game_guys_sweet_surprise;

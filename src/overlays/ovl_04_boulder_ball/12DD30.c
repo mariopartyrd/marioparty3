@@ -1,7 +1,8 @@
 #include "common.h"
 
 typedef struct BoulderBallWork {
-    /* 0x00 */ char unk00[0x3C];
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 angle;
     /* 0x40 */ f32 speed;
     /* 0x44 */ char unk44[0x34];
@@ -161,7 +162,64 @@ void func_80105E74_boulder_ball(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80105EA0_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801060D0_boulder_ball);
+typedef struct BoulderBallGateWork {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ s16 unk50;
+} BoulderBallGateWork;
+extern s32 D_80109758_boulder_ball;
+extern s32 D_80109794_boulder_ball;
+extern s16 D_8010989E_boulder_ball;
+void func_8001C6A8_main(s16, f32);
+
+void func_801060D0_boulder_ball(void) {
+    s32 phase = func_800E6E9C_minigame();
+    BoulderBallGateWork *gate = D_801098A4_boulder_ball->data;
+    BoulderBallWork *ball = D_801098A0_boulder_ball->data;
+
+    if (phase < 5) {
+        Center.x = 0.0f;
+        Center.y = 800.0f;
+        Center.z = -700.0f;
+        CZoom = 1000.0f;
+        D_801098A0_boulder_ball->trans.x = sindf(D_801098A4_boulder_ball->rot.y) * 150.0f + 0.0f;
+        D_801098A0_boulder_ball->trans.y = 700.0f;
+        D_801098A0_boulder_ball->trans.z = cosdf(D_801098A4_boulder_ball->rot.y) * 150.0f + -900.0f;
+    } else if (phase < 40 && D_80109794_boulder_ball == 0) {
+        D_801098A4_boulder_ball->rot.y -= 1.5f;
+        if (D_801098A4_boulder_ball->rot.y < -26.0f) {
+            D_801098A4_boulder_ball->rot.y = -26.0f;
+        }
+        if (D_801098A4_boulder_ball->rot.y == -26.0f) {
+            func_8001C6A8_main(D_801098A4_boulder_ball->model[1], 0.0f);
+            gate->unk50 = 0;
+            D_80109758_boulder_ball = 0;
+            D_801098A0_boulder_ball->rot.y = ball->angle = D_801098A4_boulder_ball->rot.y;
+            ball->speed = 7.0f;
+            ball->timer = 0;
+            ball->unk38 = -0.75f;
+            D_80109794_boulder_ball = 1;
+            func_8004AC98_main(0x31F, D_8010989E_boulder_ball);
+        }
+        D_801098A0_boulder_ball->trans.x = sindf(D_801098A4_boulder_ball->rot.y) * 150.0f + 0.0f;
+        D_801098A0_boulder_ball->trans.y = 700.0f;
+        D_801098A0_boulder_ball->trans.z = cosdf(D_801098A4_boulder_ball->rot.y) * 150.0f + -900.0f;
+    } else {
+        D_801098A4_boulder_ball->rot.y *= 0.8f;
+        Center.y -= 300.0f / 45.0f;
+        Center.z += 800.0f / 45.0f;
+        CZoom += 200.0f / 45.0f;
+        if (Center.y < 325.0f) {
+            Center.y = 325.0f;
+        }
+        if (Center.z > 890.0f) {
+            Center.z = 890.0f;
+        }
+        if (CZoom > 1500.0f) {
+            CZoom = 1500.0f;
+        }
+    }
+    Hu3DModelRotSet(D_801098A4_boulder_ball->model[1], 0.0f, D_801098A4_boulder_ball->rot.y, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106410_boulder_ball);
 
