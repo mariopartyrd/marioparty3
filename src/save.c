@@ -94,7 +94,27 @@ u8 GWPlayNumGet(s16 arg0) {
     return *GWBoardRecordGet(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/save", GWPlayNumInc);
+void GWPlayNumInc(s16 board) {
+    u8 *record = GWBoardRecordGet(board);
+    s16 num;
+    s16 override;
+
+    if (board < 0) {
+        board = GwSystem.current_board_index;
+    }
+    if (board < 8) {
+        num = *record + 1;
+        // always 0 here, but the original still sets it (the unused a0 = 0)
+        override = 0;
+        if (num < 0 || num > 999) {
+            num = 999;
+        }
+        if (override != 0) {
+            num = override;
+        }
+        *record = num;
+    }
+}
 
 void GWCharPlayNumInc(s16 board, s16 character) {
     u8 *record = GWBoardRecordGet(board);

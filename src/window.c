@@ -1317,7 +1317,31 @@ void func_8005F784_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     D_800D1F34_main = (D_800D1F34_main + 1) & 0x1F;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F7F4_main);
+void func_8005F7F4_main(u16 *buf) {
+    UnkStruct_800CDA88 *queue;
+    UnkStruct_800CDA88 *entry;
+    s32 no;
+    s16 i;
+
+    if (D_800D6A26_main == D_800D1F34_main) {
+        buf[0] = buf[1] = buf[2] = buf[3] = 0;
+    } else {
+        i = 0;
+        no = D_800D6A26_main;
+        queue = D_800CDA88_main;
+        entry = &queue[no];
+        for (; i < 4; i++) {
+            buf[i] = entry->unk0[i];
+            if ((s16)buf[i] == -1) {
+                buf[i] = D_800D0590_main[i];
+            }
+        }
+        D_800CDA88_main[D_800D6A26_main].unk8--;
+        if (D_800CDA88_main[D_800D6A26_main].unk8 == 0) {
+            D_800D6A26_main = (D_800D6A26_main + 1) & 0x1F;
+        }
+    }
+}
 
 void func_8005F904_main(void) {
     D_800D1F34_main = 0;

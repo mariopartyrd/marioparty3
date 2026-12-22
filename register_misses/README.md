@@ -25,7 +25,6 @@ The permuter directories on the build PC (`~/perm*`) hold the full `base.c` with
 | func_8010ACA8_modesel | perm/func_8010ACA8_modesel | matches only with junk | target keeps `idx = 10` in s2 across calls | clean forms change 80107CEC, 80109188, 80109968 |
 | func_80107D64_option | perm/func_80107D64_option | matches only with junk | register reuse | no clean form found |
 | func_800F38DC_name_81 | perm/func_800F38DC_name_81 | matches only with junk | register reuse | no clean form found |
-| GWPlayNumInc | perm-a/GWPlayNumInc | 16 lines | record in a1 (ours a0); dead `move a0,zero` in a branch delay slot | about 40 forms |
 | func_8005F7F4_main | perm-a/func_8005F7F4_main | 59 lines | target copies `buf` to a3 and keeps `&D_800CDA88_main` in a0 | pointer copy, direct index, `--x == 0` |
 | func_80108F74_msetup | perm-c/func_80108F74_msetup | 24 lines | a0/a1 swapped in the character-pick do-while | `&&`, for loop, `c` type, declaration order, pointer |
 | func_8010DAC4_msetup | perm/func_8010DAC4_msetup | 40 lines | `w` lives in s4, ours s2 | declaration order, index temp, u16 `spr` |
