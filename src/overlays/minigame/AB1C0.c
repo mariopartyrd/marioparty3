@@ -279,9 +279,326 @@ f32 func_800D89CC_minigame(omObjData *obj, f32 x, f32 y, f32 z, Vec *normal) {
     return top;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9028_minigame);
+extern f32 D_800EB778_minigame;
+f32 func_800D89CC_minigame(omObjData *, f32, f32, f32, Vec *);
+f32 func_800D9F10_minigame(omObjData *, f32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D972C_minigame);
+f32 func_800D9028_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
+    f32 pos[4];
+    Vec faceNormal;
+    Vec wallNormal;
+    MinigamePushWork *work = obj->data;
+    MinigameFloorWork *floor;
+    MinigameVtx16 *verts;
+    s16 *face;
+    Vec *normal;
+    f32 nx;
+    f32 nz;
+    f32 ceiling;
+    f32 top;
+    f32 height;
+    f32 speed;
+    f32 rate;
+    f32 power;
+    s16 model;
+    f32 scale;
+    s8 index = -1;
+
+    work->target = work->unk54 = index;
+    work->floorY = 65536.0f;
+    speed = work->speed;
+    scale = work->unk4C;
+    rate = work->unkB4;
+    if (work->flags & 6) {
+        power = speed * 0.6f * scale;
+    } else {
+        power = speed * scale;
+    }
+    power *= rate;
+    nx = x + sindf(work->angle) * power + D_800EBE2C_minigame;
+    nz = z + cosdf(work->angle) * power + D_800EC5D8_minigame;
+    ceiling = -65536.0f;
+    top = -65536.0f;
+    if (func_800DA768_minigame(obj, nx, y, nz) != 2) {
+        func_800DB628_minigame(obj);
+        speed = work->speed;
+        scale = work->unk4C;
+        rate = work->unkB4;
+        if (work->flags & 6) {
+            power = speed * 0.6f * scale;
+        } else {
+            power = speed * scale;
+        }
+        power *= rate;
+        nx = x + sindf(work->angle) * power;
+        nz = z + cosdf(work->angle) * power;
+        pos[0] = nx;
+        pos[1] = y;
+        pos[2] = nz;
+        pos[3] = work->radius;
+        func_800DD530_minigame(obj, pos, 0.0f);
+        func_800DB628_minigame(obj);
+        pos[0] = nx + D_800EBE2C_minigame;
+        pos[1] = y;
+        pos[2] = nz + D_800EC5D8_minigame;
+        if (!(work->hitFlags[D_800EB734_minigame] & 1)) {
+            floor = D_800EC1C0_minigame[D_800EB734_minigame]->data;
+            if (floor->flags & 0x7A) {
+                if (func_800E30B8_minigame(pos, floor) == 1) {
+                    height = floor->floorY;
+                    if (height > top && height < y + 150.0f) {
+                        top = height;
+                        D_800EB738_minigame = D_800EB734_minigame;
+                        if (top > ceiling && ceiling < y + 35.0f) {
+                            ceiling = top;
+                            faceNormal.x = 0.0f;
+                            faceNormal.y = 1.0f;
+                            faceNormal.z = 0.0f;
+                            normal = &faceNormal;
+                        }
+                    }
+                }
+            } else {
+                model = D_800EC1C0_minigame[D_800EB734_minigame]->model[0];
+                verts = HmfModelData[model].hmf->unk50;
+                func_80021C14_main(model, D_800EBEB0_minigame, func_800DB704_minigame, pos);
+                face = func_80022198_main(D_800EBEB0_minigame);
+                while (face != NULL) {
+                    height = func_800204F4_main(nx + D_800EBE2C_minigame, y, nz + D_800EC5D8_minigame, verts, face);
+                    if (height > top && height < y + 150.0f) {
+                        top = height;
+                        D_800EB738_minigame = D_800EB734_minigame;
+                    }
+                    if (height > ceiling && ceiling < y + 35.0f) {
+                        ceiling = height;
+                        func_8002038C_main(&verts[face[1]], &verts[face[2]], &verts[face[3]], &faceNormal);
+                        normal = &faceNormal;
+                    }
+                    face = func_80022198_main(D_800EBEB0_minigame);
+                }
+                if (top == -65536.0f) {
+                    top = -65536.0f;
+                }
+            }
+        }
+        height = func_800D89CC_minigame(obj, nx + D_800EBE2C_minigame, y, nz + D_800EC5D8_minigame, &wallNormal);
+        if (height > top && height < y + 150.0f) {
+            top = height;
+        } else {
+            work->target = -1;
+        }
+        if (height > ceiling && height < y + 150.0f) {
+            ceiling = height;
+            normal = &wallNormal;
+        }
+        if (top == -65536.0f) {
+            ceiling = -65536.0f;
+            work->unk4C = D_800EB778_minigame;
+            if (work->unk38 < 0.0f) {
+                work->unk38 = 0.0f;
+            }
+            work->target = -1;
+            if (work->floorY != 65536.0f) {
+                y = work->floorY - work->height;
+                func_800E47D8_minigame(obj, y);
+            }
+        } else if (top > y) {
+            work->target = D_800EB738_minigame;
+            y = func_800D9F10_minigame(obj, top);
+            work->unk38 = 1000.0f;
+            work->flags &= ~8;
+            if (work->hitFlags[D_800EB738_minigame] & 8) {
+                func_800E1810_minigame();
+            }
+        } else {
+            work->target = -1;
+            if (work->floorY != 65536.0f) {
+                y = work->floorY - work->height;
+                func_800E47D8_minigame(obj, y);
+            }
+        }
+    } else {
+        pos[0] = nx + D_800EBE2C_minigame;
+        pos[1] = y;
+        pos[2] = nz + D_800EC5D8_minigame;
+        pos[3] = work->radius;
+        func_800DD530_minigame(obj, pos, 0.0f);
+    }
+    if (obj->model[1] != 0) {
+        func_800E4890_minigame(obj, nx, y, nz, ceiling, normal);
+    }
+    work->push.x = work->push.y = work->push.z = 0.0f;
+    work->unk9C = work->unkA4 = 0.0f;
+    obj->rot.x = obj->rot.z = 0.0f;
+    return y;
+}
+
+extern f32 D_800EB77C_minigame;
+double fabs(double);
+f32 func_800D89CC_minigame(omObjData *, f32, f32, f32, Vec *);
+f32 func_800D9F10_minigame(omObjData *, f32);
+void func_800DDB60_minigame(omObjData *, Vec *);
+void func_800E19FC_minigame(MinigamePushWork *, s32);
+s32 func_800E5690_minigame(omObjData *, u16);
+
+f32 func_800D972C_minigame(omObjData *obj, f32 angle, f32 x, f32 y, f32 z) {
+    s8 index = -1;
+    f32 pos[4];
+    Vec faceNormal;
+    Vec wallNormal;
+    MinigamePushWork *work = obj->data;
+    MinigameFloorWork *floor;
+    MinigameVtx16 *verts;
+    s16 *face;
+    MinigameFloorWork *standing;
+    Vec *normal = NULL;
+    f32 nx;
+    f32 nz;
+    f32 ceiling;
+    f32 top;
+    f32 height;
+    f32 speed;
+    f32 rate;
+    f32 power;
+    s16 model;
+
+    work->target = work->unk54 = index;
+    work->floorY = 65536.0f;
+    speed = work->speed;
+    rate = work->unkB4;
+    if (work->flags & 6) {
+        power = speed * 0.6f * rate;
+    } else {
+        power = speed * rate;
+    }
+    if (fabs(work->push.x) > 1.0) {
+        D_800EBE2C_minigame += work->push.x;
+    }
+    if (fabs(work->push.z) > 1.0) {
+        D_800EC5D8_minigame += work->push.z;
+    }
+    nx = x + sindf(angle) * power + D_800EBE2C_minigame;
+    nz = z + cosdf(angle) * power + D_800EC5D8_minigame;
+    ceiling = -65536.0f;
+    top = -65536.0f;
+    if (func_800DA768_minigame(obj, nx, y, nz) != 2) {
+        func_800DB628_minigame(obj);
+        speed = work->speed;
+        rate = work->unkB4;
+        if (work->flags & 6) {
+            power = speed * 0.6f * rate;
+        } else {
+            power = speed * rate;
+        }
+        nx = x + sindf(angle) * power;
+        nz = z + cosdf(angle) * power;
+        pos[0] = nx + D_800EBE2C_minigame;
+        pos[1] = y;
+        pos[2] = nz + D_800EC5D8_minigame;
+        pos[3] = work->radius;
+        func_800DD530_minigame(obj, pos, 0.0f);
+        func_800DB628_minigame(obj);
+        pos[0] = nx + D_800EBE2C_minigame;
+        pos[1] = y;
+        pos[2] = nz + D_800EC5D8_minigame;
+        if (!(work->hitFlags[D_800EB734_minigame] & 1)) {
+            floor = D_800EC1C0_minigame[D_800EB734_minigame]->data;
+            if (floor->flags & 0x7A) {
+                if (func_800E30B8_minigame(pos, floor) == 1) {
+                    height = floor->floorY;
+                    if (height > top && height < y + 150.0f) {
+                        top = height;
+                        index = D_800EB734_minigame;
+                        if (top > ceiling && ceiling < y + 35.0f) {
+                            ceiling = top;
+                            faceNormal.x = 0.0f;
+                            faceNormal.y = 1.0f;
+                            faceNormal.z = 0.0f;
+                            normal = &faceNormal;
+                        }
+                    }
+                }
+            } else {
+                model = D_800EC1C0_minigame[D_800EB734_minigame]->model[0];
+                verts = HmfModelData[model].hmf->unk50;
+                func_80021C14_main(model, D_800EBEB0_minigame, func_800DB704_minigame, pos);
+                face = func_80022198_main(D_800EBEB0_minigame);
+                while (face != NULL) {
+                    height = func_800204F4_main(nx, y, nz, verts, face);
+                    if (height > top) {
+                        top = height;
+                        index = D_800EB734_minigame;
+                    }
+                    if (height > ceiling && ceiling < y + 35.0f) {
+                        ceiling = height;
+                        func_8002038C_main(&verts[face[1]], &verts[face[2]], &verts[face[3]], &faceNormal);
+                        normal = &faceNormal;
+                    }
+                    face = func_80022198_main(D_800EBEB0_minigame);
+                }
+                if (top == -65536.0f) {
+                    top = -65536.0f;
+                }
+            }
+        }
+        height = func_800D89CC_minigame(obj, nx + D_800EBE2C_minigame, y, nz + D_800EC5D8_minigame, &wallNormal);
+        if (height > top && height < y + 35.0f) {
+            index = D_800EB738_minigame;
+            top = height;
+        } else {
+            if (height < y + 150.0f && height > y + 35.0f) {
+                top = 65536.0f;
+            }
+            work->target = -1;
+        }
+        if (height > ceiling && height < y + 35.0f) {
+            ceiling = height;
+            normal = &wallNormal;
+        }
+        if (top > y - 35.0f && top < y + 35.0f) {
+            if (index != -1) {
+                work->target = index;
+            }
+            y = func_800D9F10_minigame(obj, top);
+            if (work->hitFlags[index] & 8) {
+                func_800E1810_minigame();
+            }
+            work->unk38 = 1000.0f;
+            if (work->floorY != 65536.0f) {
+                func_800E47D8_minigame(obj, y);
+            }
+        } else {
+            func_800E5690_minigame(obj, 6);
+            work->unk38 = D_800EB77C_minigame;
+            work->target = -1;
+            func_800E19FC_minigame(work, 13);
+            return 65536.0f;
+        }
+    } else {
+        pos[0] = nx + D_800EBE2C_minigame;
+        pos[1] = y;
+        pos[2] = nz + D_800EC5D8_minigame;
+        pos[3] = work->radius;
+        func_800DD530_minigame(obj, pos, 0.0f);
+    }
+    if (obj->model[1] != 0) {
+        func_800E4890_minigame(obj, nx, y, nz, ceiling, normal);
+    }
+    if (work->target >= 0) {
+        standing = D_800EC1C0_minigame[work->target]->data;
+        work->push.x = normal->x * standing->scale;
+        work->push.y = normal->y;
+        work->push.z = normal->z * standing->scale;
+        if (standing->flags & 0x400) {
+            func_800DDB60_minigame(obj, normal);
+        }
+    } else {
+        work->push.x = work->push.y = work->push.z = 0.0f;
+        work->unk9C = work->unkA4 = 0.0f;
+        obj->rot.x = obj->rot.z = 0.0f;
+    }
+    return y;
+}
 
 f32 func_800D9F10_minigame(omObjData *obj, f32 value) {
     MinigameD9F10Work *work = obj->data;
