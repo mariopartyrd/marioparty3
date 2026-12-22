@@ -432,7 +432,27 @@ void func_80108E00_swinging_with_sharks(Vec *arg0) {
                                        &func_8001D33C_main(D_8010B8E4_swinging_with_sharks[0], D_8010B7C0_swinging_with_sharks)->mtx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108E50_swinging_with_sharks);
+extern f32 D_8010B484_swinging_with_sharks;
+
+void func_80108E50_swinging_with_sharks(f32 (*mtx)[4], f32 angle) {
+    f32 row[3];
+    f32 s;
+    f32 c;
+    s32 i;
+
+    // row[0] doubles as the angle temporary (needed to match)
+    row[0] = angle * D_8010B484_swinging_with_sharks;
+    s = sinf(row[0]);
+    c = cosf(row[0]);
+    for (i = 0; i < 3; i++) {
+        row[i] = mtx[0][i];
+    }
+    for (i = 0; i < 3; i++) {
+        mtx[0][i] = c * row[i] + s * mtx[1][i];
+        mtx[1][i] = -row[i] * s + c * mtx[1][i];
+    }
+}
+
 
 void func_80108F20_swinging_with_sharks(s16 model, Vec *out, f32 (*mtx)[4]) {
     f32 xform[4][4];

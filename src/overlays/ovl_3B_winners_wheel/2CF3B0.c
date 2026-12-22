@@ -845,7 +845,34 @@ void func_80109130_winners_wheel(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109388_winners_wheel);
+void func_80037114_main(s16, f32, f32);
+
+void func_80109388_winners_wheel(void) {
+    s32 seconds = 10;
+    s32 frames = 30;
+
+    func_80037114_main(GMesCreate(0x1A, 10, 160, 28), 160.0f, 28.0f);
+    while (TRUE) {
+        if (--frames == 0) {
+            frames = 30;
+            seconds--;
+        }
+        func_8003F578_main(seconds);
+        HuPrcVSleep();
+        if (D_8010A464_winners_wheel == 3) {
+            break;
+        }
+        if (seconds <= 0) {
+            break;
+        }
+    }
+    func_8003F5C0_main();
+    if (D_8010A464_winners_wheel != 3) {
+        D_8010A464_winners_wheel = 2;
+    }
+    omDelPrcObj(NULL);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109454_winners_wheel);
 

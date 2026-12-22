@@ -1,7 +1,8 @@
 #include "common.h"
 
 typedef struct MinigameEntry18 {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ u16 *sprA;
+    /* 0x04 */ u16 *sprB;
     /* 0x08 */ f32 min;
     /* 0x0C */ f32 max;
     /* 0x10 */ f32 value;
@@ -10,6 +11,7 @@ typedef struct MinigameEntry18 {
 } MinigameEntry18;
 void func_800EA2A8_minigame(s16 index);
 extern MinigameEntry18 *D_800EBDF4_minigame;
+extern u16 D_800EBDFC_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9C20_minigame);
 
@@ -40,10 +42,27 @@ void func_800EA178_minigame(s16 index, f32 value) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA1E4_minigame);
+void func_800EA1E4_minigame(s16 index, s32 attr) {
+    s32 i;
+
+    for (i = 0; i < D_800EBDFC_minigame; i++) {
+        func_8000BCC8_main(D_800EBDF4_minigame[index].sprA[i], (u16)(attr + 1));
+        func_8000BCC8_main(D_800EBDF4_minigame[index].sprB[i], (u16)attr);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA2A8_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA444_minigame);
+void func_800EA444_minigame(s16 index) {
+    s32 i;
+
+    D_800EBDF4_minigame[index].unk14 |= 1;
+    for (i = 0; i < D_800EBDFC_minigame; i++) {
+        func_8000BB94_main(D_800EBDF4_minigame[index].sprA[i]);
+        func_8000BB94_main(D_800EBDF4_minigame[index].sprB[i]);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800EA518_minigame);
