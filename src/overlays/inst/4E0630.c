@@ -26,7 +26,7 @@ extern s8 D_8010D411_inst;
 extern Vec D_8010D45C_inst;
 extern Vec D_8010D48C_inst;
 void func_80107BF8_inst(omObjData *obj);
-extern void (*D_8010DDDC_inst)(void);
+extern void (*D_8010DDDC_inst)();
 extern void *D_8010DC10_inst;
 extern void *D_8010DC14_inst;
 extern void *D_8010DC18_inst;
@@ -69,7 +69,111 @@ void func_8010986C_inst(omObjData *);
 s8 func_8010B10C_inst(void);
 void func_801079CC_inst(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E0630", func_80107470_inst);
+typedef struct InstScaleNode {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ char unk02[0x4A];
+    /* 0x4C */ f32 x;
+    /* 0x50 */ s16 *materials;
+    /* 0x54 */ HmfData *hmf;
+    /* 0x58 */ char unk58[8];
+    /* 0x60 */ f32 y;
+    /* 0x64 */ char unk64[0x10];
+    /* 0x74 */ f32 z;
+} InstScaleNode;
+
+typedef struct InstNameList {
+    /* 0x00 */ s16 count;
+    /* 0x04 */ char *names[1];
+} InstNameList;
+
+typedef struct InstSceneFiles {
+    /* 0x00 */ s32 scene;
+    /* 0x04 */ s32 extra;
+} InstSceneFiles;
+
+extern s32 D_8010D4A4_inst;
+extern InstNameList *D_8010D4C0_inst[][2];
+extern InstSceneFiles D_8010D90C_inst[];
+extern s32 D_8010D954_inst[];
+u16 func_8000B0D4_main(s32, s32);
+InstScaleNode *func_8001D33C_main(s16, char *);
+void func_80107938_inst(omObjData *);
+void func_80107EE0_inst(void);
+void func_8010815C_inst(omObjData *);
+void func_80108AF0_inst(s16, void *, void *, u8 *);
+
+void func_80107470_inst(void) {
+    omObjData *obj;
+    InstNameList *list;
+    InstScaleNode *node;
+    HmfData *hmf;
+    s32 i;
+    s32 j;
+    s32 k;
+    s16 id;
+    HmfModelData_Unk64_Unk60_Struct *mat;
+
+    obj = omAddObj(20, 10, 5, -1, NULL);
+    D_8010DDD8_inst.obj = obj;
+    obj->model[0] = func_8000B0D4_main(D_8010D90C_inst[D_8010D40A_inst].scene | 0x170000, 0x16B9);
+    obj->model[1] = func_8000B0D4_main(0x170029, 0x1E89);
+    obj->model[2] = func_8000B0D4_main(D_8010D954_inst[D_8010D40A_inst], 0x1AB9);
+    obj->model[3] = func_8000B0D4_main(0x170028, 0x2B9);
+    obj->model[4] = func_8000B0D4_main(D_8010D90C_inst[D_8010D40A_inst].extra | 0x170000, 0x239);
+    func_8001C814_main(obj->model[0], 2, 0);
+    func_8001C814_main(obj->model[1], 2, 0);
+    func_8001C814_main(obj->model[2], 2, 0);
+    func_8001C814_main(obj->model[3], 2, 0);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C814_main(obj->model[1], 1, 1);
+    func_8001C814_main(obj->model[2], 1, 1);
+    func_8001C814_main(obj->model[3], 1, 1);
+    func_8001C258_main(obj->model[3], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], 56.0f, 0.0f, 61.5f);
+    Hu3DModelPosSet(obj->model[2], 56.0f, 0.0f, 61.5f);
+    Hu3DModelPosSet(obj->model[3], 56.0f, 0.0f, 61.5f);
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.5f;
+    for (i = 0; i < 5; i++) {
+        Hu3DModelScaleSet(obj->model[i], 0.5f, 0.5f, 0.5f);
+    }
+    for (i = 0; i < 3; i++) {
+        Hu3DModelScaleSet(obj->model[i + 1], 0.45f, 0.45f, 0.45f);
+    }
+    for (j = 0; j < 2; j++) {
+        list = D_8010D4C0_inst[D_8010D40A_inst][j];
+        for (k = 0; k < list->count; k++) {
+            node = func_8001D33C_main(obj->model[0], list->names[k]);
+            hmf = node->hmf;
+            for (i = 0; i < node->count; i++) {
+                id = node->materials[i];
+                if (id >= 0) {
+                    mat = &hmf->unk60[id];
+                    mat->unk24 = 1;
+                }
+            }
+        }
+    }
+    D_8010DC10_inst = DataRead(D_8010D4A4_inst | 0x170000);
+    D_8010DC18_inst = DataRead((D_8010D4A4_inst + 1) | 0x170000);
+    D_8010DC14_inst = DataRead(0x170007);
+    func_80108AF0_inst(obj->model[1], D_8010DC18_inst, D_8010DC10_inst, D_8010DC14_inst);
+    HmfModelData[obj->model[1]].rot.x = -90.0f;
+    omPrcSetDestructor(0, func_80107EE0_inst);
+    if (D_8010D408_inst == 0) {
+        D_8010DDDC_inst = func_80107938_inst;
+    } else {
+        D_8010DDDC_inst = func_8010815C_inst;
+    }
+    while (TRUE) {
+        D_8010DDDC_inst(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80107938_inst(omObjData *obj) {
     if (func_8010B10C_inst() == 1) {
@@ -211,15 +315,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D954_inst);
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D978_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D980_inst);
-
-typedef struct InstScaleNode {
-    /* 0x00 */ char unk00[0x4C];
-    /* 0x4C */ f32 x;
-    /* 0x50 */ char unk50[0x10];
-    /* 0x60 */ f32 y;
-    /* 0x64 */ char unk64[0x10];
-    /* 0x74 */ f32 z;
-} InstScaleNode;
 
 InstScaleNode *func_8001D33C_main(s16, char *);
 extern char D_8010D978_inst[];
