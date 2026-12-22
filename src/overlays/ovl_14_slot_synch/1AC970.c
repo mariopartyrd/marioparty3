@@ -6,7 +6,8 @@ extern u8 D_800D1FF0_main;
 extern Gfx D_8010DB60_slot_synch[];
 
 typedef struct SlotSynchMember {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 win;
     /* 0x06 */ char unk06[0x16];
     /* 0x1C */ s16 player;
@@ -15,16 +16,18 @@ typedef struct SlotSynchMember {
 } SlotSynchMember;
 
 typedef struct UnkSlotSynch20 {
-    /* 0x00 */ char unk_00[8];
+    /* 0x00 */ omObjData *objA;
+    /* 0x04 */ omObjData *objB;
     /* 0x08 */ SlotSynchMember *a;
     /* 0x0C */ SlotSynchMember *b;
-    /* 0x10 */ char unk_10[2];
+    /* 0x10 */ s16 unk_10;
     /* 0x12 */ s16 unk_12;
-    /* 0x14 */ char unk_14[2];
+    /* 0x14 */ s16 unk_14;
     /* 0x16 */ u16 unk_16;
-    /* 0x18 */ char unk_18[4];
+    /* 0x18 */ s16 unk_18;
+    /* 0x1A */ s16 unk_1A;
     /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ char unk_1E[2];
+    /* 0x1E */ s16 unk_1E;
 } UnkSlotSynch20; // sizeof 0x20
 
 typedef struct UnkSlotSynch10 {
@@ -52,7 +55,7 @@ typedef struct UnkSlotSynch3C {
     /* 0x0A */ s16 unk_0A;
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ char unk_0E[2];
-    /* 0x10 */ s32 unk_10;
+    /* 0x10 */ f32 unk_10;
     /* 0x14 */ f32 unk_14;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
@@ -69,7 +72,7 @@ typedef struct SlotSynchVtxGroup {
 
 typedef struct UnkSlotSynch20b {
     /* 0x00 */ s16 model;
-    /* 0x02 */ char unk_02[2];
+    /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ char unk_06[2];
     /* 0x08 */ f32 unk_08;
@@ -409,8 +412,6 @@ void func_801060A4_slot_synch(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010614C_slot_synch);
-
 typedef struct SlotPlayerWork {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -432,8 +433,119 @@ typedef struct SlotPlayerWork {
     /* 0x2A */ s16 unk2A;
     /* 0x2C */ s16 unk2C;
 } SlotPlayerWork;
-
 u32 func_8010C428_slot_synch(omObjData *);
+
+extern SlotPlayerWork *D_8010DF60_slot_synch;
+extern s32 D_8010D8B4_slot_synch[];
+extern s16 D_8010D8C4_slot_synch[][2][2];
+extern s16 D_8010D8E4_slot_synch[];
+void func_80106560_slot_synch(omObjData *);
+void func_80106878_slot_synch(omObjData *);
+void func_8010A480_slot_synch(s16, s16, s16, s16);
+void func_8010C3FC_slot_synch(omObjData *, u32);
+void func_800E18D8_minigame(void);
+
+void func_8010614C_slot_synch(void) {
+    s32 order[2][2];
+    UnkSlotSynch20 *team;
+    SlotPlayerWork *work;
+    omObjData *obj;
+    s32 bad;
+    s32 count1;
+    s32 count0;
+    s32 j;
+    s32 tmp;
+    s32 i;
+    s32 group;
+    s32 idx;
+
+    team = D_8010DF5C_slot_synch = HuMemAllocTag(sizeof(UnkSlotSynch20) * 2, 31000);
+    D_8010DF60_slot_synch = HuMemAllocTag(sizeof(SlotPlayerWork) * 4, 31000);
+    memset(D_8010DF60_slot_synch, 0, sizeof(SlotPlayerWork) * 4);
+    bad = 0;
+    count1 = 0;
+    count0 = 0;
+    for (i = 0; i < 4; i++) {
+        group = GwPlayer[D_8010D8B4_slot_synch[i]].group;
+        switch (group) {
+            case 0:
+                if (count0 < 2) {
+                    order[group][count0] = D_8010D8B4_slot_synch[i];
+                    count0++;
+                } else {
+                    bad = 1;
+                }
+                break;
+            case 1:
+                if (count1 < 2) {
+                    order[group][count1] = D_8010D8B4_slot_synch[i];
+                    count1++;
+                } else {
+                    bad = 1;
+                }
+                break;
+            default:
+                bad = 1;
+                break;
+        }
+        if (bad) {
+            break;
+        }
+    }
+    if (bad) {
+        group = rand8() & 3;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 2; j++) {
+                order[i][j] = D_8010D8C4_slot_synch[group][i][j];
+            }
+        }
+    } else {
+        if (rand8() & 1) {
+            tmp = order[0][0];
+            order[0][0] = order[0][1];
+            order[0][1] = tmp;
+        }
+        if (rand8() & 1) {
+            tmp = order[1][0];
+            order[1][0] = order[1][1];
+            order[1][1] = tmp;
+        }
+    }
+    func_800E19F0_minigame(1);
+    func_800E18D8_minigame();
+    for (i = 0; i < 2; i++, team++) {
+        func_8010C3FC_slot_synch(omAddObj(i + 0x10, 0, 0, -1, func_80106878_slot_synch), (u32)team);
+        team->unk_10 = i;
+        team->unk_12 = 0;
+        team->unk_14 = 0;
+        team->unk_16 = 0;
+        team->unk_18 = -1;
+        team->unk_1A = -1;
+        team->unk_1C = 0;
+        team->unk_1E = -1;
+        for (j = 0; j < 2; j++) {
+            idx = i * 2 + j;
+            work = &D_8010DF60_slot_synch[idx];
+            work->unk00 = idx;
+            work->unk02 = i;
+            work->player = order[i][j];
+            obj = D_800EC598_minigame[D_800EC280_minigame] = omAddObj(D_8010D8E4_slot_synch[work->unk00], 9, 60, -1, func_80106560_slot_synch);
+            D_800EC280_minigame++;
+            obj->trans.x = D_8010D7F0_slot_synch[work->unk00].x;
+            obj->trans.z = D_8010D7F0_slot_synch[work->unk00].z;
+            if (j == 0) {
+                team->objA = obj;
+                team->a = (SlotSynchMember *)work;
+            } else {
+                team->objB = obj;
+                team->b = (SlotSynchMember *)work;
+            }
+            func_8010C3FC_slot_synch(obj, (u32)work);
+        }
+        func_8010A480_slot_synch(i, GwPlayer[team->a->player].chr, GwPlayer[team->b->player].chr, 0);
+    }
+}
+
 void func_800E149C_minigame(omObjData *, s32, s32);
 void func_80106E8C_slot_synch(omObjData *);
 extern s32 D_800A178C_main[][6];
@@ -494,7 +606,123 @@ void func_80106560_slot_synch(omObjData *obj) {
     obj->func = func_80106E8C_slot_synch;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106878_slot_synch);
+s16 func_80108AA8_slot_synch(s16);
+void func_801089F8_slot_synch(s16);
+void func_80108CD0_slot_synch(s16);
+void func_8010800C_slot_synch(u8, u8);
+s16 func_80109FA4_slot_synch(s16, s16);
+s32 func_8010A178_slot_synch(s16);
+void func_8010AA9C_slot_synch(s16, s16);
+
+void func_80106878_slot_synch(omObjData *obj) {
+    UnkSlotSynch20 *team = (UnkSlotSynch20 *)func_8010C428_slot_synch(obj);
+    UnkSlotSynch3C *reel;
+    SlotBodyData *bodyA;
+    SlotBodyData *bodyB;
+    s16 faceA;
+    s16 faceB;
+
+    switch (team->unk_12) {
+        case 0:
+            if (func_800E6E8C_minigame() == 2) {
+                func_801089F8_slot_synch(team->a->unk00);
+                func_801089F8_slot_synch(team->b->unk00);
+                reel = &D_8010DF7C_slot_synch[team->a->unk00];
+                if (reel->unk_20 != -1) {
+                    HuAudFXStop((s16)reel->unk_20);
+                    reel->unk_20 = -1;
+                }
+                reel->unk_20 = HuAudFXPlay(team->unk_10 == 0 ? 0x38F : 0x395);
+                team->unk_14 = 0;
+                team->unk_12 = 1;
+            } else if (func_800E6E8C_minigame() == 3 || func_800E6E8C_minigame() == 4) {
+                func_80108CD0_slot_synch(team->a->unk00);
+                func_80108CD0_slot_synch(team->b->unk00);
+            }
+            break;
+        case 1:
+            if (func_800E6E8C_minigame() != 2) {
+                team->unk_1C = 0;
+                team->unk_14 = 0;
+                team->unk_12 = 0;
+            }
+            if (team->unk_14 >= 30) {
+                team->unk_1C = 1;
+                team->unk_14 = 0;
+                team->unk_12 = 2;
+            }
+            break;
+        case 2:
+            if ((s16)func_80108A7C_slot_synch(team->a->unk00) != 0 && (s16)func_80108A7C_slot_synch(team->b->unk00) != 0) {
+                if (func_800E6E8C_minigame() == 2) {
+                    reel = &D_8010DF7C_slot_synch[team->a->unk00];
+                    if (reel->unk_20 != -1) {
+                        HuAudFXStop((s16)reel->unk_20);
+                        reel->unk_20 = -1;
+                    }
+                }
+                team->unk_1C = 0;
+                faceA = func_80108AA8_slot_synch(team->a->unk00);
+                faceB = func_80108AA8_slot_synch(team->b->unk00);
+                if (func_800E6E8C_minigame() == 3) {
+                    func_80108CD0_slot_synch(team->a->unk00);
+                    func_80108CD0_slot_synch(team->b->unk00);
+                }
+                if (faceA == faceB) {
+                    team->unk_1A = faceA;
+                } else {
+                    team->unk_1A = 4;
+                }
+                team->unk_18 = func_80109FA4_slot_synch(team->unk_10, team->unk_1A);
+                team->unk_14 = 0;
+                team->unk_12 = 3;
+            } else if (func_800E6E8C_minigame() != 2) {
+                team->unk_1C = 0;
+                bodyA = team->objA->data;
+                bodyB = team->objB->data;
+                if (bodyA->unk38 == 1000.0f && bodyB->unk38 == 1000.0f) {
+                    if (func_800E6E8C_minigame() == 3) {
+                        func_80108CD0_slot_synch(team->a->unk00);
+                        func_80108CD0_slot_synch(team->b->unk00);
+                    }
+                    team->unk_14 = 0;
+                    team->unk_12 = 0;
+                }
+            }
+            break;
+        case 3:
+            if ((s16)func_8010A178_slot_synch(team->unk_18) != 0) {
+                if (team->unk_1A != 4) {
+                    func_8010800C_slot_synch(team->unk_1A, team->unk_10);
+                }
+                if (team->unk_1A != 3 && team->unk_1A != 4) {
+                    func_800E5690_minigame(team->objA, 0x26);
+                    func_800E5690_minigame(team->objB, 0x26);
+                } else {
+                    func_800E5690_minigame(team->objA, 0x27);
+                    func_800E5690_minigame(team->objB, 0x27);
+                }
+                team->unk_14 = 0;
+                team->unk_12 = 4;
+            }
+            break;
+        case 4:
+            if (team->unk_14 >= 30.0f) {
+                func_800E5690_minigame(team->objA, 0);
+                func_800E5690_minigame(team->objB, 0);
+                team->unk_14 = 0;
+                team->unk_12 = 0;
+            }
+            break;
+    }
+    team->unk_14++;
+    if ((s16)team->unk_16 >= 100) {
+        team->unk_16 = 99;
+    } else if ((s16)team->unk_16 < 0) {
+        team->unk_16 = 0;
+    }
+    func_8010AA9C_slot_synch(team->unk_10, team->unk_16);
+}
 
 void func_80106CCC_slot_synch(s16 arg0, s32 arg1) {
     UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
@@ -595,7 +823,97 @@ void func_80106E8C_slot_synch(omObjData *obj) {
     work->unk0A++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107108_slot_synch);
+extern s16 D_8010D91C_slot_synch[];
+extern s16 D_8010D928_slot_synch[];
+s16 func_80108B74_slot_synch(s16, s16);
+void func_80108D14_slot_synch(s16, s16);
+
+void func_80107108_slot_synch(omObjData *obj) {
+    SlotPlayerWork *work = (SlotPlayerWork *)func_8010C428_slot_synch(obj);
+    UnkSlotSynch20 *team = &D_8010DF5C_slot_synch[work->unk02];
+    SlotPlayerWork *partner;
+    s16 step;
+    s16 face;
+    s16 mine;
+    s16 other;
+
+    if ((SlotPlayerWork *)team->a == work) {
+        partner = (SlotPlayerWork *)team->b;
+    } else {
+        partner = (SlotPlayerWork *)team->a;
+    }
+    D_800CDA7C_main[work->pad] = 0;
+    D_800D5558_main[work->pad] = 0;
+    step = D_8010D928_slot_synch[work->chr];
+    switch (team->unk_12) {
+        case 0:
+            if (work->unk2C == -1) {
+                if (partner->com == 0) {
+                    work->unk2A = 150;
+                    work->unk2C = D_8010D91C_slot_synch[rand8() % 3];
+                } else {
+                    if (rand8() % 100 < work->dif * 15 + 60) {
+                        work->unk28 = 0;
+                    } else {
+                        work->unk28 = 1;
+                    }
+                    work->unk2A = rand8() % 30 + 75 - work->dif * 12;
+                    if (team->unk_1E == -1) {
+                        face = rand8() % 100 * (1.0f - work->dif * 0.075f);
+                        team->unk_1E = work->unk2C = D_8010D91C_slot_synch[(s16)(face / 25)];
+                    } else {
+                        work->unk2C = team->unk_1E;
+                        if (abs(work->unk2A - partner->unk2A) < 9.0f) {
+                            if (work->unk2A > partner->unk2A) {
+                                work->unk2A = work->unk2A + 9.0f;
+                            } else {
+                                work->unk2A = work->unk2A - 9.0f;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        case 1:
+            work->unk0A = 0;
+            break;
+        case 2:
+            if ((s16)func_80108A7C_slot_synch(work->unk00) == 0) {
+                func_80108AA8_slot_synch(work->unk00);
+                if (work->unk0A > work->unk2A) {
+                    if (work->unk28 == 0) {
+                        face = func_80108B74_slot_synch(work->unk00, step);
+                        if (face == work->unk2C) {
+                            func_80108D14_slot_synch(work->unk00, face);
+                            D_800D5558_main[work->pad] |= 0x8000;
+                        }
+                    } else {
+                        face = func_80108B74_slot_synch(work->unk00, step);
+                        if (face != work->unk2C) {
+                            D_800D5558_main[work->pad] |= 0x8000;
+                        }
+                    }
+                } else if (partner->com == 0 && (s16)func_80108A7C_slot_synch(partner->unk00) != 0) {
+                    work->unk0A = 0;
+                    mine = func_80108B74_slot_synch(work->unk00, step);
+                    other = func_80108AA8_slot_synch(partner->unk00);
+                    if (mine == other) {
+                        func_80108D14_slot_synch(work->unk00, func_80108AA8_slot_synch(partner->unk00));
+                        D_800D5558_main[work->pad] |= 0x8000;
+                    }
+                }
+            }
+            work->unk26 = func_80108AA8_slot_synch(work->unk00);
+            break;
+        case 3:
+            if (work->unk2C != -1) {
+                work->unk28 = 0;
+                work->unk2A = 0;
+                team->unk_1E = work->unk2C = -1;
+            }
+            break;
+    }
+}
 
 typedef struct SlotSynchPoint {
     /* 0x00 */ s16 x;
@@ -894,7 +1212,105 @@ void func_80108238_slot_synch(void) {
     omAddObj(26, 0, 0, -1, func_80108428_slot_synch);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108428_slot_synch);
+extern f32 D_8010D840_slot_synch[];
+extern u8 D_8010D86C_slot_synch[];
+s16 func_80108848_slot_synch(s16);
+s16 func_80108C88_slot_synch(s16, s16);
+s32 func_8010AD68_slot_synch(Vec *, Vec *, Vec *, f32, RGBA *);
+
+void func_80108428_slot_synch(omObjData *obj) {
+    Vec pos;
+    UnkSlotSynch3C *reel = D_8010DF7C_slot_synch;
+    f32 angle;
+    s32 i;
+    s32 j;
+    s32 face;
+
+    for (i = 0; i < 4; i++, reel++) {
+        switch (reel->unk_0C) {
+            case 0:
+                break;
+            case 1:
+                reel->unk_14 += reel->unk_18;
+                if (reel->unk_14 >= reel->unk_1C) {
+                    reel->unk_14 = reel->unk_1C;
+                    reel->unk_0C = 2;
+                    reel->unk_0A = 0;
+                }
+                break;
+            case 2:
+                break;
+            case 3:
+                reel->pos.y += reel->unk_10;
+                reel->unk_10 -= 6.0;
+                if (reel->pos.y <= 280.0) {
+                    reel->pos.y = 280.0f;
+                    reel->unk_0A = 0;
+                    reel->unk_0C = 0;
+                }
+                break;
+            case 4:
+                func_8001C258_main(reel->model, 4, 4);
+                pos.x = reel->pos.x;
+                pos.y = reel->pos.y;
+                pos.z = reel->pos.z;
+                func_8010AD68_slot_synch(&pos, NULL, NULL, 1.0f, (RGBA *)D_8010D86C_slot_synch);
+                reel->unk_0C = 5;
+                break;
+            case 5:
+                break;
+        }
+        angle = reel->rot.x + 45.0f;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        } else if (angle < 0.0f) {
+            angle += 360.0f;
+        }
+        reel->unk_05 = angle / 90.0f;
+        if (reel->unk_05 >= 4) {
+            reel->unk_05 -= 4;
+        }
+        reel->unk_06 = func_80108C88_slot_synch(reel->unk_02, reel->unk_05);
+        reel->rot.x += reel->unk_14;
+        if (reel->rot.x >= 360.0f) {
+            reel->rot.x -= 360.0f;
+        }
+        if (func_80108848_slot_synch(reel->unk_02) != -1 && (reel->unk_0C == 1 || reel->unk_0C == 2)) {
+            func_8004AC98_main(0x38E, i);
+            face = reel->unk_08;
+            reel->unk_14 = 0.0f;
+            if (face == -1) {
+                reel->rot.x = D_8010D840_slot_synch[reel->unk_05];
+            } else {
+                for (j = 0; j < 4; j++) {
+                    reel->rot.x = j * 90;
+                    angle = reel->rot.x + 45.0f;
+                    if (angle > 360.0f) {
+                        angle -= 360.0f;
+                    } else if (angle < 0.0f) {
+                        angle += 360.0f;
+                    }
+                    reel->unk_05 = angle / 90.0f;
+                    if (reel->unk_05 >= 4) {
+                        reel->unk_05 -= 4;
+                    }
+                    reel->unk_06 = func_80108C88_slot_synch(reel->unk_02, reel->unk_05);
+                    if (reel->unk_06 == reel->unk_08) {
+                        break;
+                    }
+                }
+            }
+            reel->pos.y = 340.0f;
+            reel->unk_10 = 0.0f;
+            reel->unk_08 = -1;
+            reel->unk_0A = 0;
+            reel->unk_0C = 3;
+        }
+        Hu3DModelPosSet(reel->model, reel->pos.x, reel->pos.y, reel->pos.z);
+        Hu3DModelRotSet(reel->model, reel->rot.x, reel->rot.y, reel->rot.z);
+        reel->unk_0A++;
+    }
+}
 
 s16 func_80108848_slot_synch(s16 index) {
     UnkSlotSynch3C *coin = &D_8010DF7C_slot_synch[index];
@@ -1008,7 +1424,94 @@ void func_80108D14_slot_synch(s16 arg0, s16 arg1) {
     temp->unk_08 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108D3C_slot_synch);
+typedef struct SlotSynchVtx {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ char unk04[0xC];
+} SlotSynchVtx; // sizeof 0x10
+
+void func_801091D8_slot_synch(void);
+void osSyncPrintf(const char *, ...);
+
+void func_80108D3C_slot_synch(void) {
+    s16 ys[256];
+    UnkSlotSynch20b *work;
+    SlotSynchVtxGroup *group;
+    HmfData *hmf;
+    SlotSynchVtx *vtx;
+    s16 tmp;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 num;
+
+    work = D_8010DF80_slot_synch = HuMemAllocTag(sizeof(UnkSlotSynch20b) * 2, 31000);
+    memset(work, 0, sizeof(UnkSlotSynch20b) * 2);
+    for (i = 0; i < 2; i++, work++) {
+        work->model = func_8000B108_main(0x350002, 0xB9);
+        Hu3DModelPosSet(work->model, D_8010D820_slot_synch[i].x, D_8010D820_slot_synch[i].y, D_8010D820_slot_synch[i].z);
+        Hu3DModelScaleSet(work->model, 1.0f, 0.85f, 1.0f);
+        func_8001C954_main(work->model);
+        hmf = HmfModelData[work->model].hmf;
+        work->unk_02 = i;
+        work->unk_04 = 0;
+        work->unk_08 = -75.0f;
+        work->unk_0C = 75.0f;
+        work->unk_10 = 0.75f;
+        work->unk_14 = 0.0f;
+        if (i == 0) {
+            vtx = (SlotSynchVtx *)hmf->unk40;
+            num = 0;
+            for (j = 0; j < hmf->unk18; j++, vtx++) {
+                for (k = 0; k < num; k++) {
+                    if (ys[k] == vtx->y) {
+                        break;
+                    }
+                }
+                if (k >= num) {
+                    ys[k] = vtx->y;
+                    num++;
+                }
+                if (num >= 256) {
+                    osSyncPrintf("VTX OVER!! \n");
+                }
+            }
+            for (j = 0; j < num - 1; j++) {
+                for (k = j + 1; k < num; k++) {
+                    if (ys[j] < ys[k]) {
+                        tmp = ys[j];
+                        ys[j] = ys[k];
+                        ys[k] = tmp;
+                    }
+                }
+            }
+            work->count = num;
+            group = work->groups = HuMemAllocTag(num * sizeof(SlotSynchVtxGroup), 31000);
+            for (j = 0; j < work->count; j++, group++) {
+                group->y = ys[j];
+                group->count = 0;
+            }
+            vtx = (SlotSynchVtx *)hmf->unk40;
+            for (j = 0; j < hmf->unk18; j++, vtx++) {
+                for (k = 0; k < work->count; k++) {
+                    group = &work->groups[k];
+                    if (vtx->y == group->y) {
+                        group->index[group->count] = j;
+                        group->count++;
+                        break;
+                    }
+                    if (group->count >= 72) {
+                        osSyncPrintf("VTX H OVER!! \n");
+                    }
+                }
+            }
+        } else {
+            work->count = D_8010DF80_slot_synch->count;
+            work->groups = D_8010DF80_slot_synch->groups;
+        }
+    }
+    omSetStatBit(omAddObj(0x1B, 0, 0, -1, (void (*)(omObjData *))func_801091D8_slot_synch), 0xA0);
+}
 
 extern u8 D_800D6A90_main;
 
@@ -1027,7 +1530,6 @@ void func_801091D8_slot_synch(void) {
         func_801092B8_slot_synch(work);
     }
 }
-
 
 void func_801092B8_slot_synch(UnkSlotSynch20b *work) {
     SlotSynchVtxGroup *group = work->groups;
@@ -1282,7 +1784,7 @@ void func_80109754_slot_synch(void) {
     }
 }
 
-s16 func_80109FA4_slot_synch(u8 player, s16 kind) {
+s16 func_80109FA4_slot_synch(s16 player, s16 kind) {
     SlotCoin *coin;
     HmfModel *hmf;
     s16 model;
@@ -1423,7 +1925,6 @@ void func_8010A39C_slot_synch(void) {
     }
     omAddObj(30, 0, 0, -1, func_8010A7D0_slot_synch);
 }
-
 
 extern s32 D_8010DA40_slot_synch[];
 void func_8010AA9C_slot_synch(s16 arg0, s16 arg1);
