@@ -936,7 +936,21 @@ f32 func_8010BC3C_chancetime(Vec *from, Vec *to) {
     return -(atan2df(diff.z, diff.x) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BC88_chancetime);
+void func_8010BC88_chancetime(omObjData *obj, f32 x, f32 y, f32 z, s32 time) {
+    s16 id = obj->model[1];
+    Vec from;
+    Vec to;
+
+    from.x = HmfModelData[id].pos.x;
+    from.y = HmfModelData[id].pos.y;
+    from.z = HmfModelData[id].pos.z;
+    to.x = x;
+    to.y = y;
+    to.z = z;
+    func_8010BC10_chancetime(obj, 0.0f, func_8010BC3C_chancetime(&from, &to), 0.0f, 10);
+    func_8010B818_chancetime(obj, &to, time);
+}
+
 
 void func_8010BD40_chancetime(void) {
     f32 scale = 0.0f;

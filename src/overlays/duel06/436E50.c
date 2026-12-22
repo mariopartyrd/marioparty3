@@ -3027,7 +3027,23 @@ void func_8010E90C_duel06(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010E95C_duel06);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EAD0_duel06);
+extern s16 D_80114D68_duel06[];
+void func_8010E95C_duel06(s16 index);
+
+void func_8010EAD0_duel06(void) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        D_80114D68_duel06[i] = -1;
+        func_8010E95C_duel06(i);
+    }
+    if (GwSystem.boardData.halfWordBytes[0] == 0) {
+        func_8001C6A8_main(D_80114D68_duel06[0], D_800CCF58_main[HmfModelData[D_80114D68_duel06[0]].unk02].unk02);
+    } else {
+        func_8001C6A8_main(D_80114D68_duel06[0], 0.0f);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EBAC_duel06);
 

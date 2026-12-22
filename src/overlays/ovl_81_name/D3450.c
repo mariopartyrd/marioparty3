@@ -396,7 +396,29 @@ Process *func_800EC1E4_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC298_name_81);
+void func_800EC298_name_81(void) {
+    SnowmanMoveWork *work = HuPrcCurrentGet()->user_data;
+    s32 done = FALSE;
+    f32 speed = work->speed;
+    Vec *dest = &work->dest;
+
+    while (TRUE) {
+        HuVecSubtract(work->out, dest, &work->pos);
+        func_800D7828_name_81(work->out);
+        HuVecMulScalar(work->out, speed, work->out);
+        HuVecAdd(work->out, work->out, &work->pos);
+        HuVecCopy3F(&work->pos, work->out);
+        if (HuVecDistance(&work->pos, dest) < speed) {
+            done = TRUE;
+        }
+        if (done) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
+
 
 Process *func_800EC36C_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     Process *temp_v0;
@@ -547,7 +569,21 @@ Process *func_800ECBB4_name_81(s16 value, f32 speed) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECC34_name_81);
+void func_800ECC34_name_81(s16 playerNo, f32 speed) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    Process *proc = HuPrcCurrentGet();
+
+    if (player->stats.partners.frontID != -1) {
+        HuPrcChildLink(proc, func_800EC91C_name_81(playerNo, speed));
+    }
+    if (player->stats.partners.backID != -1) {
+        HuPrcChildLink(proc, func_800ECBB4_name_81(playerNo, speed));
+    }
+    func_800EC420_name_81(playerNo, speed);
+    player->nnlink = -1;
+    player->nnidx = -1;
+}
+
 
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx) {
     GW_PLAYER *player;
