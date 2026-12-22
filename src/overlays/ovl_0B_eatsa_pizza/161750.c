@@ -24,6 +24,14 @@ void func_80105AF4_eatsa_pizza(omObjData *);
 void func_801083BC_eatsa_pizza(void);
 void func_80105FF0_eatsa_pizza(void);
 
+extern s16 D_8010927E_eatsa_pizza[2];
+extern s16 D_80109282_eatsa_pizza[2];
+extern s16 D_8010928A_eatsa_pizza[3];
+extern s16 D_80109298_eatsa_pizza[16];
+extern s16 D_801092B8_eatsa_pizza[];
+extern s16 D_8010934C_eatsa_pizza[2];
+void func_80108C50_eatsa_pizza(void);
+
 void func_801059A0_eatsa_pizza(void) {
     omObjData *obj;
     u8 cam;
@@ -754,7 +762,50 @@ void func_80108470_eatsa_pizza(omObjData *obj) {
     obj->func = func_801087DC_eatsa_pizza;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801084F8_eatsa_pizza);
+void func_801084F8_eatsa_pizza(omObjData *obj) {
+    s32 i;
+    s32 x;
+    s32 y;
+    s16 group;
+
+    for (i = 0; i < 2; i++) {
+        u16 *image;
+        u8 *mask;
+
+        D_8010927A_eatsa_pizza[i] = func_80108FA4_eatsa_pizza((i + 1) | 0x2C0000);
+        D_8010928A_eatsa_pizza[i] = func_80108FEC_eatsa_pizza(D_8010927A_eatsa_pizza[i], 1);
+        HuSprAttrSet(D_8010928A_eatsa_pizza[i], 0, 0x1008);
+        image = func_801090B4_eatsa_pizza(D_8010927A_eatsa_pizza[i], 0);
+        for (y = 0; y < 240; y++) {
+            for (x = 0; x < 160; x++) {
+                if (image[y * 160 + x] & 1) {
+                    D_801092B8_eatsa_pizza[i]++;
+                    D_801092C0_eatsa_pizza[i][x >> 5][(y - 8) >> 5]++;
+                }
+            }
+        }
+        D_8010927E_eatsa_pizza[i] = func_80108FA4_eatsa_pizza((i + 3) | 0x2C0000);
+        mask = func_801090B4_eatsa_pizza(D_8010927E_eatsa_pizza[i], 0);
+        for (x = 0; x < 0x4B00; x++) {
+            if ((mask[x] & 0xF) && !(mask[x] & 8)) {
+                D_8010934C_eatsa_pizza[i]++;
+            }
+            if ((mask[x] & 0xF0) && !(mask[x] & 0x80)) {
+                D_8010934C_eatsa_pizza[i]++;
+            }
+        }
+    }
+    func_80054904_main(D_8010928A_eatsa_pizza[0], 0, 80, 120);
+    func_80054904_main(D_8010928A_eatsa_pizza[1], 0, 240, 120);
+    D_80109282_eatsa_pizza[0] = func_80108FA4_eatsa_pizza(0x2C0005);
+    D_80109282_eatsa_pizza[1] = func_80108FA4_eatsa_pizza(0x2C0006);
+    group = D_8010928A_eatsa_pizza[2] = HuSprGrpCreate(16, 0);
+    for (i = 0; i < 16; i++) {
+        HuSprAttrSet(group, i, 0x9000);
+        D_80109298_eatsa_pizza[i] = 0;
+    }
+    obj->func = (omObjFunc)func_80108C50_eatsa_pizza;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801087DC_eatsa_pizza);
 
