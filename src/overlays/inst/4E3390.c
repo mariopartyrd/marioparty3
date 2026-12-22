@@ -213,7 +213,43 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DABC_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DAC8_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010B040_inst);
+extern u8 D_800CB8B1_main[];
+
+void func_8010B040_inst(void) {
+    s32 i;
+
+    switch (D_8010D40A_inst) {
+        case 0:
+        case 1:
+        case 2:
+            for (i = 0; i < 4; i++) {
+                if (D_800CB8B1_main[D_8010D400_inst[i]] == 0) {
+                    D_8010D554_inst[i] = 0;
+                } else {
+                    D_8010D554_inst[i] = 1;
+                }
+            }
+            break;
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+            D_8010D554_inst[0] = 2;
+            D_8010D554_inst[1] = 2;
+            D_8010D554_inst[2] = 2;
+            D_8010D554_inst[3] = 2;
+            break;
+        case 8:
+            D_8010D554_inst[0] = 3;
+            D_8010D554_inst[1] = 3;
+            D_8010D554_inst[2] = 3;
+            D_8010D554_inst[3] = 3;
+            break;
+        case 6:
+            break;
+    }
+}
+
 
 void func_8010B0FC_inst(void) {
     D_8010D550_inst = 1;

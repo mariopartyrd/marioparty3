@@ -3059,7 +3059,18 @@ void func_8010EA10_duel02(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EA68_duel02);
+void func_8010EA68_duel02(void) {
+    s32 *index = HuPrcCurrentGet()->user_data;
+
+    func_800D90D0_name_81(D_80117638_duel02[*index], 0, 4);
+    // The original indexes HmfModelData by the comparison result, not the model id.
+    while (HmfModelData[D_80117638_duel02[*index]->omObj1->model[0] != 0].unk40 != 0.0f) {
+        HuPrcVSleep();
+    }
+    func_800D90D0_name_81(D_80117638_duel02[*index], -1, 2);
+    omDelPrcObj(NULL);
+}
+
 
 void func_8010EB40_duel02(s32 arg0) {
     Process *process = omAddPrcObj(func_8010EA68_duel02, 0x1000, 0, 0x40);
