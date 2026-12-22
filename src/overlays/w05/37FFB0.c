@@ -511,6 +511,15 @@ extern s32 D_8011D0CC_w05;
 void func_800E6FBC_shared_board(void);
 void func_800E6FCC_shared_board(void);
 
+extern s16 D_8011EF78_w05[];
+extern s16 D_8011EF80_w05[];
+extern s16 D_8011EF88_w05[];
+extern s16 D_8011EF90_w05[];
+extern s32 D_8011E2B0_w05[];
+extern s32 D_8011E31C_w05[];
+extern s32 D_8011E34C_w05[];
+extern s32 D_8011E370_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -7365,7 +7374,97 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119F7C_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A6E8_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A8D8_w05);
+void func_8011A8D8_w05(void) {
+    GW_SYSTEM *sys = &GwSystem;
+    GW_PLAYER *player;
+    s16 *masu;
+    s32 *tree;
+    s32 win;
+    s32 count;
+    s32 i;
+
+    func_80106B94_w05();
+    player = MBPlayerGet(-1);
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x7E:
+            masu = D_8011EF78_w05;
+            break;
+        case 0x96:
+            masu = D_8011EF80_w05;
+            break;
+        case 0x84:
+            masu = D_8011EF88_w05;
+            break;
+        default:
+            masu = D_8011EF90_w05;
+            break;
+    }
+    win = func_800D76A0_shared_board(sys->current_player_index, masu);
+    func_800D742C_shared_board(win, sys->current_player_index, 0);
+    if (MBPlayerComCheck(-1) != 0) {
+        switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+            case 0x7E:
+                tree = D_8011E2B0_w05;
+                break;
+            case 0x96:
+                tree = D_8011E31C_w05;
+                break;
+            case 0x84:
+                tree = D_8011E34C_w05;
+                break;
+            default:
+                tree = D_8011E370_w05;
+                break;
+        }
+        count = MBComTreeExec(tree);
+        for (i = 0; i < count; i++) {
+            func_800D7250_shared_board(win, -2);
+        }
+        func_800D7250_shared_board(win, -4);
+    }
+    i = func_800D7518_shared_board(win);
+    func_800D6CA0_shared_board(win);
+    func_80106C64_w05();
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x7E:
+            if (i == 0) {
+                MBMoveNextMasuSet(-1, 0x10, 0x11);
+                player->rev |= 1;
+            } else {
+                MBMoveNextMasuSet(-1, 8, 1);
+                player->rev &= ~1;
+            }
+            break;
+        case 0x96:
+            if (i == 0) {
+                MBMoveNextMasuSet(-1, 2, 0);
+                player->rev |= 1;
+            } else {
+                MBMoveNextMasuSet(-1, 2, 2);
+                player->rev &= ~1;
+            }
+            break;
+        case 0x84:
+            if (i == 0) {
+                MBMoveNextMasuSet(-1, 9, 0xC);
+                player->rev |= 1;
+            } else {
+                MBMoveNextMasuSet(-1, 0xA, 1);
+                player->rev &= ~1;
+            }
+            break;
+        default:
+            if (i == 0) {
+                MBMoveNextMasuSet(-1, 5, 0);
+                player->rev |= 1;
+            } else {
+                MBMoveNextMasuSet(-1, 5, 2);
+                player->rev &= ~1;
+            }
+            break;
+    }
+    omDelPrcObj(NULL);
+}
 
 typedef struct W05MasuEventWork {
     /* 0x00 */ s32 player;
