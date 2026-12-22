@@ -19,6 +19,15 @@ void func_800E2550_name_81(void);
 
 void func_800EB7BC_name_81(Vec *);
 
+s32 func_800EDD50_name_81(Vec *);
+void func_800EDDBC_name_81(void);
+void func_800EDF48_name_81(void);
+void func_800EDF78_name_81(void);
+void func_800EE0F4_name_81(s32);
+void func_800E1F94_name_81(void);
+void func_800E1FB8_name_81(void);
+void func_800FCF50_name_81(s32, s32);
+
 void func_800E18C0_name_81(void) {
     D_80102BF0_name_81 = -1;
     D_80102BF2_name_81 = -1;
@@ -231,8 +240,113 @@ void func_800E1FB8_name_81(void) {
     omDelPrcObj(NULL);
 }
 
+void func_800E209C_name_81(void) {
+    GW_PLAYER *player;
+    Object *playerObj;
+    Object *model;
+    Process *process;
+    f32 temp_f0;
+    f32 temp_f2;
+    s32 i;
+    s32 link;
+    s32 idx;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E209C_name_81);
+    func_800FC888_name_81(0);
+    player = MBDGetPlayerStruct(D_80102BF0_name_81);
+    player->stat |= 4;
+    playerObj = player->player_obj;
+    func_800EDD50_name_81(&playerObj->coords);
+    func_800EE0F4_name_81(1);
+    func_800EDF48_name_81();
+    process = omAddPrcObj(func_800E1F94_name_81, 10, 0, 0);
+    HuPrcSleep(10);
+    HuAudFXPlay(0x1F7);
+    model = func_800D8010_name_81(0x1F, NULL);
+    func_800D90D0_name_81(model, -1, 0);
+    HuVecCopy3F(&model->coords, &playerObj->coords);
+    func_800FFAE0_name_81(D_80102BF0_name_81, 1);
+
+    for (i = 0; i < 15; i++) {
+        temp_f0 = (f32)i / 15.0f;
+        temp_f2 = 1.0f - temp_f0;
+        temp_f0 += 1.0f;
+        playerObj->scale.x = temp_f2;
+        playerObj->scale.y = temp_f0;
+        playerObj->scale.z = temp_f2;
+        func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+        HuPrcVSleep();
+    }
+
+    playerObj->scale.x = 0.0f;
+    playerObj->scale.y = 0.0f;
+    playerObj->scale.z = 0.0f;
+    func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+    HuPrcVSleep();
+    playerObj->flags &= ~2;
+    func_800D8F0C_name_81(playerObj);
+    func_800D8F3C_name_81(model);
+    player->clink = player->nlink = player->blink = D_80102BF4_name_81;
+    player->cidx = D_80102BF6_name_81;
+    player->nidx = D_80102BF6_name_81 + 1;
+    player->bidx = D_80102BF6_name_81 - 1;
+    player->nnlink = -1;
+    player->nnidx = -1;
+    if (D_80102BF8_name_81 != -1) {
+        player->blink = D_80102BF8_name_81;
+    }
+    if (D_80102BFA_name_81 != -1) {
+        player->bidx = D_80102BFA_name_81;
+    }
+    player->rev = 0;
+    D_800CE1D0_main = 0;
+    func_800EB6C4_name_81(D_80102BF0_name_81, MBDMasuLinkMasuIdGet(player->clink, player->cidx));
+    if (GwSystem.current_board_index == 5 && GwSystem.boardData.halfWordBytes[0] != 0) {
+        player->rev = 1;
+        link = player->nlink;
+        idx = player->nidx;
+        player->nlink = player->blink;
+        player->nidx = player->bidx;
+        player->blink = link;
+        player->bidx = idx;
+    }
+    WipeCreateOut(0, 0x10);
+    HuPrcSleep(0x10);
+    omDelPrcObj(process);
+    func_800EDF78_name_81();
+    func_800EDDBC_name_81();
+    func_800E890C_name_81(&playerObj->coords, 1);
+    func_800FCF50_name_81(0, 1);
+    func_800FCF50_name_81(1, 1);
+    WipeCreateIn(0, 0x10);
+    HuPrcSleep(0x10);
+    omAddPrcObj(func_800E1FB8_name_81, 10, 0, 0);
+    HuPrcSleep(10);
+    HuAudFXPlay(0x1F8);
+    playerObj->flags |= 2;
+    func_800D8E88_name_81(playerObj);
+    model = func_800D8010_name_81(0x1F, NULL);
+    func_800D90D0_name_81(model, -1, 0);
+    HuVecCopy3F(&model->coords, &playerObj->coords);
+    func_800FFAE0_name_81(D_80102BF0_name_81, 1);
+
+    for (i = 14; i >= 0; i--) {
+        temp_f0 = (f32)i / 15.0f;
+        temp_f2 = 1.0f - temp_f0;
+        temp_f0 += 1.0f;
+        playerObj->scale.x = temp_f2;
+        playerObj->scale.y = temp_f0;
+        playerObj->scale.z = temp_f2;
+        func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+    player->stat &= ~4;
+    HuPrcSleep(15);
+    func_800FC888_name_81(1);
+    func_800E18C0_name_81();
+    omDelPrcObj(NULL);
+}
 void func_800E209C_name_81(void);
 
 void func_800E24AC_name_81(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
