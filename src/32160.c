@@ -820,7 +820,73 @@ void func_800335BC_main(char *name, u16 *out) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033694_main);
+extern Gfx *gMainGfxPos;
+
+typedef struct UnkStruct_80033694_Tex {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ void *unk28;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ struct UnkStruct_80033694_Tex *unk30;
+} UnkStruct_80033694_Tex;
+
+typedef struct UnkStruct_80033694_Entry {
+    /* 0x00 */ char unk0[3];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ char unk5[4];
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char unkA[2];
+    /* 0x0C */ UnkStruct_80033694_Tex *unkC;
+} UnkStruct_80033694_Entry; // size: 0x10
+
+typedef struct UnkStruct_80033694 {
+    /* 0x00 */ char unk00[0x12];
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[0x70];
+    /* 0x84 */ UnkStruct_80033694_Entry *unk84;
+} UnkStruct_80033694;
+
+void func_80033694_main(UnkStruct_80033694 *hmf) {
+    UnkStruct_800D1714 *p;
+    UnkStruct_800D408C *q;
+    UnkStruct_80033694_Tex *tex;
+    s16 i;
+    s32 id;
+    s32 frame;
+    UnkStruct_800D408C_Entry *e;
+    s32 no;
+
+    for (i = 0; i < hmf->unk12; i++) {
+        if (hmf->unk84[i].unk3 == -1) {
+            continue;
+        }
+        no = hmf->unk84[i].unk9;
+        if (!(no & 0x80)) {
+            if (D_800D1714_main[no].unk0 != -1) {
+                p = &D_800D1714_main[no];
+                id = D_800D1714_main[no].unk0;
+                e = &D_800D408C_main[id].unk10[p->unk4];
+                frame = e->unk4[p->unk2].unk0;
+                q = &D_800D408C_main[id];
+                id = frame;
+                if (id != -1) {
+                    gSPSegment(gMainGfxPos++, hmf->unk84[i].unk3, osVirtualToPhysical(q->unk0C[id].unk10));
+                    if (D_800D408C_main[p->unk0].unk14 != 0) {
+                        gSPSegment(gMainGfxPos++, hmf->unk84[i].unk4, osVirtualToPhysical(q->unk0C[id].unkC));
+                    }
+                    continue;
+                }
+            }
+        }
+        tex = hmf->unk84[i].unkC;
+        gSPSegment(gMainGfxPos++, hmf->unk84[i].unk3, osVirtualToPhysical(tex->unk28));
+        if (tex->unk30 != 0) {
+            gSPSegment(gMainGfxPos++, hmf->unk84[i].unk4, osVirtualToPhysical(tex->unk30->unk28));
+            // Does nothing, but the original's register choice needs these two extra reads
+            if (hmf->unk84[i].unk3 && hmf->unk84[i].unk4) {}
+        }
+    }
+}
 
 typedef struct UnkStruct_80033910_Entry {
     /* 0x00 */ char unk0[3];
