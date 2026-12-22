@@ -49,6 +49,9 @@ void func_800EAA58_minigame(omObjData *);
 void func_800EB3CC_minigame(omObjData *);
 void func_800EB5E4_minigame(omObjData *);
 
+s32 func_800EAE7C_minigame(omObjData *);
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
 void func_800EA690_minigame(void) {
     s32 i;
 
@@ -262,7 +265,69 @@ void func_800EAE14_minigame(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAE7C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EB3CC_minigame);
+void func_800EB3CC_minigame(omObjData *obj) {
+    MgModelObjWork *work = obj->data;
+    MgModelObjPart *part;
+    f32 time;
+    s32 motion;
+    s16 model;
+    s32 state;
+    s32 delay;
+    s32 i;
+
+    state = work->unk20;
+    if (state > 0) {
+        s32 mode;
+
+        model = obj->model[0];
+        mode = state;
+        switch (mode) {
+            case 1:
+                func_8001C814_main(model, 1, 0);
+                work->unk20 = 2;
+                HuAudFXPlay(0);
+                break;
+            case 2:
+                time = HmfModelData[model].unk40;
+                motion = HmfModelData[model].unk02;
+                if (D_800CCF58_main[motion].unk02 <= time) {
+                    work->unk20 = 3;
+                    part = work->partsA;
+                    delay = 0;
+                    for (i = 0; i < 10; i++, part++) {
+                        part->unk1A = delay;
+                        delay += 2;
+                        part->ofsY = work->unk28C;
+                        part->angle = 180.0f;
+                        part->unk14 = work->unk28E;
+                        part->unk18 = 1;
+                        part->pos.x = obj->trans.x;
+                        part->pos.y = obj->trans.y + part->ofsY;
+                        part->pos.z = obj->trans.z;
+                    }
+                    part = work->partsB;
+                    delay--;
+                    for (i = 0; i < 10; i++, part++) {
+                        part->unk1A = delay;
+                        delay++;
+                        part->ofsY = work->unk28C;
+                        part->angle = 180.0f;
+                        part->unk14 = work->unk28E;
+                        part->unk18 = 1;
+                        part->pos.x = obj->trans.x;
+                        part->pos.y = obj->trans.y + part->ofsY;
+                        part->pos.z = obj->trans.z;
+                    }
+                }
+                break;
+            case 3:
+                if (func_800EAE7C_minigame(obj) == 0) {
+                    work->unk20 = 0;
+                }
+                break;
+        }
+    }
+}
 
 void func_800EB5E4_minigame(omObjData *obj) {
     MgModelObjWork *work = obj->data;
