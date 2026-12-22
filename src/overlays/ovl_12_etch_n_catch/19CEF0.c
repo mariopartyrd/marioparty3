@@ -28,10 +28,11 @@ typedef struct EtchNode {
     /* 0x1d */ char unk1D[0x1];
     /* 0x1e */ s16 model;
     /* 0x20 */ Vec pos;
-    /* 0x2c */ u8 unk2C;
+    /* 0x2c */ s8 unk2C;
     /* 0x2d */ char unk2D[0x3];
     /* 0x30 */ f32 scale;
-    /* 0x34 */ char unk34[0x4];
+    /* 0x34 */ u8 slot;
+    /* 0x35 */ char unk35[0x3];
 } EtchNode;
 extern EtchNode *D_801113D8_etch_n_catch[];
 
@@ -102,6 +103,9 @@ void func_8010BBE4_etch_n_catch(omObjData *);
 void func_8010BE84_etch_n_catch(omObjData *);
 void func_8010C390_etch_n_catch(omObjData *obj);
 void func_8010C444_etch_n_catch(omObjData *obj);
+
+extern u8 D_8010C6E8_etch_n_catch[][3];
+extern u8 D_8010C6F4_etch_n_catch[];
 
 void func_801059A0_etch_n_catch(void) {
     s32 i;
@@ -879,7 +883,37 @@ void func_80107EA4_etch_n_catch(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010880C_etch_n_catch);
+void func_8010880C_etch_n_catch(EtchMgWork *w) {
+    f32 x;
+    f32 y;
+    f32 angle;
+    f32 diff;
+    f32 speed;
+
+    x = D_800CBB6E_main[w->pad];
+    y = -D_800D20A1_main[w->pad];
+    if ((x < 0.0f ? -x : x) < 8.0f && (y < 0.0f ? -y : y) < 8.0f) {
+        angle = w->rot;
+    } else {
+        angle = atan2df(x, y);
+    }
+    angle = func_8010C4F8_etch_n_catch(angle);
+    w->rot = func_8010C4F8_etch_n_catch(w->rot);
+    diff = angle - w->rot;
+    if (ENC_FABS(diff) > 30.0f) {
+        if (((diff > 0.0f) & (diff < 180.0f)) || ((diff < -180.0f) & (diff > -360.0f))) {
+            angle = w->rot + 30.0f;
+        } else {
+            angle = w->rot - 30.0f;
+        }
+    } else {
+        angle = diff + w->rot;
+    }
+    angle = func_8010C4F8_etch_n_catch(angle);
+    speed = HuSqrtf(x * x + y * y);
+    D_800CBB6E_main[w->pad] = sindf(angle) * speed;
+    D_800D20A1_main[w->pad] = -cosdf(angle) * speed;
+}
 
 void func_80108B20_etch_n_catch(EtchNCatchWork *arg0) {
     arg0->unk_0C = NULL;
@@ -965,7 +999,7 @@ s32 func_80108C08_etch_n_catch(EtchPad *pad) {
     return 0;
 }
 
-void func_80108D84_etch_n_catch(u8 **end) {
+void func_80108D84_etch_n_catch(u8 **end, u8 *cell, u8 **cur, s32 count) {
     u8 **list = D_8010C878_etch_n_catch;
     s32 n = end - list;
     s32 i;
@@ -979,7 +1013,119 @@ void func_80108D84_etch_n_catch(u8 **end) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108DD0_etch_n_catch);
+s32 func_80108DD0_etch_n_catch(s16 x, s16 y) {
+    u8 *cell;
+    u8 **end;
+    u8 **src;
+    u8 **dst;
+    u8 **cur;
+    u8 **next;
+    s32 count;
+    s32 i;
+    s32 off;
+    s32 col;
+    s32 row;
+    s32 sides = 0;
+    s32 c;
+
+    cell = (u8 *)(x * 2 + D_8010C84C_etch_n_catch + y * (D_8010C846_etch_n_catch << 1));
+    end = D_8010C878_etch_n_catch;
+    *cell = 0x21;
+    src = D_8010C87C_etch_n_catch[0];
+    *end = cell;
+    *src = cell;
+    end++;
+    count = 1;
+    next = D_8010C87C_etch_n_catch[1];
+    dst = next;
+    cur = D_8010C87C_etch_n_catch[0];
+    src = cur;
+    do {
+        for (i = 0; i < count; i++) {
+            cell = *src++;
+            *cell = 0x21;
+            off = (s32)cell - D_8010C84C_etch_n_catch;
+            row = off / 320;
+            col = (off % 320) >> 1;
+            row >>= 1;
+            cell++;
+            c = *cell;
+            if (c == 0) {
+                *cell = 0x21;
+                *end = cell;
+                *dst = cell;
+                end++;
+                dst++;
+            } else if (c == 0x22) {
+                func_80108D84_etch_n_catch(end, cell, cur, count);
+                return 0;
+            } else if (!(*cell & 9)) {
+                *end = cell;
+                end++;
+            } else {
+                sides |= D_8010C890_etch_n_catch[row][col + 1];
+            }
+            cell -= 2;
+            c = *cell;
+            if (c == 0) {
+                *cell = 0x21;
+                *end = cell;
+                *dst = cell;
+                end++;
+                dst++;
+            } else if (c == 0x22) {
+                func_80108D84_etch_n_catch(end, cell, cur, count);
+                return 0;
+            } else if (!(*cell & 9)) {
+                *end = cell;
+                end++;
+            } else {
+                sides |= D_8010C890_etch_n_catch[row][col - 1];
+            }
+            cell += D_8010C846_etch_n_catch + 1;
+            c = *cell;
+            if (c == 0) {
+                *cell = 0x21;
+                *end = cell;
+                *dst = cell;
+                end++;
+                dst++;
+            } else if (c == 0x22) {
+                func_80108D84_etch_n_catch(end, cell, cur, count);
+                return 0;
+            } else if (!(*cell & 9)) {
+                *end = cell;
+                end++;
+            } else {
+                sides |= D_8010C890_etch_n_catch[row + 1][col];
+            }
+            cell -= D_8010C846_etch_n_catch * 2;
+            c = *cell;
+            if (c == 0) {
+                *cell = 0x21;
+                *end = cell;
+                *dst = cell;
+                end++;
+                dst++;
+            } else if (c == 0x22) {
+                func_80108D84_etch_n_catch(end, cell, cur, count);
+                return 0;
+            } else if (!(*cell & 9)) {
+                *end = cell;
+                end++;
+            } else {
+                sides |= D_8010C890_etch_n_catch[row - 1][col];
+            }
+        }
+        count = dst - next;
+        dst = cur;
+        cur = next;
+        next = dst;
+        src = cur;
+    } while (count != 0);
+    func_80108D84_etch_n_catch(end, cell, cur, count);
+    return (sides == 3) | (sides == 0xC);
+}
 
 u8 *func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
     return (D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch + arg0;
@@ -1134,7 +1280,52 @@ void func_80109370_etch_n_catch(struct EtchNode *node, u8 color) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801097B4_etch_n_catch);
+void func_801097B4_etch_n_catch(EtchNode *node) {
+    if (node->unk2C == 0) {
+        if (D_8010C6F4_etch_n_catch[(u8)node->player] == 0) {
+            if (D_8010C6E8_etch_n_catch[(u8)node->player][0] == 0) {
+                node->model = D_80111390_etch_n_catch[(u8)node->player][0];
+                node->slot = 0;
+                D_8010C6E8_etch_n_catch[(u8)node->player][0] = 1;
+            } else if (D_8010C6E8_etch_n_catch[(u8)node->player][1] == 0) {
+                node->model = D_80111390_etch_n_catch[(u8)node->player][1];
+                node->slot = 1;
+                D_8010C6E8_etch_n_catch[(u8)node->player][1] = 1;
+            } else if (D_8010C6E8_etch_n_catch[(u8)node->player][2] == 0) {
+                node->model = D_80111390_etch_n_catch[(u8)node->player][2];
+                node->slot = 2;
+                D_8010C6E8_etch_n_catch[(u8)node->player][2] = 1;
+            } else {
+                node->model = -1;
+                node->slot = -1;
+            }
+        } else {
+            node->model = -1;
+            node->slot = -1;
+        }
+        D_8010C6F4_etch_n_catch[(u8)node->player]++;
+        if (D_8010C6F4_etch_n_catch[(u8)node->player] >= 9) {
+            D_8010C6F4_etch_n_catch[(u8)node->player] = 0;
+        }
+    }
+    if (node->model != -1) {
+        node->unk2C++;
+        node->scale += 0.05f;
+        if (node->scale > 1.5f) {
+            node->scale = 1.5f;
+        }
+        Hu3DModelScaleSet(node->model, node->scale, node->scale, node->scale);
+        Hu3DModelPosSet(node->model, node->pos.x, node->pos.y, node->pos.z);
+        node->pos.y += 5.0f;
+        if (node->unk2C >= 15) {
+            func_8001C258_main(node->model, 4, 4);
+            D_8010C6E8_etch_n_catch[(u8)node->player][node->slot] = 0;
+        } else {
+            func_8001F9E4_main(node->model, ~(node->unk2C * 16));
+            func_8001C258_main(node->model, 4, 0);
+        }
+    }
+}
 
 typedef struct EtchFishWork {
     /* 0x00 */ char unk000[0x5A];
