@@ -204,8 +204,6 @@ extern u16 D_8010AF68_coconut_conk[][3];
 
 extern s16 D_8010AF60_coconut_conk;
 
-/* NEAR: 11 words, only t2/t3 swapped between danger and mid (allocator priority danger 811, mid 902, danger must be higher); ruled out: declaration order, else-if, chained or reordered zeroing of left/mid/right, |= for danger, continue form of the mid loop, swapped gap subtraction. */
-
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
