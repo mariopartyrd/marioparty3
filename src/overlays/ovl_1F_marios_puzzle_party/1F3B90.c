@@ -1224,7 +1224,6 @@ extern s32 D_80116218_marios_puzzle_party[];
 void func_8000BD94_main(u16, s32, s32);
 void func_8000BDDC_main(u16, s32);
 u16 func_80105FCC_marios_puzzle_party(s32, s32);
-s32 func_80106E40_marios_puzzle_party(s32, MpNextPiece *, s32);
 s32 func_80108A50_marios_puzzle_party(s32, s32, s32, s32, s32);
 s32 func_8010A4B4_marios_puzzle_party(s32, s32, s32);
 void func_8010A958_marios_puzzle_party(void);
@@ -1812,9 +1811,9 @@ void func_8010AD20_marios_puzzle_party(void) {
                     }
                 }
                 for (i = speed, j = 0; i >= 8; i -= 7) {
-                    j |= func_80106E40_marios_puzzle_party(board, cur, 7);
+                    j |= func_80106E40_marios_puzzle_party(board, (MpDropPair *)cur, 7);
                 }
-                j |= func_80106E40_marios_puzzle_party(board, cur, i);
+                j |= func_80106E40_marios_puzzle_party(board, (MpDropPair *)cur, i);
                 if (j != 0) {
                     col = (D_80110080_marios_puzzle_party[board][1] - cur->y) / 7.0f;
                     cur->y = D_80110080_marios_puzzle_party[board][1] - col * 7;
