@@ -589,11 +589,263 @@ typedef struct RRBoatData {
 } RRBoatData;
 extern RRBoatData D_8010DD08_river_raiders;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108678_river_raiders);
+extern s16 D_80110D98_river_raiders[3][5];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108ACC_river_raiders);
+void func_80108678_river_raiders(omObjData *obj) {
+    RRBoat *boat = &D_8010DD08_river_raiders.a[obj->work[1]];
+    RRBoat *slot;
+    omObjData *other;
+    s16 i;
+    s16 j;
+    s16 hit;
+    f32 x;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108F40_river_raiders);
+    for (i = 0; i < 5; i++) {
+        D_80110D98_river_raiders[obj->work[1]][i] = 0;
+    }
+    x = obj->trans.x + boat->unk18;
+    boat->unk12 = 0;
+    if (x - 65.0f < D_80110DC8_river_raiders[obj->work[2]][0]) {
+        D_80110D98_river_raiders[obj->work[1]][3] = 1;
+    }
+    if (x + 65.0f > D_80110DC8_river_raiders[obj->work[2]][1]) {
+        D_80110D98_river_raiders[obj->work[1]][3] = 2;
+    }
+    hit = 0;
+    for (i = 0; i < 3; i++) {
+        if (i != obj->work[1]) {
+            slot = &D_8010DD08_river_raiders.a[i];
+            other = slot->obj;
+            switch (boat->unk8) {
+                case 1:
+                    if (x + 65.0f + boat->unk12 * 4.5f > other->trans.x - 65.0f && x - 65.0f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+                case 2:
+                    if (x + 65.0f > other->trans.x - 65.0f && x - 65.0f - boat->unk12 * 4.5f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+                default:
+                    if (x + 65.0f > other->trans.x - 65.0f && x - 65.0f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+            }
+            if (hit == 1) {
+                break;
+            }
+        }
+    }
+    hit = 0;
+    for (j = 0; j < 3; j++) {
+        if ((j != obj->work[1]) & (j != i)) {
+            slot = &D_8010DD08_river_raiders.a[j];
+            other = slot->obj;
+            switch (boat->unk8) {
+                case 1:
+                    if (x + 65.0f + boat->unk12 * 4.5f > other->trans.x - 65.0f && x - 65.0f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+                case 2:
+                    if (x + 65.0f > other->trans.x - 65.0f && x - 65.0f - boat->unk12 * 4.5f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+                default:
+                    if (x + 65.0f > other->trans.x - 65.0f && x - 65.0f < other->trans.x + 65.0f) {
+                        D_80110D98_river_raiders[obj->work[1]][i] = 1;
+                        hit = 1;
+                    }
+                    break;
+            }
+            if (hit == 1) {
+                break;
+            }
+        }
+    }
+    if (x + 65.0f > 580.0f) {
+        D_80110D98_river_raiders[obj->work[1]][4] = 1;
+    }
+    if (x - 65.0f < -580.0f) {
+        D_80110D98_river_raiders[obj->work[1]][4] = 2;
+    }
+}
+
+void func_80108678_river_raiders(omObjData *);
+
+void func_80108ACC_river_raiders(void) {
+    RRBoat *boat;
+    RRBoat *other;
+    omObjData *obj;
+    omObjData *otherObj;
+    s16 i;
+    s16 j;
+    s16 n;
+    s16 count;
+    s32 moved;
+
+    n = 0;
+    do {
+        moved = 0;
+        for (i = 0; i < 3; i++) {
+            boat = &D_8010DD08_river_raiders.a[i];
+            obj = boat->obj;
+            for (j = 0; j < 3; j++) {
+                if (j != i && D_80110D98_river_raiders[i][j] == 1) {
+                    other = &D_8010DD08_river_raiders.a[j];
+                    otherObj = other->obj;
+                    if (other->unk18 < 0.5f && other->unk18 > -0.5f) {
+                        if (D_80110D98_river_raiders[j][3] == 0 && D_80110D98_river_raiders[j][4] == 0) {
+                            other->unk18 = boat->unk18;
+                            moved = 1;
+                        }
+                    }
+                    if (obj->trans.x > otherObj->trans.x) {
+                        if (boat->unk18 < 0.0f) {
+                            boat->unk18 = -boat->unk18;
+                            moved = 1;
+                        } else if (boat->unk18 < 0.5f && boat->unk18 > -0.5f) {
+                            boat->unk18 = fabsf(other->unk18);
+                            moved = 1;
+                        }
+                    } else {
+                        if (boat->unk18 > 0.0f) {
+                            boat->unk18 = -boat->unk18;
+                            moved = 1;
+                        } else if (boat->unk18 < 0.5f && boat->unk18 > -0.5f) {
+                            boat->unk18 = -fabs(other->unk18);
+                            moved = 1;
+                        }
+                    }
+                }
+            }
+            for (j = 0, count = 0; j < 3; j++) {
+                if (j != i && D_80110D98_river_raiders[i][j] == 1) {
+                    count++;
+                }
+            }
+            if (count >= 2) {
+                moved = 1;
+            }
+            if (D_80110D98_river_raiders[obj->work[1]][3] == 1) {
+                obj->trans.x = D_80110DC8_river_raiders[obj->work[2]][0] + 65.0f;
+                boat->unk18 = 0.0f;
+                moved = 1;
+            }
+            if (D_80110D98_river_raiders[obj->work[1]][3] == 2) {
+                obj->trans.x = D_80110DC8_river_raiders[obj->work[2]][1] - 65.0f;
+                boat->unk18 = 0.0f;
+                moved = 1;
+            }
+            if (D_80110D98_river_raiders[obj->work[1]][4] == 1) {
+                obj->trans.x = 515.0f;
+                boat->unk18 = 0.0f;
+                moved = 1;
+            }
+            if (D_80110D98_river_raiders[obj->work[1]][4] == 2) {
+                obj->trans.x = -515.0f;
+                boat->unk18 = 0.0f;
+                moved = 1;
+            }
+            func_80108678_river_raiders(obj);
+        }
+        n++;
+    } while (n < 21 && (s16)moved);
+    for (i = 0; i < 3; i++) {
+        boat = &D_8010DD08_river_raiders.a[i];
+        obj = boat->obj;
+        obj->trans.x += boat->unk18;
+    }
+}
+
+void func_80108F40_river_raiders(s32 arg0) {
+    omObjData *obj = (omObjData *)arg0;
+    RRBoat *boat = &D_8010DD08_river_raiders.a[obj->work[1]];
+    RRBoat *rock;
+    omObjData *rockObj;
+    u16 player = obj->work[0];
+    u8 dir = 0;
+    f32 range = 0.0f;
+    s16 i;
+
+    boat->unk6--;
+    if (boat->unk6 <= 0) {
+        boat->unk6 = 0;
+    }
+    if ((u16)(boat->unk6 % 3) < 2) {
+        func_8001C258_main(obj->model[0], 4, 0);
+        func_8001C258_main(obj->model[1], 4, 0);
+    } else {
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    }
+    if (boat->unk6 == 0) {
+        dir = rand8();
+        if (((GwPlayer[player].cpu_difficulty == 0) & (dir < 100)) || ((GwPlayer[player].cpu_difficulty == 1) & (dir < 150)) || ((GwPlayer[player].cpu_difficulty == 2) & (dir < 200)) || ((GwPlayer[player].cpu_difficulty == 3) & (dir < 255))) {
+            switch (GwPlayer[player].cpu_difficulty) {
+                case 0:
+                    range = 100.0f;
+                    break;
+                case 1:
+                    range = 150.0f;
+                    break;
+                case 2:
+                    range = 200.0f;
+                    break;
+                case 3:
+                    range = 300.0f;
+                    break;
+            }
+            for (i = 19; i >= 0; i--) {
+                rock = &D_8010DD08_river_raiders.b[i];
+                rockObj = rock->obj;
+                if (rockObj->trans.z < obj->trans.z && rockObj->trans.x < obj->trans.x + range && rockObj->trans.x > obj->trans.x - range && rock->unk4 == 1) {
+                    if (rockObj->trans.x < obj->trans.x) {
+                        dir = 1;
+                    }
+                    if (rockObj->trans.x > obj->trans.x) {
+                        dir = 2;
+                    }
+                }
+            }
+            for (i = 23; i >= 20; i--) {
+                rock = &D_8010DD08_river_raiders.b[i];
+                rockObj = rock->obj;
+                if (rockObj->trans.z < obj->trans.z && rockObj->trans.x < obj->trans.x + range && rockObj->trans.x > obj->trans.x - range && rock->unk4 == 1 && rockObj->trans.z > -100.0f) {
+                    if (rockObj->trans.x < obj->trans.x) {
+                        dir = 1;
+                    }
+                    if (rockObj->trans.x > obj->trans.x) {
+                        dir = 2;
+                    }
+                }
+            }
+        }
+    }
+    boat->unkA--;
+    if (boat->unkA <= 0) {
+        boat->unkA = 0;
+    }
+    if (dir == 0) {
+        boat->unk4 = 0;
+    }
+    if (dir % 5 == 1 && boat->unkA == 0) {
+        boat->unk4 = 1;
+        boat->unkA = 30;
+    }
+    if (dir % 5 == 2 && boat->unkA == 0) {
+        boat->unk4 = 2;
+        boat->unkA = 30;
+    }
+}
 
 void func_801093F0_river_raiders(s32 arg0) {
     func_80108F40_river_raiders(arg0);
