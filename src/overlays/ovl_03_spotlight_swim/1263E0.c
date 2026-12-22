@@ -1297,7 +1297,24 @@ void func_80109468_spotlight_swim(omObjData *obj, f32 x, f32 y) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109558_spotlight_swim);
+void func_80109558_spotlight_swim(omObjData *obj, f32 x, f32 y) {
+    if (abs((s32)(x - obj->trans.x)) > abs((s32)(y - obj->trans.y))) {
+        if (x + 3.0f < obj->trans.x) {
+            D_800CBB6E_main[obj->work[3]] = -10;
+        }
+        if (obj->trans.x < x - 3.0f) {
+            D_800CBB6E_main[obj->work[3]] = 10;
+        }
+    } else {
+        if (y + 3.0f < obj->trans.y) {
+            D_800D20A1_main[obj->work[3]] = 10;
+        }
+        if (obj->trans.y < y - 3.0f) {
+            D_800D20A1_main[obj->work[3]] = -10;
+        }
+    }
+}
+
 
 void func_80109690_spotlight_swim(omObjData *obj) {
     s32 index = obj->work[1];

@@ -826,7 +826,42 @@ f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F58_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80108134_ice_rink_risk);
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+extern f32 D_800EC240_minigame[];
+extern f32 D_800EBE30_minigame[];
+void func_800DC7D8_minigame(omObjData *, f32 *);
+void func_800E28BC_minigame(f32 *, f32 *, f32 *, omObjData *);
+void func_800E2B58_minigame(f32 *, Vec *);
+void func_8010826C_ice_rink_risk(omObjData *obj);
+
+void func_80108134_ice_rink_risk(omObjData *obj, f32 *pos) {
+    f32 center[4];
+    f32 local[4];
+    f32 world[3];
+    IceRinkD14Work *work = obj->data;
+    omObjData *target;
+
+    center[0] = pos[0];
+    center[1] = work->unk34 / 2.0f + pos[1];
+    center[2] = pos[2];
+    center[3] = pos[3];
+    D_800EB736_minigame = 0;
+    target = D_800EC1C0_minigame[0];
+    local[0] = world[0] = pos[0];
+    local[1] = world[1] = work->unk34 / 2.0f + pos[1];
+    local[2] = world[2] = pos[2];
+    local[3] = center[3] = pos[3];
+    func_800E28BC_minigame(D_800EC240_minigame, D_800EBE30_minigame, local, target);
+    local[0] += D_800EBE2C_minigame;
+    local[1] += D_800EC5D8_minigame;
+    func_800DC7D8_minigame(target, local);
+    if (D_800EB736_minigame != 0) {
+        func_800E2B58_minigame(D_800EC240_minigame, D_800EC298_minigame);
+    }
+    func_8010826C_ice_rink_risk(obj);
+}
+
 
 void func_8010826C_ice_rink_risk(omObjData *obj) {
     IceRinkBounceWork *work;
