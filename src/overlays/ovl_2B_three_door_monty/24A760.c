@@ -289,7 +289,52 @@ void func_80106390_three_door_monty(omObjData *obj, s16 motion, s16 attr, s16 fl
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010642C_three_door_monty);
+void func_8010642C_three_door_monty(f32 x0, f32 z0, f32 x1, f32 z1, f32 *outX, f32 *outZ, f32 speed) {
+    f32 dx = x1 - x0;
+    f32 dz = z1 - z0;
+    f32 adx = fabsf(dx);
+    f32 adz = fabsf(dz);
+    f32 num;
+    f32 div;
+    f32 len;
+
+    if (adx >= adz) {
+        if (dx >= 0.0f) {
+            *outX = -speed;
+        } else {
+            *outX = speed;
+        }
+        num = dz;
+        div = speed;
+        len = adx;
+        if (div == 0.0f) {
+            div = 1.0f;
+        }
+        div = len / div;
+        if (div == 0.0f) {
+            div = 1.0f;
+        }
+        *outZ = -(num / div);
+    } else {
+        if (dz >= 0.0f) {
+            *outZ = -speed;
+        } else {
+            *outZ = speed;
+        }
+        dz = adz; // reusing dz here decides which registers speed and adz get
+        num = dx;
+        div = speed;
+        len = dz;
+        if (div == 0.0f) {
+            div = 1.0f;
+        }
+        div = len / div;
+        if (div == 0.0f) {
+            div = 1.0f;
+        }
+        *outX = -(num / div);
+    }
+}
 
 void func_8010658C_three_door_monty(omObjData *obj, f32 *x, f32 *z, f32 s) {
     f32 a;
