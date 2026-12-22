@@ -10,6 +10,10 @@ typedef struct MinigameE04C8Work {
     /* 0x4C */ char pad4C[0x14];
     /* 0x60 */ f32 unk60;
     /* 0x64 */ f32 unk64;
+    /* 0x68 */ char pad68[0x34];
+    /* 0x9C */ f32 tiltX;
+    /* 0xA0 */ char padA0[4];
+    /* 0xA4 */ f32 tiltZ;
 } MinigameE04C8Work;
 
 extern u8 D_800EB73B_minigame;
@@ -314,7 +318,54 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC7D8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC8E4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DCA34_minigame);
+s32 func_800DCA34_minigame(f32 *pos, MinigameBoxWork *work) {
+    f32 x = pos[0];
+    f32 y = pos[1];
+    f32 z = pos[2];
+    f32 dx;
+    f32 dz;
+
+    if (x <= work->x0) {
+        dx = work->x0 - x;
+        if (z <= work->z0) {
+            dz = work->z0 - z;
+            if (HuSqrtf(dx * dx + dz * dz) - pos[3] < 0.0f) {
+                func_800E048C_minigame(work->x0, y, work->z0);
+                func_800E0430_minigame(x - work->x0, 0.0f, z - work->z0);
+                D_800EB736_minigame++;
+                return 0;
+            }
+        } else if (z >= work->z1) {
+            dz = work->z1 - z;
+            if (HuSqrtf(dx * dx + dz * dz) - pos[3] < 0.0f) {
+                func_800E048C_minigame(work->x0, y, work->z1);
+                func_800E0430_minigame(x - work->x0, 0.0f, z - work->z1);
+                D_800EB736_minigame++;
+                return 0;
+            }
+        }
+    } else if (pos[0] >= work->x1) {
+        dx = work->x1 - x;
+        if (z <= work->z0) {
+            dz = work->z0 - z;
+            if (HuSqrtf(dx * dx + dz * dz) - pos[3] < 0.0f) {
+                func_800E048C_minigame(work->x1, y, work->z0);
+                func_800E0430_minigame(x - work->x1, 0.0f, z - work->z0);
+                D_800EB736_minigame++;
+                return 0;
+            }
+        } else if (z >= work->z1) {
+            dz = work->z1 - z;
+            if (HuSqrtf(dx * dx + dz * dz) - pos[3] < 0.0f) {
+                func_800E048C_minigame(work->x1, y, work->z1);
+                func_800E0430_minigame(x - work->x1, 0.0f, z - work->z1);
+                D_800EB736_minigame++;
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 extern f32 D_800EC240_minigame[];
 void func_800E048C_minigame(f32 x, f32 y, f32 z);
@@ -481,7 +532,51 @@ void func_800DD1F4_minigame(omObjData *obj, Vec *pos, f32 speed) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DD530_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DDB60_minigame);
+void func_800DDB60_minigame(omObjData *obj, Vec *normal) {
+    MinigameE04C8Work *work = obj->data;
+    f32 angleX;
+    f32 angleZ;
+    f32 tiltX;
+    f32 tiltZ;
+
+    if (work->unk40 > D_800EB764_minigame) {
+        angleX = -(atan2df(normal->y, normal->z) - 90.0f);
+        angleZ = atan2df(normal->y, normal->x) - 90.0f;
+        tiltX = work->tiltX;
+        tiltZ = work->tiltZ;
+        if (tiltX < angleX) {
+            work->tiltX += 4.0f;
+            if (work->tiltX > angleX) {
+                work->tiltX = angleX;
+            }
+        } else if (tiltX > angleX) {
+            work->tiltX -= 4.0f;
+            if (work->tiltX < angleX) {
+                work->tiltX = angleX;
+            }
+        }
+        if (tiltZ < angleZ) {
+            work->tiltZ += 4.0f;
+            if (work->tiltZ > angleZ) {
+                work->tiltZ = angleZ;
+            }
+        } else if (tiltZ > angleZ) {
+            work->tiltZ -= 4.0f;
+            if (work->tiltZ < angleZ) {
+                work->tiltZ = angleZ;
+            }
+        }
+    } else {
+        if (fabs(work->tiltX) > 2.0) {
+            obj->rot.x = work->tiltX = work->tiltX * 0.3;
+        }
+        if (fabs(work->tiltZ) > 2.0) {
+            obj->rot.z = work->tiltZ = work->tiltZ * 0.3;
+        }
+    }
+    obj->rot.x = work->tiltX;
+    obj->rot.z = work->tiltZ;
+}
 
 void func_800DDD70_minigame(omObjData *arg0) {
     D_800EBDD0_minigame.x = arg0->trans.x;

@@ -6,9 +6,9 @@
 
 typedef struct MinigameTimerC {
     /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
+    /* 0x02 */ u16 unk02;
     /* 0x04 */ s16 unk04;
-    /* 0x06 */ u16 unk06;
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ f32 unk0C;
 } MinigameTimerC;
@@ -16,7 +16,23 @@ typedef struct MinigameTimerC {
 typedef struct MinigameE5848Work {
     /* 0x00 */ char unk00[0x50];
     /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[7];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ u8 unk5A;
+    /* 0x5B */ u8 unk5B;
+    /* 0x5C */ char unk5C[0x5C];
+    /* 0xB8 */ f32 frameMax;
+    /* 0xBC */ char unkBC[0x14];
+    /* 0xD0 */ u16 unkD0;
+    /* 0xD2 */ u16 unkD2;
+    /* 0xD4 */ char unkD4[2];
+    /* 0xD6 */ u16 unkD6;
+    /* 0xD8 */ MinigameTimerC timer;
+    /* 0xE8 */ func_800E1BA8_minigame_UnkE8_ObjData *unkE8;
 } MinigameE5848Work;
+void func_800E4D9C_minigame(omObjData *);
+f32 func_8001F358_main(s16);
+void func_80017954_main(s16, s16, s16, s16);
 s32 func_800E5798_minigame(omObjData *, u16);
 void func_800E58F8_minigame(omObjData *, s32, s32);
 
@@ -44,7 +60,6 @@ void func_800E4BA4_minigame(u8 mdl) {
     }
 }
 
-
 void func_800E4C2C_minigame(omObjData *obj) {
     s32 i;
 
@@ -60,7 +75,62 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4C88_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4D9C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4E30_minigame);
+void func_800E4E30_minigame(omObjData *obj) {
+    u16 model = obj->model[0];
+    MinigameE5848Work *work = obj->data;
+    MinigameTimerC *timer;
+    f32 frame;
+    s16 motion;
+    s32 attr;
+    u16 interp;
+    s16 chr;
+    func_800E1BA8_minigame_UnkE8_ObjData *entry;
+
+    if (work->unkD6 != 0) {
+        chr = GwPlayer[work->player].chr;
+        attr = 0;
+        if (work->unkD2 != 0) {
+            timer = &work->timer;
+            if (timer->unk00 & 4) {
+                motion = obj->motion[timer->unk02] & 0x3FFF;
+                work->frameMax = func_8001F358_main(motion);
+                interp = work->frameMax / 5.0f;
+            } else {
+                motion = HmfModelData[obj->motion[timer->unk02] & 0x3FFF].unk02;
+                work->frameMax = D_800CCF58_main[HmfModelData[obj->motion[timer->unk02] & 0x3FFF].unk02].unk02;
+                interp = work->frameMax / 5.0f;
+            }
+            if (timer->unk00 & 1) {
+                attr = 2;
+            }
+            if (timer->unk06 >= 0) {
+                func_80017954_main(work->unk5A, work->unk5B, chr, timer->unk06);
+            }
+            func_8001C624_main(model, motion, 0, interp, attr);
+            HmfModelData[model].unk54 = timer->unk0C;
+            if (work->flags & 0x100) {
+                func_800E4D9C_minigame(obj);
+            }
+        }
+        work->unkD6 = 0;
+    } else {
+        entry = &work->unkE8[(u16)func_800E4A80_minigame(obj)];
+        if (entry->unk00 & 1) {
+            return;
+        }
+        frame = func_8001C7D0_main(model);
+        if (frame == -1.0f) {
+            frame = HmfModelData[model].unk40;
+        }
+        if (frame >= work->frameMax) {
+            work->unkD0++;
+            if (work->unkD2 <= work->unkD0) {
+                work->unkD2 = 0;
+                work->unkD0 = 0xFFFF;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5138_minigame);
 
@@ -182,7 +252,6 @@ s16 func_800E5A98_minigame(omObjData *obj, s32 dataNum) {
     }
     return func_80017AD8_main(dataNum);
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5B08_minigame);
 

@@ -13,7 +13,8 @@ typedef struct MinigameScrollWork {
     /* 0x40 */ f32 speed;
     /* 0x44 */ char unk44[4];
     /* 0x48 */ f32 radius;
-    /* 0x4C */ char unk4C[6];
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ u16 flags;
     /* 0x52 */ u8 unk52;
     /* 0x53 */ s8 target;
     /* 0x54 */ char unk54[4];
@@ -23,10 +24,11 @@ typedef struct MinigameScrollWork {
     /* 0x64 */ f32 unk64;
     /* 0x68 */ char unk68[0x18];
     /* 0x80 */ s32 unk80;
-    /* 0x84 */ char unk84[8];
+    /* 0x84 */ s32 (*updateFunc)(omObjData *);
+    /* 0x88 */ void (*endFunc)(omObjData *);
     /* 0x8C */ s32 (*speedFunc)(omObjData *);
     /* 0x90 */ s32 (*angleFunc)(omObjData *);
-    /* 0x94 */ char unk94[4];
+    /* 0x94 */ s32 (*landFunc)(omObjData *);
     /* 0x98 */ s32 (*hitFunc)(omObjData *);
     /* 0x9C */ s32 (*followFunc)(omObjData *);
 } MinigameScrollWork;
@@ -42,7 +44,35 @@ typedef struct MinigameTargetWork {
 extern f32 D_800EBE2C_minigame;
 extern f32 D_800EC5D8_minigame;
 extern omObjData *D_800EC1C0_minigame[];
+typedef struct MinigameItemWork {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ u8 sprite;
+    /* 0x25 */ char unk25[0x2D];
+    /* 0x52 */ u8 kind;
+    /* 0x53 */ char unk53;
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char unk55[0x23];
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ char unk7C[0x28];
+    /* 0xA4 */ s32 (*getFunc)(omObjData *, omObjData *);
+} MinigameItemWork;
+
+typedef struct MinigamePlayerWork {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 player;
+} MinigamePlayerWork;
+
+extern f32 D_800EB720_minigame;
 extern f32 D_800EB724_minigame;
+extern f32 D_800EB72C_minigame;
+extern Vec D_800EBDC0_minigame;
+void func_800146DC_main(s16, s32, s32);
+void func_800E17D4_minigame(omObjData *, f32, f32, f32);
+void func_800D7084_minigame(MinigameScrollWork *);
+void func_800D710C_minigame(omObjData *);
+void func_800D71F0_minigame(omObjData *);
+void func_800D80DC_minigame(omObjData *);
+f32 func_800D6E14_minigame(omObjData *, f32, f32, f32);
 extern f32 D_800EB740_minigame;
 extern f32 D_800EB744_minigame;
 extern f32 D_800EB760_minigame;
@@ -50,13 +80,67 @@ extern f32 D_800EB770_minigame;
 void func_800202FC_main(Vec *);
 double fabs(double);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6B70_minigame);
+void func_800D6B70_minigame(omObjData *obj) {
+    MinigameScrollWork *work = obj->data;
+    s32 result = 0;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 angle;
+    f32 floorY;
+
+    if (work->flags & 0x20) {
+        if (work->flags & 0x10) {
+            return;
+        }
+    }
+    D_800EBE2C_minigame = D_800EC5D8_minigame = 0.0f;
+    D_800EBDC0_minigame.x = x = obj->trans.x;
+    D_800EBDC0_minigame.y = y = obj->trans.y;
+    D_800EBDC0_minigame.z = z = obj->trans.z;
+    angle = work->angle;
+    if (work->updateFunc == NULL || work->updateFunc(obj) != 1) {
+        x += sindf(angle) * work->speed;
+        z += cosdf(angle) * work->speed;
+        func_800D7084_minigame(work);
+        if (work->unk38 != 1000.0f) {
+            y += work->unk38 * work->unk38 * (work->unk38 >= 0.0f ? -35.0f : 35.0f);
+            work->unk38 += D_800EB72C_minigame;
+            if (work->unk38 > D_800EB720_minigame) {
+                work->unk38 = D_800EB720_minigame;
+            }
+            floorY = func_800D6E14_minigame(obj, x, y, z);
+            if (y < floorY) {
+                if (work->landFunc != NULL) {
+                    result = work->landFunc(obj);
+                }
+                y = floorY;
+                if (result != 1) {
+                    work->unk38 = -work->unk38 * 0.7f;
+                    if (work->unk38 >= -0.4f) {
+                        work->unk38 = 1000.0f;
+                    }
+                    func_800D710C_minigame(obj);
+                }
+            }
+        } else {
+            y = func_800D6E14_minigame(obj, x, y, z);
+            func_800D710C_minigame(obj);
+            func_800D71F0_minigame(obj);
+        }
+        func_800E17D4_minigame(obj, x + D_800EBE2C_minigame, y, z + D_800EC5D8_minigame);
+        func_800D80DC_minigame(obj);
+        if (work->endFunc != NULL) {
+            work->endFunc(obj);
+        }
+    }
+}
 
 f32 func_800D72B0_minigame(omObjData *, Vec *);
 void func_800D7AA8_minigame(omObjData *, f32, f32, f32);
 void func_800D7C14_minigame(omObjData *, f32 *);
 
-void func_800D6E14_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
+f32 func_800D6E14_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     MinigameScrollWork *work = obj->data;
     f32 v[4];
 
@@ -66,7 +150,7 @@ void func_800D6E14_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     v[3] = work->radius;
     func_800D7AA8_minigame(obj, x, y, z);
     func_800D7C14_minigame(obj, v);
-    func_800D72B0_minigame(obj, (Vec *)v);
+    return func_800D72B0_minigame(obj, (Vec *)v);
 }
 
 void func_800D6F20_minigame(omObjData *obj, Vec *vel);
@@ -307,7 +391,47 @@ void func_800D7FA8_minigame(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D80DC_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D81C8_minigame);
+void func_800D81C8_minigame(omObjData *playerObj, omObjData *obj) {
+    MinigameItemWork *work = obj->data;
+    MinigamePlayerWork *player = playerObj->data;
+    u8 sprite;
+    u8 model;
+    s16 spriteNo;
+
+    if (work->getFunc == NULL || work->getFunc(playerObj, obj) != 1) {
+        sprite = work->sprite;
+        model = obj->model[3];
+        func_8001C258_main(model, 4, 0);
+        spriteNo = sprite;
+        func_80014714_main(spriteNo, 0);
+        func_800146DC_main(spriteNo, 4, 4);
+        Hu3DModelPosSet(model, obj->trans.x, obj->trans.y, obj->trans.z);
+        Hu3DModelScaleSet(model, 5.0f, 5.0f, 5.0f);
+        switch (work->kind) {
+            case 3:
+                GwPlayer[player->player].gameCoin += 1;
+                HuAudFXPlay(0);
+                break;
+            case 4:
+                GwPlayer[player->player].gameCoin += 3;
+                HuAudFXPlay(0);
+                break;
+            case 5:
+                GwPlayer[player->player].gameCoin += 2;
+                HuAudFXPlay(0);
+                break;
+            case 6:
+                GwPlayer[player->player].gameCoin += 5;
+                HuAudFXPlay(0);
+                omVibrate(player->player, 2, 3, 10);
+                break;
+        }
+        work->unk54 = 0;
+        work->unk78 = 0;
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D83D8_minigame);
 

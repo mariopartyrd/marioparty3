@@ -87,7 +87,6 @@ typedef struct MinigameE23E0Work {
 
 void func_8001F450_main(s16, s16, f32);
 
-
 typedef struct MinigameArea {
     /* 0x00 */ char unk00[0x42];
     /* 0x42 */ s16 minX;
@@ -99,19 +98,46 @@ typedef struct MinigameArea {
 } MinigameArea;
 
 typedef struct MinigameSeWork {
-    /* 0x00 */ char unk00[0x3C];
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 rotY;
     /* 0x40 */ f32 speed;
-    /* 0x44 */ char unk44[0xC];
+    /* 0x44 */ char unk44[8];
+    /* 0x4C */ f32 unk4C;
     /* 0x50 */ u16 flags;
-    /* 0x52 */ char unk52[7];
+    /* 0x52 */ char unk52[5];
+    /* 0x57 */ s8 unk57;
+    /* 0x58 */ char unk58;
     /* 0x59 */ s8 unk59;
-    /* 0x5A */ char unk5A[0x6A];
+    /* 0x5A */ char unk5A[2];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ char unk64[0x60];
     /* 0xC4 */ s8 unkC4;
     /* 0xC5 */ s8 unkC5;
 } MinigameSeWork;
 extern s16 D_800EBE10_minigame[];
 void func_800E341C_minigame(MinigameSeWork *, f32, f32);
+
+typedef struct MinigameMtxWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0x10];
+    /* 0x18 */ f32 rotMtx[4][4];
+    /* 0x58 */ f32 worldMtx[4][4];
+} MinigameMtxWork;
+extern u8 D_800D2008_main;
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+void func_8002367C_main(f32 (*)[4], f32 (*)[4]);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_8008A070_main(f32 (*)[4]);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_8007DE20_main(void *, f32 (*)[4], f32 (*)[4]);
+void func_80018F18_main(f32 (*)[4], f32 (*)[4]);
+s32 func_800E2250_minigame(omObjData *, s16, s16);
+void func_800E2308_minigame(s16 *, s16 *);
+f32 func_800E2ED4_minigame(f32, f32, f32, f32);
 
 extern s32 D_800EB800_minigame[];
 s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
@@ -125,7 +151,6 @@ void func_800E1160_minigame(omObjData *obj, u16 index, u16 player, s32 dataNum, 
     motion = func_80017790_main(obj->model[index], 0, GwPlayer[player].chr, base);
     func_80017954_main(obj->model[index], 0, GwPlayer[player].chr, motion);
 }
-
 
 void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
     s16 model = func_8000B108_main(dataNum, attr);
@@ -320,7 +345,6 @@ void func_800E1594_minigame(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
     func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
 
 void func_800146DC_main(s16, s32, s32);
@@ -334,7 +358,6 @@ void func_800E1718_minigame(omObjData *obj, u8 index, s32 dataNum, s32 arg3, s32
     func_8001C2FC_main(D_800CBB60_main[spr].model, 0x70000000, 0x70000000);
     func_800146DC_main(spr, 4, 4);
 }
-
 
 void func_800E17D4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->trans.x = x;
@@ -549,7 +572,6 @@ void func_800E210C_minigame(omObjData *obj, s32 model, s32 motion) {
     func_80017790_main(model, motion, chr, base | func_80017B6C_main(chr, motion, 0));
 }
 
-
 extern s32 D_800EB820_minigame[][7];
 extern s32 D_800A178C_main[][6];
 u8 func_80017AD8_main(s32);
@@ -559,7 +581,6 @@ void func_800E21B8_minigame(omObjData *obj, s32 player, s32 index) {
 
     work->unkF2[index] = func_80017AD8_main(D_800EB820_minigame[GwPlayer[player].chr][index] | D_800A178C_main[GwPlayer[0].chr][0]);
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2250_minigame);
 
@@ -577,7 +598,6 @@ void func_800E2308_minigame(s16 *stickX, s16 *stickY) {
         *stickY = dir.z * 60.0f;
     }
 }
-
 
 void func_800E23E0_minigame(omObjData *obj) {
     MinigameE23E0Work *work = obj->data;
@@ -654,7 +674,40 @@ s16 func_800E240C_minigame(s16 index, s16 limit, s8 x, s8 y) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2780_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E28BC_minigame);
+void func_800E28BC_minigame(f32 (*work)[4], f32 (*mtx)[4], Vec *pos, omObjData *obj) {
+    MinigameMtxWork *data = obj->data;
+    s32 model = obj->model[0];
+    f32 rotX = obj->rot.x;
+    f32 rotY = obj->rot.y;
+    f32 rotZ = obj->rot.z;
+    f32 transX = obj->trans.x;
+    f32 transY = obj->trans.y;
+    f32 transZ = obj->trans.z;
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+
+    if (data->flags & 0x80) {
+        func_8002367C_main(work, data->rotMtx);
+        func_8002367C_main(mtx, data->worldMtx);
+    } else {
+        if (transX != 0.0f || transY != 0.0f || transZ != 0.0f) {
+            func_80088800_main(work, transX, transY, transZ);
+        } else {
+            func_8008A070_main(work);
+        }
+        if (rotX != 0.0f || rotY != 0.0f || rotZ != 0.0f) {
+            func_80017D24_main(work, rotX, rotY, rotZ);
+        }
+        if (data->flags & 0x100) {
+            func_8007DE20_main(HmfModelData[model].mtx, work, work);
+        }
+        func_80018F18_main(work, mtx);
+    }
+    pos->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    pos->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    pos->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
 
 void func_800E2B58_minigame(f32 mtx[4][4], Vec *vec) {
     f32 x = vec->x;
@@ -726,7 +779,56 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2FD8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E30B8_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E317C_minigame);
+void func_800E317C_minigame(omObjData *obj, f32 x, f32 z) {
+    MinigameSeWork *work = obj->data;
+    s16 stickX;
+    s16 stickY;
+    s32 stick;
+    f32 dirX;
+
+    if (work->unk5C & 0x200) {
+        work->unk4C = 0.7f;
+    } else {
+        work->unk4C = 0.6f;
+    }
+    func_800E5690_minigame(obj, 6);
+    if (abs(D_800CBB6E_main[work->unk57]) > 8 || abs(D_800D20A1_main[work->unk57]) > 8) {
+        stickX = D_800CBB6E_main[work->unk57];
+        stickY = D_800D20A1_main[work->unk57];
+        if (stickX > 60) {
+            stickX = 60;
+        }
+        if (stickY > 60) {
+            stickY = 60;
+        }
+        if (stickX < -60) {
+            stickX = -60;
+        }
+        if (stickY < -60) {
+            stickY = -60;
+        }
+        func_800E2308_minigame(&stickX, &stickY);
+        func_800E2250_minigame(obj, stickX, stickY);
+        func_800E2250_minigame(obj, stickX, stickY);
+        func_800E2250_minigame(obj, stickX, stickY);
+        func_800E2250_minigame(obj, stickX, stickY);
+        func_800E2250_minigame(obj, stickX, stickY);
+        stick = func_800E2250_minigame(obj, stickX, stickY);
+        stickX = stick >> 16;
+        stickY = stick;
+        work->rotY = atan2df(stickX, -stickY) + work->unk60;
+        work->speed = D_800EB760_minigame;
+    } else {
+        dirX = sindf(work->rotY);
+        if (func_800E2ED4_minigame(dirX, cosdf(work->rotY), x, z) < 0.0f) {
+            work->speed = D_800EB760_minigame;
+        } else {
+            work->speed = -D_800EB760_minigame;
+        }
+    }
+    work->unk38 = -D_800EB744_minigame * 0.9f;
+    work->flags |= 8;
+}
 
 void func_800E341C_minigame(MinigameSeWork *work, f32 x, f32 z) {
     if (func_800E2ED4_minigame(sindf(work->rotY), cosdf(work->rotY), x, z) >= 0.0f) {
@@ -737,7 +839,6 @@ void func_800E341C_minigame(MinigameSeWork *work, f32 x, f32 z) {
     work->flags |= 8;
     func_800E19FC_minigame(work, 7);
 }
-
 
 void func_800E34D8_minigame(omObjData *a, omObjData *b) {
     void *bData = b->data;
@@ -763,5 +864,32 @@ void func_800E3584_minigame(s16 model) {
     }
 }
 
+void func_800E3628_minigame(s16 modelNo, Vec *normal) {
+    HmfModel *model = &HmfModelData[modelNo];
+    Vtx *dst = model->hmf->unk44[D_800D2008_main];
+    Vtx *src = model->hmf->unk40;
+    f32 plane = normal->x * model->pos.x + normal->y * model->pos.y + normal->z * model->pos.z;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 scale;
+    Vec unused;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3628_minigame);
+    for (i = 0; i < model->hmf->unk18; i++) {
+        x = dst->v.ob[0] + model->pos.x;
+        z = dst->v.ob[2] + model->pos.z;
+        y = plane - x * normal->x - z * normal->z;
+        y /= normal->y;
+        dst->v.ob[1] = y - model->pos.y + 0.5f;
+        x = src->v.ob[0];
+        y = dst->v.ob[1];
+        z = src->v.ob[2];
+        scale = (src->v.ob[0] * src->v.ob[0] + dst->v.ob[2] * dst->v.ob[2]) / (x * x + y * y + z * z);
+        dst->v.ob[0] = x * scale;
+        dst->v.ob[1] = dst->v.ob[1] * scale;
+        dst->v.ob[2] = src->v.ob[2] * scale;
+        dst++;
+        src++;
+    }
+}
