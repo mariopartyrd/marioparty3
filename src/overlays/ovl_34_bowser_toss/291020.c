@@ -51,7 +51,22 @@ typedef struct BowserTossPlayer {
     /* 0x06 */ s16 rope;
     /* 0x08 */ s16 ball;
     /* 0x0A */ s16 unk0A;
-    /* 0x0C */ char unk0C[0x50];
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ char unk26[2];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ Vec pos;
+    /* 0x3C */ Vec rot;
+    /* 0x48 */ Vec vel;
+    /* 0x54 */ char unk54[8];
     /* 0x5C */ BowserTossAnimBuf *anim;
     /* 0x60 */ void *frames;
 } BowserTossPlayer; // sizeof 0x64
@@ -362,7 +377,9 @@ typedef struct BowserTossThrower {
 typedef struct BowserTossPlayerData {
     /* 0x00 */ char unk00[0x50];
     /* 0x50 */ u16 unk50;
-    /* 0x52 */ char unk52[0x9A];
+    /* 0x52 */ char unk52[0x84];
+    /* 0xD6 */ u16 unkD6;
+    /* 0xD8 */ char unkD8[0x14];
     /* 0xEC */ s32 unkEC;
 } BowserTossPlayerData;
 extern s32 D_800A178C_main[][6];
@@ -373,7 +390,7 @@ extern s32 D_8010F220_bowser_toss[];
 extern s32 D_8010F228_bowser_toss[];
 void func_800E1BA8_minigame(omObjData *, s32, s32, u16, s32, s32);
 void func_800E5A00_minigame(omObjData *, s32, s32, s32, s32);
-void func_800E5690_minigame(omObjData *, s32);
+s32 func_800E5690_minigame(omObjData *, s32);
 void func_8001EED8_main(s16, s16, s32);
 void func_8010858C_bowser_toss(s16 index);
 s32 func_80108800_bowser_toss(s16 arg0);
@@ -381,7 +398,7 @@ u32 func_8010D98C_bowser_toss(omObjData *obj);
 void func_80106BC4_bowser_toss(omObjData *obj);
 
 void func_801067B0_bowser_toss(omObjData *obj) {
-    BowserTossThrower *thrower = (BowserTossThrower *) func_8010D98C_bowser_toss(obj);
+    BowserTossThrower *thrower = (BowserTossThrower *)func_8010D98C_bowser_toss(obj);
     BowserTossPlayerData *data;
     s32 voice;
     s16 chr;
@@ -445,9 +462,375 @@ void func_801067B0_bowser_toss(omObjData *obj) {
     obj->func = func_80106BC4_bowser_toss;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F5A0_bowser_toss);
+extern s32 D_8010F154_bowser_toss[];
+extern s32 D_8010F174_bowser_toss[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+s32 func_800E2250_minigame(omObjData *, s16, s16);
+u8 func_800E6E8C_minigame(void);
+void func_800E4E30_minigame(omObjData *);
+void func_80107E84_bowser_toss(omObjData *obj);
+s32 func_8010A2D4_bowser_toss(Vec *pos, Vec *vel, Vec *scale, f32 speed, s16 layer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80106BC4_bowser_toss);
+void func_80106BC4_bowser_toss(omObjData *obj) {
+    Vec pos = { 0.0f, 0.0f, 0.0f };
+    Vec vel = { 0.0f, 0.0f, 0.0f };
+    Vec scale = { 0.0f, 0.0f, 0.0f };
+    BowserTossThrower *thrower = (BowserTossThrower *)func_8010D98C_bowser_toss(obj);
+    BowserTossPlayer *player = (BowserTossPlayer *)func_80108800_bowser_toss(thrower->id);
+    BowserTossPlayerData *data = obj->data;
+    HmfModel *model = &HmfModelData[obj->model[0]];
+    f32 x;
+    f32 y;
+    f32 r;
+    f32 d;
+    f32 pitch;
+    s32 stick;
+
+    switch (func_800E6E8C_minigame()) {
+        case 0:
+            if (thrower->state == 0) {
+                if ((f32)thrower->flags >= 30.0f) {
+                    thrower->flags = 0;
+                    thrower->state = 1;
+                }
+            } else if (D_8010FB74_bowser_toss[0].unk0C > 0 && D_8010FB74_bowser_toss[1].unk0C > 0 && D_8010FB68_bowser_toss <= 0) {
+                D_8010FB68_bowser_toss++;
+            }
+            break;
+        case 2:
+            if (thrower->isCpu != 0) {
+                func_80107E84_bowser_toss(obj);
+            }
+            switch (thrower->state) {
+                case 1:
+                    if (D_800D5558_main[thrower->pad] & 0x8000) {
+                        if (func_800E5690_minigame(obj, 4)) {
+                            thrower->unk30 = 10;
+                            thrower->unk32 = 1;
+                            thrower->unk44 += 0.5f;
+                            if (thrower->unk44 >= 45.0f) {
+                                thrower->unk44 = 45.0f;
+                            } else if (thrower->unk44 < 3.0f) {
+                                thrower->unk44 = 3.0f;
+                            }
+                            thrower->unk4C = 1;
+                            model->unk5C = 0.0f;
+                            thrower->state = 2;
+                            thrower->unk10 = func_8004AC5C_main(0x4A6, thrower->id);
+                        } else {
+                            thrower->unk44 = 0.0f;
+                        }
+                    }
+                    break;
+                case 2:
+                    x = fabs(D_800CBB6E_main[thrower->pad]);
+                    if (fabs(x) < 8.0) {
+                        x = 0.0f;
+                    } else if (x > 60.0f) {
+                        x = 60.0f;
+                    } else if (x < -60.0f) {
+                        x = -60.0f;
+                    }
+                    if (x >= 8.0f) {
+                        x -= 8.0f;
+                    }
+                    y = fabs(D_800D20A1_main[thrower->pad]);
+                    if (fabs(y) < 8.0) {
+                        y = 0.0f;
+                    } else if (y > 60.0f) {
+                        y = 60.0f;
+                    } else if (y < -60.0f) {
+                        y = -60.0f;
+                    }
+                    if (y >= 8.0f) {
+                        y -= 8.0f;
+                    }
+                    stick = func_800E2250_minigame(obj, x, y);
+                    x = stick >> 16;
+                    y = stick & 0xFFFF;
+                    r = sqrtf(x * x + y * y) / 52.0f;
+                    if (r < 0.0f) {
+                        r = 0.0f;
+                    } else if (r > 1.0f) {
+                        r = 1.0f;
+                    }
+                    thrower->unk48 = r * thrower->unk2C + thrower->unk24;
+                    if (model->unk04 == 0xFF) {
+                        d = model->unk58 - thrower->unk48;
+                        if (fabs(d) < 1.75) {
+                            model->unk58 = thrower->unk48;
+                        } else if (d < 0.0f) {
+                            model->unk58 += 1.75f;
+                        } else {
+                            model->unk58 -= 1.75f;
+                        }
+                    } else {
+                        model->unk58 = 0.0f;
+                    }
+                    thrower->unk44 -= 0.075f;
+                    r = (1.0 - player->unk28) * 2.0;
+                    if (r < 1.0f) {
+                        r = 1.0f;
+                    } else if (r > 2.0f) {
+                        r = 2.0f;
+                    }
+                    r *= 0.5f;
+                    if (D_800D5558_main[thrower->pad] & 0x8000) {
+                        thrower->unk44 = r + thrower->unk44;
+                        thrower->unk0E++;
+                        if (!(thrower->unk0E & 1)) {
+                            pos.x = obj->trans.x;
+                            pos.y = obj->trans.y + 20.0;
+                            pos.z = obj->trans.z;
+                            vel.x = sindf(obj->rot.y) * 20.0 * 0.2f;
+                            vel.z = cosdf(obj->rot.y) * 20.0 * 0.2f;
+                            vel.y = 0.0f;
+                            scale.x = scale.y = scale.z = 0.5f;
+                            func_8010A2D4_bowser_toss(&pos, &vel, &scale, 1.0f, thrower->id);
+                        }
+                    }
+                    if (thrower->unk44 >= 45.0f) {
+                        thrower->unk44 = 45.0f;
+                    } else if (thrower->unk44 < 3.0f) {
+                        thrower->unk44 = 3.0f;
+                    }
+                    model->unk44 = thrower->unk44 * 10.0f / 45.0f;
+                    if (thrower->unk44 >= 0.5f && model->unk44 < 0.3f) {
+                        model->unk44 = 0.3f;
+                    }
+                    if (model->unk44 >= 1.0f) {
+                        model->unk44 = 1.0f;
+                    }
+                    obj->rot.y += thrower->unk44;
+                    if (obj->rot.y >= 360.0f) {
+                        obj->rot.y -= 360.0f;
+                    }
+                    player->unk28 = thrower->unk44 / 45.0f;
+                    if (player->unk28 >= 1.0f) {
+                        player->unk28 = 1.0f;
+                    } else if (player->unk28 < 0.0f) {
+                        player->unk28 = 0.0f;
+                    }
+                    if (thrower->unk10 != -1) {
+                        pitch = (1.0 - player->unk28) * -3600.0;
+                        if (obj->rot.y <= 180.0f) {
+                            r = obj->rot.y - 90.0f;
+                        } else {
+                            r = -(obj->rot.y - 270.0f);
+                        }
+                        pitch += r * (1.0f / 90.0f) * 400.0f;
+                        HuAudFXPitchSet(thrower->unk10, (s16)pitch);
+                    }
+                    player->unk2C = (model->unk58 - thrower->unk24) / thrower->unk2C;
+                    if (player->unk2C >= 1.0f) {
+                        player->unk2C = 1.0f;
+                    } else if (player->unk2C < 0.0f) {
+                        player->unk2C = 0.0f;
+                    }
+                    break;
+                case 3:
+                    if (thrower->unk4C != 0) {
+                        if (thrower->unk48 < thrower->unk24) {
+                            thrower->unk48 = thrower->unk24;
+                        }
+                        if (model->unk04 == 0xFF) {
+                            d = model->unk58 - thrower->unk48;
+                            if (fabs(d) < 1.75) {
+                                model->unk58 = thrower->unk48;
+                            } else if (d < 0.0f) {
+                                model->unk58 += 1.75f;
+                            } else {
+                                model->unk58 -= 1.75f;
+                            }
+                        } else {
+                            model->unk58 = 0.0f;
+                        }
+                        model->unk44 = thrower->unk44 * 10.0f / 45.0f;
+                        if (thrower->unk44 >= 0.5f && model->unk44 < 0.3f) {
+                            model->unk44 = 0.3f;
+                        }
+                        if (model->unk44 >= 1.0f) {
+                            model->unk44 = 1.0f;
+                        }
+                        player->unk28 = thrower->unk44 / 45.0f;
+                        if (player->unk28 >= 1.0f) {
+                            player->unk28 = 1.0f;
+                        } else if (player->unk28 < 0.0f) {
+                            player->unk28 = 0.0f;
+                        }
+                        player->unk2C = (model->unk58 - thrower->unk24) / thrower->unk2C;
+                        if (player->unk2C >= 1.0f) {
+                            player->unk2C = 1.0f;
+                        } else if (player->unk2C < 0.0f) {
+                            player->unk2C = 0.0f;
+                        }
+                        if (thrower->unk44 >= 45.0f) {
+                            thrower->unk44 = 45.0f;
+                        } else if (thrower->unk44 < 3.0f) {
+                            thrower->unk44 = 3.0f;
+                        }
+                        if (thrower->unk10 != -1) {
+                            pitch = (1.0 - player->unk28) * -3600.0;
+                            if (obj->rot.y <= 180.0f) {
+                                r = obj->rot.y - 90.0f;
+                            } else {
+                                r = -(obj->rot.y - 270.0f);
+                            }
+                            pitch += r * (1.0f / 90.0f) * 400.0f;
+                            HuAudFXPitchSet(thrower->unk10, (s16)pitch);
+                        }
+                        obj->rot.y += thrower->unk44;
+                        if (obj->rot.y >= 720.0f) {
+                            obj->rot.y -= 720.0f;
+                        }
+                        if (obj->rot.y >= 450.0f) {
+                            player->unk0A = 1;
+                            player->unk0C = model->unk58;
+                            if (thrower->unk10 != -1) {
+                                HuAudFXStop(thrower->unk10);
+                            }
+                            thrower->unk10 = -1;
+                            func_8004AC98_main(thrower->chr + 0xB0, thrower->id);
+                            func_800E5690_minigame(obj, 0);
+                            HmfModelData[obj->model[0]].unk06 = 0xFF;
+                            thrower->unk3C = 0;
+                            thrower->state = 4;
+                        }
+                    } else {
+                        thrower->state = 4;
+                    }
+                    break;
+                case 4:
+                    if (thrower->unk3C == 0) {
+                        obj->rot.y += thrower->unk44;
+                        if (obj->rot.y >= 360.0f) {
+                            obj->rot.y -= 360.0f;
+                        }
+                        if (thrower->unk44 != 0.0f) {
+                            thrower->unk44 *= 0.9f;
+                        }
+                        if (thrower->unk44 <= 0.1f) {
+                            thrower->unk44 = 0.0f;
+                            thrower->state = 5;
+                            thrower->flags = 0;
+                        }
+                    } else {
+                        thrower->state = 5;
+                        thrower->flags = 0;
+                    }
+                    break;
+                case 5:
+                    break;
+            }
+            break;
+        case 3:
+            switch (thrower->state) {
+                case 5:
+                    if (D_8010FB78_bowser_toss == thrower->id) {
+                        thrower->state = 6;
+                    } else {
+                        thrower->state = 9;
+                    }
+                case 6:
+                    if (thrower->unk04 < 400.0) {
+                        thrower->state = 9;
+                    } else if (thrower->unk04 < 800.0) {
+                        func_800E5690_minigame(obj, 3);
+                        thrower->unk34 = 19.0f;
+                        thrower->state = 7;
+                        func_8004AC98_main(thrower->chr + 0x3B, thrower->id);
+                        d = (thrower->unk04 - 400.0) / 400.0;
+                        thrower->unk38 = (d + 1.0) * (0.3f * 30.0);
+                    } else {
+                        obj->trans.x = player->pos.x - 500.0;
+                        obj->trans.y = 700.0f;
+                        func_800E5690_minigame(obj, 3);
+                        thrower->unk34 = 0.0f;
+                        thrower->state = 8;
+                        func_8004AC98_main(thrower->chr + 0xB9, thrower->id);
+                    }
+                    break;
+                case 7:
+                    obj->trans.x += thrower->unk38;
+                    obj->trans.y += thrower->unk34;
+                    thrower->unk34 -= 1.79663f;
+                    obj->rot.y = func_8010D6E0_bowser_toss(90.0f, obj->rot.y, 10.0f);
+                    if (obj->trans.y <= 0.0f) {
+                        func_800E5690_minigame(obj, 0);
+                        func_8004AC98_main(thrower->chr + 0x32, thrower->id);
+                        obj->trans.y = 0.0f;
+                        thrower->state = 9;
+                    }
+                    break;
+                case 8:
+                    obj->trans.x += 0.3f * 30.0;
+                    obj->trans.y += thrower->unk34;
+                    thrower->unk34 -= 1.79663f;
+                    obj->rot.y = func_8010D6E0_bowser_toss(90.0f, obj->rot.y, 10.0f);
+                    if (obj->trans.y <= 0.0f) {
+                        func_800E5690_minigame(obj, 0);
+                        func_8004AC98_main(thrower->chr + 0x32, thrower->id);
+                        if (D_8010FB84_bowser_toss == -1) {
+                            D_8010FB84_bowser_toss = HuAudFXPlay(0x4AA);
+                        }
+                        obj->trans.y = 0.0f;
+                        thrower->state = 9;
+                    }
+                    break;
+                case 9:
+                    if (thrower->unk3C != 0) {
+                        func_800E5690_minigame(obj, 0);
+                        HmfModelData[obj->model[0]].unk06 = 0xFF;
+                        player->unk0A = 3;
+                        thrower->unk3C = 0;
+                    }
+                    obj->rot.y = func_8010D6E0_bowser_toss(0.0f, obj->rot.y, 10.0f);
+                    if (obj->rot.y < 1.0f || obj->rot.y >= 359.0f) {
+                        thrower->state = 10;
+                    }
+                    break;
+                case 10:
+                    break;
+            }
+            break;
+        case 4:
+            switch (thrower->unk02) {
+                case 0:
+                    if (func_800E5690_minigame(obj, 7)) {
+                        func_80017790_main(obj->model[0], 2, thrower->chr, D_8010F154_bowser_toss[thrower->chr]);
+                        func_80045F1C_main(thrower->unk14, -1, thrower->id);
+                        thrower->unk02 = -1;
+                    }
+                    break;
+                case 1:
+                    if (func_800E5690_minigame(obj, 8)) {
+                        func_80017790_main(obj->model[0], 2, thrower->chr, D_8010F174_bowser_toss[thrower->chr]);
+                        thrower->unk02 = -1;
+                    }
+                    break;
+            }
+            break;
+    }
+    func_800E4E30_minigame(obj);
+    if ((thrower->unk30 != 0 || thrower->unk32 != 0) && data->unkD6 == 0) {
+        model = &HmfModelData[obj->model[0]];
+        if (thrower->unk30 != 0) {
+            model->unk0C = thrower->unk30;
+        }
+        if (thrower->unk30 == 1) {
+            model->unk0E = thrower->unk30;
+        }
+        if (thrower->unk32 != 0) {
+            model->unk44 = 0.0f;
+            model->unk50 = 0.0f;
+        }
+        thrower->unk32 = 0;
+        thrower->unk30 = 0;
+    }
+    thrower->flags++;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+}
 
 extern f32 D_8010F230_bowser_toss[];
 extern f32 D_8010F240_bowser_toss[];
@@ -588,7 +971,7 @@ void func_8010DDC4_bowser_toss(BowserTossBuffers *buffers);
 void func_8001EF6C_main(s16, s16, char *);
 
 void func_8010858C_bowser_toss(s16 index) {
-    BowserTossPlayer *player = ((BowserTossPlayer *) D_8010FB8C_bowser_toss) + index;
+    BowserTossPlayer *player = ((BowserTossPlayer *)D_8010FB8C_bowser_toss) + index;
     HmfModel *model;
     u8 saved02;
     u8 saved06;
@@ -608,11 +991,11 @@ void func_8010858C_bowser_toss(s16 index) {
     model->unk02 = saved02;
     model->unk06 = saved06;
     motion = &D_800CCF58_main[player->obj->motion[6]];
-    size = ((s16) (1 + motion->unk02)) * 64;
+    size = ((s16)(1 + motion->unk02)) * 64;
     player->frames = HuMemAllocTag(size, 0x7918);
     memset(player->frames, 0, size);
     memcpy(player->frames, player->anim->frameData, size);
-    func_8010DDC4_bowser_toss((BowserTossBuffers *) player->anim);
+    func_8010DDC4_bowser_toss((BowserTossBuffers *)player->anim);
     player->anim = 0;
     if (index == 0) {
         player->hook = func_8000B108_main(0x550000, 0x299);
@@ -620,9 +1003,9 @@ void func_8010858C_bowser_toss(s16 index) {
         player->ball = func_8000B108_main(0, 0x299);
         Hu3DModelScaleSet(player->ball, 1.3f, 1.3f, 1.3f);
     } else {
-        player->hook = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->hook);
-        player->rope = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->rope);
-        player->ball = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->ball);
+        player->hook = Hu3DModelLink(((BowserTossPlayer *)D_8010FB8C_bowser_toss)->hook);
+        player->rope = Hu3DModelLink(((BowserTossPlayer *)D_8010FB8C_bowser_toss)->rope);
+        player->ball = Hu3DModelLink(((BowserTossPlayer *)D_8010FB8C_bowser_toss)->ball);
         Hu3DModelScaleSet(player->ball, 1.3f, 1.3f, 1.3f);
     }
     func_8001C258_main(player->hook, 0x4000, 0x4000);
@@ -770,7 +1153,7 @@ void func_8010A17C_bowser_toss(omObjData *obj) {
     }
 }
 
-s32 func_8010A2D4_bowser_toss(Vec *pos, Vec *vel, Vec *scale, f32 speed, u16 layer) {
+s32 func_8010A2D4_bowser_toss(Vec *pos, Vec *vel, Vec *scale, f32 speed, s16 layer) {
     HuSprite_Unk84_Struct *spr = func_80055194_main(D_8010FB98_bowser_toss->sprite);
     BowserTossSpark *spark;
     HmfModel *model;
