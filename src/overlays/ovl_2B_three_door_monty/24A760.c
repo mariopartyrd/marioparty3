@@ -118,6 +118,11 @@ extern s16 D_8010EC3E_three_door_monty;
 
 extern char D_8010CEFC_three_door_monty[];
 
+f32 func_80109A90_three_door_monty(s16, f32);
+
+extern HuSprite_Unk84_Struct *D_8010EC28_three_door_monty[2];
+extern s16 D_8010CDC4_three_door_monty[][2];
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -353,7 +358,6 @@ f32 func_801066F4_three_door_monty(f32 cur, f32 target, f32 step) {
     return 0.0f;
 }
 
-
 f32 func_801067C4_three_door_monty(f32 arg0, f32 *arg1, f32 arg2) {
     f32 temp_f0;
 
@@ -436,7 +440,29 @@ void func_80106B98_three_door_monty(Gfx **gfxp, s32 arg1, s32 arg2) {
     *gfxp = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106EDC_three_door_monty);
+void func_80106EDC_three_door_monty(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s32 i;
+
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    for (i = 0; i < 2; i++) {
+        gDPLoadTLUT_pal16(gfx++, 0, D_8010EC28_three_door_monty[i]->unk0C);
+        gDPLoadTextureTile_4b(gfx++, D_8010EC28_three_door_monty[i]->unk08, G_IM_FMT_CI, 8, 0, 0, 0, 8, 32, 0,
+                              G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 8 << 2, 32 << 2);
+        gSPTextureRectangle(gfx++, D_8010CDC4_three_door_monty[i][0] << 2, D_8010CDC4_three_door_monty[i][1] << 2, (D_8010CDC4_three_door_monty[i][0] + 8) << 2, (D_8010CDC4_three_door_monty[i][1] + 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_801071F4_three_door_monty(void) {
 }
@@ -485,7 +511,6 @@ void func_80107384_three_door_monty(omObjData *obj) {
     }
     func_8001E888_main(obj->model[0], scroll->scroll, 0, D_8010D234_three_door_monty[0], D_8010D234_three_door_monty[1], "dammy-castle_ground1_2", 0);
 }
-
 
 void func_8010742C_three_door_monty(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x4C000D, 0x2A9);
@@ -1107,9 +1132,93 @@ void func_801099EC_three_door_monty(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109A90_three_door_monty);
+f32 func_80109A90_three_door_monty(s16 type, f32 arg) {
+    f32 result = 0.0f;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109C84_three_door_monty);
+    switch (type) {
+        case 1:
+            result = rand8() + arg;
+            break;
+        case 2:
+            result = rand8() - arg;
+            break;
+        case 3:
+            result = rand8() * arg;
+            break;
+        case 4:
+            result = rand8() / (s16)arg;
+            break;
+        case 5:
+            result = rand8() % (s16)arg;
+            break;
+        case 6:
+            if (rand8() % (s16)arg == 0) {
+                result = 1.0f;
+            }
+            break;
+        case 0:
+        default:
+            result = rand8();
+            break;
+    }
+    return result;
+}
+
+void func_80109C84_three_door_monty(omObjData *obj) {
+    s16 action = 0;
+    s16 press = 0;
+    s16 door = 0;
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (D_8010EC4A_three_door_monty[i] == D_8010D250_three_door_monty) {
+            door = i;
+        }
+    }
+    switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+        case 0:
+            press = func_80109A90_three_door_monty(6, 50.0f);
+            action = func_80109A90_three_door_monty(5, 10.0f);
+            break;
+        case 1:
+            press = func_80109A90_three_door_monty(6, 30.0f);
+            action = func_80109A90_three_door_monty(5, 15.0f);
+            break;
+        case 2:
+            press = func_80109A90_three_door_monty(6, 15.0f);
+            action = func_80109A90_three_door_monty(5, 20.0f);
+            break;
+        case 3:
+            press = func_80109A90_three_door_monty(6, 10.0f);
+            action = func_80109A90_three_door_monty(5, 25.0f);
+            break;
+    }
+    if ((s16)D_8010D254_three_door_monty >= 4957) {
+        press = 1;
+    }
+    if (press != 0) {
+        switch (action) {
+            case 0:
+                D_800D5558_main[obj->work[3]] |= 0x2000;
+                break;
+            case 1:
+                D_800D5558_main[obj->work[3]] |= 0x4000;
+                break;
+            case 2:
+                D_800D5558_main[obj->work[3]] |= 0x8000;
+                break;
+            default:
+                if (door == 0) {
+                    D_800D5558_main[obj->work[3]] |= 0x2000;
+                } else if (door == 1) {
+                    D_800D5558_main[obj->work[3]] |= 0x4000;
+                } else if (door == 2) {
+                    D_800D5558_main[obj->work[3]] |= 0x8000;
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109F0C_three_door_monty);
 

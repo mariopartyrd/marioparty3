@@ -357,7 +357,39 @@ void func_801073D4_chip_shot_challenge(s16 model) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107520_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107960_chip_shot_challenge);
+void func_80107960_chip_shot_challenge(s16 value) {
+    s16 *spr;
+    s16 *score;
+    s16 digit;
+    s16 rest;
+
+    if ((s16)(value / 1000) != 0) {
+        spr = &D_8010AAC2_chip_shot_challenge;
+        HuSprAttrReset(*spr, 0, 0x8000);
+        func_80055140_main(*spr, 0, value / 1000, 0);
+        func_800550F4_main(*spr, 0, 1);
+    }
+    rest = value - (s16)(value / 1000) * 1000;
+    score = &D_8010AAC2_chip_shot_challenge;
+    HuSprAttrReset(*score, 1, 0x8000);
+    digit = rest / 100;
+    func_80055140_main(*score, 1, digit, 0);
+    func_800550F4_main(*score, 1, 1);
+    rest -= digit * 100;
+    HuSprAttrReset(*score, 2, 0x8000);
+    digit = rest / 10;
+    func_80055140_main(*score, 2, digit, 0);
+    func_800550F4_main(*score, 2, 1);
+    value = rest - digit * 10;
+    HuSprAttrReset(*score, 3, 0x8000);
+    func_80055140_main(*score, 3, value, 0);
+    func_800550F4_main(*score, 3, 1);
+    spr = &D_8010AAC6_chip_shot_challenge;
+    HuSprAttrReset(*spr, 0, 0x8000);
+    func_80054FF8_main(*spr, 0, 1);
+    HuSprAttrReset(*spr, 1, 0x8000);
+    func_80054FF8_main(*spr, 1, 0);
+}
 
 void func_80107BB0_chip_shot_challenge(void) {
     Vec pos;
