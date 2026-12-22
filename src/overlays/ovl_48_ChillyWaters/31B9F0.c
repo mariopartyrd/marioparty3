@@ -6763,7 +6763,194 @@ void MB1Ev_ItemRobBox(void) {
     func_80110024_ChillyWaters();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_ChillyWaters/31B9F0", MB1Ev_TuruturuMain);
+Process *func_800ED75C_shared_board(Vec *, Vec *, Vec *, f32);
+
+void MB1Ev_TuruturuMain(void) {
+    Vec pos;
+    Vec dir;
+    s32 success;
+    s32 seNo = 0;
+    GW_PLAYER *other = NULL;
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player;
+    GW_PLAYER *playerP;
+    Object *obj;
+    SpaceData *space;
+    SpaceData *back;
+    SpaceData *side;
+    Process *child;
+    u32 *motion;
+    s32 stopped;
+    s32 i;
+    f32 angle;
+    f32 speed;
+
+    MBPlayerMotionLoad(system->current_player_index, 5, 0xA);
+    MBPlayerMotionLoad(system->current_player_index, 6, 0x10);
+    if ((GwSystem.boardData.halfWordBytes[1] >> system->current_player_index) & 1) {
+        success = MBRandCheck100(90) != 0;
+    } else {
+        success = MBRandCheck100(70) != 0;
+    }
+    if (!success) {
+        GwSystem.boardData.halfWordBytes[1] |= 1 << system->current_player_index;
+        mbWalkNum = 0;
+    } else {
+        GwSystem.boardData.halfWordBytes[1] &= ~(1 << system->current_player_index);
+    }
+    func_800DBEC0_shared_board(system->current_player_index);
+    player = MBPlayerGet(CUR_PLAYER);
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x5A:
+            MBMasuGet(0x5B);
+            space = MBMasuGet(0x74);
+            back = MBMasuGet(0x5A);
+            side = MBMasuGet(0x8A);
+            break;
+        case 0x47:
+            MBMasuGet(0x48);
+            space = MBMasuGet(0x75);
+            back = MBMasuGet(0x47);
+            side = MBMasuGet(0x8B);
+            break;
+        default:
+            MBMasuGet(0x79);
+            space = MBMasuGet(0x76);
+            back = MBMasuGet(0x3E);
+            side = MBMasuGet(0x8C);
+            break;
+    }
+    playerP = MBPlayerGet(CUR_PLAYER);
+    obj = playerP->player_obj;
+    HuVecCopy3F(&dir, &space->coords);
+    MBVecDirGet(&obj->coords, &dir, &obj->rot);
+    MBPlayerMotionSet(-1, 0, 2);
+    angle = atan2df(obj->rot.x, -obj->rot.z) + 180.0f;
+    speed = 2.0f;
+    for (i = 0; i < 3; i++) {
+        obj->coords.x += sindf(angle) * speed;
+        obj->coords.z -= cosdf(angle) * speed;
+        HuPrcVSleep();
+    }
+    func_800F2388_shared_board(-1, -1, 0, 2, 2);
+    HuPrcSleep(2);
+    HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.6f));
+    HuPrcChildWait();
+    MBPlayerMotionSet(-1, 1, 2);
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i != system->current_player_index) {
+            GW_PLAYER *p = MBPlayerGet(i);
+            Vec *coords;
+
+            switch (MBMasuLinkMasuIdGet(p->clink, p->cidx)) {
+                case 0x5A:
+                    coords = &p->player_obj->coords;
+                    HuVecCopy3F(&pos, coords);
+                    pos.x += 5.0f;
+                    pos.z -= 5.0f;
+                    func_800ED75C_shared_board(coords, &pos, coords, 2.0f);
+                    break;
+                case 0x47:
+                    coords = &p->player_obj->coords;
+                    HuVecCopy3F(&pos, coords);
+                    pos.x += 10.0f;
+                    pos.z -= 5.0f;
+                    func_800ED75C_shared_board(coords, &pos, coords, 2.0f);
+                    break;
+            }
+        }
+    }
+    MBPlayerVibrate(-1, 1);
+    angle -= 180.0f;
+    speed = 4.0f;
+    for (i = 0, stopped = 0; i < 30; i++) {
+        obj->coords.x += sindf(angle) * speed;
+        obj->coords.z -= cosdf(angle) * speed;
+        if (speed > 0.0f) {
+            speed -= 0.25f;
+        } else if (stopped == 0) {
+            stopped = 1;
+            seNo = HuAudFXPlay(0x187);
+            MBPlayerSpeedSet(system->current_player_index, 2.0f);
+        }
+        HuPrcVSleep();
+    }
+    HuAudFXStop(seNo);
+    if (success) {
+        func_800DB884_shared_board(system->current_player_index);
+        HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.3f));
+        HuPrcChildWait();
+        switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+            case 0x5A:
+                playerP->clink = 7;
+                playerP->cidx = 3;
+                playerP->nlink = 7;
+                playerP->nidx = 4;
+                playerP->blink = 7;
+                playerP->bidx = 2;
+                break;
+            case 0x47:
+                playerP->clink = 8;
+                playerP->cidx = 2;
+                playerP->nlink = 8;
+                playerP->nidx = 3;
+                playerP->blink = 8;
+                playerP->bidx = 1;
+                break;
+            default:
+                playerP->clink = 9;
+                playerP->cidx = 2;
+                playerP->nlink = 9;
+                playerP->nidx = 3;
+                playerP->blink = 9;
+                playerP->bidx = 1;
+                break;
+        }
+    } else {
+        MBPlayerVibrate(-1, 3);
+        HuAudFXPlay(0x188);
+        MBPlayerMotionSet(-1, 5, 0);
+        MBPlayerMotionWait(-1);
+        MBPlayerMotionSet(-1, 6, 1);
+        HuVecCopy3F(&pos, &back->coords);
+        MBVecDirGet(&pos, &obj->coords, &obj->rot);
+        child = func_800ED75C_shared_board(&obj->coords, &pos, &obj->coords, 2.0f);
+        HuPrcChildLink(HuPrcCurrentGet(), child);
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            if (system->current_player_index == i) {
+                continue;
+            }
+            other = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == MBMasuLinkMasuIdGet(other->clink, other->cidx)) {
+                break;
+            }
+        }
+        if (i < MB_MAX_PLAYERS) {
+            func_800ED5E0_shared_board(&other->player_obj->coords, &side->coords, &other->player_obj->coords, 2.0f);
+        }
+        HuPrcChildWait();
+        MBWinOpen(0x300);
+        func_800EC39C_shared_board(system->current_player_index);
+        func_800EC3E4_shared_board();
+        MBPlayerMotionSet(-1, 6, 0);
+        MBPlayerMotionWait(-1);
+        MBPlayerMotionSet(-1, -1, 2);
+    }
+    motion = D_80101734_shared_board[0];
+    for (i = 6; i != 0; i--) {
+        motion++;
+    }
+    MBPlayerMotionLoad(system->current_player_index, 5, ((u16 *)motion)[1]);
+    motion = D_80101734_shared_board[0];
+    for (i = 7; i != 0; i--) {
+        motion++;
+    }
+    MBPlayerMotionLoad(system->current_player_index, 6, ((u16 *)motion)[1]);
+    if (!success) {
+        HuPrcSleep(5);
+        MBItemKSuitEnd();
+    }
+}
 
 void MB1Ev_Turuturu() {
     GW_PLAYER *player;
