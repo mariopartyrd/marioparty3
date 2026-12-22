@@ -76,6 +76,19 @@ extern s16 D_80102BC0_name_81[2];
 extern s16 D_80102BC4_name_81[2][2];
 extern s32 D_80102BCC_name_81[2];
 
+Object *func_800D8314_name_81(s32, s32, f32, f32, u32 *);
+void func_800D8944_name_81(Object *);
+void func_800D8F0C_name_81(Object *);
+void func_800D8F3C_name_81(Object *);
+void func_800E363C_name_81(s32, Vec *);
+s32 func_800E3858_name_81(void);
+Object *func_800EED24_name_81(void);
+s32 func_800F66BC_name_81(s32);
+s32 func_800F6CA0_name_81(void);
+void func_800F6CEC_name_81(void);
+void func_800F6F84_name_81(void);
+void func_800E0300_name_81(void);
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -578,7 +591,120 @@ void func_800E0310_name_81(u8 *output, s32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E03F0_name_81);
+#define NAME_OBJ_MTX(o) HmfModelData[(o)->omObj1->model[0]].mtx
+#define NAME_OBJ_ROT_Y(o, ang)                                                                 \
+    sincosdf(ang, &NAME_OBJ_MTX(o)[8], &NAME_OBJ_MTX(o)[10]);                                  \
+    NAME_OBJ_MTX(o)                                                                            \
+    [2] = -NAME_OBJ_MTX(o)[8];                                                                 \
+    NAME_OBJ_MTX(o)                                                                            \
+    [0] = NAME_OBJ_MTX(o)[10];                                                                 \
+    NAME_OBJ_MTX(o)                                                                            \
+    [1] = NAME_OBJ_MTX(o)[3] = NAME_OBJ_MTX(o)[4] = NAME_OBJ_MTX(o)[6] = NAME_OBJ_MTX(o)[7] =  \
+        NAME_OBJ_MTX(o)[9] = NAME_OBJ_MTX(o)[11] = NAME_OBJ_MTX(o)[12] = NAME_OBJ_MTX(o)[13] = \
+            NAME_OBJ_MTX(o)[14] = 0.0f;                                                        \
+    NAME_OBJ_MTX(o)                                                                            \
+    [5] = NAME_OBJ_MTX(o)[15] = 1.0f
+
+void func_800E03F0_name_81(void) {
+    Process *process = HuPrcCurrentGet();
+    Object *player = func_800EED24_name_81();
+    Object *shadow;
+    s32 *state;
+    s32 i;
+    s32 timer = 0;
+    f32 angle = 360.0f;
+    s32 turning = 0;
+    s32 growing = 0;
+    s32 turned = 0;
+    f32 scale = 0.0f;
+
+    shadow = func_800D8314_name_81(0x130204, -1, 1.4f, 0.0f, 0);
+    func_8001C258_main(shadow->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(shadow->omObj1->model[0], 0x1800);
+    func_8001C448_main(shadow->omObj1->model[0]);
+    func_800D8944_name_81(shadow);
+    HuVecCopy3F(&shadow->coords, &player->coords);
+    HuVecCopyXYZ(&shadow->scale, 0.0f, 1.0f, 1.0f);
+    shadow->coords.y += 38.0f;
+    state = process->user_data;
+    while (1) {
+        if (turning) {
+            NAME_OBJ_ROT_Y(player, angle);
+            if (angle > 0.0f) {
+                angle -= 30.0f;
+                if (angle <= 270.0f) {
+                    growing = 1;
+                }
+            } else {
+                turned++;
+                if (turned >= 2) {
+                    func_800D8F0C_name_81(player);
+                }
+            }
+            if (growing == 1) {
+                HuVecCopyXYZ(&shadow->scale, scale, 1.0f, 1.0f);
+                scale += 0.12f;
+                if (scale > 1.0f) {
+                    scale = 1.0f;
+                }
+            }
+        }
+        switch (*state) {
+            case 0:
+                *state = 1;
+                break;
+            case 1:
+                HuPrcSleep(1);
+                func_800E363C_name_81(0, &shadow->coords);
+                HuPrcSleep(15);
+                (*state)++;
+                break;
+            case 2:
+                func_800F66BC_name_81(2);
+                func_800F6CEC_name_81();
+                (*state)++;
+                timer = 0;
+                break;
+            case 3:
+                timer++;
+                if (timer >= 5) {
+                    if (!turning) {
+                        turning = 1;
+                        HuAudFXPlay(0x206);
+                    }
+                }
+                if (func_800F6CA0_name_81() == 0) {
+                    for (i = 0; i < 2; i++) {
+                        if (!(GwPlayer[i].stat & 1)) {
+                            break;
+                        }
+                    }
+                    if (i != 2) {
+                        for (i = 0; i < 2; i++) {
+                            if ((D_800D5558_main[GwPlayer[i].pad] & 0x8000) && !(GwPlayer[i].stat & 1)) {
+                                break;
+                            }
+                        }
+                        if (i == 2) {
+                            break;
+                        }
+                    }
+                    func_800E0300_name_81();
+                    func_800F66BC_name_81(5);
+                    (*state)++;
+                }
+                break;
+            case 4:
+                if (func_800E3858_name_81() == 0) {
+                    func_800F6F84_name_81();
+                    func_800D8F3C_name_81(shadow);
+                    omDelPrcObj(NULL);
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process *func_800E0888_name_81(void) {
     Process *process;
@@ -847,4 +973,3 @@ void func_800E1504_name_81(s32 arg0, s32 arg1, s32 x, s32 y) {
     D_80102BD8_name_81[arg0][1] = y;
     func_800E0E70_name_81(arg0, arg1, x, y);
 }
-
