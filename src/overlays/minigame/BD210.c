@@ -135,7 +135,38 @@ s32 func_800EA91C_minigame(omObjData *arg0) {
     return temp_data->unk20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA928_minigame);
+void func_800EA928_minigame(omObjData *obj, u16 mode) {
+    MgModelObjWork *work;
+    s16 model;
+    s16 i;
+    MgModelObjPart *part;
+
+    model = obj->model[0];
+    if (model >= 0) {
+        switch (mode) {
+            case 0:
+                func_8001C6A8_main(model, 0.0f);
+                break;
+            case 4:
+            part = ((MgModelObjWork *)obj->data)->partsA;
+            for (i = 10; i != 0; i--) {
+                part->unk18 = 0;
+                part++;
+            }
+            part = ((MgModelObjWork *)obj->data)->partsB;
+            for (i = 10; i != 0; i--) {
+                part->unk18 = 0;
+                part++;
+            }
+                break;
+        }
+        func_8001C258_main(model, 4, mode);
+        func_8001C258_main(obj->model[1], 4, mode);
+        for (i = 2; i < 23; i++) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAA58_minigame);
 
