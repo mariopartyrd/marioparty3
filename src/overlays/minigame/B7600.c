@@ -358,7 +358,7 @@ void func_800E561C_minigame(omObjData *arg0, u8 arg1) {
     temp_data->unkA8 = 0;
 }
 
-void func_800E5638_minigame(MinigameTimerC *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
+void func_800E5638_minigame(MinigameTimerC *arg0, u16 arg1, u16 arg2, u16 arg3, s16 arg4) {
     arg0->unk00 = arg1;
     arg0->unk02 = arg2;
     arg0->unk08 = 0;
