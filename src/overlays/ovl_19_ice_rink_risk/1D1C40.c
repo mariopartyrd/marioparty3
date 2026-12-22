@@ -82,6 +82,16 @@ extern f32 D_800EC5D8_minigame;
 void func_800DFCDC_minigame(f32, f32, f32);
 void func_80108384_ice_rink_risk(omObjData *, f32, f32);
 
+f32 func_800202A8_main(f32);
+void func_80088910_main(f32 *, f32, f32, f32);
+void func_800E17D4_minigame(omObjData *, f32, f32, f32);
+f32 func_80107CB4_ice_rink_risk(omObjData *, f32, f32, f32);
+extern f32 D_800EB720_minigame;
+extern f32 D_800EB72C_minigame;
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+extern f32 D_80108688_ice_rink_risk[];
+
 void func_801059A0_ice_rink_risk(void) {
     u8 cam;
     s16 slot;
@@ -685,7 +695,7 @@ void func_801076EC_ice_rink_risk(omObjData *obj) {
 typedef struct IceRinkCoinWork {
     /* 0x00 */ char unk00[0x34];
     /* 0x34 */ f32 unk34;
-    /* 0x38 */ char unk38[4];
+    /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 angle;
     /* 0x40 */ f32 unk40;
     /* 0x44 */ f32 unk44;
@@ -746,7 +756,62 @@ void func_80107760_ice_rink_risk(omObjData *obj) {
     D_80108684_ice_rink_risk++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_8010796C_ice_rink_risk);
+void func_8010796C_ice_rink_risk(omObjData *obj) {
+    IceRinkCoinWork *work = obj->data;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 ground;
+    f32 angle;
+    s32 hit;
+    s32 i;
+
+    if (D_801085EC_ice_rink_risk[work->slot] == 0) {
+        return;
+    }
+    D_800EBE2C_minigame = D_800EC5D8_minigame = 0.0f;
+    x = obj->trans.x;
+    y = obj->trans.y;
+    z = obj->trans.z;
+    angle = work->angle;
+    if (work->unk40 > 25.0f) {
+        work->unk40 = 25.0f;
+    }
+    x += sindf(angle) * work->unk40;
+    z += cosdf(angle) * work->unk40;
+    if (work->unk38 != 1000.0f) {
+        y += work->unk38 * work->unk38 * (work->unk38 >= 0.0f ? -35.0f : 35.0f);
+        work->unk38 += D_800EB72C_minigame;
+        if (work->unk38 > D_800EB720_minigame) {
+            work->unk38 = D_800EB720_minigame;
+        }
+        ground = func_80107CB4_ice_rink_risk(obj, x, y, z);
+        if (y < ground) {
+            do {
+                y = ground;
+                hit = 1;
+            } while (0);
+            // always true here, but the original has this test too
+            if (hit) {
+                work->unk38 = -work->unk38 * 0.7f;
+                if (work->unk38 >= -0.4f) {
+                    work->unk38 = 1000.0f;
+                }
+                for (i = 0; i < 4; i++) {
+                    if (D_801085FC_ice_rink_risk[((IceRinkPlayerWork *)D_800EC598_minigame[i])->player] == 1) {
+                        omVibrate(((IceRinkPlayerWork *)D_800EC598_minigame[i])->player, 2, 3, 10);
+                    }
+                }
+            }
+        }
+    } else {
+        y = func_80107CB4_ice_rink_risk(obj, x, y, z);
+    }
+    func_800E17D4_minigame(obj, x + D_800EBE2C_minigame, y, z + D_800EC5D8_minigame);
+    D_80108688_ice_rink_risk[work->slot] += work->unk40 / 5.0f;
+    D_80108688_ice_rink_risk[work->slot] = func_800202A8_main(D_80108688_ice_rink_risk[work->slot]);
+    func_80088910_main(HmfModelData[obj->model[0]].mtx, 0.0f, D_80108688_ice_rink_risk[work->slot], 0.0f);
+}
 
 typedef struct IceRinkPuckWork {
     /* 0x00 */ char unk00[0x48];
@@ -756,7 +821,7 @@ void func_80107F58_ice_rink_risk(omObjData *, f32, f32, f32);
 void func_80108134_ice_rink_risk(omObjData *, f32 *);
 f32 func_80107D14_ice_rink_risk(omObjData *, Vec *);
 
-void func_80107CB4_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z) {
+f32 func_80107CB4_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z) {
     IceRinkPuckWork *work = obj->data;
     f32 v[4];
 
@@ -766,7 +831,7 @@ void func_80107CB4_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z) {
     v[3] = work->unk48;
     func_80107F58_ice_rink_risk(obj, x, y, z);
     func_80108134_ice_rink_risk(obj, v);
-    func_80107D14_ice_rink_risk(obj, (Vec *)v);
+    return func_80107D14_ice_rink_risk(obj, (Vec *)v);
 }
 
 typedef struct IceRinkD14Work {
