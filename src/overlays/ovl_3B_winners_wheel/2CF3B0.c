@@ -76,6 +76,8 @@ typedef struct WwPos {
     f32 x;
     f32 y;
     f32 z;
+    char unk10[4];
+    f32 angle;
 } WwPos;
 
 void func_80105AB0_winners_wheel(void);
@@ -147,7 +149,9 @@ typedef struct WwItemWork {
 
 extern s32 D_8010A484_winners_wheel;
 typedef struct WwPlateWork {
-    /* 0x00 */ char unk00[0x34];
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ f32 unk04[6];
+    /* 0x1C */ f32 unk1C[6];
     /* 0x34 */ f32 rotX[6];
     /* 0x4C */ f32 angle[6];
 } WwPlateWork;
@@ -497,7 +501,38 @@ void func_80106750_winners_wheel(void) {
     omAddPrcObj(func_8010677C_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010677C_winners_wheel);
+extern omObjData *D_8010A4A4_winners_wheel;
+
+void func_8010677C_winners_wheel(void) {
+    WwWheelWork *wheel = D_8010A49C_winners_wheel->data;
+    WwItemWork *items = D_8010A4A0_winners_wheel->data;
+    WwPlateWork *plate = D_8010A4A4_winners_wheel->data;
+    WwPos *pos;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 30; i++) {
+        wheel->rotX += 6.0f;
+        for (j = 0; j < 6; j++) {
+            items->rotX[j] += 6.0f;
+            items->unk90 = cosdf(i * 6.0f);
+            items->unk94 = cosdf(i * 6.0f);
+        }
+        for (j = 0; j < 6; j++) {
+            plate->rotX[j] += 6.0f;
+        }
+        if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+            pos = D_8010A4A8_winners_wheel->data;
+            pos->angle += 6.0f;
+            pos->y = sindf(pos->angle - 180.0f) * 2.0f;
+            pos->z = cosdf(pos->angle) * 2.0f;
+        }
+        HuPrcVSleep();
+    }
+    D_8010A464_winners_wheel = 5;
+    omDelPrcObj(NULL);
+}
+
 
 extern s16 D_8010A4AC_winners_wheel[];
 void func_80106D2C_winners_wheel(omObjData *);

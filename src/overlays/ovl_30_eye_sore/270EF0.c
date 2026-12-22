@@ -771,7 +771,35 @@ void func_8010683C_eye_sore(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801070CC_eye_sore);
+void func_801070CC_eye_sore(omObjData *obj) {
+    s8 pad = obj->work[3];
+    EyeSoreBlink54 *blink = &D_8010CA60_eye_sore[obj->work[0]];
+    f32 dx;
+    f32 dz;
+    f32 angle;
+
+    func_80105E0C_eye_sore(blink->unk28, blink->unk2C, obj->trans.x, obj->trans.z, &dx, &dz, &angle, 40.0f);
+    if (dx + dz == 0.0f) {
+        if (blink->unkF < 40) {
+            blink->unkF++;
+        }
+        if (blink->unkF == 15) {
+            func_801063E8_eye_sore(obj, 4);
+        }
+        if (blink->unkF >= 31) {
+            if (D_8010AF20_eye_sore >= 3 || D_800CBB6E_main[pad] + D_800D20A1_main[pad] != 0 || blink->unk0 != 0) {
+                blink->unk11 = 0;
+                blink->unkF = 0;
+                blink->unk2 = 0;
+            }
+        }
+    } else {
+        obj->trans.x += dx;
+        obj->trans.z += dz;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    }
+}
+
 
 void func_8010725C_eye_sore(omObjData *obj) {
     s8 pad = obj->work[3];
