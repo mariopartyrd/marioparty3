@@ -97,10 +97,16 @@ typedef struct CurtainSlot84 {
     omObjData *obj;
     s16 unk4;
     s16 unk6;
-    char pad8[0xC];
+    s16 unk8;
+    s16 unkA;
+    char padC[6];
+    s16 unk12;
     s16 unk14;
     s16 unk16;
-    char pad18[0x44];
+    char pad18[0x2C];
+    f32 unk44;
+    f32 unk48;
+    char pad4C[0x10];
     Vec scale;
     char pad68[0x1C];
 } CurtainSlot84;
@@ -154,6 +160,14 @@ void func_80088800_main(f32 *, f32, f32, f32);
 void func_80107D20_curtain_call(omObjData *);
 void func_80108EF8_curtain_call(omObjData *);
 void func_80109400_curtain_call(void);
+
+extern omObjData *D_8010CF24_curtain_call;
+extern s16 D_8010CF2C_curtain_call[];
+
+extern s32 D_800A178C_main[][6];
+extern u16 D_8010B0F0_curtain_call[][3];
+extern s16 D_8010CF2C_curtain_call[];
+void func_80107680_curtain_call(omObjData *);
 
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
@@ -233,7 +247,7 @@ void func_80105C3C_curtain_call(omObjData *obj, u16 motion, s16 start, s16 end, 
     }
 }
 
-s32 func_80105CB8_curtain_call(omObjData *obj, f32 target) {
+s8 func_80105CB8_curtain_call(omObjData *obj, f32 target) {
     if (obj->rot.y != target) {
         obj->rot.y = func_801059BC_curtain_call(obj->rot.y, 10.0f);
         return 1;
@@ -418,7 +432,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B37
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B380_curtain_call);
 
-s32 func_801067A8_curtain_call(omObjData *obj, s8 mode) {
+s8 func_801067A8_curtain_call(omObjData *obj, s8 mode) {
     CurtainSlot84 *slot = &D_8010B534_curtain_call[obj->work[0]];
 
     switch (mode) {
@@ -758,9 +772,273 @@ void func_80107560_curtain_call(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80107680_curtain_call);
+void func_80107680_curtain_call(omObjData *obj) {
+    s8 pad = obj->work[3];
+    s8 idx = obj->work[0];
+    CurtainSlot84 *slot = &D_8010B534_curtain_call[idx];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80107D20_curtain_call);
+    if (D_8010CF32_curtain_call != 2) {
+        if (D_8010CF32_curtain_call >= 3) {
+            obj->func = func_80106AB4_curtain_call;
+        }
+        return;
+    }
+    if (slot->unk4 != 0) {
+        func_80107560_curtain_call(obj);
+        return;
+    }
+    func_80106C18_curtain_call(obj);
+    switch (D_8010CEC1_curtain_call) {
+        case 0:
+            func_80106988_curtain_call(obj, 0);
+            break;
+        case 3:
+            if (slot->unkA == 1) {
+                if (slot->unk8 <= 0 && D_800CBB6E_main[pad] < -5) {
+                    if ((s32)slot->unk44 == -180) {
+                        slot->unk44 = 0.0f;
+                    }
+                    slot->unk8 = 1;
+                    D_8010CF18_curtain_call[idx] = (D_8010CF18_curtain_call[idx] + 1) % 3;
+                }
+                if (slot->unk8 >= 0 && D_800CBB6E_main[pad] > 5) {
+                    if ((s32)slot->unk44 == 0) {
+                        slot->unk44 = -180.0f;
+                    }
+                    slot->unk8 = -1;
+                    D_8010CF18_curtain_call[idx] = D_8010CF18_curtain_call[idx] != 0 ? D_8010CF18_curtain_call[idx] - 1 : 2;
+                }
+            }
+        case 2:
+            if (func_80105CB8_curtain_call(obj, 0.0f) != 0) {
+                func_80106988_curtain_call(obj, 2);
+            } else if (slot->unk6 != 3) {
+                func_80106988_curtain_call(obj, 1);
+            }
+            break;
+        case 4:
+        case 5:
+            if (func_80105CB8_curtain_call(obj, 180.0f) != 0) {
+                func_80106988_curtain_call(obj, 2);
+            } else {
+                func_80106988_curtain_call(obj, 3);
+            }
+            D_8010CF22_curtain_call = 0;
+            slot->unk12 = 0;
+            break;
+        case 6:
+            if (slot->unk12 < 30) {
+                func_80105CB8_curtain_call(obj, 0.0f);
+                func_80106988_curtain_call(obj, 2);
+            } else if (slot->unk12 == 30) {
+                if (D_8010CF18_curtain_call[idx] == D_8010CEFF_curtain_call) {
+                    func_80106988_curtain_call(obj, 6);
+                    D_8010CF22_curtain_call++;
+                } else {
+                    func_80106988_curtain_call(obj, 8);
+                    if (slot->unk16 == 0) {
+                        slot->unk16++;
+                        func_8004ACE0_main(0x286, obj->work[0]);
+                    }
+                }
+            } else if (slot->unk12 > 70) {
+                if (D_8010CF18_curtain_call[idx] == D_8010CEFF_curtain_call) {
+                    if (D_8010CF22_curtain_call != 1) {
+                        if (D_8010CEFE_curtain_call != 2) {
+                            if (func_80105CB8_curtain_call(obj, 180.0f) != 0) {
+                                func_80106988_curtain_call(obj, 2);
+                            } else {
+                                func_80106988_curtain_call(obj, 3);
+                            }
+                        } else {
+                            func_80106988_curtain_call(obj, 3);
+                        }
+                    } else {
+                        func_80106988_curtain_call(obj, 3);
+                    }
+                } else {
+                    slot->unk4 = 1;
+                    if (D_8010CF20_curtain_call[0] < 0) {
+                        D_8010CF20_curtain_call[0] = idx;
+                        D_8010CF20_curtain_call[1] = D_8010CEFE_curtain_call;
+                    } else {
+                        func_80106988_curtain_call(obj, 3);
+                    }
+                }
+            }
+            slot->unk12++;
+            break;
+    }
+    if (slot->unk8 > 0) {
+        slot->unk44 -= 4.0f;
+        if ((s32)slot->unk44 % 60 == 0) {
+            slot->unk8 = 0;
+        }
+    }
+    if (slot->unk8 < 0) {
+        slot->unk44 += 4.0f;
+        if ((s32)slot->unk44 % 60 == 0) {
+            slot->unk8 = 0;
+        }
+    }
+    Hu3DModelPosSet(obj->model[3], obj->trans.x + slot->unk44, slot->unk48, obj->trans.z);
+    switch (D_8010CEC1_curtain_call) {
+        case 0:
+            slot->unk44 = 0.0f;
+            D_8010CF18_curtain_call[idx] = 0;
+            slot->unkA = 0;
+            slot->unk14 = 0;
+            break;
+        case 3:
+            switch (slot->unkA) {
+                case 1:
+                    if ((s32)slot->unk44 % 60 == 0 && (D_800D5558_main[pad] & 0x8000)) {
+                        func_8004AC98_main(0x417, obj->work[0]);
+                        slot->unkA = 2;
+                    }
+                    break;
+                case 2:
+                    if (func_801067A8_curtain_call(obj, 1) != 0) {
+                        slot->unkA = 3;
+                        func_80106988_curtain_call(obj, 3);
+                    }
+                    break;
+                case 3:
+                    if (D_800D5558_main[pad] & 0x4000) {
+                        func_8004AC98_main(0x418, obj->work[0]);
+                        slot->unkA = 4;
+                    }
+                    break;
+                case 4:
+                    if (func_801067A8_curtain_call(obj, 0) != 0) {
+                        slot->unkA = 1;
+                        func_80106988_curtain_call(obj, 1);
+                    }
+                    break;
+                case 0:
+                    if (func_801067A8_curtain_call(obj, 0) != 0) {
+                        slot->unkA = 1;
+                    }
+                    break;
+            }
+            break;
+        case 4:
+            if (func_801067A8_curtain_call(obj, 0) != 0) {
+                slot->unkA = 1;
+            }
+            break;
+        case 6:
+            if (func_801067A8_curtain_call(obj, 1) != 0) {
+                slot->unkA = 0;
+            }
+            break;
+    }
+}
+
+void func_80107D20_curtain_call(omObjData *obj) {
+    s8 idx = obj->work[0];
+    CurtainSlot84 *slot = &D_8010B534_curtain_call[idx];
+    u16 chr = GwPlayer[idx].chr;
+    s32 body = D_800A178C_main[chr][0];
+    s8 i;
+
+    obj->model[0] = func_8000B108_main(body | D_800A178C_main[chr][3], 0x2A9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x6C));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x2C));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x36));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0x63));
+    func_8000B460_main(obj, 8, func_80017BB8_main(chr, 0x3A));
+    for (i = 0; i < 3; i++) {
+        D_8010CE90_curtain_call[idx][i] = DataRead(body | D_8010B0F0_curtain_call[chr][i]);
+    }
+    D_8010CE78_curtain_call[idx] =
+        HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010CE90_curtain_call[idx][0], 0, D_8010B120_curtain_call[chr]);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    if (obj->work[0] == 0) {
+        obj->model[1] = func_8000B0A0_main(0, 0xC9);
+        func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+        func_8001C448_main(obj->model[1]);
+        func_8001C514_main(obj->model[1]);
+        func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+        obj->model[2] = func_8000B108_main(0x430004, 0x288);
+        func_8001C448_main(obj->model[2]);
+        func_8001C514_main(obj->model[2]);
+        obj->model[3] = func_8000B108_main(0x430005, 0x288);
+        func_8001C2FC_main(obj->model[3], 0x80000000, 0x80000000);
+        func_8001C448_main(obj->model[3]);
+        func_8001C514_main(obj->model[3]);
+        D_8010CF2C_curtain_call[0] = obj->model[1];
+        D_8010CF2C_curtain_call[1] = obj->model[2];
+        D_8010CF2C_curtain_call[2] = obj->model[3];
+    } else {
+        obj->model[1] = Hu3DModelLink(D_8010CF2C_curtain_call[0]);
+        obj->model[2] = Hu3DModelLink(D_8010CF2C_curtain_call[1]);
+        obj->model[3] = Hu3DModelLink(D_8010CF2C_curtain_call[2]);
+    }
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_8001C6A8_main(obj->model[2], func_80105B7C_curtain_call(50));
+    switch (obj->work[1]) {
+        case 0:
+            obj->trans.x = -225.0f;
+            obj->trans.z = 0.0f;
+            obj->trans.y = 3.0f;
+            break;
+        case 1:
+            obj->trans.x = -75.0f;
+            obj->trans.z = 10.0f;
+            obj->trans.y = 5.0f;
+            break;
+        case 2:
+            obj->trans.x = 75.0f;
+            obj->trans.z = 0.0f;
+            obj->trans.y = 3.0f;
+            break;
+        case 3:
+            obj->trans.x = 225.0f;
+            obj->trans.z = 10.0f;
+            obj->trans.y = 5.0f;
+            break;
+    }
+    slot->unk48 = obj->trans.y + 160.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, slot->unk48, obj->trans.z);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, slot->unk48, obj->trans.z);
+    obj->rot.x = 0.0f;
+    obj->rot.y = 180.0f;
+    obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->scale.x = 0.8f;
+    obj->scale.y = 0.8f;
+    obj->scale.z = 0.8f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    slot->scale.x = 1.0f;
+    slot->scale.y = 0.05f;
+    slot->scale.z = 1.0f;
+    Hu3DModelScaleSet(obj->model[2], slot->scale.x, slot->scale.y, slot->scale.z);
+    Hu3DModelScaleSet(obj->model[3], slot->scale.x, slot->scale.y, slot->scale.z);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_80105BD0_curtain_call(obj, 3, 2);
+    slot->unk6 = 3;
+    D_8010CF18_curtain_call[idx] = 0;
+    D_8010CF20_curtain_call[0] = -1;
+    D_8010CF20_curtain_call[1] = -1;
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_8001C8A8_main(obj->model[2], 1);
+    func_8001C8A8_main(obj->model[3], 1);
+    obj->work[1] = GwPlayer[idx].stat & 1;
+    D_8010CEF8_curtain_call[idx] = GwPlayer[idx].cpu_difficulty;
+    obj->work[3] = GwPlayer[idx].pad;
+    obj->func = func_80107680_curtain_call;
+}
 
 void func_801084A0_curtain_call(void) {
     s8 pool[4];
@@ -889,7 +1167,93 @@ void func_80108670_curtain_call(omObjData *obj) {
     Hu3DModelScaleSet(obj->model[1], slot->scale.x, slot->scale.y, slot->scale.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801089FC_curtain_call);
+void func_801089FC_curtain_call(omObjData *obj) {
+    s8 index = obj->work[0];
+    CurtainSlot84 *slot = &((CurtainSlot84 *)&D_8010B744_curtain_call)[index];
+
+    switch (index) {
+        case 0:
+            obj->model[0] = func_8000B108_main(0xA008E, 0x2B9);
+            func_8000B460_main(obj, 0, 0xA0097);
+            func_8000B460_main(obj, 1, 0xA0098);
+            func_8000B460_main(obj, 2, 0xA0099);
+            obj->work[1] = 0;
+            D_8010CF2C_curtain_call[0] = obj->model[0];
+            D_8010CF24_curtain_call = obj;
+            break;
+        case 1:
+            obj->model[0] = Hu3DModelLink(D_8010CF2C_curtain_call[0]);
+            obj->work[1] = 0;
+            obj->motion[0] = D_8010CF24_curtain_call->motion[0];
+            obj->motion[1] = D_8010CF24_curtain_call->motion[1];
+            obj->motion[2] = D_8010CF24_curtain_call->motion[2];
+            break;
+        case 2:
+            obj->model[0] = func_8000B108_main(0xA00A5, 0x2B9);
+            func_8000B460_main(obj, 0, 0xA00A8);
+            func_8000B460_main(obj, 1, 0xA00A9);
+            func_8000B460_main(obj, 2, 0xA00AA);
+            obj->work[1] = 1;
+            D_8010CF2C_curtain_call[0] = obj->model[0];
+            D_8010CF24_curtain_call = obj;
+            break;
+        case 3:
+            obj->model[0] = Hu3DModelLink(D_8010CF2C_curtain_call[0]);
+            obj->work[1] = 1;
+            obj->motion[0] = D_8010CF24_curtain_call->motion[0];
+            obj->motion[1] = D_8010CF24_curtain_call->motion[1];
+            obj->motion[2] = D_8010CF24_curtain_call->motion[2];
+            break;
+        case 4:
+            obj->model[0] = func_8000B108_main(0xA00C5, 0x2B9);
+            func_8000B460_main(obj, 0, 0xA00CB);
+            func_8000B460_main(obj, 1, 0xA00CC);
+            func_8000B460_main(obj, 2, 0xA00CD);
+            obj->work[1] = 2;
+            D_8010CF2C_curtain_call[0] = obj->model[0];
+            D_8010CF24_curtain_call = obj;
+            break;
+        case 5:
+            obj->model[0] = Hu3DModelLink(D_8010CF2C_curtain_call[0]);
+            obj->work[1] = 2;
+            obj->motion[0] = D_8010CF24_curtain_call->motion[0];
+            obj->motion[1] = D_8010CF24_curtain_call->motion[1];
+            obj->motion[2] = D_8010CF24_curtain_call->motion[2];
+            break;
+    }
+    func_80105BD0_curtain_call(obj, 0, 2);
+    if (obj->work[0] == 0) {
+        obj->model[1] = func_8000B0A0_main(0, 0xC9);
+        func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+        func_8001C448_main(obj->model[1]);
+        func_8001C514_main(obj->model[1]);
+        func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+        D_8010CF2C_curtain_call[1] = obj->model[1];
+    } else {
+        obj->model[1] = Hu3DModelLink(D_8010CF2C_curtain_call[1]);
+    }
+    obj->trans.x = -1500.0f;
+    obj->trans.y = 125.0f;
+    obj->trans.z = -725.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 125.0f, obj->trans.z);
+    if (index == 0 || index == 1) {
+        obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+        Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    }
+    if (index == 2 || index == 3) {
+        obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+        Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    }
+    if (index == 4 || index == 5) {
+        obj->scale.x = obj->scale.y = obj->scale.z = 0.52f;
+        Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    }
+    slot->scale.x = slot->scale.z = 1.0f;
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_80108670_curtain_call;
+}
 
 void func_80108E64_curtain_call(void) {
     s16 i;
