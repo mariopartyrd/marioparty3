@@ -754,7 +754,7 @@ Process *func_800E4A74_name_81(s32);
 void func_800EA388_name_81(s16);
 s32 func_800EA4D4_name_81(s16, s16);
 void func_800EA698_name_81(s16);
-s16 func_800EA6A4_name_81(void);
+s16 func_800EA6A4_name_81(void); // s32 in D1190.c
 void func_800EA788_name_81(s16, s32);
 void func_800EA7D4_name_81(void);
 s32 func_800EA848_name_81(s16);
@@ -1099,9 +1099,9 @@ void func_800FD6F4_name_81(void) {
 
                 if (D_80101A50_name_81 == -1) {
                     D_80101A50_name_81 = 0;
-                } else if ((player->stats.partners.frontID == 7 || player->stats.partners.backID == 7) && D_800D124C_main == 0 && D_800CE1D0_main == 0 &&
-                           (func_800EFE20_name_81(100.0f) < 50 || D_80101A50_name_81 != 0)) {
-                    {
+                } else {
+                    if ((player->stats.partners.frontID == 7 || player->stats.partners.backID == 7) && D_800D124C_main == 0 && D_800CE1D0_main == 0 &&
+                        (func_800EFE20_name_81(100.0f) < 50 || D_80101A50_name_81 != 0)) {
                         Vec dir;
                         Vec oldRot;
 
@@ -1136,8 +1136,8 @@ void func_800FD6F4_name_81(void) {
                         func_800FADB4_name_81();
                         func_800FC888_name_81(1);
                         D_800D124C_main = 1;
+                        goto diceRoll;
                     }
-                    goto diceRoll;
                 }
 
                 D_800D124C_main = 0;
@@ -1440,7 +1440,6 @@ void func_800FD6F4_name_81(void) {
                                    (player->stats.partners.backID != -1 && player->stats.partners.backPoweredUp == 2)) {
                             func_800EAFC4_name_81(0x1F1F);
                         } else {
-
                             func_800EDD50_name_81(&player->player_obj->coords);
                             func_800EE0F4_name_81(1);
                             func_800EDF48_name_81();
