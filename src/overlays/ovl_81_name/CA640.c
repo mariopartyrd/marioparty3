@@ -31,6 +31,16 @@ typedef struct TelopData {
 static void func_800E38B0_name_81(void);
 
 void func_800E4914_name_81(void);
+typedef struct Name81EffectArgs {
+    /* 0x00 */ s32 player;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ Vec *pos;
+    /* 0x0C */ Vec *target;
+    /* 0x10 */ s32 mode;
+    /* 0x14 */ char unk14[0xC];
+} Name81EffectArgs; /* size 0x20 */
+
+void func_800E4188_name_81(void);
 
 extern Vec D_80102CE0_name_81;
 extern Vec D_80102CEC_name_81;
@@ -429,9 +439,85 @@ Process *func_800E415C_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4188_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E47B8_name_81);
+Process *func_800E47B8_name_81(s32 player, s32 arg1, Vec *pos, Vec *target, s32 arg4) {
+    Process *process;
+    Name81EffectArgs *args;
+    s32 flag;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4914_name_81);
+    process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
+    args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
+    process->user_data = args;
+    args->player = player;
+    args->unk04 = arg1;
+    args->pos = pos;
+    args->target = target;
+    args->mode = 0;
+    if (arg4 != 0) {
+        if (player == 0) {
+            flag = GWBoardFlagCheck(0x12);
+        } else {
+            flag = GWBoardFlagCheck(0x13);
+        }
+        if (flag != 0) {
+        args->mode = 2;
+        process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
+        args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
+        process->user_data = args;
+        args->player = player;
+        args->unk04 = arg1;
+        args->pos = pos;
+        args->target = target;
+        args->mode = 1;
+        process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
+        args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
+        process->user_data = args;
+        args->player = player;
+        args->unk04 = arg1;
+        args->pos = pos;
+        args->target = target;
+        args->mode = 3;
+        }
+    }
+    return process;
+}
+
+void func_800E4914_name_81(void) {
+    s32 side = *(s32 *)HuPrcCurrentGet()->user_data;
+    s32 files[2];
+    s32 ys[2];
+    UnkBoard4 *window;
+    void *data;
+    s32 offset;
+    s32 step;
+    s32 i;
+
+    files[0] = 0x130101;
+    files[1] = 0x130102;
+    ys[0] = 120;
+    ys[1] = 90;
+    window = func_800F4528_name_81(1, 2);
+    data = DataRead(files[side]);
+    *window->unk_0C = func_80055810_main(data);
+    func_80055024_main(window->unk_0A, 0, *window->unk_0C, 0);
+    HuSprPriSet(window->unk_0A, 0, 0x2010);
+    HuSprAttrSet(window->unk_0A, 0, 0);
+    DataClose(data);
+    offset = 0;
+    step = 0;
+    for (i = 0; i < 7; i++) {
+        func_80054904_main(window->unk_0A, 0, 0xA0, ys[side] + offset);
+        if (side == 0) {
+            offset -= step;
+        } else {
+            offset += step;
+        }
+        step += 2;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    func_800F4584_name_81(window);
+    omDelPrcObj(NULL);
+}
 
 Process *func_800E4A74_name_81(s32 arg0) {
     Process *process;
