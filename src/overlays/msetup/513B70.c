@@ -4,34 +4,474 @@ extern s16 D_8011A948_msetup;
 void func_8000BC48_main(u16, s32);
 void func_80118D48_msetup(void);
 
-f32 func_80054B1C_main(s16, s16, s16, s32, f32, f32);
+f32 func_80054B1C_main(s16, s16, s16, f32, f32, f32);
 extern s16 D_800D418E_main;
 
-void func_80117910_msetup(s16 grp, s16 mem, s16 cam, s32 a3, f32 x, f32 y, f32 z) {
+void func_80117910_msetup(s16 grp, s16 mem, s16 cam, f32 x, f32 y, f32 z, f32 scale) {
     HuSprite *spr;
     HuCamera *c;
     f64 d;
 
     spr = HuSprGrpData[grp]->members[mem];
     c = &gCameraList[cam];
-    d = func_80054B1C_main(grp, mem, cam, a3, x, y);
+    d = func_80054B1C_main(grp, mem, cam, x, y, z);
     if (d != 0.0) {
-        spr->unk_60 = c->viewports[D_800D418E_main].vp.vscale[0] * z / 4.0 / d / 1.3333333730697632;
-        spr->unk_64 = c->viewports[D_800D418E_main].vp.vscale[1] * z / 4.0 / d;
+        spr->unk_60 = c->viewports[D_800D418E_main].vp.vscale[0] * scale / 4.0 / d / 1.3333333730697632;
+        spr->unk_64 = c->viewports[D_800D418E_main].vp.vscale[1] * scale / 4.0 / d;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/513B70", func_80117A3C_msetup);
-
 typedef struct MsetupStoryWork {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x00 */ Vec pos;
     /* 0x0C */ s16 cmd;
     /* 0x0E */ s16 kind;
     /* 0x10 */ s16 result;
     /* 0x12 */ s16 pad;
 } MsetupStoryWork;
+
+typedef struct MsCurPos {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+} MsCurPos;
+
+typedef struct MsetupSlideWork {
+    /* 0x00 */ MsCurPos pos;
+    /* 0x04 */ MsCurPos *tbl;
+    /* 0x08 */ s32 file;
+    /* 0x0C */ s16 idx;
+    /* 0x0E */ s16 cmd;
+    /* 0x10 */ s16 time;
+    /* 0x12 */ s16 attr;
+} MsetupSlideWork;
+
+typedef struct MsStoryIcon {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ Vec ofs;
+} MsStoryIcon;
+
+extern Vec *D_8011A16C_msetup[];
+extern MsStoryIcon D_8011A178_msetup[];
+extern MsStoryIcon D_8011A218_msetup[];
+extern MsStoryIcon D_8011A2B8_msetup[];
+extern MsStoryIcon D_8011A3B8_msetup[];
+extern MsStoryIcon D_8011A428_msetup[];
+extern MsStoryIcon D_8011A478_msetup[];
+extern MsStoryIcon D_8011A4C8_msetup[];
+extern Vec D_8011A368_msetup[];
+extern Vec D_8011A38C_msetup[];
+extern MsCurPos *D_8011A544_msetup[];
+extern s32 D_8011A508_msetup[];
+extern u8 D_8011A550_msetup[];
+extern s16 D_8011A0D0_msetup[];
+extern MsCurPos D_8011A514_msetup[];
+s16 func_8010D4DC_msetup(MsCurPos *, u8 *, s32, s16, s16, s16);
+s32 func_8010D684_msetup(s16, s16 *);
+void func_8010D6D0_msetup(void);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+void func_8001C258_main(s16, s32, s32);
+void RepeatVibrator(s16, s16, s16, s16);
+
+void func_80117A3C_msetup(void) {
+    MsetupSlideWork slide;
+    Vec ofs[16];
+    Vec pos;
+    Vec prev;
+    Vec start;
+    Vec delta;
+    s16 spr[16];
+    s16 spr2[8];
+    s16 angle[16];
+    u8 buf[6];
+    s16 padbuf;
+    MsetupStoryWork *w;
+    Vec *wp;
+    MsStoryIcon *icons;
+    MsStoryIcon *items;
+    Vec *mofs;
+    Vec *path;
+    Vec *dst;
+    s16 grp;
+    s16 grp2;
+    s16 grp3;
+    s16 file;
+    s16 nIcons;
+    s16 nItems;
+    s16 mdl;
+    s16 mdl2;
+    s16 lastCmd;
+    s16 max;
+    s32 i;
+    s16 seg;
+    s16 cur;
+    s16 btn;
+    f32 t;
+    f32 len;
+    f32 step;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    step = 3.0f;
+    w = HuPrcCurrentGet()->user_data;
+    wp = &w->pos;
+    switch (w->kind) {
+        case 0:
+        default:
+            icons = D_8011A178_msetup;
+            nIcons = 10;
+            items = D_8011A3B8_msetup;
+            nItems = 7;
+            break;
+        case 1:
+            icons = D_8011A218_msetup;
+            nIcons = 10;
+            if (_CheckFlag(0x2D)) {
+                items = D_8011A428_msetup;
+                nItems = 5;
+                max = 4;
+            } else {
+                items = D_8011A478_msetup;
+                nItems = 5;
+                max = 3;
+            }
+            break;
+        case 2:
+            icons = D_8011A2B8_msetup;
+            nIcons = 11;
+            items = D_8011A4C8_msetup;
+            nItems = 4;
+            break;
+    }
+    path = D_8011A16C_msetup[w->kind];
+    for (i = 0; i < nIcons; i++) {
+        spr[i] = -1;
+    }
+    for (i = 0; i < nItems; i++) {
+        spr2[i] = -1;
+    }
+    grp3 = -1;
+    *wp = *path;
+    grp = HuSprGrpCreate(nIcons, 0);
+    for (i = 0; i < nIcons; i++) {
+        spr[i] = func_8000B838_main(icons[i].file);
+        func_80055458_main(grp, i, 0x100);
+        HuSprAttrReset(grp, i, 0xFFFF);
+        HuSprAttrSet(grp, i, 0x1000);
+        HuSprScaleSet(grp, i, 1.0f, 1.0f);
+        func_800550F4_main(grp, i, 0);
+        func_80055024_main(grp, i, spr[i], 0);
+        HuSprPriSet(grp, i, 600);
+        func_80055420_main(grp, i, 255, 255, 255);
+        dst = &ofs[i];
+        *dst = icons[i].ofs;
+        angle[i] = (i * 90 + i * 5) % 360;
+    }
+    if (w->kind == 2) {
+        HuSprScaleSet(grp, 0, 4.0f, 2.0f);
+    }
+    grp2 = HuSprGrpCreate(nItems, 0);
+    for (i = 0; i < nItems; i++) {
+        spr2[i] = func_8000B838_main(items[i].file);
+        HuSprAttrReset(grp2, i, 0xFFFF);
+        HuSprAttrSet(grp2, i, 0x1000);
+        func_800550F4_main(grp2, i, 0);
+        func_80055024_main(grp2, i, spr2[i], 0);
+        func_80055458_main(grp2, i, 0x100);
+        if (i != 0) {
+            HuSprPriSet(grp2, i, 400);
+            switch (w->kind) {
+                case 0:
+                    HuSprAttrSet(grp2, i, 0x9000);
+                    break;
+                case 1:
+                    func_80055458_main(grp2, i, 0x40);
+                    break;
+                case 2:
+                    break;
+            }
+        } else {
+            HuSprPriSet(grp2, i, 500);
+        }
+    }
+    if (w->kind == 0) {
+        grp3 = HuSprGrpCreate(nItems, 0);
+        file = func_8000B838_main(0x140064);
+        for (i = 0; i < nItems; i++) {
+            HuSprAttrReset(grp3, i, 0xFFFF);
+            HuSprAttrSet(grp3, i, 0x9000);
+            func_800550F4_main(grp3, i, 0);
+            func_80055024_main(grp3, i, file, 0);
+            func_80055458_main(grp3, i, 0x80);
+            HuSprPriSet(grp3, i, 450);
+            func_80055420_main(grp3, i, 0, 0, 0);
+        }
+    } else if (w->kind == 2) {
+        HuSprPriSet(grp2, 1, 500);
+        func_80055458_main(grp2, 0, 0x40);
+        func_80055458_main(grp2, 1, 0x40);
+    }
+    mdl = func_8000B108_main(0xA0089, 0x29D);
+    mdl2 = func_8000B108_main(0x140068, 0x29D);
+    func_8001C814_main(mdl, 2, 2);
+    func_8001C258_main(mdl, 4, 0);
+    func_8001C258_main(mdl2, 4, 0);
+    Hu3DModelScaleSet(mdl, 0.8f, 0.8f, 0.8f);
+    Hu3DModelScaleSet(mdl2, 0.8f, 0.8f, 0.8f);
+    dst = &D_8011A38C_msetup[w->kind];
+    Hu3DModelRotSet(mdl, dst->x, dst->y, dst->z);
+    Hu3DModelRotSet(mdl2, dst->x, dst->y, dst->z);
+    mofs = &D_8011A368_msetup[w->kind];
+    pos.x = wp->x + mofs->x;
+    pos.y = wp->y + mofs->y;
+    pos.z = wp->z + mofs->z;
+    Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z);
+    Hu3DModelPosSet(mdl2, pos.x, pos.y, pos.z);
+    omAddPrcObj(func_8010D6D0_msetup, 0x3F00, 0x800, 0)->user_data = &slide;
+    slide.pos.x = 160;
+    slide.pos.y = 120;
+    slide.tbl = D_8011A544_msetup[w->kind];
+    slide.file = D_8011A508_msetup[w->kind];
+    slide.idx = -1;
+    slide.cmd = 0;
+    slide.time = 0;
+    slide.attr = 0;
+    HuPrcVSleep();
+    for (i = 0; i < sizeof(buf); i++) {
+        buf[i] = 0;
+    }
+    prev.x = prev.y = prev.z = 0.0f;
+    seg = 0;
+    t = 0.0f;
+    len = 0.0f;
+    lastCmd = 0;
+    cur = D_8011A550_msetup[w->kind];
+    slide.idx = cur;
+    slide.time = 4;
+    func_8010D684_msetup(D_8011A948_msetup, &padbuf);
+    while (TRUE) {
+        if (lastCmd != w->cmd) {
+            switch (w->cmd) {
+                case 0:
+                    break;
+                case 6:
+                    slide.cmd = 2;
+                    start = path[seg];
+                    pos = path[seg];
+                    pos.y += 800.0f;
+                    dst = &pos;
+                    seg = 0;
+                    goto move;
+                case 4:
+                    slide.cmd = 2;
+                    start = path[seg];
+                    dst = &path[0];
+                    seg = 0;
+                    goto move;
+                case 3:
+                    slide.cmd = 2;
+                    start = path[seg];
+                    dst = &path[2];
+                    seg = 2;
+                    goto move;
+                case 7:
+                    slide.cmd = 2;
+                    start = path[seg];
+                    dst = &path[3];
+                    seg = 3;
+                    goto move;
+                case 2:
+                    switch (w->kind) {
+                        case 0:
+                            for (i = 0; i < nItems; i++) {
+                                HuSprAttrSet(grp3, i, 0x8000);
+                            }
+                            break;
+                        case 1:
+                            func_80055458_main(grp2, cur + 1, 0x40);
+                            break;
+                    }
+                case 1:
+                    start = path[seg];
+                    dst = &path[1];
+                    seg = 1;
+                move:
+                    delta.x = dst->x - start.x;
+                    delta.y = dst->y - start.y;
+                    delta.z = dst->z - start.z;
+                    if (delta.x == 0.0f && delta.y == 0.0f && delta.z == 0.0f) {
+                        len = 0.0f;
+                        t = 0.0f;
+                        w->cmd = 0;
+                    } else {
+                        len = 30.0f;
+                        t = 0.0f;
+                    }
+                    break;
+                case 5:
+                    func_8010D684_msetup(D_8011A948_msetup, &padbuf);
+                    slide.cmd = 1;
+                    switch (w->kind) {
+                        case 0:
+                            HuSprAttrReset(grp2, cur + 1, 0x8000);
+                            break;
+                        case 1:
+                            func_80055458_main(grp2, cur + 1, 0x100);
+                            break;
+                        case 2:
+                            func_80055458_main(grp2, cur, 0x100);
+                            break;
+                    }
+                    break;
+            }
+            lastCmd = w->cmd;
+        }
+        if (len != 0.0f) {
+            t += 1.0f;
+            x = sindf(step * t);
+            wp->x = x * delta.x + start.x;
+            wp->y = x * delta.y + start.y;
+            wp->z = x * delta.z + start.z;
+            if (t >= len) {
+                len = 0.0f;
+                t = 0.0f;
+                w->cmd = 0;
+            }
+        }
+        for (i = 0; i < nIcons; i++) {
+            dst = &ofs[i];
+            x = wp->x + dst->x + sindf(angle[i]);
+            y = wp->y + dst->y + cosdf(angle[i] * 2);
+            z = wp->z + dst->z;
+            angle[i] += 4;
+            if (angle[i] > 360) {
+                angle[i] -= 360;
+            }
+            func_80117910_msetup(grp, i, 0, x, y, z, 2.5f);
+        }
+        for (i = 0; i < nItems; i++) {
+            dst = &items[i].ofs;
+            x = wp->x + dst->x;
+            y = wp->y + dst->y;
+            z = wp->z + dst->z;
+            func_80117910_msetup(grp2, i, 0, x, y, z, 2.5f);
+            if (w->kind == 0) {
+                func_80117910_msetup(grp3, i, 0, x, y, z, 2.5f);
+            }
+        }
+        pos.x = wp->x + mofs->x;
+        pos.y = wp->y + mofs->y;
+        pos.z = wp->z + mofs->z;
+        Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z);
+        Hu3DModelPosSet(mdl2, pos.x, pos.y, pos.z);
+        if (seg == 1 && prev.x == wp->x && prev.y == wp->y && prev.z == wp->z) {
+            for (i = 0; i < nItems; i++) {
+                HuSprScaleSet(grp2, i, 1.0f, 1.0f);
+            }
+        }
+        prev.x = wp->x;
+        prev.y = wp->y;
+        prev.z = wp->z;
+        btn = func_8010D684_msetup(D_8011A948_msetup, &padbuf);
+        if (lastCmd == 5) {
+            switch (w->kind) {
+                case 0:
+                    if (btn & 0xF00) {
+                        i = func_8010D4DC_msetup(D_8011A514_msetup, buf, 6, cur, D_8011A948_msetup, btn);
+                        if (i >= 0 && i < sizeof(buf)) {
+                            cur = i;
+                        }
+                        if (slide.idx != cur) {
+                            HuAudFXPlay(1);
+                            HuSprAttrSet(grp2, slide.idx + 1, 0x8000);
+                            HuSprAttrReset(grp2, cur + 1, 0x8000);
+                            slide.idx = cur;
+                        }
+                    }
+                    if (btn & 0x8000) {
+                        w->cmd = 0;
+                        w->result = cur;
+                        HuSprAttrReset(grp2, cur + 1, 0x8000);
+                        HuAudFXPlay(D_8011A0D0_msetup[cur]);
+                        RepeatVibrator(D_8011A948_msetup, 5, 0, 5);
+                        for (i = 1; i < nItems; i++) {
+                            if (i != cur + 1) {
+                                HuSprAttrReset(grp3, i, 0x8000);
+                            }
+                        }
+                    } else if (btn & 0x4000) {
+                        switch (w->kind) {
+                            case 0:
+                                HuAudFXPlay(5);
+                                break;
+                            case 1:
+                                HuAudFXPlay(4);
+                                w->cmd = 0;
+                                w->result = -1;
+                                break;
+                        }
+                    }
+                    break;
+                case 1:
+                    if (btn & 0x600) {
+                        cur++;
+                        if (cur >= max) {
+                            cur = max - 1;
+                        }
+                    } else if (btn & 0x900) {
+                        cur--;
+                        if (cur < 0) {
+                            cur = 0;
+                        }
+                    }
+                    if (slide.idx != cur) {
+                        HuAudFXPlay(1);
+                        func_80055458_main(grp2, slide.idx + 1, 0x40);
+                        func_80055458_main(grp2, cur + 1, 0x100);
+                        slide.idx = cur;
+                    }
+                    if (btn & 0x8000) {
+                        HuAudFXPlay(2);
+                        w->cmd = 0;
+                        w->result = cur;
+                    } else if (btn & 0x4000) {
+                        HuAudFXPlay(4);
+                        w->cmd = 0;
+                        w->result = -1;
+                        func_80055458_main(grp2, slide.idx + 1, 0x40);
+                    }
+                    break;
+                case 2:
+                    if (btn & 0x600) {
+                        cur = 0;
+                    } else if (btn & 0x900) {
+                        cur = 1;
+                    }
+                    if (slide.idx != cur) {
+                        HuAudFXPlay(1);
+                        func_80055458_main(grp2, slide.idx, 0x40);
+                        func_80055458_main(grp2, cur, 0x100);
+                        slide.idx = cur;
+                        w->result = cur;
+                    }
+                    if (btn & 0x8000) {
+                        HuAudFXPlay(2);
+                        w->cmd = 0;
+                        w->result = cur;
+                    } else if (btn & 0x4000) {
+                        HuAudFXPlay(4);
+                        w->cmd = 0;
+                        w->result = -1;
+                        func_80055458_main(grp2, slide.idx, 0x40);
+                    }
+                    break;
+            }
+        }
+        HuPrcVSleep();
+    }
+}
+
+/* MsetupStoryWork is defined above func_80117A3C_msetup. */
 
 void func_8006105C_main(s16, s32);
 extern s16 D_8011A910_msetup;
@@ -68,21 +508,21 @@ void func_80118D48_msetup(void) {
     memset(&w0, 0, sizeof(w0));
     omAddPrcObj(func_80117A3C_msetup, 0x3F00, 0x800, 0)->user_data = &w0;
     w0.kind = 0;
-    w0.unk0 = 0;
-    w0.unk4 = 0;
-    w0.unk8 = 0;
+    w0.pos.x = 0;
+    w0.pos.y = 0;
+    w0.pos.z = 0;
     memset(&w1, 0, sizeof(w1));
     omAddPrcObj(func_80117A3C_msetup, 0x3F00, 0x800, 0)->user_data = &w1;
     w1.kind = 1;
-    w1.unk0 = 0;
-    w1.unk4 = 0;
-    w1.unk8 = 0;
+    w1.pos.x = 0;
+    w1.pos.y = 0;
+    w1.pos.z = 0;
     memset(&w2, 0, sizeof(w2));
     omAddPrcObj(func_80117A3C_msetup, 0x3F00, 0x800, 0)->user_data = &w2;
     w2.kind = 2;
-    w2.unk0 = 0;
-    w2.unk4 = 0;
-    w2.unk8 = 0;
+    w2.pos.x = 0;
+    w2.pos.y = 0;
+    w2.pos.z = 0;
     spr = InitEspriteSlot(func_8000B838_main(0x140067), 0, 0);
     func_8000BC48_main(spr, 0x4000);
     func_8000BBD4_main(spr, 0xA0, 0x78);
