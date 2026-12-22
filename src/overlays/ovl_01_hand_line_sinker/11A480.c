@@ -92,6 +92,22 @@ void func_80108880_hand_line_sinker(omObjData *, s8 *, s8 *, u16 *);
 void func_8010B1E4_hand_line_sinker(omObjData *);
 s16 func_8004ACE0_main(s16, s16);
 
+void func_8010AD7C_hand_line_sinker(omObjData *, f32, f32, f32, f32, f32, f32, f32);
+void func_8010B0FC_hand_line_sinker(omObjData *, f32);
+omObjData *func_801080F0_hand_line_sinker(omObjData *);
+s16 func_8004AC98_main(s16, s16);
+
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010BF64_hand_line_sinker[];
+extern char *D_8010BF88_hand_line_sinker;
+extern u16 D_8010BF9C_hand_line_sinker;
+u16 func_8000B0D4_main(s32, s32);
+s16 func_80017AD8_main(s32);
+s32 func_80017B6C_main(s16, s16, s16);
+void func_8001EF6C_main(s16, s16, const char *);
+s32 func_8010BA80_hand_line_sinker(s32, s32, s32);
+void func_8010689C_hand_line_sinker(omObjData *);
+
 void func_801059A0_hand_line_sinker(void) {
     omObjData *objs[4];
     void *data;
@@ -294,7 +310,99 @@ typedef struct HlsData {
     /* 0x44 */ f32 unk44;
 } HlsData; // size 0x48
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80106100_hand_line_sinker);
+void func_80106100_hand_line_sinker(omObjData *obj, s32 player) {
+    HlsData *data;
+    s8 chr;
+    s32 model;
+    s32 kind;
+    u32 i;
+    f32 angle;
+    f32 dist;
+    f32 x;
+    f32 z;
+
+    chr = GwPlayer[(u16)player].chr;
+    model = D_800A178C_main[chr][0];
+    kind = D_800A178C_main[chr][2];
+    obj->data = HuMemAllocTag(sizeof(HlsData), 0x7918);
+    data = obj->data;
+    data->player = player;
+    data->unkC = 0;
+    data->cpuState = 0;
+    data->unk10 = 0;
+    data->unk12 = 0;
+    data->speed = 0.0f;
+    if ((u16)player == D_8010C0EA_hand_line_sinker) {
+        obj->model[0] = func_8000B108_main(model | kind, 0x20689);
+        func_80017790_main(obj->model[0], 2, chr, func_80017B6C_main(chr, 2, 0));
+        func_8001C514_main(obj->model[0]);
+        obj->model[5] = func_80017AD8_main(func_80017B6C_main(chr, 2, 1));
+        obj->work[0] = 0;
+        data->unk8 = 0.0f;
+        data->unk1C = func_8010BA80_hand_line_sinker(0xFF, 0xFF, 0xFF);
+        data->line = NULL;
+        data->unk40 = NULL;
+        obj->model[1] = func_8000B108_main(0x220006, 0x20499);
+        obj->model[2] = func_8000B108_main(0x220007, 0x20499);
+        obj->model[3] = func_8000B108_main(0x22000B, 0x21899);
+        obj->model[4] = func_8000B0D4_main(9, 0x689);
+        func_8001EF6C_main(obj->model[1], obj->model[0], "item_hook");
+        func_8000B460_main(obj, 17, 0x220007);
+        func_8000B460_main(obj, 14, 0x220008);
+        func_8000B460_main(obj, 15, 0x220009);
+        func_8000B460_main(obj, 16, 0x22000A);
+        func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x16));
+        func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x17));
+        func_8000B460_main(obj, 8, func_80017BB8_main(chr, 0x40));
+        func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x26));
+        func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x2A));
+        func_8000B460_main(obj, 10, func_80017BB8_main(chr, 1));
+        func_8000B460_main(obj, 11, func_80017BB8_main(chr, 0));
+        func_8000B460_main(obj, 12, func_80017BB8_main(chr, 0x2F));
+        func_8000B460_main(obj, 13, func_80017BB8_main(chr, 0x36));
+        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8001C258_main(obj->model[2], 4, 4);
+        func_8001EF6C_main(obj->model[3], obj->model[1], D_8010BF88_hand_line_sinker);
+        func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+        func_8001C258_main(obj->model[1], 0x4000, 0x4000);
+        omSetTra(obj, 0.0f, 100.0f, 900.0f);
+        omSetRot(obj, 0.0f, 180.0f, 0.0f);
+        Hu3DModelPosSet(obj->model[4], 0.0f, 100.0f, 900.0f);
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+        Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+        Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+        Hu3DModelRotSet(obj->model[2], obj->rot.x, obj->rot.y, obj->rot.z);
+        obj->func = func_8010689C_hand_line_sinker;
+    } else {
+        obj->model[0] = func_8000B108_main(D_8010BF64_hand_line_sinker[chr] | 0x220000, 0x1A99);
+        func_8000B460_main(obj, 0, D_8010BF64_hand_line_sinker[chr] | 0x220000);
+        func_8000B460_main(obj, 1, 0x220014);
+        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        omSetSca(obj, 1.0f, 1.0f, 1.0f);
+        omSetSca(obj, 1.5f, 1.5f, 1.5f);
+        do {
+            angle = (rand8() * rand8()) % 360;
+            dist = (rand8() * rand8()) % 595;
+            x = sindf(angle) * dist;
+            z = cosdf(angle) * dist;
+            for (i = 0; i < D_8010BF9C_hand_line_sinker; i++) {
+                dist = HuSqrtf((D_8010C100_hand_line_sinker[i]->trans.x - x) * (D_8010C100_hand_line_sinker[i]->trans.x - x) + (D_8010C100_hand_line_sinker[i]->trans.z - z) * (D_8010C100_hand_line_sinker[i]->trans.z - z));
+                if (dist < 405.0f) {
+                    break;
+                }
+            }
+        } while (i != D_8010BF9C_hand_line_sinker);
+        omSetTra(obj, x, -240.0f, z);
+        D_8010BF9C_hand_line_sinker++;
+        obj->rot.y = (rand8() * rand8()) % 360;
+        data->cpuPrevAngle = data->cpuAngle = (rand8() * rand8()) % 360;
+        data->cpuTimer = 0;
+        obj->work[0] = 0;
+        obj->func = func_801081D0_hand_line_sinker;
+    }
+}
 
 typedef struct HlsLineData {
     /* 0x000 */ f32 unk0;
@@ -665,7 +773,109 @@ omObjData *func_80107A3C_hand_line_sinker(void) {
     return list[rand8() % count];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80107B24_hand_line_sinker);
+void func_80107B24_hand_line_sinker(omObjData *obj) {
+    HlsLineData *work = obj->data;
+    HlsData *data;
+    omObjData *other;
+    Vec pos;
+    Vec rot;
+    f32 angle;
+    f32 r;
+    f32 height;
+    f32 speed;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    switch (obj->work[0]) {
+        case 0:
+            y = sindf(work->unk4) * work->unk0;
+            speed = -work->unk0 * cosdf(work->unk4);
+            x = sindf(obj->rot.y) * speed;
+            z = cosdf(obj->rot.y) * speed;
+            y = y * work->unk8 + work->unk8 * work->unk8 * 4.9f;
+            y = work->pos.y - y;
+            work->unk8 += 1.0f;
+            if (obj->trans.y <= -50.0f && work->unk1C0 == 0) {
+                work->unk1C0 = 1;
+                pos.x = obj->trans.x;
+                pos.y = -50.0f;
+                pos.z = obj->trans.z;
+                rot.x = rot.y = rot.z = 0.0f;
+                func_8010A6D0_hand_line_sinker(NULL, 0, &pos, &rot);
+                work->unk1CC = func_8004AC98_main(0x300, work->unk1C8);
+                HuAudFXStop(work->unk1CA);
+                omVibrate(work->unk1C8, 2, 3, 10);
+            }
+            if (y <= -210.0f) {
+                y = -210.0f;
+                work->unk1D0 = 0;
+                obj->work[0] = 1;
+                func_80047E90_main((s32)D_8010C0FC_hand_line_sinker, 1);
+                work->unk1C4 = 0.0f;
+                work->unk1CA = HuAudFXPlay(0x303);
+            }
+            omSetTra(obj, x + obj->trans.x, y, z + obj->trans.z);
+            work->unk1B0 = HuSqrtf((work->pos.x - obj->trans.x) * (work->pos.x - obj->trans.x) + (work->pos.y - obj->trans.y) * (work->pos.y - obj->trans.y) + (work->pos.z - obj->trans.z) * (work->pos.z - obj->trans.z));
+            if (y <= -240.0f) {
+                work->unk1B4 = work->unk1B0 + 5.0f;
+            } else {
+                work->unk1B4 = work->unk1B0 + 3.0f;
+            }
+            func_8010AD7C_hand_line_sinker(obj, work->unk1B0, work->pos.x, work->pos.y, work->pos.z, obj->trans.x, obj->trans.y, obj->trans.z);
+            func_8010B0FC_hand_line_sinker(obj, 111.0f);
+            break;
+        case 1:
+            work->unk1B4 -= 21.0f - work->unk1BC * 21.0f;
+            if (work->unk1D0 == 0) {
+                other = func_801080F0_hand_line_sinker(obj);
+                if (other != NULL && obj->work[1] == 0) {
+                    obj->work[1] = 1;
+                    func_80047E90_main((s32)other, 1);
+                    work->unk1B8 = (s32)other;
+                    obj->trans.y = -140.0f;
+                    data = other->data;
+                    work->unk1CC = func_8004AC98_main(0x301, work->unk1C8);
+                    omVibrate(data->player, 2, 2, 20);
+                    omVibrate(work->unk1C8, 2, 2, 20);
+                }
+            }
+            if (work->unk1B4 < work->unk1B0) {
+                work->unk1B0 -= work->unk1B0 - work->unk1B4;
+                if (work->unk1B0 > fabs(240.0f - obj->trans.y)) {
+                    height = __builtin_fabsf(work->pos.y - obj->trans.y);
+                    r = HuSqrtf(__builtin_fabsf(work->unk1B0 * work->unk1B0 - height * height));
+                    angle = atan2df(obj->trans.x - work->pos.x, -(obj->trans.z - work->pos.z));
+                    omSetTra(obj, sindf(angle) * r + work->pos.x, obj->trans.y, work->pos.z - cosdf(angle) * r);
+                    obj->rot.y = 180.0f - angle;
+                    work->unk1B4 = work->unk1B0;
+                    if (work->unk1C4 < 5.0f) {
+                        work->unk1C4 += 0.5f;
+                    }
+                } else {
+                    work->unk1D0 = 1;
+                    if (work->unk1CE == 0 && work->unk1B8 != 0) {
+                        work->unk1CE = 1;
+                        func_8004AC98_main(0x304, work->unk1C8);
+                    }
+                    work->unk1C4 = 0.0f;
+                    obj->rot.y = D_8010C0FC_hand_line_sinker->rot.y;
+                    if (work->unk1B0 < 0.0f) {
+                        func_80047E90_main((s32)D_8010C0FC_hand_line_sinker, 2);
+                        omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+                        HuAudFXStop(work->unk1CA);
+                    } else {
+                        omSetTra(obj, work->pos.x, 240.0f - work->unk1B0, work->pos.z);
+                        omSetRot(obj, 160.0f, obj->rot.y, 0.0f);
+                    }
+                }
+            }
+            func_8010AD7C_hand_line_sinker(obj, work->unk1B4 + work->unk1C4, work->pos.x, work->pos.y, work->pos.z, obj->trans.x, obj->trans.y, obj->trans.z);
+            func_8010B0FC_hand_line_sinker(obj, 104.0f);
+            break;
+    }
+    func_8010BB58_hand_line_sinker(work->unk28, work->points, work->unk2C);
+}
 
 omObjData *func_801080F0_hand_line_sinker(omObjData *obj) {
     omObjData *other;
