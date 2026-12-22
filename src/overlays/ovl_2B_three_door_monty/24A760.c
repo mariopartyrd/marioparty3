@@ -86,8 +86,8 @@ typedef struct CoconutConkWork {
     /* 0x16 */ s16 unk_16;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ s32 unk_20;
-    /* 0x24 */ s32 unk_24;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
@@ -160,8 +160,8 @@ void func_80105A74_three_door_monty(void) {
         work->unk_16 = 0;
         work->unk_18 = 0.0f;
         work->unk_1C = 0;
-        work->unk_20 = 0;
-        work->unk_24 = 0;
+        work->unk_20 = 0.0f;
+        work->unk_24 = 0.0f;
         work->unk_28 = 0;
         work->unk_2C = 0;
         work->unk_30 = 0;
@@ -991,7 +991,73 @@ void func_80108034_three_door_monty(omObjData *arg0) {
     Hu3DModelScaleSet(arg0->model[1], work->shadow, arg0->scale.y, work->shadow);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80108C28_three_door_monty);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+extern CoconutConkWork D_8010D4F4_three_door_monty[];
+extern s32 D_8010CD28_three_door_monty[][2];
+
+void func_80108C28_three_door_monty(omObjData *obj) {
+    CoconutConkWork *work = &D_8010D4F4_three_door_monty[obj->work[0]];
+
+    switch (obj->work[0]) {
+        case 0:
+            obj->model[0] = func_8000B108_main(0xA0000, 0x2A9);
+            func_8000B460_main(obj, 0, D_8010CD28_three_door_monty[obj->work[0]][0] | 0xA0000);
+            func_8000B460_main(obj, 1, D_8010CD28_three_door_monty[obj->work[0]][1] | 0xA0000);
+            obj->trans.x = D_8010CD40_three_door_monty[obj->work[0]][0];
+            work->unk_24 = obj->trans.y = 10.0f;
+            obj->trans.z = D_8010CD40_three_door_monty[obj->work[0]][1] - 300.0f;
+            obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+            obj->scale.z = obj->scale.y = obj->scale.x = 1.0f;
+            break;
+        case 1:
+            obj->model[0] = func_8000B108_main(0xA008E, 0x2A9);
+            func_8000B460_main(obj, 0, D_8010CD28_three_door_monty[obj->work[0]][0] | 0xA0000);
+            func_8000B460_main(obj, 1, D_8010CD28_three_door_monty[obj->work[0]][1] | 0xA0000);
+            obj->trans.x = D_8010CD40_three_door_monty[obj->work[0]][0];
+            work->unk_24 = obj->trans.y = 30.0f;
+            obj->trans.z = D_8010CD40_three_door_monty[obj->work[0]][1] - 300.0f;
+            obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+            obj->scale.z = obj->scale.y = obj->scale.x = 1.0f;
+            break;
+        case 2:
+            obj->model[0] = func_8000B108_main(0xA00C4, 0x2A9);
+            func_8000B460_main(obj, 0, D_8010CD28_three_door_monty[obj->work[0]][0] | 0xA0000);
+            func_8000B460_main(obj, 1, D_8010CD28_three_door_monty[obj->work[0]][1] | 0xA0000);
+            obj->trans.x = D_8010CD40_three_door_monty[obj->work[0]][0];
+            work->unk_24 = obj->trans.y = 0.0f;
+            obj->trans.z = D_8010CD40_three_door_monty[obj->work[0]][1] - 300.0f;
+            obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+            obj->scale.z = obj->scale.y = obj->scale.x = 0.52f;
+            D_8010EC46_three_door_monty = 255;
+            func_8001FA68_main(obj->model[0]);
+            func_8001F9E4_main(obj->model[0], D_8010EC46_three_door_monty);
+            break;
+    }
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 15.0f, 0.0f);
+    if (obj->work[0] == 2) {
+        func_8001FA68_main(obj->model[1]);
+        func_8001F9E4_main(obj->model[1], D_8010EC46_three_door_monty);
+    } else {
+        func_8001C448_main(obj->model[1]);
+        func_8001C514_main(obj->model[1]);
+    }
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    work->unk_20 = 1.0f;
+    Hu3DModelScaleSet(obj->model[1], work->unk_20, obj->scale.y, work->unk_20);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    work->unk_08 = -1;
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->func = func_80108034_three_door_monty;
+}
 
 extern CoconutConkWork D_8010D4F4_three_door_monty[];
 void func_80108C28_three_door_monty(omObjData *obj);

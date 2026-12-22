@@ -612,7 +612,74 @@ u8 func_8010724C_fowl_play(Vec *pos, Vec *target, f32 radius) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801075B0_fowl_play);
+f32 func_801075B0_fowl_play(Vec *pos, f32 speed, f32 angle) {
+    Vec hit;
+    Vec next;
+    Vec dir;
+    Vec move;
+    f32 best;
+    f32 result;
+    f32 t;
+    f32 dist;
+    f32 wall;
+    f32 diff;
+    s32 i;
+
+    best = speed;
+    result = angle;
+    move.x = best * sindf(result);
+    move.y = 0.0f;
+    move.z = best * cosdf(result);
+    for (i = 0; i < 8; i++) {
+        dir.x = (D_8010E7B4_fowl_play[i].end.x - D_8010E7B4_fowl_play[i].start.x) * 1.2;
+        dir.y = D_8010E7B4_fowl_play[i].end.y - D_8010E7B4_fowl_play[i].start.y;
+        dir.z = (D_8010E7B4_fowl_play[i].end.z - D_8010E7B4_fowl_play[i].start.z) * 1.2;
+        t = func_8010AE10_fowl_play(&D_8010E7B4_fowl_play[i].start, &dir, pos, &move);
+        if (t > 1.0) {
+            continue;
+        }
+        if (t < 0.0) {
+            continue;
+        }
+        hit.x = t * dir.x + D_8010E7B4_fowl_play[i].start.x;
+        hit.y = 0.0f;
+        hit.z = t * dir.z + D_8010E7B4_fowl_play[i].start.z;
+        dist = func_8010AA64_fowl_play(pos, &hit);
+        if (dist > speed) {
+            continue;
+        }
+        if (dist > best) {
+            continue;
+        }
+        best = dist;
+        wall = func_8010A9EC_fowl_play(dir.x, dir.z);
+        diff = func_8010A9EC_fowl_play(pos->x - D_8010E7B4_fowl_play[i].start.x, pos->z - D_8010E7B4_fowl_play[i].start.z) - wall;
+        while (diff < -180.0) {
+            diff += 360.0;
+        }
+        while (diff > 180.0) {
+            diff -= 360.0;
+        }
+        if (diff > 0.0) {
+            result = wall + 60.0;
+        } else {
+            result = wall - 60.0;
+        }
+        next.x = pos->x + move.x;
+        next.y = 0.0f;
+        next.z = pos->z + move.z;
+        func_8010AC88_fowl_play(&next, &D_8010E7B4_fowl_play[i].start, &D_8010E7B4_fowl_play[i].end, &hit);
+        dir.x = next.x - hit.x;
+        dir.y = 0.0f;
+        dir.z = next.z - hit.z;
+        func_8010AB40_fowl_play(&dir);
+        next.x = hit.x - dir.x * 40.0;
+        next.z = hit.z - dir.z * 40.0;
+    }
+    pos->x = next.x;
+    pos->z = next.z;
+    return result;
+}
 
 void func_801079B0_fowl_play(void) {
     s32 i;

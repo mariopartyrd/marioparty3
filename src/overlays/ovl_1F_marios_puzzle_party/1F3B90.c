@@ -777,7 +777,6 @@ void func_80108BB0_marios_puzzle_party(void) {
     func_80019C00_main(HuPrcCurrentGet()->user_data);
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108C80_marios_puzzle_party);
 
 void func_8010913C_marios_puzzle_party(void) {
@@ -1082,7 +1081,99 @@ void func_8010D46C_marios_puzzle_party(void) {
     func_80019C00_main(HuPrcCurrentGet()->user_data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D490_marios_puzzle_party);
+typedef struct MpSparkWork {
+    /* 0x00 */ s32 group;
+    /* 0x04 */ s32 spread;
+    /* 0x08 */ s32 dir;
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 y;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ f32 velX;
+    /* 0x1C */ f32 velY;
+    /* 0x20 */ f32 scale;
+} MpSparkWork;
+extern s16 D_8011608E_marios_puzzle_party;
+
+void func_8010D490_marios_puzzle_party(void) {
+    MpSparkWork *work = HuPrcCurrentGet()->user_data;
+    f32 baseX;
+    f32 baseY;
+    f32 velX;
+    f32 velY;
+    f32 scale;
+
+    omPrcSetDestructor(HuPrcCurrentGet(), func_8010D46C_marios_puzzle_party);
+    work->group = HuSprGrpCreate(1, 5);
+    func_80055024_main(work->group, 0, D_8011608E_marios_puzzle_party, 0);
+    HuSprAttrReset(work->group, 0, 0xFFFF);
+    HuSprAttrSet(work->group, 0, 0xC008);
+    HuSprPriSet(work->group, 0, 0x1000);
+    baseX = work->x;
+    baseY = work->y;
+    while (1) {
+        HuPrcSleep((u8)(rand8() % 90));
+        HuSprAttrReset(work->group, 0, 0x8000);
+        work->x = baseX;
+        work->y = baseY;
+        velX = work->velX;
+        velY = work->velY;
+        switch (work->spread) {
+            case 0:
+                work->x = baseX + (u8)(rand8() % 40) - 20.0f;
+                break;
+            case 1:
+                work->y = baseY + (u8)(rand8() % 40) - 20.0f;
+                break;
+            default:
+                work->x = baseX + (u8)(rand8() % 20) - 10.0f;
+                work->y = baseY + (u8)(rand8() % 20) - 10.0f;
+                break;
+        }
+        switch (rand8() & 1) {
+            case 0:
+            default:
+                scale = 1.2f;
+                break;
+            case 1:
+                scale = 2.0f;
+                if (velX != 0.0f) {
+                    if (velX > 0.0f) {
+                        velX -= 1.0f;
+                    } else {
+                        velX += 1.0f;
+                    }
+                }
+                if (velY != 0.0f) {
+                    if (velY > 0.0f) {
+                        velY -= 1.0f;
+                    } else {
+                        velY += 1.0f;
+                    }
+                }
+                break;
+        }
+        work->scale = scale;
+        while (work->scale > 0.0f) {
+            switch (work->dir) {
+                case 0:
+                    work->y += velY;
+                    break;
+                case 1:
+                    work->x += velX;
+                    break;
+                default:
+                    work->x += velX;
+                    work->y += velY;
+                    break;
+            }
+            func_80054904_main(work->group, 0, work->x, work->y);
+            HuSprScaleSet(work->group, 0, work->scale, work->scale);
+            HuPrcVSleep();
+            work->scale -= 0.03f;
+        }
+        HuSprAttrSet(work->group, 0, 0x8000);
+    }
+}
 
 void func_8010D8E8_marios_puzzle_party(void) {
     s32 index = HuPrcCurrentGet()->user_data;
