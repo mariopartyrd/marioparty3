@@ -126,7 +126,7 @@ typedef struct CoconutConkWork {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -2196,7 +2196,59 @@ void func_801097D4_stacked_deck(omObjData *obj) {
     Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C188_stacked_deck);
+void func_8010C188_stacked_deck(omObjData *obj) {
+    StackedDeckSlot *w = &D_8010FA48_stacked_deck[obj->work[0]];
+
+    obj->model[0] = func_8000B108_main(0x4B0008, 0x2A9);
+    obj->model[1] = func_8000B108_main(0x4B0009, 0x2A9);
+    obj->model[2] = func_8000B108_main(0x4B000B, 0x2A9);
+    if (obj->work[0] == 0) {
+        D_8010F708_stacked_deck[0] = DataRead(0x4B0002);
+        D_8010F708_stacked_deck[1] = DataRead(0x4B0003);
+        D_8010F708_stacked_deck[2] = DataRead(0x4B0004);
+        D_8010F708_stacked_deck[3] = DataRead(0x4B0005);
+        D_8010F708_stacked_deck[4] = DataRead(0x4B0006);
+        D_8010F708_stacked_deck[5] = DataRead(0x4B0007);
+    }
+    D_80111150_stacked_deck[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010F708_stacked_deck[0], 0, D_8010F42C_stacked_deck);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    w->unk0E = 150;
+    func_8001FA68_main(obj->model[1]);
+    func_8001F9E4_main(obj->model[1], w->unk0E);
+    w->unk10 = 0;
+    func_8001FA68_main(obj->model[2]);
+    func_8001F9E4_main(obj->model[2], w->unk10);
+    w->unk18 = 15.0f;
+    w->unk1C = 0.0f;
+    obj->rot.x = 0.0f;
+    obj->rot.y = 180.0f;
+    obj->rot.z = func_801059BC_stacked_deck(w->unk1C, 0.0f);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelRotSet(obj->model[2], obj->rot.x, obj->rot.y, obj->rot.z);
+    w->unk20 = 1.0f;
+    w->unk24 = 1.0f;
+    w->unk28 = 1.0f;
+    obj->scale.x = w->unk20;
+    obj->scale.y = w->unk20;
+    obj->scale.z = w->unk20;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[1], w->unk24, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[2], obj->scale.x, obj->scale.y, obj->scale.z);
+    obj->trans.x = D_8010F2B0_stacked_deck[obj->work[0]].x;
+    obj->trans.y = 0.0f;
+    obj->trans.z = D_8010F2B0_stacked_deck[obj->work[0]].z;
+    w->unk2C = 0.0f;
+    w->unk30 = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x + w->unk2C, -4.0f, obj->trans.z + w->unk30);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->func = func_801097D4_stacked_deck;
+}
 
 void func_8010C188_stacked_deck(omObjData *obj);
 
@@ -2541,7 +2593,84 @@ void func_8010C5C8_stacked_deck(omObjData *obj) {
     Hu3DModelScaleSet(obj->model[1], w->unk28, obj->scale.y, w->unk28);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D58C_stacked_deck);
+void func_8010D58C_stacked_deck(omObjData *obj) {
+    StackedDeckSlot *w = &D_80110078_stacked_deck[obj->work[0]];
+
+    switch (obj->work[0]) {
+        case 0:
+            obj->model[0] = func_8000B108_main(0xA0000, 0x2B9);
+            func_8000B460_main(obj, 0, 0xA0001);
+            func_8000B460_main(obj, 1, 0xA0006);
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C814_main(obj->model[0], 2, 2);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            obj->trans.x = 0.0f;
+            obj->trans.y = 0.0f;
+            obj->trans.z = 0.0f;
+            obj->scale.x = 1.0f;
+            obj->scale.y = 1.0f;
+            obj->scale.z = 1.0f;
+            obj->rot.x = 0.0f;
+            obj->rot.y = 0.0f;
+            obj->rot.z = 0.0f;
+            break;
+        case 1:
+            obj->model[0] = func_8000B108_main(0xA00C4, 0x2A9);
+            func_8000B460_main(obj, 0, 0xA00C7);
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C814_main(obj->model[0], 2, 2);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            obj->trans.x = 0.0f;
+            obj->trans.y = 50.0f;
+            obj->trans.z = 0.0f;
+            obj->scale.x = 1.7f;
+            obj->scale.y = 1.7f;
+            obj->scale.z = 1.7f;
+            obj->rot.x = 0.0f;
+            obj->rot.y = 0.0f;
+            obj->rot.z = 0.0f;
+            w->unk0C = 0;
+            func_8001FA68_main(obj->model[0]);
+            func_8001F9E4_main(obj->model[0], w->unk0C);
+            break;
+        case 2:
+            obj->model[0] = func_8000B108_main(0xA00EE, 0x2B9);
+            func_8000B460_main(obj, 0, 0xA00EF);
+            func_8000B460_main(obj, 1, 0xA0103);
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C814_main(obj->model[0], 2, 2);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            obj->trans.x = 0.0f;
+            obj->trans.y = 0.0f;
+            obj->trans.z = 0.0f;
+            obj->scale.x = 1.0f;
+            obj->scale.y = 1.0f;
+            obj->scale.z = 1.0f;
+            obj->rot.x = 0.0f;
+            obj->rot.y = 0.0f;
+            obj->rot.z = 0.0f;
+            break;
+    }
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    if (obj->work[0] == 1) {
+        func_8001FA68_main(obj->model[1]);
+        func_8001F9E4_main(obj->model[1], w->unk0C);
+    } else {
+        func_8001C448_main(obj->model[1]);
+        func_8001C514_main(obj->model[1]);
+    }
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 1.5f, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    w->unk28 = 1.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[1], w->unk28, obj->scale.y, w->unk28);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->func = func_8010C5C8_stacked_deck;
+}
 
 void func_8010D58C_stacked_deck(omObjData *obj);
 
@@ -2707,7 +2836,104 @@ void func_8010DEBC_stacked_deck(void) {
     omAddObj(590, 1, 0, -1, func_8010DDAC_stacked_deck)->work[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DEF4_stacked_deck);
+extern CoconutConkWork D_8011030C_stacked_deck[];
+extern f32 D_8010F328_stacked_deck[];
+
+void func_8010DEF4_stacked_deck(omObjData *obj) {
+    CoconutConkWork *w = &D_8011030C_stacked_deck[obj->work[0]];
+    CoconutConkWork *other;
+    f32 speed;
+    s16 moving;
+    s16 i;
+
+    switch (D_8010F6F4_stacked_deck) {
+        case 8:
+            speed = 2.0f;
+            break;
+        case 9:
+            speed = 4.0f;
+            break;
+        default:
+            speed = 1.0f;
+            break;
+    }
+    switch (D_8010F6F4_stacked_deck) {
+        case 2:
+            w->unk_18 = w->unk_18 - D_8010F328_stacked_deck[obj->work[0]] * 5.0f;
+            if (w->unk_18 < 0.0f) {
+                w->unk_18 = func_801059BC_stacked_deck(w->unk_18, 0.0f);
+            }
+            w->unk_04 = 0;
+            break;
+        case 3:
+            w->unk_18 = D_8010F328_stacked_deck[obj->work[0]] * 5.0f + w->unk_18;
+            if (w->unk_18 > 360.0f) {
+                w->unk_18 = func_801059BC_stacked_deck(w->unk_18, 0.0f);
+            }
+            w->unk_04 = 0;
+            break;
+        case 11:
+            if (obj->work[0] == 0 || obj->work[0] == 2) {
+                w->unk_18 = D_8010F328_stacked_deck[obj->work[0]] * 5.0f + w->unk_18;
+            } else {
+                w->unk_18 = w->unk_18 - D_8010F328_stacked_deck[obj->work[0]] * 5.0f;
+            }
+            if (w->unk_18 > 360.0f) {
+                w->unk_18 = func_801059BC_stacked_deck(w->unk_18, 0.0f);
+            }
+            if (w->unk_18 < 0.0f) {
+                w->unk_18 = func_801059BC_stacked_deck(w->unk_18, 0.0f);
+            }
+            w->unk_04 = 0;
+            break;
+        default:
+            switch (w->unk_04) {
+                case 0:
+                    if (w->unk_18 > -40.0f) {
+                        w->unk_18 = w->unk_18 - speed * D_8010F328_stacked_deck[obj->work[0]];
+                    } else {
+                        w->unk_18 = -40.0f;
+                    }
+                    moving = 0;
+                    for (i = 0; i < 3; i++) {
+                        other = &D_8011030C_stacked_deck[i];
+                        if (other->unk_18 != -40.0f) {
+                            moving = 1;
+                        }
+                    }
+                    if (moving == 0) {
+                        for (i = 0; i < 3; i++) {
+                            other = &D_8011030C_stacked_deck[i];
+                            other->unk_04 = 1;
+                        }
+                    }
+                    break;
+                case 1:
+                    if (w->unk_18 < 40.0f) {
+                        w->unk_18 = speed * D_8010F328_stacked_deck[obj->work[0]] + w->unk_18;
+                    } else {
+                        w->unk_18 = 40.0f;
+                    }
+                    moving = 0;
+                    for (i = 0; i < 3; i++) {
+                        other = &D_8011030C_stacked_deck[i];
+                        if (other->unk_18 != 40.0f) {
+                            moving = 1;
+                        }
+                    }
+                    if (moving == 0) {
+                        for (i = 0; i < 3; i++) {
+                            other = &D_8011030C_stacked_deck[i];
+                            other->unk_04 = 0;
+                        }
+                    }
+                    break;
+            }
+            break;
+    }
+    obj->rot.z = func_801059BC_stacked_deck(w->unk_18, 0.0f);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 extern Vec2f D_8010F310_stacked_deck[];
 extern s32 D_801110FC_stacked_deck;

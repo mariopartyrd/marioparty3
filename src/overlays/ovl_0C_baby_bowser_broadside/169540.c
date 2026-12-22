@@ -54,7 +54,7 @@ typedef struct BroadsideTask {
 typedef struct BroadsidePlane {
     /* 0x00 */ Vec dir;
     /* 0x0C */ f32 dist;
-    /* 0x10 */ s32 unk10;
+    /* 0x10 */ s8 axis;
 } BroadsidePlane; // sizeof 0x14
 typedef struct BroadsideMover {
     /* 0x00 */ u32 flags;
@@ -581,7 +581,6 @@ void func_8010B098_baby_bowser_broadside(s16 id, f32 x, f32 y, f32 z, u8 *color)
         D_80110010_baby_bowser_broadside[id].attr &= ~0x18;
     }
 }
-
 
 void func_8010B198_baby_bowser_broadside(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
     if (billId < 8) {
@@ -1658,7 +1657,44 @@ void func_8010F250_baby_bowser_broadside(omObjData *object) {
     object->rot.z = model->rot.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F3C4_baby_bowser_broadside);
+void func_8010F3C4_baby_bowser_broadside(Vec *tri, BroadsidePlane *plane) {
+    f32 n[3];
+    f32 e1x, e1y, e1z;
+    f32 e2x, e2y, e2z;
+    f32 len;
+    f32 a;
+    f32 b;
+    s16 best;
+    s16 i;
+
+    e1x = tri[1].x - tri[0].x;
+    e1y = tri[1].y - tri[0].y;
+    e1z = tri[1].z - tri[0].z;
+    e2x = tri[2].x - tri[0].x;
+    e2y = tri[2].y - tri[0].y;
+    e2z = tri[2].z - tri[0].z;
+    n[0] = e1y * e2z - e1z * e2y;
+    n[1] = e1z * e2x - e1x * e2z;
+    n[2] = e1x * e2y - e1y * e2x;
+    len = HuSqrtf(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
+    if (len != 0.0f) {
+        n[0] /= len;
+        n[1] /= len;
+        n[2] /= len;
+    }
+    plane->dist = n[0] * tri[0].x + n[1] * tri[0].y + n[2] * tri[0].z;
+    best = 0;
+    for (i = 1; i < 3; i++) {
+        a = (n[best] > 0.0f) ? n[best] : -n[best];
+        if ((n[i] > 0.0f) ? (a < n[i]) : (a < -n[i])) {
+            best = i;
+        }
+    }
+    plane->dir.x = n[0];
+    plane->dir.y = n[1];
+    plane->dir.z = n[2];
+    plane->axis = best;
+}
 
 void func_8010F5C8_baby_bowser_broadside(Vec from, Vec to, f32 *out) {
     Vec direction;

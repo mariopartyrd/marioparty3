@@ -152,7 +152,8 @@ typedef struct BroadsideTurnCtx {
     /* 0x04 */ s8 started;
     /* 0x05 */ char unk05[7];
     /* 0x0C */ s8 unk0C;
-    /* 0x0D */ char unk0D[3];
+    /* 0x0D */ s8 loser;
+    /* 0x0E */ char unk0E[2];
     /* 0x10 */ s8 unk10;
     /* 0x11 */ char unk11[0xB];
     /* 0x1C */ s16 timer;
@@ -524,7 +525,60 @@ void func_80107A80_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTur
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107C64_baby_bowser_broadside);
+extern s16 D_8010FD74_baby_bowser_broadside;
+void func_80109BD8_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+
+void func_80107C64_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    s16 i;
+    s16 id;
+    s16 first;
+    s16 second;
+
+    if (ctx->started == 0) {
+        if (++ctx->timer >= 41) {
+            ctx->timer = 0;
+            if (D_80110000_baby_bowser_broadside[0].hits > D_80110000_baby_bowser_broadside[1].hits) {
+                ctx->unk0C = 0;
+            } else {
+                ctx->unk0C = 1;
+            }
+            ctx->loser = ctx->unk0C == 0;
+            for (i = 0; i < 2; i++) {
+                id = D_80110000_baby_bowser_broadside[ctx->unk0C].members[i];
+                func_8010A0B4_baby_bowser_broadside(id + 3, 0xDFFF, &D_80110004_baby_bowser_broadside[id], func_80109BD8_baby_bowser_broadside, 0);
+                id = D_80110000_baby_bowser_broadside[ctx->loser].members[i];
+                func_8010A0B4_baby_bowser_broadside(id + 3, 0xDFFF, &D_80110004_baby_bowser_broadside[id], func_80109D2C_baby_bowser_broadside, 0);
+            }
+            ctx->started = 1;
+        }
+    } else if (D_8010FD74_baby_bowser_broadside == 0) {
+        if (GMesStatGet() == 0) {
+            D_8010FD74_baby_bowser_broadside = 1;
+        }
+    } else if (D_8010FD74_baby_bowser_broadside >= 2) {
+        if (GMesStatGet() == 0) {
+            D_8010FD74_baby_bowser_broadside = 3;
+        }
+        if (D_8010FD74_baby_bowser_broadside == 3 && ++ctx->timer >= 15) {
+            func_8010A0B4_baby_bowser_broadside(group->object->work[1], 0, NULL, func_801081A4_baby_bowser_broadside, 0);
+            func_8010A158_baby_bowser_broadside((s8)group->object->work[1], ctx);
+        }
+    } else {
+        if (++ctx->timer == 15) {
+            first = D_80110004_baby_bowser_broadside[D_80110000_baby_bowser_broadside[ctx->unk0C].members[0]].unk_02;
+            second = D_80110004_baby_bowser_broadside[D_80110000_baby_bowser_broadside[ctx->unk0C].members[1]].unk_02;
+            HuAudSeqPlay(0x66);
+            GMesCreate(0x1E, first, second);
+            GwPlayer[D_80110000_baby_bowser_broadside[ctx->unk0C].members[0]].bonusCoin += 10;
+            GwPlayer[D_80110000_baby_bowser_broadside[ctx->unk0C].members[1]].bonusCoin += 10;
+            D_8010FD60_baby_bowser_broadside = 1;
+        }
+        if (GMesStatGet() != 0) {
+            ctx->timer = 0;
+            D_8010FD74_baby_bowser_broadside = 2;
+        }
+    }
+}
 
 void func_80107FE0_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
     s16 i;
