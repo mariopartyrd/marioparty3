@@ -74,6 +74,16 @@ extern s16 D_80102CBE_name_81[2];
 extern s32 D_80102CC4_name_81;
 void func_800E2978_name_81(omObjData *);
 
+extern char *D_80100FC0_name_81[];
+extern s8 D_80100FC8_name_81[];
+extern u8 D_80100FCC_name_81[];
+extern s16 D_80102C50_name_81[];
+extern s32 D_80102CC8_name_81;
+void func_800E02B4_name_81(s32);
+void func_800E2F94_name_81(omObjData *);
+void MBDCamera3Dto2D(Vec *, Vec2f *);
+f32 MBDCameraZoomGet(void);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -342,7 +352,39 @@ void func_800E35D4_name_81(void) {
     D_80102CA6_name_81 &= 0xC3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E363C_name_81);
+void func_800E363C_name_81(s32 type, Vec *pos) {
+    Vec2f screen;
+    omObjData *obj;
+    s32 i;
+
+    if (!(D_80102CA6_name_81 & 4)) {
+        s32 index = type;
+
+        D_80102CA4_name_81 = func_8003A308_main(D_80102C30_name_81, D_80100FC0_name_81[type], 0, 0, 0);
+        MBDCamera3Dto2D(pos, &screen);
+        D_80102CC8_name_81 = screen.y - 24.0f;
+        if (MBDCameraZoomGet() == 2.0f) {
+            D_80102CC8_name_81 -= 10;
+        }
+        func_80054904_main(D_80102C50_name_81[D_80102CA4_name_81], 0, (s8)D_80100FCC_name_81[index] + 80, D_80102CC8_name_81);
+        for (i = 1; i <= D_80100FC8_name_81[index]; i++) {
+            func_80055458_main(D_80102C50_name_81[D_80102CA4_name_81], i, 0);
+        }
+        D_80102CB0_name_81 = obj = omAddObj(-0x8000, 0, 0, -1, func_800E2F94_name_81);
+        obj->scale.x = 0.0f;
+        obj->trans.x = 400.0f;
+        obj->trans.z = 0.0f;
+        obj->rot.x = (s8)D_80100FCC_name_81[index];
+        obj->rot.y = 0.0f;
+        obj->rot.z = 0.0f;
+        obj->work[0] = index;
+        obj->work[1] = D_80102CA4_name_81;
+        obj->work[2] = 30;
+        obj->work[3] = 7;
+        D_80102CA6_name_81 = 0x26;
+        func_800E02B4_name_81(type);
+    }
+}
 
 s32 func_800E3858_name_81(void) {
     return D_80102CA6_name_81 & 0xC;
@@ -459,23 +501,23 @@ Process *func_800E47B8_name_81(s32 player, s32 arg1, Vec *pos, Vec *target, s32 
             flag = GWBoardFlagCheck(0x13);
         }
         if (flag != 0) {
-        args->mode = 2;
-        process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
-        args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
-        process->user_data = args;
-        args->player = player;
-        args->unk04 = arg1;
-        args->pos = pos;
-        args->target = target;
-        args->mode = 1;
-        process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
-        args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
-        process->user_data = args;
-        args->player = player;
-        args->unk04 = arg1;
-        args->pos = pos;
-        args->target = target;
-        args->mode = 3;
+            args->mode = 2;
+            process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
+            args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
+            process->user_data = args;
+            args->player = player;
+            args->unk04 = arg1;
+            args->pos = pos;
+            args->target = target;
+            args->mode = 1;
+            process = omAddPrcObj(func_800E4188_name_81, 0, 0x1000, 0x40);
+            args = HuMemMemoryAlloc(process->heap, sizeof(Name81EffectArgs));
+            process->user_data = args;
+            args->player = player;
+            args->unk04 = arg1;
+            args->pos = pos;
+            args->target = target;
+            args->mode = 3;
         }
     }
     return process;
