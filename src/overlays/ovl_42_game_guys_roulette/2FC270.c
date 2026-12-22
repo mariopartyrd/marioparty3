@@ -134,7 +134,85 @@ void func_80105CD0_game_guys_roulette(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105E10_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105F70_game_guys_roulette);
+typedef struct RouletteOdds {
+    /* 0x00 */ u8 mode;
+    /* 0x01 */ u8 bonus;
+} RouletteOdds;
+extern RouletteOdds D_8010AAD9_game_guys_roulette;
+extern f32 D_8010AAE4_game_guys_roulette;
+extern f32 D_8010AAE8_game_guys_roulette;
+extern f32 D_8010AAEC_game_guys_roulette;
+extern u16 D_8010AAF0_game_guys_roulette[21];
+extern f32 D_8010AB20_game_guys_roulette[6];
+extern f32 D_8010AB38_game_guys_roulette[6];
+extern u8 D_8010AB51_game_guys_roulette;
+extern s16 D_8010AB52_game_guys_roulette;
+extern u8 D_8010AB56_game_guys_roulette;
+extern u8 D_8010AB57_game_guys_roulette;
+extern u8 D_8010AB58_game_guys_roulette;
+
+void func_80105F70_game_guys_roulette(void) {
+    f32 step = 360.0f / 21.0f;
+    f32 half = 360.0f / 42.0f;
+    u8 i;
+    u32 angle;
+
+    D_8010AB56_game_guys_roulette = func_801059BC_game_guys_roulette(21.0f);
+    if (D_8010AB56_game_guys_roulette == 0) {
+        D_8010AB57_game_guys_roulette = 5;
+    } else if (D_8010AB56_game_guys_roulette < 5) {
+        D_8010AB57_game_guys_roulette = 2;
+    } else if (D_8010AB56_game_guys_roulette < 7) {
+        D_8010AB57_game_guys_roulette = 4;
+    } else if (D_8010AB56_game_guys_roulette < 13) {
+        D_8010AB57_game_guys_roulette = 0;
+    } else if (D_8010AB56_game_guys_roulette < 16) {
+        D_8010AB57_game_guys_roulette = 3;
+    } else if (D_8010AB56_game_guys_roulette < 21) {
+        D_8010AB57_game_guys_roulette = 1;
+    }
+    if (D_8010AAD9_game_guys_roulette.mode == 1) {
+        D_8010AB52_game_guys_roulette = func_801059BC_game_guys_roulette(6.0f);
+        if (D_8010AAD9_game_guys_roulette.bonus != 0) {
+            D_8010AB52_game_guys_roulette -= func_801059BC_game_guys_roulette(D_8010AAD9_game_guys_roulette.bonus);
+            if (D_8010AB52_game_guys_roulette <= 0) {
+                D_8010AB52_game_guys_roulette = 0;
+            }
+        }
+        if (D_8010AB57_game_guys_roulette == D_8010AB52_game_guys_roulette) {
+            D_8010AB58_game_guys_roulette = 1;
+        } else {
+            D_8010AB58_game_guys_roulette = 0;
+        }
+    }
+    D_8010AB51_game_guys_roulette = 0;
+    for (i = 0; i < 21; i++) {
+        angle = (step * i + 270.0f) * 100.0f;
+        if (angle % 100 >= 50) {
+            D_8010AAF0_game_guys_roulette[i] = (angle / 100 + 1) % 360;
+        } else {
+            D_8010AAF0_game_guys_roulette[i] = angle / 100 % 360;
+        }
+    }
+    D_8010AAE4_game_guys_roulette = 2.0f * (D_8010AAF0_game_guys_roulette[D_8010AB56_game_guys_roulette] + 2520.0f) / 450.0f;
+    D_8010AAE8_game_guys_roulette = D_8010AAE4_game_guys_roulette / 450.0f;
+    D_8010AAEC_game_guys_roulette = (D_8010AAE4_game_guys_roulette + D_8010AAE8_game_guys_roulette) * (D_8010AAE4_game_guys_roulette / D_8010AAE8_game_guys_roulette) / 2.0f - (D_8010AAF0_game_guys_roulette[D_8010AB56_game_guys_roulette] + 2520.0f);
+    D_8010AAE4_game_guys_roulette = 2.0f * (D_8010AAF0_game_guys_roulette[D_8010AB56_game_guys_roulette] + 2520.0f - D_8010AAEC_game_guys_roulette) / 450.0f;
+    D_8010AAE8_game_guys_roulette = D_8010AAE4_game_guys_roulette / 450.0f;
+    D_8010AB20_game_guys_roulette[0] = 270.0f - half;
+    D_8010AB20_game_guys_roulette[1] = step + D_8010AB20_game_guys_roulette[0];
+    D_8010AB20_game_guys_roulette[2] = step * 4.0f + D_8010AB20_game_guys_roulette[1];
+    D_8010AB20_game_guys_roulette[3] = step * 2.0f + D_8010AB20_game_guys_roulette[2] - 360.0f;
+    D_8010AB20_game_guys_roulette[4] = step * 6.0f + D_8010AB20_game_guys_roulette[3];
+    D_8010AB20_game_guys_roulette[5] = step * 3.0f + D_8010AB20_game_guys_roulette[4];
+    D_8010AB38_game_guys_roulette[0] = D_8010AAF0_game_guys_roulette[9] + half;
+    D_8010AB38_game_guys_roulette[1] = D_8010AAF0_game_guys_roulette[18];
+    D_8010AB38_game_guys_roulette[2] = D_8010AAF0_game_guys_roulette[2] + half;
+    D_8010AB38_game_guys_roulette[3] = D_8010AAF0_game_guys_roulette[14];
+    D_8010AB38_game_guys_roulette[4] = D_8010AAF0_game_guys_roulette[5] + half;
+    D_8010AB38_game_guys_roulette[5] = 270.0f;
+    D_8010AB50_game_guys_roulette = 0;
+}
 
 typedef struct RouletteFiles6 {
     s32 v[6];
@@ -257,7 +335,7 @@ void func_801070C4_game_guys_roulette(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107104_game_guys_roulette);
 
 extern u8 D_8010AAD7_game_guys_roulette;
-extern u8 D_8010AAD9_game_guys_roulette;
+extern RouletteOdds D_8010AAD9_game_guys_roulette;
 extern s16 D_8010A640_game_guys_roulette[];
 extern s16 D_8010AB5A_game_guys_roulette;
 
@@ -270,7 +348,7 @@ void func_8010726C_game_guys_roulette(s16 win) {
         if (func_8005E0C0_main(win) == 0) {
             break;
         }
-        mode = D_8010AAD9_game_guys_roulette;
+        mode = D_8010AAD9_game_guys_roulette.mode;
         switch (mode) {
             case 0:
                 if (D_800D5558_main[D_8010AAD7_game_guys_roulette] & 0x8000) {

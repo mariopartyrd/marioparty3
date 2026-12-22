@@ -507,7 +507,69 @@ void func_800E23E0_minigame(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E240C_minigame);
+extern s16 D_800EBE18_minigame[];
+extern u8 D_800EBE20_minigame[];
+extern s8 D_800EC1BA_minigame[];
+extern s8 D_800EC282_minigame[];
+extern s16 D_800EC28A_minigame[];
+extern u8 D_800EC5DC_minigame[];
+
+s16 func_800E240C_minigame(s16 index, s16 limit, s8 x, s8 y) {
+    s16 scale = 1;
+    s16 dir;
+    s16 diff;
+    s8 sign;
+
+    if (x == 0 && y == 0) {
+        return 0;
+    }
+    dir = atan2df(y, x);
+    if (dir < 0) {
+        dir += 360;
+    }
+    dir /= 90;
+    if (dir == D_800EBE20_minigame[index]) {
+        if (++D_800EC282_minigame[index] > limit) {
+            D_800EC282_minigame[index] = limit;
+            D_800EC1BA_minigame[index] = 0;
+            D_800EC5DC_minigame[index] = dir;
+            D_800EBE18_minigame[index] = 0;
+            return 0;
+        }
+        D_800EBE18_minigame[index]++;
+        return D_800EC1BA_minigame[index];
+    }
+    D_800EBE18_minigame[index]++;
+    D_800EC282_minigame[index] = 0;
+    if (D_800EC5DC_minigame[index] == dir) {
+        scale = 2;
+        D_800EC28A_minigame[index] = D_800EBE18_minigame[index];
+        D_800EBE18_minigame[index] = 0;
+    }
+    diff = dir - D_800EBE20_minigame[index];
+    if ((diff < 0 ? -diff : diff) == 3) {
+        diff = -diff;
+    }
+    sign = diff < 0 ? -1 : 1;
+    if (sign != 0 && sign != D_800EC1BA_minigame[index]) {
+        D_800EC1BA_minigame[index] = sign;
+        D_800EBE20_minigame[index] = dir;
+        D_800EC282_minigame[index] = 0;
+        D_800EC5DC_minigame[index] = dir;
+        D_800EBE18_minigame[index] = 0;
+        return 0;
+    }
+    D_800EBE18_minigame[index]++;
+    if (((D_800EBE20_minigame[index] + D_800EC1BA_minigame[index]) & 3) == dir) {
+        D_800EBE20_minigame[index] = dir;
+        return D_800EC1BA_minigame[index] * scale;
+    }
+    D_800EC1BA_minigame[index] = sign;
+    D_800EBE20_minigame[index] = dir;
+    D_800EC282_minigame[index] = 0;
+    D_800EBE18_minigame[index] = 0;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2780_minigame);
 

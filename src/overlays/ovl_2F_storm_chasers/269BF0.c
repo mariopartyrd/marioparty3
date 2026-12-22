@@ -2,9 +2,14 @@
 
 typedef struct StormChasersCCC0 {
     /* 0x00 */ s32 unk00;
-    /* 0x04 */ char unk04[0x14];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ omObjData *unk18;
-    /* 0x1C */ char unk1C[4];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
 } StormChasersCCC0; // sizeof 0x20
 extern StormChasersCCC0 D_8010CCC0_storm_chasers;
 extern s32 D_8010CF20_storm_chasers;
@@ -551,7 +556,71 @@ void func_80106F98_storm_chasers(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801070A8_storm_chasers);
+void func_80106A48_storm_chasers(omObjData *);
+void func_8004AE00_main(s16, s16);
+
+void func_801070A8_storm_chasers(omObjData *obj) {
+    StormChasersCCC0 *ctrl = &D_8010CCC0_storm_chasers;
+    f32 pan;
+    s8 vol;
+
+    if (ctrl->unk00 == -1) {
+        return;
+    }
+    if (D_8010CCA0_storm_chasers == 1 && (ctrl->unk1C == -1 || ctrl->unk1E == -1)) {
+        ctrl->unk1C = HuAudFXPlay(0x481);
+        ctrl->unk1E = HuAudFXPlay(0x482);
+        func_8004AAD0_main(ctrl->unk1C, 64);
+        func_8004AAD0_main(ctrl->unk1E, 64);
+        func_8004AE00_main(ctrl->unk1C, 64);
+        func_8004AE00_main(ctrl->unk1E, 64);
+    }
+    switch (D_8010CCA0_storm_chasers) {
+        case 0:
+        case 1:
+            ctrl->unk08 = ((rand8() << 8) | rand8()) % 360;
+            ctrl->unk04 = (u8)(rand8() % 7) + 6;
+            ctrl->unk0C = (u8)(rand8() % 30) + 45;
+            ctrl->unk14 = 0;
+            if (ctrl->unk1C != -1 && ctrl->unk1E != -1) {
+                pan = (obj->trans.z + 400.0f) / 800.0f;
+                func_8004AAD0_main(ctrl->unk1C, (s32)((1.0f - pan) * 64.0f) + 32);
+                func_8004AAD0_main(ctrl->unk1E, (s32)(pan * 64.0f) + 32);
+                pan = (obj->trans.x + 400.0f) / 800.0f;
+                vol = (1.0f - pan) * 64.0f;
+                func_8004AE00_main(ctrl->unk1C, vol + 32);
+                func_8004AE00_main(ctrl->unk1E, vol + 32);
+            }
+            break;
+        case 2:
+            func_80106A48_storm_chasers(obj);
+            pan = (obj->trans.z + 400.0f) / 800.0f;
+            func_8004AAD0_main(ctrl->unk1C, (s32)((1.0f - pan) * 64.0f) + 32);
+            func_8004AAD0_main(ctrl->unk1E, (s32)(pan * 64.0f) + 32);
+            pan = (obj->trans.x + 400.0f) / 800.0f;
+            vol = (1.0f - pan) * 64.0f;
+            func_8004AE00_main(ctrl->unk1C, vol + 32);
+            func_8004AE00_main(ctrl->unk1E, vol + 32);
+            break;
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            func_80106F98_storm_chasers(obj);
+            if (ctrl->unk1C != -1) {
+                func_8004AEF0_main(ctrl->unk1C, 30);
+                ctrl->unk1C = -1;
+            }
+            if (ctrl->unk1E != -1) {
+                func_8004AEF0_main(ctrl->unk1E, 30);
+                ctrl->unk1E = -1;
+            }
+            break;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, -10.0f, obj->trans.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010746C_storm_chasers);
 

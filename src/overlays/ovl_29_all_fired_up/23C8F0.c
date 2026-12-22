@@ -451,7 +451,158 @@ void func_80107DA4_all_fired_up(omObjData *obj) {
     D_80109A05_all_fired_up++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801080C8_all_fired_up);
+typedef struct AllFiredUpPlayer {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ char unk40[0x10];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[7];
+    /* 0x59 */ s8 player;
+} AllFiredUpPlayer;
+extern s8 D_80109A06_all_fired_up;
+extern s32 D_80109A08_all_fired_up[];
+void func_800DDD94_minigame(omObjData *);
+u8 func_800E6E8C_minigame(void);
+void func_801085A4_all_fired_up(omObjData *);
+void func_80108710_all_fired_up(omObjData *);
+void func_80108AA0_all_fired_up(omObjData *);
+
+void func_801080C8_all_fired_up(omObjData *obj) {
+    AllFiredUpPlayer *player = obj->data;
+    s32 i;
+    s32 count;
+    s32 winners;
+    s32 rank;
+    s32 dir;
+
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        switch (func_800E6E8C_minigame()) {
+            case 0:
+                func_801085A4_all_fired_up(obj);
+                break;
+            case 2:
+                if (GwPlayer[player->player].stat & 1) {
+                    func_80108AA0_all_fired_up(obj);
+                }
+                func_800DDD94_minigame(obj);
+                if (obj->work[0] == 1) {
+                    func_800E5690_minigame(obj, 14);
+                    func_80108710_all_fired_up(obj);
+                    obj->work[0] = 2;
+                } else if (obj->work[0] == 2) {
+                    func_80108710_all_fired_up(obj);
+                }
+                if (player->player == 3) {
+                    count = 0;
+                    for (i = 0; i < 4; i++) {
+                        count += D_800EC598_minigame[i]->work[0] != 0;
+                    }
+                    if (count >= 3) {
+                        func_800E6F0C_minigame(3);
+                    }
+                }
+                break;
+            case 3:
+                rank = 0;
+                if (D_80109A08_all_fired_up[player->player] == 0) {
+                    for (i = 0; i < 4; i++) {
+                        if (i != player->player) {
+                            rank += (u16)D_801099C0_all_fired_up[player->player] < (u16)D_801099C0_all_fired_up[i];
+                        }
+                    }
+                    GwPlayer[player->player].bonusCoin = rank;
+                    D_80109A08_all_fired_up[player->player] = 1;
+                }
+                if (obj->work[0] == 0) {
+                    player->angle *= 0.9f;
+                }
+                func_800DDD94_minigame(obj);
+                if (obj->work[0] == 2) {
+                    func_80108710_all_fired_up(obj);
+                }
+                break;
+            case 4:
+                if (func_800E6E9C_minigame() == 0) {
+                    if (obj->work[0] == 0) {
+                        switch (GwPlayer[player->player].chr) {
+                            case 0:
+                            default:
+                                dir = 2;
+                                break;
+                            case 1:
+                                dir = 3;
+                                break;
+                            case 2:
+                                dir = 7;
+                                break;
+                            case 3:
+                                dir = 4;
+                                break;
+                            case 4:
+                                dir = 5;
+                                break;
+                            case 5:
+                                dir = 6;
+                                break;
+                            case 6:
+                                dir = 8;
+                                break;
+                            case 7:
+                                dir = 9;
+                                break;
+                        }
+                        func_80045ED0_main((dir << 16) | 0x2F);
+                        func_800E5690_minigame(obj, 13);
+                        D_80109A06_all_fired_up = 0;
+                    }
+                    if (player->player == 3 && D_80109A06_all_fired_up == -1) {
+                        D_80109A06_all_fired_up = 1;
+                    }
+                    switch (D_80109A06_all_fired_up) {
+                        case 0:
+                            winners = 0;
+                            for (i = 0; i < 4; i++) {
+                                winners += GwPlayer[i].bonusCoin == 0;
+                            }
+                            if (winners == 1) {
+                                HuAudSeqPlay(0x65);
+                            } else {
+                                HuAudSeqPlay(0x66);
+                            }
+                            break;
+                        case 1:
+                            for (i = 0; i < 3; i++) {
+                                if ((u16)D_801099C0_all_fired_up[i] != (u16)D_801099C0_all_fired_up[i + 1]) {
+                                    break;
+                                }
+                            }
+                            if (i == 3) {
+                                for (i = 0; i < 4; i++) {
+                                    GwPlayer[i].bonusCoin = 3;
+                                }
+                            }
+                            HuAudSeqPlay(0x6C);
+                            D_80109A06_all_fired_up = 1;
+                            break;
+                    }
+                } else if ((D_80109A06_all_fired_up == 0 && func_800E6E9C_minigame() >= 100) || (D_80109A06_all_fired_up == 1 && func_800E6E9C_minigame() >= 145)) {
+                    func_800E6F0C_minigame(5);
+                }
+                func_800DDD94_minigame(obj);
+                break;
+            default:
+                func_800DDD94_minigame(obj);
+                if (obj->work[0] == 2) {
+                    func_80108710_all_fired_up(obj);
+                }
+                break;
+        }
+        obj->scale.x = obj->scale.z = 1.2f;
+        if (!(player->flags & 6)) {
+            obj->scale.y = 1.2f;
+        }
+    }
+}
 
 void func_801085A4_all_fired_up(omObjData *obj) {
     AllFiredUpData *data = obj->data;
