@@ -375,7 +375,82 @@ void func_8010662C_merry_go_chomp(void) {
     D_8010CCBC_merry_go_chomp = omAddObj(700, 4, 1, -1, func_801064E8_merry_go_chomp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106668_merry_go_chomp);
+void func_80106668_merry_go_chomp(omObjData *obj) {
+    CoconutConkWork *work = &D_8010C500_merry_go_chomp[25];
+
+    obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -D_8010DED4_merry_go_chomp);
+    switch (D_8010C4B0_merry_go_chomp) {
+        case 0:
+            D_8010DED4_merry_go_chomp = 3.0f;
+            work->unk_06 = 0;
+            work->unk_08 = 0;
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            if (D_8010C4B2_merry_go_chomp < 50) {
+                if (obj->trans.y > 0.0f) {
+                    obj->trans.y -= 10.0f;
+                } else {
+                    obj->trans.y = 0.0f;
+                }
+            }
+            break;
+        case 5:
+            break;
+        case 6:
+            break;
+        case 7:
+            break;
+        case 8:
+            break;
+        case 9:
+            if (D_8010C4B2_merry_go_chomp == 50) {
+                if (work->unk_06 == 0) {
+                    if (work->unk_08 == 0) {
+                        HuAudFXPlay(0x473);
+                        work->unk_08++;
+                    }
+                    if (obj->trans.y > -650.0f) {
+                        obj->trans.y -= 15.0f;
+                    } else {
+                        func_8001C258_main(obj->model[work->unk_04], 4, 4);
+                        work->unk_04++;
+                        func_8001C258_main(obj->model[work->unk_04], 4, 0);
+                        work->unk_06 = 1;
+                        if (D_8010C4CE_merry_go_chomp == 0) {
+                            obj->rot.y = 0.0f;
+                        }
+                        if (D_8010C4CE_merry_go_chomp == 1) {
+                            obj->rot.y = 30.0f;
+                        }
+                    }
+                } else {
+                    if (work->unk_08 == 1) {
+                        HuAudFXPlay(0x473);
+                        work->unk_08++;
+                    }
+                    if (obj->trans.y < 500.0f) {
+                        obj->trans.y += 15.0f;
+                    } else {
+                        obj->trans.y = 500.0f;
+                        D_8010DEDC_merry_go_chomp |= 8;
+                        if (work->unk_08 == 2) {
+                            HuAudFXPlay(0x478);
+                            work->unk_08++;
+                        }
+                    }
+                }
+            }
+            break;
+    }
+    Hu3DModelPosSet(obj->model[work->unk_04], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[work->unk_04], obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106920_merry_go_chomp);
 
