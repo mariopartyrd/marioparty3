@@ -124,11 +124,7 @@ void func_8010CADC_rockin_raceway(Vec *, f32);
 
 extern s16 D_80111B54_rockin_raceway;
 
-typedef struct RacewayTarget {
-    /* 0x00 */ f32 pos[3];
-    /* 0x0C */ f32 weight;
-} RacewayTarget;
-extern RacewayTarget *D_80111C4C_rockin_raceway;
+extern f32 (*D_80111C4C_rockin_raceway)[4];
 
 typedef struct RacewayFocus {
     /* 0x00 */ f32 center[4];
@@ -2163,14 +2159,13 @@ void func_8010CA1C_rockin_raceway(void) {
 
 void func_8010CADC_rockin_raceway(Vec *pos, f32 w) {
     if (D_80111C30_rockin_raceway != NULL && D_80111C34_rockin_raceway < 16) {
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[0] = pos->x;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[1] = pos->y;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].pos[2] = pos->z;
-        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway].weight = w;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][0] = pos->x;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][1] = pos->y;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][2] = pos->z;
+        D_80111C4C_rockin_raceway[D_80111C34_rockin_raceway][3] = w;
         D_80111C34_rockin_raceway++;
     }
 }
-
 
 void func_8010CB5C_rockin_raceway(RockinPos58 *p, f32 arg1) {
     Vec v;
@@ -2197,16 +2192,16 @@ void func_8010CC10_rockin_raceway(void) {
             D_80111C38_rockin_raceway.center[i] = 0.0f;
         }
         for (i = 0; i < D_80111C34_rockin_raceway; i++) {
-            D_80111C38_rockin_raceway.center[3] += D_80111C4C_rockin_raceway[i].weight;
+            D_80111C38_rockin_raceway.center[3] += D_80111C4C_rockin_raceway[i][3];
         }
         for (i = 0; i < 3; i++) {
-            max[i] = D_80111C4C_rockin_raceway[0].pos[i];
+            max[i] = D_80111C4C_rockin_raceway[0][i];
         }
         for (i = 0; i < 3; i++) {
-            min[i] = D_80111C4C_rockin_raceway[0].pos[i];
+            min[i] = D_80111C4C_rockin_raceway[0][i];
         }
         for (i = 1; i < D_80111C34_rockin_raceway; i++) {
-            pos = D_80111C4C_rockin_raceway[i].pos;
+            pos = D_80111C4C_rockin_raceway[i];
             for (j = 0; j < 3; j++) {
                 if (max[j] < pos[j]) {
                     max[j] = pos[j];
@@ -2214,7 +2209,7 @@ void func_8010CC10_rockin_raceway(void) {
             }
         }
         for (i = 1; i < D_80111C34_rockin_raceway; i++) {
-            pos = D_80111C4C_rockin_raceway[i].pos;
+            pos = D_80111C4C_rockin_raceway[i];
             for (j = 0; j < 3; j++) {
                 if (min[j] > pos[j]) {
                     min[j] = pos[j];
@@ -2248,7 +2243,7 @@ void func_8010CE90_rockin_raceway(omObjData *obj) {
     Center.z = func_8010E7C8_rockin_raceway(D_80111C38_rockin_raceway.center[3], Center.z, D_80111C38_rockin_raceway.center[2]);
     func_8010D134_rockin_raceway(0);
     for (i = 0; i < D_80111C34_rockin_raceway; i++) {
-        func_8010D288_rockin_raceway(0, (Vec *)D_80111C4C_rockin_raceway[i].pos, NULL, ratio);
+        func_8010D288_rockin_raceway(0, (Vec *)D_80111C4C_rockin_raceway[i], NULL, ratio);
         if (fabs(ratio[0]) > max) {
             max = fabs(ratio[0]);
         }
