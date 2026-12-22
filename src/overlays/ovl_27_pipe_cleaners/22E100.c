@@ -183,6 +183,8 @@ void func_80108A4C_pipe_cleaners(omObjData *obj);
 
 void func_8000BBFC_main(u16, s16);
 
+void func_80105BB4_pipe_cleaners(void);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -253,7 +255,25 @@ void func_80105BB4_pipe_cleaners(void) {
     func_8000BBD4_main(D_8010A3C6_pipe_cleaners, (s16)(s32)D_8010A3C8_pipe_cleaners, (s16)(s32)D_8010A3CC_pipe_cleaners);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105C50_pipe_cleaners);
+void func_80105C50_pipe_cleaners(omObjData *obj) {
+    MgPoolWork *work;
+
+    work = &D_8010A300_pipe_cleaners[1];
+    work->unk_44.x = 160.0f;
+    work->unk_44.y = 120.0f;
+    work->unk_40 = func_8000B838_main(0x48000C);
+    work->unk_42 = InitEspriteSlot(work->unk_40, 0, 0);
+    func_8000BC48_main((u16)work->unk_42, 0x5000);
+    func_8000BBD4_main(work->unk_42, work->unk_44.x, work->unk_44.y);
+    work--;
+    work->unk_44.x = 160.0f;
+    work->unk_44.y = 120.0f;
+    work->unk_40 = func_8000B838_main(0x48000A);
+    work->unk_42 = InitEspriteSlot(work->unk_40, 0, 0);
+    func_8000BC48_main((u16)work->unk_42, 0x1000);
+    func_8000BBD4_main(work->unk_42, work->unk_44.x, work->unk_44.y);
+    obj->func = func_80105BB4_pipe_cleaners;
+}
 
 void func_80105DB4_pipe_cleaners(void) {
     omAddObj(100, 1, 0, -1, func_80105C50_pipe_cleaners);
