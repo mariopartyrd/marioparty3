@@ -80,7 +80,7 @@ typedef struct HideSneakPlayerState {
     /* 0x01 */ u8 unk1;
     /* 0x02 */ u8 unk2;
     /* 0x03 */ u8 unk3;
-    /* 0x04 */ u8 unk4;
+    /* 0x04 */ s8 unk4;
     /* 0x05 */ u8 unk5;
 } HideSneakPlayerState;
 extern HideSneakPlayerState D_8010C788_hide_and_sneak[];
@@ -932,7 +932,20 @@ void func_80107BD8_hide_and_sneak(omObjData *obj, s8 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107CF4_hide_and_sneak);
+s8 func_80107CF4_hide_and_sneak(omObjData *obj) {
+    HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
+    s8 list[4];
+    s8 n;
+    s8 i;
+
+    for (i = 0, n = 0; i < 4; i++) {
+        if (D_8010E182_hide_and_sneak[i] != 0 && state->unk4 != i) {
+            list[n] = i;
+            n++;
+        }
+    }
+    return list[func_801064F4_hide_and_sneak(n)];
+}
 
 s32 func_80107D98_hide_and_sneak(omObjData *obj) {
     HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
