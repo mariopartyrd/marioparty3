@@ -1675,7 +1675,77 @@ void func_8010A678_three_door_monty(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B138_three_door_monty);
+void func_8001EF6C_main(s16, s16, char *);
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010CD58_three_door_monty[];
+
+void func_8010B138_three_door_monty(omObjData *obj) {
+    ThreeDoorMontyPlayer *player = &D_8010D2E4_three_door_monty[obj->work[0]];
+    s8 chr = GwPlayer[obj->work[0]].chr;
+    s16 i;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2A9);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 108));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 102));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 138));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 47));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 54));
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    player->motion = 0;
+    obj->model[1] = func_8000B0A0_main(0, 0x14C9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    switch (obj->work[1]) {
+        case 0:
+            obj->trans.x = -325.0f;
+            break;
+        case 1:
+            obj->trans.x = -110.0f;
+            break;
+        case 2:
+            obj->trans.x = 110.0f;
+            break;
+        case 3:
+            obj->trans.x = 325.0f;
+            break;
+    }
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    if (chr != 5) {
+        Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    } else {
+        Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z + 30.0f);
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    obj->rot.x = 0.0f;
+    obj->rot.y = 180.0f;
+    obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    for (i = 0; i < 3; i++) {
+        obj->model[i + 2] = func_8000B108_main(D_8010CD58_three_door_monty[i] | 0x4C0000, 0xA9);
+        func_8001EF6C_main(obj->model[i + 2], obj->model[0], "item_hook");
+        func_8001C258_main(obj->model[i + 2], 0x4000, 0x4000);
+        if (i == 0) {
+            func_8001C258_main(obj->model[2], 4, 0);
+        } else {
+            func_8001C258_main(obj->model[i + 2], 4, 4);
+        }
+    }
+    func_8001C8A8_main(obj->model[0], 4);
+    func_8001C8A8_main(obj->model[1], 4);
+    func_8001C8A8_main(obj->model[2], 4);
+    func_8001C8A8_main(obj->model[3], 4);
+    func_8001C8A8_main(obj->model[4], 4);
+    player->unk14 = 1;
+    obj->func = func_8010A678_three_door_monty;
+}
 
 extern ThreeDoorMontyPlayer D_8010D2E4_three_door_monty[];
 void func_8010B138_three_door_monty(omObjData *);

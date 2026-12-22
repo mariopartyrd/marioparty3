@@ -66,7 +66,7 @@ void func_8010C0D8_rockin_raceway(omObjData *);
 f32 func_8010E608_rockin_raceway(f32, f32, f32);
 
 typedef struct RaceTrackEntry {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 unk00;
     /* 0x02 */ u16 unk02;
     /* 0x04 */ f32 unk04;
     /* 0x08 */ f32 unk08;
@@ -1933,7 +1933,71 @@ void func_80109D54_rockin_raceway(s32 arg0) {
     func_80110D90_rockin_raceway(&obj->model[7], func_80055194_main(D_80111B68_rockin_raceway->unk08), arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109DA8_rockin_raceway);
+void func_8010E994_rockin_raceway(f32, f32 *, f32 *, f32 *, Vec *);
+void func_8010EB84_rockin_raceway(Vec *, f32 *);
+extern f32 *D_801112A0_rockin_raceway[];
+extern s32 D_801112B0_rockin_raceway[];
+
+void func_80109DA8_rockin_raceway(void) {
+    RaceTrackEntry *track;
+    Vec dir;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 total;
+    s32 next;
+    s32 i;
+    s32 j;
+
+    D_80111B40_rockin_raceway = HuMemAllocTag(sizeof(RaceTrackEntry) * 4, 0x7918);
+    for (i = 0, track = D_80111B40_rockin_raceway; i < 4; i++, track++) {
+        track->unk00 = i;
+        track->unk04 = track->unk08 = 0.0f;
+        track->unk0C = D_801112A0_rockin_raceway[i];
+        track->unk02 = D_801112B0_rockin_raceway[i];
+        track->unk0C[D_801112C0_rockin_raceway[i] * 3] = 340.0f;
+        track->unk10 = HuMemAllocTag(track->unk02 * sizeof(Vec), 0x7918);
+        track->unk14 = HuMemAllocTag(track->unk02 * sizeof(f32), 0x7918);
+        track->unk18 = HuMemAllocTag((track->unk02 + 1) * sizeof(f32), 0x7918);
+        track->unk1C = HuMemAllocTag(track->unk02 * sizeof(Vec), 0x7918);
+        track->unk20 = HuMemAllocTag(track->unk02 * sizeof(u16), 0x7918);
+        memset(track->unk20, 0, 4);
+        for (j = 0; j < 5; j++) {
+            next = rand8() % D_801112C0_rockin_raceway[i];
+            track->unk20[next] = 1;
+        }
+        for (j = 0; j < 3; j++) {
+            next = rand8() % D_801112C0_rockin_raceway[i];
+            track->unk20[next] = 2;
+        }
+        total = 0.0f;
+        for (j = 0; j < track->unk02; j++) {
+            next = (j + 1) % track->unk02;
+            dx = track->unk0C[next * 3] - track->unk0C[j * 3];
+            dy = track->unk0C[next * 3 + 1] - track->unk0C[j * 3 + 1];
+            dz = track->unk0C[next * 3 + 2] - track->unk0C[j * 3 + 2];
+            track->unk14[j] = sqrtf(dx * dx + dy * dy + dz * dz);
+            track->unk18[j] = total;
+            total += track->unk14[j];
+            if (j < D_801112C0_rockin_raceway[i]) {
+                track->unk08 = total;
+            }
+            track->unk10[j * 3] = track->unk0C[j * 3] + dx * 0.5f;
+            track->unk10[j * 3 + 1] = track->unk0C[j * 3 + 1] + dy * 0.5f;
+            track->unk10[j * 3 + 2] = track->unk0C[j * 3 + 2] + dz * 0.5f;
+            func_8010E994_rockin_raceway(0.0f, &track->unk0C[j * 3], &track->unk10[j * 3], &track->unk0C[next * 3], &dir);
+            func_8010EB84_rockin_raceway(&dir, &track->unk1C[j * 3]);
+        }
+        track->unk18[j] = total;
+        track->unk04 = total - track->unk14[j - 1];
+    }
+    D_80111B44_rockin_raceway = D_80111B40_rockin_raceway->unk08;
+    for (i = 1, track = D_80111B40_rockin_raceway + 1; i < 4; i++, track++) {
+        if (D_80111B44_rockin_raceway > track->unk08) {
+            D_80111B44_rockin_raceway = track->unk08;
+        }
+    }
+}
 
 f32 func_8010A258_rockin_raceway(u16 track, f32 dist, f32 ofs, f32 ofs2, s16 *index, f32 *ratio, Vec *pos, f32 *rot) {
     RaceTrackEntry *entry = &D_80111B40_rockin_raceway[track];

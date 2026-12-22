@@ -88,3 +88,4 @@ D_8010D1EE_game_guys_lucky_7 = 0x8010D1EE;
 D_8010BD42_swing_n_swipe = 0x8010BD42;
 D_8010BEE6_swing_n_swipe = 0x8010BEE6;
 D_8010C24A_game_guys_magic_boxes = 0x8010C24A;
+D_801112B0_rockin_raceway = 0x801112B0;
