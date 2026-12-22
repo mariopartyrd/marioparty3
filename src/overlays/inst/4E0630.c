@@ -93,7 +93,7 @@ typedef struct InstSceneFiles {
 
 extern s32 D_8010D4A4_inst;
 extern InstNameList *D_8010D4C0_inst[][2];
-extern InstSceneFiles D_8010D90C_inst[];
+extern const InstSceneFiles D_8010D90C_inst[];
 extern const s32 D_8010D954_inst[];
 u16 func_8000B0D4_main(s32, s32);
 InstScaleNode *func_8001D33C_main(s16, char *);
@@ -224,97 +224,137 @@ extern const char D_8010D79C_inst[];
 extern const char D_8010D794_inst[];
 extern const char D_8010D78C_inst[];
 extern const char D_8010D784_inst[];
-u32 D_8010D770_inst[] __attribute__((section(".rodata"))) = {
+const u32 D_8010D770_inst[] = {
     0x00040000, (u32)D_8010D79C_inst, (u32)D_8010D794_inst, (u32)D_8010D78C_inst, (u32)D_8010D784_inst,
 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D784_inst);
+const char D_8010D784_inst[] = "4p_4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D78C_inst);
+const char D_8010D78C_inst[] = "4p_3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D794_inst);
+const char D_8010D794_inst[] = "4p_2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D79C_inst);
+const char D_8010D79C_inst[] = "4p_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7A4_inst);
+extern const u32 D_8010D7AC_inst[];
+const void *const D_8010D7A4_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7AC_inst);
+const u32 D_8010D7AC_inst[] = { 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7B0_inst);
+extern const char D_8010D7DC_inst[];
+extern const char D_8010D7D4_inst[];
+extern const char D_8010D7CC_inst[];
+extern const char D_8010D7C4_inst[];
+const u32 D_8010D7B0_inst[] = {
+    0x00040000, (u32)D_8010D7DC_inst, (u32)D_8010D7D4_inst, (u32)D_8010D7CC_inst, (u32)D_8010D7C4_inst,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7C4_inst);
+const char D_8010D7C4_inst[] = "2vs2_4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7CC_inst);
+const char D_8010D7CC_inst[] = "2vs2_3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7D4_inst);
+const char D_8010D7D4_inst[] = "2vs2_2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7DC_inst);
+const char D_8010D7DC_inst[] = "2vs2_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7E4_inst);
+const void *const D_8010D7E4_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D7EC_inst);
+extern const char D_8010D818_inst[];
+extern const char D_8010D810_inst[];
+extern const char D_8010D808_inst[];
+extern const char D_8010D800_inst[];
+const u32 D_8010D7EC_inst[] = {
+    0x00040000, (u32)D_8010D818_inst, (u32)D_8010D810_inst, (u32)D_8010D808_inst, (u32)D_8010D800_inst,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D800_inst);
+const char D_8010D800_inst[] = "3vs1_4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D808_inst);
+const char D_8010D808_inst[] = "3vs1_3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D810_inst);
+const char D_8010D810_inst[] = "3vs1_2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D818_inst);
+const char D_8010D818_inst[] = "3vs1_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D820_inst);
+const void *const D_8010D820_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D828_inst);
+extern const char D_8010D854_inst[];
+extern const char D_8010D84C_inst[];
+extern const char D_8010D844_inst[];
+extern const char D_8010D83C_inst[];
+const u32 D_8010D828_inst[] = {
+    0x00040000, (u32)D_8010D854_inst, (u32)D_8010D84C_inst, (u32)D_8010D844_inst, (u32)D_8010D83C_inst,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D83C_inst);
+const char D_8010D83C_inst[] = "battle4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D844_inst);
+const char D_8010D844_inst[] = "battle3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D84C_inst);
+const char D_8010D84C_inst[] = "battle2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D854_inst);
+const char D_8010D854_inst[] = "battle1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D85C_inst);
+const void *const D_8010D85C_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D864_inst);
+extern const char D_8010D878_inst[];
+extern const char D_8010D870_inst[];
+const u32 D_8010D864_inst[] = { 0x00020000, (u32)D_8010D878_inst, (u32)D_8010D870_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D870_inst);
+const char D_8010D870_inst[] = "duel2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D878_inst);
+const char D_8010D878_inst[] = "duel1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D880_inst);
+const void *const D_8010D880_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D888_inst);
+extern const char D_8010D890_inst[];
+const u32 D_8010D888_inst[] = { 0x00010000, (u32)D_8010D890_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D890_inst);
+const char D_8010D890_inst[] = "item_chara";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D89C_inst);
+extern const char D_8010D8D4_inst[];
+extern const char D_8010D8CC_inst[];
+extern const char D_8010D8C4_inst[];
+extern const char D_8010D8BC_inst[];
+extern const char D_8010D8B4_inst[];
+const u32 D_8010D89C_inst[] = {
+    0x00050000, (u32)D_8010D8D4_inst, (u32)D_8010D8CC_inst, (u32)D_8010D8C4_inst, (u32)D_8010D8BC_inst,
+    (u32)D_8010D8B4_inst,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8B4_inst);
+const char D_8010D8B4_inst[] = "item5";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8BC_inst);
+const char D_8010D8BC_inst[] = "item4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8C4_inst);
+const char D_8010D8C4_inst[] = "item3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8CC_inst);
+const char D_8010D8CC_inst[] = "item2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8D4_inst);
+const char D_8010D8D4_inst[] = "item1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8DC_inst);
+extern const char D_8010D8E4_inst[];
+const u32 D_8010D8DC_inst[] = { 0x00010000, (u32)D_8010D8E4_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8E4_inst);
+const char D_8010D8E4_inst[] = "omake1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8EC_inst);
+const void *const D_8010D8EC_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8F4_inst);
+extern const char D_8010D8FC_inst[];
+const u32 D_8010D8F4_inst[] = { 0x00010000, (u32)D_8010D8FC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D8FC_inst);
+const char D_8010D8FC_inst[] = "last1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D904_inst);
+const void *const D_8010D904_inst[] = { NULL, D_8010D7AC_inst };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D90C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D910_inst);
+const InstSceneFiles D_8010D90C_inst[] = {
+    { 16, 24 },
+    { 17, 25 },
+    { 18, 26 },
+    { 19, 27 },
+    { 20, 28 },
+    { 21, 29 },
+    { 21, 29 },
+    { 23, 31 },
+    { 22, 30 },
+};
 
 const s32 D_8010D954_inst[] = { 0x170020, 0x170021, 0x170022, 0x170023, 0x170024, 0x170025, 0x170025, 0x170027, 0x170026 };
 

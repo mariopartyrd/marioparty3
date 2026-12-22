@@ -530,14 +530,6 @@ void func_80106CB8_crowd_cover(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB70_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB78_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBD8_crowd_cover);
-
-const char D_8010CBE0_crowd_cover[] = "item_hook";
-
 typedef struct CrowdIdx8 {
     u8 v[8];
 } CrowdIdx8;
@@ -554,18 +546,20 @@ extern s32 D_800A178C_main[][6];
 extern u8 D_8010C6E4_crowd_cover;
 extern s16 D_8010C6EC_crowd_cover[][3];
 extern f32 D_8010C704_crowd_cover[];
-extern CrowdIdx8 D_8010CB70_crowd_cover;
-extern CrowdMot3 D_8010CB78_crowd_cover;
-extern CrowdMdl3 D_8010CBD8_crowd_cover;
-extern const char D_8010CBE0_crowd_cover[];
 void func_80107298_crowd_cover(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr);
 void func_80107554_crowd_cover(omObjData *);
 void func_8001EF6C_main(s16, s16, char *);
 
 void func_80106D4C_crowd_cover(omObjData *obj) {
-    CrowdIdx8 idx = D_8010CB70_crowd_cover;
-    CrowdMot3 mot = D_8010CB78_crowd_cover;
-    CrowdMdl3 mdl = D_8010CBD8_crowd_cover;
+    CrowdIdx8 idx = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
+    CrowdMot3 mot = {
+        {
+            { 165, 165, 165, 165, 165, 165, 165, 28 },
+            { 166, 166, 166, 166, 166, 166, 166, 29 },
+            { 164, 164, 164, 164, 164, 164, 164, 27 },
+        },
+    };
+    CrowdMdl3 mdl = { { 14, 13, 12 } };
     CrowdSetupWork *data;
     s32 pad[4];
     CrowdSetupEnt *e;
@@ -624,7 +618,7 @@ void func_80106D4C_crowd_cover(omObjData *obj) {
     for (i = 0; i < 3; i++) {
         j = i + 2;
         obj->model[j] = func_8000B108_main(mdl.v[i] | 0x590000, (u16)k);
-        func_8001EF6C_main(obj->model[j], obj->model[0], D_8010CBE0_crowd_cover);
+        func_8001EF6C_main(obj->model[j], obj->model[0], "item_hook");
         func_8001C258_main(obj->model[j], 0x4000, 0x4000);
     }
     func_8001C258_main(obj->model[2], 4, 0);
@@ -729,13 +723,10 @@ void func_80107298_crowd_cover(omObjData *obj, u32 dataNum, u32 dataNum2, u16 pl
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBF8_crowd_cover);
-
 typedef struct CrowdS16x4 {
     s16 v[4];
 } CrowdS16x4;
 
-extern CrowdS16x4 D_8010CBF8_crowd_cover;
 u16 func_80107C5C_crowd_cover(omObjData *);
 void func_801090CC_crowd_cover(s16 model, char *name, s16 part, Vec *out);
 void func_80045F1C_main(s32, s32, s32);
@@ -746,8 +737,8 @@ void func_800E4E30_minigame(omObjData *);
 void func_800E5690_minigame(omObjData *, s32);
 
 void func_80107554_crowd_cover(omObjData *obj) {
-    CrowdIdx8 idx = D_8010CB70_crowd_cover;
-    CrowdS16x4 wait = D_8010CBF8_crowd_cover;
+    CrowdIdx8 idx = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
+    CrowdS16x4 wait = { { 450, 240, 150, 90 } };
     CrowdS16x4 unused = { { 180, 150, 90, 60 } };
     CrowdSnd3 ans = { { -32768, 16384, 8192 } };
     s32 pad[3];
@@ -800,7 +791,7 @@ void func_80107554_crowd_cover(omObjData *obj) {
             } else {
                 func_800E5690_minigame(obj, 0);
                 mdl = obj->model[9];
-                func_801090CC_crowd_cover(obj->model[0], D_8010CBE0_crowd_cover, (s32)HmfModelData[obj->model[0]].unk40, &pos);
+                func_801090CC_crowd_cover(obj->model[0], "item_hook", (s32)HmfModelData[obj->model[0]].unk40, &pos);
                 func_8001C258_main(mdl, 4, 0);
                 Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z + 10.0);
                 Hu3DModelScaleSet(mdl, 0.4f, 0.4f, 0.4f);
@@ -824,7 +815,7 @@ void func_80107554_crowd_cover(omObjData *obj) {
             if (e->unk20 == 0) {
                 if (e->unk32 != 0) {
                     mdl = obj->model[9];
-                    func_801090CC_crowd_cover(obj->model[0], D_8010CBE0_crowd_cover, (s32)HmfModelData[obj->model[0]].unk40, &pos);
+                    func_801090CC_crowd_cover(obj->model[0], "item_hook", (s32)HmfModelData[obj->model[0]].unk40, &pos);
                     func_8001C258_main(mdl, 4, 0);
                     Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z + 10.0);
                     Hu3DModelScaleSet(mdl, 0.4f, 0.4f, 0.4f);

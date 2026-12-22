@@ -43,7 +43,6 @@ const char D_801022CC_shared_board[] = "atama_2";
 // char const D_801022B8_shared_board[] = "c001_000-atama_2";
 // char const D_801022CC_shared_board[] = "atama_3";
 
-// INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_801022CC_shared_board);
 
 // const char D_801022CC_shared_board[] = "atama_3";
 

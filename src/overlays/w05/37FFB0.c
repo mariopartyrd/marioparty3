@@ -432,7 +432,6 @@ void func_80113BFC_w05(void);
 extern Object *D_80120850_w05;
 extern s32 D_8011EDF0_w05;
 extern GameGuyReward D_8011EDFC_w05[7];
-extern const char D_80120624_w05[5];
 extern u8 D_8011EDF8_w05[4];
 extern u8 D_8011EDF4_w05[4];
 
@@ -448,7 +447,6 @@ s32 func_8011CFB4_w05(void);
 
 extern s32 D_8011EBE0_w05[7];
 extern s32 D_8011EBD4_w05[3];
-extern const char D_80120624_w05[5];
 extern u8 D_8011EBCC_w05[8];
 extern Object *D_80120830_w05;
 void func_8001ED54_main(s16 arg0);
@@ -2129,8 +2127,6 @@ void func_80109A5C_w05(void) {
     func_801096CC_w05();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w05/37FFB0", D_80120624_w05);
-
 void func_80109E08_w05(void) {
     Object *model;
     Object *effectModel;
@@ -2261,7 +2257,7 @@ void func_80109E08_w05(void) {
     MBMotionSet(effectModel, -1, 2);
 
     if (flag != 0) {
-        sprintf(sp20, D_80120624_w05, GwSystem.bank_coins);
+        sprintf(sp20, "%d", GwSystem.bank_coins);
         if (GwSystem.bank_coins != 0) {
             MBDlgWinInsertCreate(2, 0x3A1E, (s32)sp20, 0, 0, 0, 0);
         } else {
@@ -2291,8 +2287,8 @@ void func_80109E08_w05(void) {
     } else {
         if (func_800DCD9C_shared_board(sys->current_player_index) > 0) {
             if ((GwPlayer[sys->current_player_index].coin != 0) && (GwPlayer[sys->current_player_index].coin < 5)) {
-                sprintf(sp20, D_80120624_w05, GwPlayer[sys->current_player_index].coin);
-                sprintf(sp30, D_80120624_w05, GwSystem.bank_coins + GwPlayer[sys->current_player_index].coin);
+                sprintf(sp20, "%d", GwPlayer[sys->current_player_index].coin);
+                sprintf(sp30, "%d", GwSystem.bank_coins + GwPlayer[sys->current_player_index].coin);
                 MBDlgWinInsertCreate(2, 0x1201, (s32)sp20, (s32)sp30, 0, 0, 0);
                 MBDlgWinClose();
                 GwSystem.bank_coins += GwPlayer[sys->current_player_index].coin;
@@ -2302,10 +2298,10 @@ void func_80109E08_w05(void) {
                 HuPrcSleep(30);
                 func_800EC6A8_shared_board();
             } else if (GwPlayer[sys->current_player_index].coin == 0) {
-                sprintf(sp20, D_80120624_w05, GwSystem.bank_coins);
+                sprintf(sp20, "%d", GwSystem.bank_coins);
                 MBDlgWinInsertCreate(2, 0x1202, (s32)sp20, 0, 0, 0, 0);
             } else {
-                sprintf(sp20, D_80120624_w05, GwSystem.bank_coins + 5);
+                sprintf(sp20, "%d", GwSystem.bank_coins + 5);
                 MBDlgWinInsertCreate(2, 0x1200, (s32)sp20, 0, 0, 0, 0);
                 MBDlgWinClose();
                 GwSystem.bank_coins += 5;
@@ -2322,7 +2318,7 @@ void func_80109E08_w05(void) {
             HuPrcSleep(10);
         } else {
             if (GwSystem.bank_coins != 0) {
-                sprintf(sp20, D_80120624_w05, GwSystem.bank_coins);
+                sprintf(sp20, "%d", GwSystem.bank_coins);
                 MBDlgWinInsertCreate(2, 0x1203, (s32)sp20, 0, 0, 0, 0);
                 func_800EC9DC_shared_board();
                 MBDlgWinClose();
@@ -3573,10 +3569,10 @@ playerSelected:
         if (resultAmount != -2) {
             if (resultAmount == -1) {
                 resultAmount = GwPlayer[target].coin;
-                sprintf(inserts[0], D_80120624_w05, resultAmount);
+                sprintf(inserts[0], "%d", resultAmount);
                 MBDlgWinInsertCreate(7, 0x6214, (s32)inserts[0], 0, 0, 0, 0);
             } else {
-                sprintf(inserts[0], D_80120624_w05, resultAmount);
+                sprintf(inserts[0], "%d", resultAmount);
                 amountDifference = estimatedAmount - resultAmount;
                 for (i = 0; i < 4; i++) {
                     if (amountDifference >= D_8011EBCC_w05[i]) {
@@ -5818,7 +5814,7 @@ validChoice:
             if (rewardAmount >= 1000) {
                 rewardAmount = 999;
             }
-            sprintf(locals.rewardText, D_80120624_w05, rewardAmount);
+            sprintf(locals.rewardText, "%d", rewardAmount);
             MBDlgWinInsertCreate(-1, 0x2F03, (s32)locals.rewardText, 0, 0, 0, 0);
             MBDlgWinClose();
             MBDlgWinKill();

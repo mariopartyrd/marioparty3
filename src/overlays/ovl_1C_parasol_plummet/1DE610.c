@@ -394,7 +394,7 @@ void func_80105E94_parasol_plummet(void) {
     }
 }
 
-const ParasolIntTbl8 D_8010A908_parasol_plummet __attribute__((section(".rodata"))) = { { 162, 162, 162, 162, 162, 162, 162, 3 } };
+const ParasolIntTbl8 D_8010A908_parasol_plummet = { { 162, 162, 162, 162, 162, 162, 162, 3 } };
 
 const ParasolIntTbl8 D_8010A928_parasol_plummet = { { 161, 161, 161, 161, 161, 161, 161, 1 } };
 

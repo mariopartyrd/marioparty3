@@ -100,7 +100,7 @@ typedef struct UnkBufferHeader {
     /* 0x00 */ char unk_00[0xC];
     /* 0x0C */ void *unk_0C;
 } UnkBufferHeader;
-extern Vec D_801156E0_mstory3;
+extern const Vec D_801156E0_mstory3;
 extern void (*D_80115C00_mstory3)(void);
 void func_80108A94_mstory3(void);
 extern void (*D_80115BEC_mstory3)(void);
@@ -837,19 +837,19 @@ void func_8010A23C_mstory3(void) {
 void func_8010A7C8_mstory3(void) {
 }
 
-char D_80115668_mstory3[] __attribute__((section(".rodata"))) = "c301l_0_DEF";
+const char D_80115668_mstory3[] = "c301l_0_DEF";
 
-char D_80115674_mstory3[] __attribute__((section(".rodata"))) = "c300l_0_DEF";
+const char D_80115674_mstory3[] = "c300l_0_DEF";
 
-char D_80115680_mstory3[] __attribute__((section(".rodata"))) = "c005l_0_DEF";
+const char D_80115680_mstory3[] = "c005l_0_DEF";
 
-char D_8011568C_mstory3[] __attribute__((section(".rodata"))) = "c004l_0_DEF";
+const char D_8011568C_mstory3[] = "c004l_0_DEF";
 
-char D_80115698_mstory3[] __attribute__((section(".rodata"))) = "c003l_0_DEF";
+const char D_80115698_mstory3[] = "c003l_0_DEF";
 
-char D_801156A4_mstory3[] __attribute__((section(".rodata"))) = "c002l_0_DEF";
+const char D_801156A4_mstory3[] = "c002l_0_DEF";
 
-char D_801156B0_mstory3[] __attribute__((section(".rodata"))) = "c001l_0_DEF";
+const char D_801156B0_mstory3[] = "c001l_0_DEF";
 
 const char D_801156BC_mstory3[] = "c000l_0_DEF";
 
@@ -1110,7 +1110,7 @@ void func_8010BBB4_mstory3(omObjData *obj) {
     D_80115BD8_mstory3 = func_80108A94_mstory3;
 }
 
-Vec D_801156E0_mstory3 __attribute__((section(".rodata"))) = { 0.0f, 0.0f, 0.0f };
+const Vec D_801156E0_mstory3 = { 0.0f, 0.0f, 0.0f };
 
 const Vec D_801156EC_mstory3 = { 0.0f, -180.0f, 0.0f };
 

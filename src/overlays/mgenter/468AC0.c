@@ -413,8 +413,6 @@ void func_8010677C_mgenter(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC0_mgenter);
-
 typedef struct MgEnterHmfPart {
     /* 0x00 */ char unk00[0x24];
     /* 0x24 */ s16 unk24;
@@ -423,7 +421,7 @@ typedef struct MgEnterHmfPart {
 typedef struct MgEnterIds {
     u8 v[3];
 } MgEnterIds;
-extern MgEnterIds D_80109AC0_mgenter;
+const MgEnterIds D_80109AC0_mgenter = { { 1, 0, 2 } };
 const MgEnterIds D_80109AC4_mgenter = { { 0, 2, 1 } };
 s16 func_8002C834_main(HmfData *, char *);
 s32 func_80089750_main(f32);

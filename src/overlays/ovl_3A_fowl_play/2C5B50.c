@@ -776,8 +776,6 @@ void func_801079B0_fowl_play(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010ED88_fowl_play);
-
 typedef struct FowlSetupIdx {
     u8 v[8];
 } FowlSetupIdx;
@@ -820,13 +818,12 @@ extern s32 D_800A178C_main[][6];
 extern u8 D_8010E87C_fowl_play;
 extern Vec D_8010E884_fowl_play[];
 extern f32 D_8010E8B4_fowl_play[];
-extern FowlSetupIdx D_8010ED88_fowl_play;
 extern omObjData *D_8010F294_fowl_play[];
 void func_80108298_fowl_play(omObjData *);
 void func_800E149C_minigame(omObjData *, s32, s32);
 
 void func_80107A4C_fowl_play(omObjData *obj) {
-    FowlSetupIdx idx = D_8010ED88_fowl_play;
+    FowlSetupIdx idx = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
     FowlSetupMot mot = {
         {
             { 165, 165, 165, 165, 165, 165, 165, 28 },
@@ -1057,7 +1054,7 @@ void func_800DDD94_minigame(omObjData *);
 void func_8001EED8_main(s16, s16, s32);
 
 void func_80108298_fowl_play(omObjData *obj) {
-    FowlSetupIdx idx = D_8010ED88_fowl_play;
+    FowlSetupIdx idx = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
     Vec tmp;
     FowlPlData *data;
     FowlPlEnt *ent;

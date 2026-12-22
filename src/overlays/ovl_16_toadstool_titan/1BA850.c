@@ -532,8 +532,6 @@ void func_80106C98_toadstool_titan(omObjData *obj) {
     obj->func = func_80107360_toadstool_titan;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF80_toadstool_titan);
-
 typedef struct TitanPlWork {
     /* 0x00 */ char unk00[0x38];
     /* 0x38 */ f32 unk38;
@@ -569,7 +567,6 @@ extern f32 D_8010EDDC_toadstool_titan;
 extern f32 D_8010EDE0_toadstool_titan;
 extern u16 D_8010EDE4_toadstool_titan;
 extern s16 D_8010EDE8_toadstool_titan[];
-extern const TitanBytes8 D_8010EF80_toadstool_titan;
 extern f32 D_8010F3D0_toadstool_titan[];
 extern f32 D_8010F408_toadstool_titan[];
 extern f32 D_8010F440_toadstool_titan[];
@@ -1023,7 +1020,7 @@ void func_80107360_toadstool_titan(omObjData *obj) {
             }
             Hu3DModelScaleSet(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->model[1], D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.x, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.y, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.z);
             if (D_8010F61C_toadstool_titan < 24) {
-                TitanBytes8 tbl = D_8010EF80_toadstool_titan;
+                TitanBytes8 tbl = { { 0, 0, 1, 0, 1, 1, 0, 1 } };
 
                 kb = tbl.v[D_8010F61C_toadstool_titan & 7];
                 kb = (D_8010F61C_toadstool_titan < 12) ? kb * 0.5 + 1.0 : 2.0 - kb * 0.5;

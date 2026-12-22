@@ -156,10 +156,10 @@ typedef struct UnkBufferHeader {
     /* 0x00 */ char unk_00[0xC];
     /* 0x0C */ void *unk_0C;
 } UnkBufferHeader;
-extern Vec D_8011C000_mstory2;
+extern const Vec D_8011C000_mstory2;
 extern void (*D_8011C6C0_mstory2)(void);
 void func_8010889C_mstory2(void);
-extern Vec D_8011C1E0_mstory2;
+extern const Vec D_8011C1E0_mstory2;
 extern void (*D_8011C7A0_mstory2)(void);
 void func_8010D21C_mstory2(void);
 extern Vec D_8011C3CC_mstory2;
@@ -648,16 +648,16 @@ void func_80108AB0_mstory2(omObjData *obj) {
     D_8011C680_mstory2[5].func = func_80108C40_mstory2;
 }
 
-f32 D_8011BE68_mstory2[] __attribute__((section(".rodata"))) = { -120.0f, 0.0f, 480.0f };
+const f32 D_8011BE68_mstory2[] = { -120.0f, 0.0f, 480.0f };
 
-Vec D_8011BE74_mstory2 __attribute__((section(".rodata"))) = { 608.1f, -85.8f, -1390.3f };
+const Vec D_8011BE74_mstory2 = { 608.1f, -85.8f, -1390.3f };
 
-Vec D_8011BE80_mstory2 __attribute__((section(".rodata"))) = { 238.0f, 100.0f, 214.0f };
+const Vec D_8011BE80_mstory2 = { 238.0f, 100.0f, 214.0f };
 
-Vec D_8011BE8C_mstory2 __attribute__((section(".rodata"))) = { 0.0f, 200.0f, 150.0f };
+const Vec D_8011BE8C_mstory2 = { 0.0f, 200.0f, 150.0f };
 
-Vec D_8011BE98_mstory2 __attribute__((section(".rodata"))) = { 0.0f, 200.0f, 100.0f };
-Vec D_8011BEA4_mstory2 __attribute__((section(".rodata"))) = { 0.0f, 0.0f, 0.0f };
+const Vec D_8011BE98_mstory2 = { 0.0f, 200.0f, 100.0f };
+const Vec D_8011BEA4_mstory2 = { 0.0f, 0.0f, 0.0f };
 
 const MStoryVec4 D_8011BEB0_mstory2 = {
     { { 20.0f, -20.0f, 0.0f }, { 0.0f, 225.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 300.0f, 0.0f } },
@@ -988,13 +988,13 @@ void func_80109D04_mstory2(void) {
 void func_8010A290_mstory2(void) {
 }
 
-char D_8011BF88_mstory2[] __attribute__((section(".rodata"))) = "c301l_0_DEF";
+const char D_8011BF88_mstory2[] = "c301l_0_DEF";
 
-char D_8011BF94_mstory2[] __attribute__((section(".rodata"))) = "c300l_0_DEF";
+const char D_8011BF94_mstory2[] = "c300l_0_DEF";
 
-char D_8011BFA0_mstory2[] __attribute__((section(".rodata"))) = "c005l_0_DEF";
+const char D_8011BFA0_mstory2[] = "c005l_0_DEF";
 
-char D_8011BFAC_mstory2[] __attribute__((section(".rodata"))) = "c004l_0_DEF";
+const char D_8011BFAC_mstory2[] = "c004l_0_DEF";
 
 const char D_8011BFB8_mstory2[] = "c003l_0_DEF";
 
@@ -1115,7 +1115,7 @@ void func_8010A9F0_mstory2(omObjData *obj) {
 }
 
 extern char *D_8011BA60_mstory2[];
-extern Vec D_8011BE74_mstory2;
+extern const Vec D_8011BE74_mstory2;
 extern Vec D_8011C704_mstory2;
 extern s16 D_8011C752_mstory2[];
 void func_8010B108_mstory2(void);
@@ -1267,12 +1267,12 @@ void func_8010B738_mstory2(omObjData *obj) {
     D_8011C698_mstory2 = func_8010889C_mstory2;
 }
 
-Vec D_8011C000_mstory2 __attribute__((section(".rodata"))) = { 0.0f, 0.0f, 0.0f };
+const Vec D_8011C000_mstory2 = { 0.0f, 0.0f, 0.0f };
 
 const Vec D_8011C00C_mstory2 = { 0.0f, -180.0f, 0.0f };
 
 extern Vec D_8011C710_mstory2;
-extern Vec D_8011BE80_mstory2;
+extern const Vec D_8011BE80_mstory2;
 void func_8010BAC4_mstory2(void);
 void func_8010B7B8_mstory2(void) {
     static const char name[] = "c204n_0_DEF";
@@ -1412,7 +1412,7 @@ void func_8010C018_mstory2(s32 arg0) {
 }
 
 extern Vec D_8011C71C_mstory2;
-extern Vec D_8011BE8C_mstory2;
+extern const Vec D_8011BE8C_mstory2;
 void func_8010C1DC_mstory2();
 
 void func_8010C038_mstory2(void) {
@@ -1484,7 +1484,7 @@ extern struct {
     s32 unkC;
 } D_8011C6D0_mstory2;
 extern Vec D_8011C728_mstory2;
-extern Vec D_8011BE98_mstory2;
+extern const Vec D_8011BE98_mstory2;
 void func_8010C508_mstory2();
 
 void func_8010C398_mstory2(void) {
@@ -2161,19 +2161,19 @@ void func_8010E9E0_mstory2(void) {
 void func_8010EF6C_mstory2(void) {
 }
 
-char D_8011C168_mstory2[] __attribute__((section(".rodata"))) = "c301l_0_DEF";
+const char D_8011C168_mstory2[] = "c301l_0_DEF";
 
-char D_8011C174_mstory2[] __attribute__((section(".rodata"))) = "c300l_0_DEF";
+const char D_8011C174_mstory2[] = "c300l_0_DEF";
 
-char D_8011C180_mstory2[] __attribute__((section(".rodata"))) = "c005l_0_DEF";
+const char D_8011C180_mstory2[] = "c005l_0_DEF";
 
-char D_8011C18C_mstory2[] __attribute__((section(".rodata"))) = "c004l_0_DEF";
+const char D_8011C18C_mstory2[] = "c004l_0_DEF";
 
-char D_8011C198_mstory2[] __attribute__((section(".rodata"))) = "c003l_0_DEF";
+const char D_8011C198_mstory2[] = "c003l_0_DEF";
 
-char D_8011C1A4_mstory2[] __attribute__((section(".rodata"))) = "c002l_0_DEF";
+const char D_8011C1A4_mstory2[] = "c002l_0_DEF";
 
-char D_8011C1B0_mstory2[] __attribute__((section(".rodata"))) = "c001l_0_DEF";
+const char D_8011C1B0_mstory2[] = "c001l_0_DEF";
 
 const char D_8011C1BC_mstory2[] = "c000l_0_DEF";
 
@@ -2434,7 +2434,7 @@ void func_80110364_mstory2(omObjData *obj) {
     D_8011C778_mstory2 = func_8010D21C_mstory2;
 }
 
-Vec D_8011C1E0_mstory2 __attribute__((section(".rodata"))) = { 0.0f, 0.0f, 0.0f };
+const Vec D_8011C1E0_mstory2 = { 0.0f, 0.0f, 0.0f };
 
 const Vec D_8011C1EC_mstory2 = { 0.0f, -180.0f, 0.0f };
 

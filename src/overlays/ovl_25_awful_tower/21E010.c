@@ -244,10 +244,6 @@ const s16 D_8010CCE0_awful_tower[] = {
     -32136, -32135, -32177, -32176, -32175, -32174, -32173, -32172, -32171, -32170, -32169, -32168, 0, 0,
 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD2C_awful_tower);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD34_awful_tower);
-
 /* AwtEntry is defined above func_80106028_awful_tower */
 
 typedef struct AwtHud {
@@ -275,9 +271,9 @@ typedef struct AwtMot {
     s16 unk2;
 } AwtMot;
 
-extern AwtTblA D_8010CD2C_awful_tower;
-extern AwtTblB D_8010CD34_awful_tower;
-AwtTblC D_8010CD54_awful_tower __attribute__((section(".rodata"))) = { { { 164, 164, 164, 164, 164, 164, 164, 27 }, { 165, 165, 165, 165, 165, 165, 165, 28 } } };
+const AwtTblA D_8010CD2C_awful_tower = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
+const AwtTblB D_8010CD34_awful_tower = { { 2, 3, 7, 4, 5, 6, 8, 9 } };
+const AwtTblC D_8010CD54_awful_tower = { { { 164, 164, 164, 164, 164, 164, 164, 27 }, { 165, 165, 165, 165, 165, 165, 165, 28 } } };
 extern AwtHud D_8010CB76_awful_tower;
 extern s16 D_8010CB92_awful_tower;
 extern AwtMot D_8010D3EC_awful_tower;

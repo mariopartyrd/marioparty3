@@ -204,13 +204,13 @@ void func_8010BE78_inst(void) {
 
 const s32 D_8010DAF8_inst[] = { 95, 105, 115 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB04_inst);
+const s16 D_8010DB04_inst[2][3] = { { 0x3900, 0x3901, 0x3902 }, { 0x3908, 0x3909, 0x390A } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB10_inst);
+const s16 D_8010DB10_inst[2][3] = { { 0x3910, 0x3912, 0x3914 }, { 0x390C, 0x390D, 0x390E } };
 
-s16 D_8010DB1C_inst[] __attribute__((section(".rodata"))) = { 14596, 14597, 14598, 0 };
+const s16 D_8010DB1C_inst[] = { 14596, 14597, 14598, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB24_inst);
+const s16 D_8010DB24_inst[2][3] = { { 0x3803, 0x3804, 0x3805 }, { 0x380A, 0x380B, 0x380C } };
 
 const s16 D_8010DB30_inst[] = { 14353, 14354, 14355, 0 };
 
@@ -341,13 +341,10 @@ s32 func_8010C55C_inst(void) {
 }
 
 extern s8 D_8010D406_inst;
-extern s16 D_8010DB04_inst[];
-extern s16 D_8010DB0A_inst[];
-extern s16 D_8010DB10_inst[];
-extern s16 D_8010DB16_inst[];
-extern s16 D_8010DB1C_inst[];
-extern s16 D_8010DB24_inst[];
-extern s16 D_8010DB2A_inst[];
+extern const s16 D_8010DB04_inst[2][3];
+extern const s16 D_8010DB10_inst[2][3];
+extern const s16 D_8010DB1C_inst[];
+extern const s16 D_8010DB24_inst[2][3];
 extern const s16 D_8010DB30_inst[];
 
 void func_8010C5C4_inst(void) {
@@ -367,31 +364,31 @@ void func_8010C5C4_inst(void) {
             default:
                 switch (D_8010D40A_inst) {
                     case 5:
-                        mes = D_8010DB0A_inst[i];
+                        mes = D_8010DB04_inst[1][i];
                         break;
                     case 4:
-                        mes = D_8010DB10_inst[i];
+                        mes = D_8010DB10_inst[0][i];
                         mes += (D_8010D411_inst != 2);
                         break;
                     case 3:
-                        mes = D_8010DB16_inst[i];
+                        mes = D_8010DB10_inst[1][i];
                         break;
                     case 7:
                         if (D_8010D40B_inst == 70) {
-                            mes = D_8010DB2A_inst[i];
+                            mes = D_8010DB24_inst[1][i];
                         } else {
                             mes = D_8010DB30_inst[i];
                         }
                         break;
                     case 8:
-                        mes = D_8010DB24_inst[i];
+                        mes = D_8010DB24_inst[0][i];
                         break;
                     case 0:
                     case 1:
                     case 2:
                     case 6:
                     default:
-                        mes = D_8010DB04_inst[i];
+                        mes = D_8010DB04_inst[0][i];
                         break;
                 }
                 break;
@@ -651,31 +648,31 @@ void func_8010D1D4_inst(void) {
             default:
                 switch (D_8010D40A_inst) {
                     case 5:
-                        mes = D_8010DB0A_inst[0];
+                        mes = D_8010DB04_inst[1][0];
                         break;
                     case 4:
-                        mes = D_8010DB10_inst[0];
+                        mes = D_8010DB10_inst[0][0];
                         mes += (D_8010D411_inst != 2);
                         break;
                     case 3:
-                        mes = D_8010DB16_inst[0];
+                        mes = D_8010DB10_inst[1][0];
                         break;
                     case 7:
                         if (D_8010D40B_inst == 70) {
-                            mes = D_8010DB2A_inst[0];
+                            mes = D_8010DB24_inst[1][0];
                         } else {
                             mes = D_8010DB30_inst[0];
                         }
                         break;
                     case 8:
-                        mes = D_8010DB24_inst[0];
+                        mes = D_8010DB24_inst[0][0];
                         break;
                     case 0:
                     case 1:
                     case 2:
                     case 6:
                     default:
-                        mes = D_8010DB04_inst[0];
+                        mes = D_8010DB04_inst[0][0];
                         break;
                 }
                 break;

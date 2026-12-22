@@ -1180,21 +1180,21 @@ void func_801085E0_mstory5(void) {
 void func_80108A20_mstory5(void) {
 }
 
-Vec D_8011490C_mstory5 __attribute__((section(".rodata"))) = { 38.0f, 100.0f, 214.0f };
+const Vec D_8011490C_mstory5 = { 38.0f, 100.0f, 214.0f };
 
-Vec D_80114918_mstory5 __attribute__((section(".rodata"))) = { 150.0f, 0.0f, 384.0f };
+const Vec D_80114918_mstory5 = { 150.0f, 0.0f, 384.0f };
 
-Vec D_80114924_mstory5 __attribute__((section(".rodata"))) = { 608.1f, -85.8f, -1390.3f };
+const Vec D_80114924_mstory5 = { 608.1f, -85.8f, -1390.3f };
 
-Vec D_80114930_mstory5 __attribute__((section(".rodata"))) = { 800.0f, 0.0f, 380.0f };
+const Vec D_80114930_mstory5 = { 800.0f, 0.0f, 380.0f };
 
-Vec D_8011493C_mstory5 __attribute__((section(".rodata"))) = { -700.0f, 0.0f, 300.0f };
+const Vec D_8011493C_mstory5 = { -700.0f, 0.0f, 300.0f };
 
-Vec D_80114948_mstory5 __attribute__((section(".rodata"))) = { -900.0f, 0.0f, 300.0f };
+const Vec D_80114948_mstory5 = { -900.0f, 0.0f, 300.0f };
 
-Vec D_80114954_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 200.0f, 150.0f };
+const Vec D_80114954_mstory5 = { 0.0f, 200.0f, 150.0f };
 
-Vec D_80114960_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 200.0f, 100.0f };
+const Vec D_80114960_mstory5 = { 0.0f, 200.0f, 100.0f };
 
 const s32 D_8011496C_mstory5[] = { 0x1D003E, 0x1D0048, 0x1D0052, 0x1D005B, 0x1D0065, 0x1D006E, 0x1D003E, 0x1D003E };
 
@@ -1422,7 +1422,7 @@ extern struct {
     s32 unkC;
 } D_80115208_mstory5;
 extern Vec D_80115304_mstory5;
-extern Vec D_8011490C_mstory5;
+extern const Vec D_8011490C_mstory5;
 extern s32 D_80115370_mstory5[4];
 extern s16 D_80115372_mstory5;
 extern s16 D_80115380_mstory5;
@@ -1489,16 +1489,16 @@ const Vec D_80114AA0_mstory5 = { -5.0f, 300.0f, 0.0f };
 
 extern s16 D_80115376_mstory5;
 void func_8010DE84_mstory5(omObjData *);
-extern Vec D_80114B0C_mstory5;
-extern Vec D_80114ADC_mstory5;
-extern Vec D_80114B00_mstory5;
-extern Vec D_80114AB8_mstory5;
-extern Vec D_80114B18_mstory5;
-extern Vec D_80114AD0_mstory5;
-extern Vec D_80114B24_mstory5;
+extern const Vec D_80114B0C_mstory5;
+extern const Vec D_80114ADC_mstory5;
+extern const Vec D_80114B00_mstory5;
+extern const Vec D_80114AB8_mstory5;
+extern const Vec D_80114B18_mstory5;
+extern const Vec D_80114AD0_mstory5;
+extern const Vec D_80114B24_mstory5;
 extern const Vec D_80114AA0_mstory5;
-extern Vec D_80114AF4_mstory5;
-extern Vec D_80114AE8_mstory5;
+extern const Vec D_80114AF4_mstory5;
+extern const Vec D_80114AE8_mstory5;
 void func_80109698_mstory5();
 void func_8010D560_mstory5();
 void func_8010975C_mstory5();
@@ -1585,12 +1585,12 @@ void func_80109F48_mstory5(omObjData *obj) {
 }
 
 extern s16 D_80114770_mstory5;
-extern Vec D_80114B54_mstory5;
-extern Vec D_80114B60_mstory5;
-extern Vec D_80114B9C_mstory5;
-extern Vec D_80114BA8_mstory5;
-extern Vec D_80114BB4_mstory5;
-extern Vec D_80114BCC_mstory5;
+extern const Vec D_80114B54_mstory5;
+extern const Vec D_80114B60_mstory5;
+extern const Vec D_80114B9C_mstory5;
+extern const Vec D_80114BA8_mstory5;
+extern const Vec D_80114BB4_mstory5;
+extern const Vec D_80114BCC_mstory5;
 extern const Vec D_80114BD8_mstory5;
 extern const Vec D_80114BE4_mstory5;
 extern const Vec D_80114BF0_mstory5;
@@ -1740,7 +1740,7 @@ extern struct {
     s32 unkC;
 } D_80115220_mstory5;
 extern Vec D_80115310_mstory5;
-extern Vec D_80114918_mstory5;
+extern const Vec D_80114918_mstory5;
 void func_8010AE0C_mstory5();
 void func_8010AE14_mstory5();
 
@@ -1785,44 +1785,44 @@ void func_8010ABE4_mstory5(void) {
 void func_8010AE0C_mstory5(void) {
 }
 
-Vec D_80114AB8_mstory5 __attribute__((section(".rodata"))) = { 20.0f, 320.0f, 0.0f };
-Vec D_80114AC4_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 450.0f, 0.0f };
+const Vec D_80114AB8_mstory5 = { 20.0f, 320.0f, 0.0f };
+const Vec D_80114AC4_mstory5 = { 0.0f, 450.0f, 0.0f };
 
-Vec D_80114AD0_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 225.0f, 0.0f };
+const Vec D_80114AD0_mstory5 = { 0.0f, 225.0f, 0.0f };
 
-Vec D_80114ADC_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 134.2f, 0.0f };
+const Vec D_80114ADC_mstory5 = { 0.0f, 134.2f, 0.0f };
 
-Vec D_80114AE8_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 320.0f, 0.0f };
+const Vec D_80114AE8_mstory5 = { 0.0f, 320.0f, 0.0f };
 
-Vec D_80114AF4_mstory5 __attribute__((section(".rodata"))) = { -30.0f, 260.0f, 0.0f };
+const Vec D_80114AF4_mstory5 = { -30.0f, 260.0f, 0.0f };
 
-Vec D_80114B00_mstory5 __attribute__((section(".rodata"))) = { 238.0f, 100.0f, 214.0f };
+const Vec D_80114B00_mstory5 = { 238.0f, 100.0f, 214.0f };
 
-Vec D_80114B0C_mstory5 __attribute__((section(".rodata"))) = { 88.0f, 100.0f, 360.0f };
+const Vec D_80114B0C_mstory5 = { 88.0f, 100.0f, 360.0f };
 
-Vec D_80114B18_mstory5 __attribute__((section(".rodata"))) = { 30.0f, -20.0f, 0.0f };
+const Vec D_80114B18_mstory5 = { 30.0f, -20.0f, 0.0f };
 
-Vec D_80114B24_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 0.0f, 0.0f };
-Vec D_80114B30_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 158.73f, 0.0f };
-Vec D_80114B3C_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 167.01f, 0.0f };
-Vec D_80114B48_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 158.46f, 0.0f };
+const Vec D_80114B24_mstory5 = { 0.0f, 0.0f, 0.0f };
+const Vec D_80114B30_mstory5 = { 0.0f, 158.73f, 0.0f };
+const Vec D_80114B3C_mstory5 = { 0.0f, 167.01f, 0.0f };
+const Vec D_80114B48_mstory5 = { 0.0f, 158.46f, 0.0f };
 
-Vec D_80114B54_mstory5 __attribute__((section(".rodata"))) = { 0.0f, -70.43f, 0.0f };
+const Vec D_80114B54_mstory5 = { 0.0f, -70.43f, 0.0f };
 
-Vec D_80114B60_mstory5 __attribute__((section(".rodata"))) = { 0.0f, -77.13f, 0.0f };
-Vec D_80114B6C_mstory5 __attribute__((section(".rodata"))) = { 0.0f, -135.0f, 0.0f };
-Vec D_80114B78_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 162.4f, 0.0f };
-Vec D_80114B84_mstory5 __attribute__((section(".rodata"))) = { 0.0f, -147.34f, 0.0f };
-Vec D_80114B90_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 306.61f, 0.0f };
+const Vec D_80114B60_mstory5 = { 0.0f, -77.13f, 0.0f };
+const Vec D_80114B6C_mstory5 = { 0.0f, -135.0f, 0.0f };
+const Vec D_80114B78_mstory5 = { 0.0f, 162.4f, 0.0f };
+const Vec D_80114B84_mstory5 = { 0.0f, -147.34f, 0.0f };
+const Vec D_80114B90_mstory5 = { 0.0f, 306.61f, 0.0f };
 
-Vec D_80114B9C_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 90.0f, 0.0f };
+const Vec D_80114B9C_mstory5 = { 0.0f, 90.0f, 0.0f };
 
-Vec D_80114BA8_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 50.19f, 0.0f };
+const Vec D_80114BA8_mstory5 = { 0.0f, 50.19f, 0.0f };
 
-Vec D_80114BB4_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 100.78f, 0.0f };
-Vec D_80114BC0_mstory5 __attribute__((section(".rodata"))) = { 150.0f, 0.0f, 384.0f };
+const Vec D_80114BB4_mstory5 = { 0.0f, 100.78f, 0.0f };
+const Vec D_80114BC0_mstory5 = { 150.0f, 0.0f, 384.0f };
 
-Vec D_80114BCC_mstory5 __attribute__((section(".rodata"))) = { 0.0f, 200.0f, 300.0f };
+const Vec D_80114BCC_mstory5 = { 0.0f, 200.0f, 300.0f };
 
 const Vec D_80114BD8_mstory5 = { 0.0f, 200.0f, 150.0f };
 
@@ -1859,7 +1859,7 @@ void func_8010AE14_mstory5(omObjData *obj) {
 }
 
 extern Vec D_8011531C_mstory5;
-extern Vec D_80114924_mstory5;
+extern const Vec D_80114924_mstory5;
 extern s16 D_8011538A_mstory5[4];
 void func_8010B318_mstory5();
 
@@ -1984,7 +1984,7 @@ extern struct {
     s32 unkC;
 } D_80115250_mstory5;
 extern Vec D_80115328_mstory5;
-extern Vec D_80114930_mstory5;
+extern const Vec D_80114930_mstory5;
 void func_8010B9CC_mstory5();
 
 void func_8010B77C_mstory5(void) {
@@ -2177,7 +2177,7 @@ extern struct {
     s32 unkC;
 } D_80115268_mstory5;
 extern Vec D_80115334_mstory5;
-extern Vec D_8011493C_mstory5;
+extern const Vec D_8011493C_mstory5;
 void func_8010C69C_mstory5();
 
 void func_8010C4B8_mstory5(void) {
@@ -2246,7 +2246,7 @@ extern struct {
     s32 unk14;
 } D_80115280_mstory5;
 extern Vec D_80115340_mstory5;
-extern Vec D_80114948_mstory5;
+extern const Vec D_80114948_mstory5;
 void func_8010CBE0_mstory5();
 
 void func_8010C85C_mstory5(void) {
@@ -2307,7 +2307,7 @@ void func_8010CBE0_mstory5(void) {
 }
 
 extern Vec D_8011534C_mstory5;
-extern Vec D_80114954_mstory5;
+extern const Vec D_80114954_mstory5;
 extern s32 D_80114774_mstory5;
 void func_8010D47C_mstory5();
 void func_80017358_main(s16, char *, s16, char *);
@@ -2554,7 +2554,7 @@ extern struct {
     s32 unkC;
 } D_801152B0_mstory5;
 extern Vec D_80115358_mstory5;
-extern Vec D_80114960_mstory5;
+extern const Vec D_80114960_mstory5;
 extern const s32 D_80114C78_mstory5[];
 extern s16 D_80115366_mstory5;
 void func_8010DE7C_mstory5();

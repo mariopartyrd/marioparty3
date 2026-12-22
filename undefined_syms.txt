@@ -111,3 +111,5 @@ D_8010B76A_swinging_with_sharks = 0x8010B76A;
 D_8010CA28_storm_chasers = 0x8010CA28;
 D_8010C212_game_guys_magic_boxes = 0x8010C212;
 MP3_dmaHeads08320 = 0x800ABA70;
+D_800A6D44_main = 0x800A6D44;
+D_800A6D46_main = 0x800A6D46;

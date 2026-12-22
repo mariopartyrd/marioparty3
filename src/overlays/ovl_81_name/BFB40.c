@@ -131,10 +131,14 @@ Object *func_800D7F4C_name_81(void) {
     return temp_v0;
 }
 
-extern s32 D_80101C48_name_81[][4];
-extern s32 D_80101C4C_name_81[][4];
-extern f32 D_80101C50_name_81[][4];
-extern f32 D_80101C54_name_81[][4];
+typedef struct NameObjModel {
+    /* 0x00 */ s32 modelFile;
+    /* 0x04 */ s32 shadowFile;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 shadowScale;
+} NameObjModel; // sizeof 0x10
+
+extern const NameObjModel D_80101C48_name_81[];
 
 Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
     Object *object;
@@ -160,7 +164,7 @@ Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
 
         objData = object->omObj1 = omAddObj(0x4000, 1, motionCnt, -1, func_800D85B4_name_81);
 
-        mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8][0], 0x6A9);
+        mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8].modelFile, 0x6A9);
         omSetStatBit(objData, 0x80);
         objData->model[0] = mdlIdx;
         omSetRot(objData, 0.0f, 0.0f, 0.0f);
@@ -174,15 +178,15 @@ Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
         work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
         objData->data = work;
         work->unk_00 = object;
-        work->unk_04 = D_80101C50_name_81[object->unk8][0] * 0.6f;
+        work->unk_04 = D_80101C48_name_81[object->unk8].scale * 0.6f;
 
         for (i = 0; i < (s16)motionCnt; i++) {
             objData->motion[i] = func_800D7DC8_name_81(*dataPtr++);
         }
 
-        if (D_80101C54_name_81[object->unk8][0] > 0.0f) {
+        if (D_80101C48_name_81[object->unk8].shadowScale > 0.0f) {
             objData = object->omObj2 = omAddObj(0x4000, 1, 0, -1, func_800D87E8_name_81);
-            mdlIdx = func_8000B108_main(D_80101C4C_name_81[object->unk8][0], 0x229);
+            mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8].shadowFile, 0x229);
             omSetStatBit(objData, 0x80);
             objData->model[0] = mdlIdx;
             omSetRot(objData, 0.0f, 0.0f, 0.0f);
@@ -192,7 +196,7 @@ Object *func_800D8010_name_81(u8 type, s32 *dataPtr) {
             work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
             objData->data = work;
             work->unk_00 = object;
-            work->unk_04 = D_80101C54_name_81[object->unk8][0] * 0.6f;
+            work->unk_04 = D_80101C48_name_81[object->unk8].shadowScale * 0.6f;
         } else {
             object->omObj2 = NULL;
         }
@@ -364,12 +368,12 @@ void func_800D898C_name_81(Object *object, u8 type) {
     if (object->unk46 != -1) {
         func_800D7E14_name_81(object->unk46);
     }
-    mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8][0], 0x6A9);
+    mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8].modelFile, 0x6A9);
     object->omObj1->model[0] = mdlIdx;
     func_8001C814_main(mdlIdx, 2, 2);
     func_8001C8A8_main(mdlIdx, 1);
     work = object->omObj1->data;
-    work->unk_04 = D_80101C50_name_81[object->unk8][0];
+    work->unk_04 = D_80101C48_name_81[object->unk8].scale;
     if (HmfModelData[mdlIdx].unk02 != 0xFF) {
         object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
     } else {
@@ -377,17 +381,15 @@ void func_800D898C_name_81(Object *object, u8 type) {
     }
     if (object->omObj2 != NULL) {
         func_8001ACDC_main(object->omObj2->model[0]);
-        mdlIdx = func_8000B108_main(D_80101C4C_name_81[object->unk8][0], 0x229);
+        mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8].shadowFile, 0x229);
         object->omObj2->model[0] = mdlIdx;
         func_8001C8A8_main(mdlIdx, 1);
         work = object->omObj2->data;
-        work->unk_04 = D_80101C54_name_81[object->unk8][0];
+        work->unk_04 = D_80101C48_name_81[object->unk8].shadowScale;
     }
 }
 
 
-extern f32 D_80101C50_name_81[][4];
-extern f32 D_80101C54_name_81[][4];
 s16 func_800D7E68_name_81(s16 arg0);
 
 Object *func_800D8B18_name_81(Object *src) {
@@ -421,7 +423,7 @@ Object *func_800D8B18_name_81(Object *src) {
         objData->data = work;
         work->unk_00 = object;
         if (object->unk8 != 0xFF) {
-            work->unk_04 = D_80101C50_name_81[object->unk8][0] * 0.6f;
+            work->unk_04 = D_80101C48_name_81[object->unk8].scale * 0.6f;
         } else {
             work->unk_04 = 1.0f;
         }
@@ -432,7 +434,7 @@ Object *func_800D8B18_name_81(Object *src) {
         ((NameObjectTail *)object)->unk44 = ((NameObjectTail *)src)->unk44;
 
         if ((src->omObj2 != NULL) && (object->unk8 != 0xFF) &&
-            (D_80101C54_name_81[object->unk8][0] > 0.0f)) {
+            (D_80101C48_name_81[object->unk8].shadowScale > 0.0f)) {
             objData = object->omObj2 = omAddObj(0x4000, 1, 0, -1, func_800D87E8_name_81);
 
             mdlIdx = Hu3DModelLink(src->omObj2->model[0]);
@@ -445,7 +447,7 @@ Object *func_800D8B18_name_81(Object *src) {
             work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
             objData->data = work;
             work->unk_00 = object;
-            work->unk_04 = D_80101C54_name_81[object->unk8][0] * 0.6f;
+            work->unk_04 = D_80101C48_name_81[object->unk8].shadowScale * 0.6f;
         } else {
             object->omObj2 = NULL;
         }
@@ -704,10 +706,97 @@ void func_800D974C_name_81(Object *arg) {
     *data = (s32)arg;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C48_name_81);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C4C_name_81);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C50_name_81);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C54_name_81);
+const NameObjModel D_80101C48_name_81[] = {
+    { 0x0200A2, 9, 1.0f, 0.9f },
+    { 0x0300A2, 9, 1.0f, 0.9f },
+    { 0x0700A2, 9, 1.0f, 1.2f },
+    { 0x0400A2, 9, 1.0f, 1.1f },
+    { 0x0500A2, 9, 1.0f, 1.1f },
+    { 0x0600A2, 9, 0.9f, 1.0f },
+    { 0x0800A2, 9, 1.0f, 0.9f },
+    { 0x090003, 9, 1.0f, 1.2f },
+    { 0x0A002E, 9, 0.7f, 1.4f },
+    { 0x0A0000, 9, 0.9f, 0.9f },
+    { 0x0A00C5, 9, 0.6f, 1.2f },
+    { 0x0A00CE, 0x13025F, 0.4f, 0.0f },
+    { 0x0A00A5, 9, 1.2f, 1.0f },
+    { 0x0A00E7, 0x13025F, 0.9f, 1.8f },
+    { 0x13014C, 9, 1.6666666f, 0.0f },
+    { 0x0200A0, 9, 1.0f, 0.9f },
+    { 0x0300A0, 9, 1.0f, 0.9f },
+    { 0x0700A0, 9, 1.0f, 1.2f },
+    { 0x0400A0, 9, 1.0f, 1.1f },
+    { 0x0500A0, 9, 1.0f, 1.1f },
+    { 0x0600A0, 9, 1.0f, 1.5f },
+    { 0x0800A0, 9, 1.0f, 0.9f },
+    { 0x090000, 9, 1.0f, 1.2f },
+    { 0x130145, 9, 1.0f, 0.0f },
+    { 0x130146, 9, 1.0f, 0.0f },
+    { 0x130147, 9, 1.0f, 0.0f },
+    { 0x1301CA, 9, 0.65f, 0.0f },
+    { 0x0A0022, 9, 1.2f, 0.7f },
+    { 0x0B0028, 9, 1.0f, 0.0f },
+    { 0x1301CC, 9, 1.0f, 1.0f },
+    { 0x0A0000, 9, 1.0f, 0.0f },
+    { 0x0B000D, 9, 3.0f, 0.0f },
+    { 0x0A00FF, 9, 1.2f, 0.7f },
+    { 0x0B0026, 9, 1.0f, 0.0f },
+    { 0x0B0027, 9, 1.0f, 0.0f },
+    { 0x0A005B, 9, 1.0f, 1.0f },
+    { 0x0A0136, 9, 1.0f, 0.8f },
+    { 0x0A008E, 9, 1.0f, 1.0f },
+    { 0x0A00C1, 9, 1.2f, 1.0f },
+    { 0x0A00C3, 9, 1.2f, 1.0f },
+    { 0x0A00C2, 9, 1.2f, 1.0f },
+    { 0x0A0101, 9, 0.8f, 1.0f },
+    { 0x0A00D9, 9, 0.6f, 1.0f },
+    { 0x0A013F, 9, 2.0f, 1.0f },
+    { 0x0A010D, 9, 0.6f, 1.0f },
+    { 0x130149, 9, 1.6666666f, 0.0f },
+    { 0x13014A, 9, 1.6666666f, 0.0f },
+    { 0x130150, 9, 1.6666666f, 0.0f },
+    { 0x130151, 9, 1.6666666f, 0.0f },
+    { 0x130152, 9, 1.6666666f, 0.0f },
+    { 0x130141, 9, 1.6666666f, 0.0f },
+    { 0x130142, 9, 1.6666666f, 0.0f },
+    { 0x0A011B, 9, 1.6666666f, 3.3333333f },
+    { 0x0B0006, 9, 1.6666666f, 0.0f },
+    { 0x0B0007, 9, 1.6666666f, 0.0f },
+    { 0x0B0008, 9, 1.6666666f, 0.0f },
+    { 0x0B0009, 9, 1.6666666f, 0.0f },
+    { 0x0B000A, 9, 1.6666666f, 0.0f },
+    { 0x0B000B, 9, 1.6666666f, 0.0f },
+    { 0x0A0122, 9, 1.6666666f, 2.0f },
+    { 0x130143, 9, 0.5f, 0.0f },
+    { 0x0A0063, 9, 1.5f, 0.0f },
+    { 0x0A0075, 9, 1.5f, 1.5f },
+    { 0x130144, 9, 1.0f, 0.0f },
+    { 0x13014C, 9, 1.6666666f, 0.0f },
+    { 0x13014D, 9, 1.6666666f, 0.0f },
+    { 0x13014E, 9, 1.6666666f, 0.0f },
+    { 0x13014F, 9, 1.6666666f, 0.0f },
+    { 0x0B001D, 9, 1.6666666f, 0.0f },
+    { 0x0B001E, 9, 1.6666666f, 0.0f },
+    { 0x0B001F, 9, 1.6666666f, 0.0f },
+    { 0x0B0020, 9, 1.6666666f, 0.0f },
+    { 0x0B0021, 9, 1.6666666f, 0.0f },
+    { 0x0B0022, 9, 1.6666666f, 0.0f },
+    { 0x0B0017, 9, 1.6666666f, 0.0f },
+    { 0x0B0018, 9, 1.6666666f, 0.0f },
+    { 0x0B0019, 9, 1.6666666f, 0.0f },
+    { 0x0B001A, 9, 1.6666666f, 0.0f },
+    { 0x0B001B, 9, 1.6666666f, 0.0f },
+    { 0x0B0010, 9, 1.6666666f, 0.0f },
+    { 0x0B0011, 9, 1.6666666f, 0.0f },
+    { 0x0B0012, 9, 1.6666666f, 0.0f },
+    { 0x0B0013, 9, 1.6666666f, 0.0f },
+    { 0x0B001C, 9, 1.6666666f, 0.0f },
+    { 0x0B000E, 9, 1.6666666f, 0.0f },
+    { 0x0B000F, 9, 1.6666666f, 0.0f },
+    { 0x0B0016, 9, 1.6666666f, 0.0f },
+    { 0x0B0015, 9, 1.0f, 0.5f },
+    { 0x0B0014, 9, 1.6666666f, 0.0f },
+    { 0x0B0029, 9, 1.6666666f, 0.0f },
+    { 0x330008, 9, 3.3333333f, 0.0f },
+    { 0x0B002A, 9, 1.6666666f, 0.0f },
+};

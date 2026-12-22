@@ -435,9 +435,8 @@ extern const u8 D_8010D6B0_inst[][5];
 extern const s8 D_8010D6D8_inst[][3];
 extern const u8 D_8010D6E4_inst[][5];
 extern const s8 D_8010D70C_inst[][3];
-extern s8 D_8010D718_inst[];
-extern s8 D_8010D71D_inst[];
-extern s8 D_8010D724_inst[];
+extern const s8 D_8010D718_inst[2][5];
+extern const s8 D_8010D724_inst[];
 extern u16 D_800A11D0_main[];
 extern s16 D_800A11DC_main[];
 s32 BoardGetTurnTier(s32);
@@ -527,15 +526,15 @@ void func_80106898_inst(void) {
         if (found >= 0) {
             for (i = 0, j = 0; i < 5; i++) {
                 if (i == found) {
-                    D_800A11DC_main[i] = D_8010D71D_inst[4];
+                    D_800A11DC_main[i] = D_8010D718_inst[1][4];
                 } else {
-                    D_800A11DC_main[i] = D_8010D71D_inst[j];
+                    D_800A11DC_main[i] = D_8010D718_inst[1][j];
                     j++;
                 }
             }
         } else {
             for (i = 0; i < 5; i++) {
-                D_800A11DC_main[i] = D_8010D718_inst[i];
+                D_800A11DC_main[i] = D_8010D718_inst[0][i];
             }
         }
     } else {
@@ -571,9 +570,9 @@ const u8 D_8010D6E4_inst[][5] = {
 
 const s8 D_8010D70C_inst[][3] = { { 0, 1, 2 }, { 0, 0, 3 }, { 0, 0, 4 }, { 0, 0, 4 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D718_inst);
+const s8 D_8010D718_inst[2][5] = { { 20, 10, 20, 30, 20 }, { 20, 10, 10, 20, 40 } };
 
-s8 D_8010D724_inst[] __attribute__((section(".rodata"))) = { 10, 1, 6, 5, 8, 3, 4, 2, 0, 0, 0, 0 };
+const s8 D_8010D724_inst[] = { 10, 1, 6, 5, 8, 3, 4, 2, 0, 0, 0, 0 };
 
 void func_80106EB4_inst(void) {
     s32 i;

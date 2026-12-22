@@ -185,7 +185,7 @@ typedef struct DuelFile6 {
 typedef struct DuelSfx12 {
     s32 s[12];
 } DuelSfx12;
-extern DuelSprPos3 D_80115ED0_duel05;
+extern const DuelSprPos3 D_80115ED0_duel05;
 extern const DuelFile6 D_80115EDC_duel05;
 extern const DuelSfx12 D_80115EF4_duel05;
 extern s32 D_80115830_duel05;
@@ -3729,7 +3729,7 @@ void func_80110BA8_duel05(void) {
     }
 }
 
-DuelSprPos3 D_80115ED0_duel05 __attribute__((section(".rodata"))) = { { { 160, -80 }, { 160, -160 }, { 160, -80 } } };
+const DuelSprPos3 D_80115ED0_duel05 = { { { 160, -80 }, { 160, -160 }, { 160, -80 } } };
 
 const DuelFile6 D_80115EDC_duel05 = { { 0x13011C, 0x13011F, 0x13011E, 0x13011D, 0x130120, 0x13011E } };
 

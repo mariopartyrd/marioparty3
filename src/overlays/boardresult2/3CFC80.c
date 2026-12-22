@@ -453,16 +453,6 @@ void func_801074B4_boardresult2(void) {
     func_80054904_main(D_801099F4_boardresult2->group, 0, D_801097B4_boardresult2 * 44 + 146, 96);
 }
 
-BoardResult2Arr4 D_801098B4_boardresult2 __attribute__((section(".rodata"))) = { { 0x130047, 0x130048, 0x130049, 0x13004A } };
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098C4_boardresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098DC_boardresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098FC_boardresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010991C_boardresult2);
-
 #include "game/board.h"
 
 typedef struct BoardResult2Arr6 {
@@ -474,17 +464,6 @@ typedef struct BoardResult2Arr13 {
 typedef struct BoardResult2Ani {
     s16 v[7];
 } BoardResult2Ani;
-extern BoardResult2Arr4 D_801098B4_boardresult2;
-extern BoardResult2Arr6 D_801098C4_boardresult2;
-extern BoardResult2Arr8 D_801098DC_boardresult2;
-extern BoardResult2Arr8 D_801098FC_boardresult2;
-extern BoardResult2Arr4 D_8010991C_boardresult2;
-const BoardResult2Arr13 D_8010992C_boardresult2 = {
-    {
-        0x13004D, 0x13004E, 0x13004F, 0x130050, 0x130051, 0x130052, 0x130053, 0x130054, 0x130055,
-        0x130056, 0x130057, 0x130058, 0x130059,
-    },
-};
 extern UnkMBGuideData *D_801099C8_boardresult2;
 extern BoardResultSprites *D_801099CC_boardresult2;
 extern BoardResultSprites *D_801099D0_boardresult2;
@@ -497,21 +476,20 @@ void func_800E4EAC_name_81(UnkMBGuideData *, s16, s16);
 s16 func_80105C68_boardresult2(s32);
 
 void func_80107964_boardresult2(void) {
-    BoardResult2Arr4 names;
-    BoardResult2Arr6 boards;
-    BoardResult2Arr8 chars;
-    BoardResult2Arr8 chars2;
-    BoardResult2Arr4 lengths;
-    BoardResult2Arr13 nums;
+    BoardResult2Arr4 names = { { 0x130047, 0x130048, 0x130049, 0x13004A } };
+    BoardResult2Arr6 boards = { { 0x130069, 0x13006A, 0x13006B, 0x13006C, 0x13006D, 0x13006E } };
+    BoardResult2Arr8 chars = { { 0x210008, 0x210009, 0x21000A, 0x21000B, 0x21000C, 0x21000D, 0x21000E, 0x21000F } };
+    BoardResult2Arr8 chars2 = { { 0x1301D5, 0x1301D6, 0x1301D7, 0x1301D8, 0x1301D9, 0x1301DA, 0x1301DB, 0x1301DC } };
+    BoardResult2Arr4 lengths = { { 0x130072, 0x130073, 0x130074, 0x130075 } };
+    BoardResult2Arr13 nums = {
+        {
+            0x13004D, 0x13004E, 0x13004F, 0x130050, 0x130051, 0x130052, 0x130053, 0x130054, 0x130055,
+            0x130056, 0x130057, 0x130058, 0x130059,
+        },
+    };
     void *data;
     s32 i;
 
-    names = D_801098B4_boardresult2;
-    boards = D_801098C4_boardresult2;
-    chars = D_801098DC_boardresult2;
-    chars2 = D_801098FC_boardresult2;
-    lengths = D_8010991C_boardresult2;
-    nums = D_8010992C_boardresult2;
     D_801099CC_boardresult2 = func_800F4528_name_81(1, 0);
     data = DataRead(boards.v[GwSystem.current_board_index]);
     D_801099CC_boardresult2->sprites[0] = func_80055810_main(data);
@@ -710,12 +688,10 @@ void func_8010879C_boardresult2(void) {
 typedef struct BoardResult2MsgTbl {
     s32 v[13];
 } BoardResult2MsgTbl;
-extern const BoardResult2MsgTbl D_8010996C_boardresult2;
 
 void func_80108958_boardresult2(void) {
-    BoardResult2MsgTbl msg;
+    BoardResult2MsgTbl msg = { { 6400, 6401, 6402, 6403, 6404, 6405, 6406, 6407, 6408, 6409, 6410, 6411, 6412 } };
 
-    msg = D_8010996C_boardresult2;
     func_8005D294_main(D_801099C8_boardresult2->amount);
     func_8005B43C_main(D_801099C8_boardresult2->amount, msg.v[D_801097B0_boardresult2 + D_801097B4_boardresult2], -1, -1);
     func_80105B98_boardresult2(*D_801099C8_boardresult2->obj->omObj1->model,
@@ -997,4 +973,3 @@ void func_8010976C_boardresult2(void) {
 void func_8010979C_boardresult2(void) {
 }
 
-const BoardResult2MsgTbl D_8010996C_boardresult2 = { { 6400, 6401, 6402, 6403, 6404, 6405, 6406, 6407, 6408, 6409, 6410, 6411, 6412 } };

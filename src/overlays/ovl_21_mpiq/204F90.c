@@ -1146,9 +1146,9 @@ void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f3
     Hu3DCamSetPerspective((s16)D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
 }
 
-const MpiqHeights D_8010C8A8_mpiq __attribute__((section(".rodata"))) = { { 47.0f, 94.0f, 141.0f } };
+const MpiqHeights D_8010C8A8_mpiq = { { 47.0f, 94.0f, 141.0f } };
 
-const MpiqBounceTable D_8010C8B4_mpiq __attribute__((section(".rodata"))) = { { 0.0f, 10.0f, 25.0f, 40.0f, 52.0f, 50.0f, 50.0f, 48.0f, 38.0f, 29.0f, 25.0f, 160.0f } };
+const MpiqBounceTable D_8010C8B4_mpiq = { { 0.0f, 10.0f, 25.0f, 40.0f, 52.0f, 50.0f, 50.0f, 48.0f, 38.0f, 29.0f, 25.0f, 160.0f } };
 
 const MpiqHeightTable D_8010C8E4_mpiq = { { 100.0f, 110.0f, 100.0f, 110.0f, 100.0f, 120.0f, 110.0f, 100.0f } };
 
