@@ -144,7 +144,8 @@ typedef struct SharksSwimmer {
     /* 0x00 */ s16 model;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ s16 unk04;
-    /* 0x06 */ char unk06[0xE];
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ Vec curPos;
     /* 0x14 */ Vec pos;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ s16 unk24;
@@ -645,7 +646,128 @@ void func_801077C4_swinging_with_sharks(void) {
     func_800138EC_main(D_8010BAE6_swinging_with_sharks, 1, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80107954_swinging_with_sharks);
+void func_80108474_swinging_with_sharks(omObjData *obj);
+
+void func_80107954_swinging_with_sharks(omObjData *obj) {
+    s16 i;
+    SharksSwimmer *swimmer;
+    HmfModel *model;
+    f32 scale;
+    s16 id;
+
+    if (D_8010B9DE_swinging_with_sharks != -1) {
+        i = D_8010B9DE_swinging_with_sharks;
+        swimmer = &D_8010B9F0_swinging_with_sharks[i];
+        model = &HmfModelData[swimmer->model];
+        if (swimmer->unk02 < 50) {
+            swimmer->curPos.y = sindf(swimmer->unk02 * 30) * swimmer->unk04 + swimmer->pos.y - 50.0f;
+            Hu3DModelPosSet(swimmer->model, swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z);
+            HmfModelData[swimmer->model].rot.z = 0.0f;
+            Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 8], model->pos.x, model->pos.y, model->pos.z - ((i & 1) * 10 + 80));
+            HmfModelData[D_8010B8E0_swinging_with_sharks[i + 8]].rot.z = 0.0f;
+            Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 13], model->pos.x, model->pos.y, model->pos.z - ((i & 1) * 10 + 80));
+            HmfModelData[D_8010B8E0_swinging_with_sharks[i + 13]].rot.z = 0.0f;
+            swimmer->unk04--;
+            swimmer->unk02++;
+            if (swimmer->unk02 == 50) {
+                swimmer->unk20 = 500.0f;
+                func_8001C258_main(D_8010B8E0_swinging_with_sharks[43], 4, 0);
+                Hu3DModelRotSet(D_8010B8E0_swinging_with_sharks[43], CRot.x, CRot.y, CRot.z);
+                Hu3DModelScaleSet(D_8010B8E0_swinging_with_sharks[43], 4.0f, 4.0f, 4.0f);
+                Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[43], model->pos.x, model->pos.y + 300.0f, model->pos.z);
+            }
+        } else {
+            swimmer->curPos.y = sindf(swimmer->unk20) * 5.0f + swimmer->pos.y - 50.0f;
+            swimmer->unk20 += 10.0f;
+            if (swimmer->unk20 > 1440.0f) {
+                swimmer->unk20 -= 1440.0f;
+            }
+            Hu3DModelPosSet(swimmer->model, swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z);
+            if (swimmer->unk02 > 60) {
+                func_8001C258_main(D_8010B8E0_swinging_with_sharks[i + 8], 4, 4);
+                func_8001C258_main(D_8010B8E0_swinging_with_sharks[i + 13], 4, 4);
+            } else {
+                swimmer->unk02++;
+            }
+            if (swimmer->unk02 == 60) {
+                omAddObj(900, 0, 0, -1, func_80108474_swinging_with_sharks);
+            }
+            Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 8], model->pos.x, model->pos.y, model->pos.z - ((i & 1) * 10 + 80));
+            Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 13], model->pos.x, model->pos.y, model->pos.z - ((i & 1) * 10 + 80));
+        }
+    }
+    if (D_8010B9E0_swinging_with_sharks < 3) {
+        for (i = 0; i < 5; i++) {
+            if (i != D_8010B9DE_swinging_with_sharks) {
+                swimmer = &D_8010B9F0_swinging_with_sharks[i];
+                swimmer->curPos.x = sindf(swimmer->unk20 / 4.0f) * 50.0f + swimmer->pos.x;
+                swimmer->curPos.y = sindf(swimmer->unk20) * 10.0f + swimmer->pos.y;
+                swimmer->curPos.z = swimmer->pos.z;
+                swimmer->unk20 += 10.0f;
+                if (swimmer->unk20 > 1440.0f) {
+                    swimmer->unk20 -= 1440.0f;
+                }
+                Hu3DModelPosSet(swimmer->model, swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z);
+                HmfModelData[swimmer->model].rot.z = sindf(swimmer->unk20 / 2.0f) * 5.0f;
+                Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 8], swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z - ((i & 1) * 10 + 80));
+                HmfModelData[D_8010B8E0_swinging_with_sharks[i + 8]].rot.z = sindf(swimmer->unk20 / 2.0f) * 5.0f;
+                Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 13], swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z - ((i & 1) * 10 + 80));
+                HmfModelData[D_8010B8E0_swinging_with_sharks[i + 13]].rot.z = sindf(swimmer->unk20 / 2.0f) * 5.0f;
+            }
+        }
+    } else {
+        for (i = 0; i < 5; i++) {
+            swimmer = &D_8010B9F0_swinging_with_sharks[i];
+            if (i == D_8010B9DE_swinging_with_sharks || swimmer->curPos.y < -1500.0f) {
+                continue;
+            }
+            if (swimmer->curPos.y > -80.0f) {
+                swimmer->curPos.y -= 4.0f;
+                swimmer->unk20 = 0.0f;
+                swimmer->unk04 = (u8)(rand8() & 0xF) - 8;
+                HmfModelData[swimmer->model].rot.z = 0.0f;
+                scale = swimmer->curPos.y * 0.0125f + 1.0f;
+                Hu3DModelScaleSet(D_8010B8E0_swinging_with_sharks[i + 13], scale, scale, scale);
+                Hu3DModelScaleSet(D_8010B8E0_swinging_with_sharks[i + 8], scale, scale, scale);
+                Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 13], swimmer->curPos.x, 0.0f, swimmer->curPos.z - ((i & 1) * 10 + 80));
+                HmfModelData[D_8010B8E0_swinging_with_sharks[i + 13]].rot.z = 0.0f;
+                Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 8], swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z - ((i & 1) * 10 + 80));
+                HmfModelData[D_8010B8E0_swinging_with_sharks[i + 8]].rot.z = 0.0f;
+                if (swimmer->curPos.y <= -80.0f) {
+                    func_8001C258_main(D_8010B8E0_swinging_with_sharks[i + 23], 4, 0);
+                    Hu3DModelPosSet(D_8010B8E0_swinging_with_sharks[i + 23], swimmer->curPos.x, 0.0f, swimmer->curPos.z);
+                    func_8001C92C_main(D_8010B8E0_swinging_with_sharks[i + 23], 1.0f);
+                    Hu3DModelScaleSet(D_8010B8E0_swinging_with_sharks[i + 23], 1.0f, 1.0f, 1.0f);
+                }
+            } else {
+                func_8001C258_main(D_8010B8E0_swinging_with_sharks[i + 8], 4, 4);
+                func_8001C258_main(D_8010B8E0_swinging_with_sharks[i + 13], 4, 4);
+                swimmer->curPos.y -= 8.0f;
+                swimmer->unk20 += swimmer->unk04 / 10.0f;
+                HmfModelData[swimmer->model].rot.z = swimmer->unk20;
+            }
+            Hu3DModelPosSet(swimmer->model, swimmer->curPos.x, swimmer->curPos.y, swimmer->curPos.z);
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        swimmer = &D_8010B9F0_swinging_with_sharks[i];
+        id = D_8010B8E0_swinging_with_sharks[i + 18];
+        if (swimmer->unk24 <= 90) {
+            Hu3DModelPosSet(id, swimmer->curPos.x, 0.0f, swimmer->curPos.z);
+            scale = sindf((s16)(swimmer->unk24 % 90)) + 0.8f;
+            Hu3DModelScaleSet(id, scale, scale, scale);
+            func_8001F9E4_main(id, 255.0f - swimmer->unk24 * 2.8333333f);
+            swimmer->unk24 += 2;
+            if (swimmer->unk24 > 90) {
+                if (swimmer->curPos.y < -50.0f && D_8010B9DE_swinging_with_sharks != i) {
+                    swimmer->unk24 = 90;
+                } else {
+                    swimmer->unk24 = 0;
+                }
+            }
+        }
+    }
+}
 
 extern s32 D_8010B430_swinging_with_sharks[];
 s16 SprModelRead(s32, s32, s32);
