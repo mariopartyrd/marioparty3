@@ -180,6 +180,8 @@ extern SlapdownWork D_8010B05C_slapdown[];
 
 extern SlapdownWork D_8010B05C_slapdown[];
 
+extern SlapdownWork D_8010ABB8_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -956,7 +958,183 @@ void func_80108420_slapdown(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801084BC_slapdown);
+void func_801084BC_slapdown(omObjData *obj) {
+    SlapdownWork *wk[9];
+    omObjData *ob[9];
+    SlapdownWork *w = &D_8010ABB8_slapdown[obj->work[0]];
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 9; i++) {
+        wk[i] = &D_8010ABB8_slapdown[i];
+        ob[i] = wk[i]->obj;
+    }
+    if (obj->work[0] == 0) {
+        D_8010AA4C_slapdown = func_801059BC_slapdown(D_8010AA4C_slapdown, 25.0f);
+    }
+    switch (D_8010AA6E_slapdown) {
+        case 2:
+            if (obj->work[0] == 8 && D_8010AA9A_slapdown == 0) {
+                D_8010AA9A_slapdown = 1;
+                j = rand8() % 9;
+                if (wk[j]->unk_06 == D_8010AA72_slapdown) {
+                    j = rand8() % 9;
+                    if (wk[j]->unk_06 == D_8010AA72_slapdown) {
+                        D_8010AA30_slapdown = 1;
+                    } else {
+                        D_8010AA30_slapdown = 0;
+                    }
+                } else {
+                    D_8010AA30_slapdown = 0;
+                }
+                wk[j]->unk_04 = 1;
+            }
+            break;
+        case 3:
+            obj->rot.z = D_8010AA4C_slapdown;
+            D_8010AA76_slapdown = 1;
+            if (D_8010AA74_slapdown <= 60 && obj->work[0] == 8) {
+                for (i = 0; i < 9; i++) {
+                    if (wk[i]->unk_04 == 1) {
+                        D_8010AA50_slapdown = 3;
+                    }
+                }
+            }
+            break;
+        case 4:
+            if (w->unk_04 == 1) {
+                switch (w->unk_08) {
+                    case 0:
+                        obj->rot.z = D_8010AA4C_slapdown;
+                        if (D_8010AA4C_slapdown >= 150.0f) {
+                            if (D_8010AA4C_slapdown <= 180.0f) {
+                                w->unk_08 = 1;
+                            }
+                        }
+                        break;
+                    case 1:
+                        obj->rot.z = D_8010AA4C_slapdown;
+                        if (D_8010AA4C_slapdown >= 0.0f) {
+                            if (D_8010AA4C_slapdown <= 30.0f) {
+                                HuAudFXPlay(0x480);
+                                func_80108380_slapdown(obj, w->unk_06);
+                                obj->rot.z = 0.0f;
+                                D_8010AA50_slapdown = 4;
+                                w->unk_08 = 0;
+                            }
+                        }
+                        break;
+                }
+            } else {
+                if (D_8010AA76_slapdown == 3) {
+                    D_8010AA76_slapdown = 1;
+                }
+                obj->rot.z = D_8010AA4C_slapdown;
+            }
+            break;
+        case 5:
+            if (w->unk_04 == 1) {
+                if (D_8010AA74_slapdown <= 0) {
+                    obj->rot.z = 0.0f;
+                    if (D_8010AA10_slapdown == 0) {
+                        if (D_8010AA30_slapdown != 1) {
+                            w->unk_04 = 99;
+                            if (D_8010AAA0_slapdown < 3) {
+                                func_80108380_slapdown(obj, 5);
+                                D_8010AA50_slapdown = 5;
+                            } else {
+                                w->unk_04 = 100;
+                                D_8010AA50_slapdown = 5;
+                            }
+                        } else {
+                            w->unk_04 = 100;
+                            D_8010AA50_slapdown = 5;
+                        }
+                    }
+                }
+            } else {
+                if (D_8010AA74_slapdown <= 0) {
+                    switch (w->unk_08) {
+                        case 0:
+                            obj->rot.z = D_8010AA4C_slapdown;
+                            if (D_8010AA4C_slapdown >= 0.0f) {
+                                if (D_8010AA4C_slapdown <= 30.0f) {
+                                    w->unk_08 = 1;
+                                }
+                            }
+                            break;
+                        case 1:
+                            if (D_8010AA76_slapdown == 1) {
+                                D_8010AA76_slapdown = 0;
+                            }
+                            obj->rot.z = 0.0f;
+                            break;
+                    }
+                } else {
+                    obj->rot.z = D_8010AA4C_slapdown;
+                }
+            }
+            if (obj->work[0] == 8 && D_8010AA50_slapdown == 5 && D_8010AA30_slapdown != 1) {
+                j = rand8() % 9;
+                while (1) {
+                    if (wk[j]->unk_04 == 0) {
+                        break;
+                    }
+                    j++;
+                    if (j >= 9) {
+                        j = 0;
+                    }
+                }
+                wk[j]->unk_04 = 1;
+                for (i = 0; i < 9; i++) {
+                    wk[i]->unk_08 = 0;
+                }
+            }
+            break;
+        case 6:
+        case 7:
+            if (w->unk_04 == 100) {
+                obj->rot.z = 0.0f;
+            } else {
+                switch (w->unk_08) {
+                    case 0:
+                        if (obj->rot.z >= 0.0f && obj->rot.z <= 30.0f) {
+                            w->unk_08 = 1;
+                        } else {
+                            obj->rot.z = D_8010AA4C_slapdown;
+                        }
+                        break;
+                    case 1:
+                        if (D_8010AA76_slapdown == 1) {
+                            D_8010AA76_slapdown = 0;
+                        }
+                        obj->rot.z = 0.0f;
+                        break;
+                }
+            }
+            break;
+    }
+    if (obj->work[0] == 8) {
+        switch (D_8010AA76_slapdown) {
+            case 0:
+                if (D_8010AA14_slapdown != -1) {
+                    HuAudFXStop(D_8010AA14_slapdown);
+                    D_8010AA14_slapdown = -1;
+                    D_8010AA76_slapdown = 2;
+                }
+                break;
+            case 1:
+                if (D_8010AA14_slapdown == -1) {
+                    D_8010AA14_slapdown = HuAudFXPlay(0x47A);
+                }
+                break;
+            case 2:
+                HuAudFXPlay(0x480);
+                D_8010AA76_slapdown = 3;
+                break;
+        }
+    }
+}
 
 extern SlapdownWork D_8010ABB8_slapdown[];
 
