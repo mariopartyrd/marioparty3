@@ -18,7 +18,8 @@ typedef struct {
     /* 0x00C */ s32 unk0C;
     /* 0x010 */ s32 unk10;
     /* 0x014 */ s32 unk14;
-    /* 0x018 */ char unk18[0x1C];
+    /* 0x018 */ char unk18[9];
+    /* 0x021 */ u8 unk21[0x13];
     /* 0x034 */ f32 unk34;
     /* 0x038 */ f32 unk38;
     /* 0x03C */ f32 unk3C;
@@ -34,7 +35,9 @@ typedef struct {
     /* 0x057 */ s8 unk57;
     /* 0x058 */ char unk58[1];
     /* 0x059 */ s8 unk59;
-    /* 0x05A */ char unk5A[6];
+    /* 0x05A */ s8 unk5A;
+    /* 0x05B */ s8 unk5B;
+    /* 0x05C */ char unk5C[4];
     /* 0x060 */ s32 unk60;
     /* 0x064 */ f32 unk64;
     /* 0x068 */ f32 unk68;

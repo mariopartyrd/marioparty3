@@ -87,7 +87,6 @@ typedef struct MinigameE23E0Work {
 
 void func_8001F450_main(s16, s16, f32);
 
-void func_800E341C_minigame(void *, f32, f32);
 
 typedef struct MinigameArea {
     /* 0x00 */ char unk00[0x42];
@@ -100,13 +99,19 @@ typedef struct MinigameArea {
 } MinigameArea;
 
 typedef struct MinigameSeWork {
-    /* 0x00 */ char unk00[0x59];
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rotY;
+    /* 0x40 */ f32 speed;
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[7];
     /* 0x59 */ s8 unk59;
     /* 0x5A */ char unk5A[0x6A];
     /* 0xC4 */ s8 unkC4;
     /* 0xC5 */ s8 unkC5;
 } MinigameSeWork;
 extern s16 D_800EBE10_minigame[];
+void func_800E341C_minigame(MinigameSeWork *, f32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
@@ -306,7 +311,18 @@ void func_800E1594_minigame(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1718_minigame);
+void func_800146DC_main(s16, s32, s32);
+
+void func_800E1718_minigame(omObjData *obj, u8 index, s32 dataNum, s32 arg3, s32 arg4) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+    u8 spr = SprModelRead(dataNum, arg3, arg4);
+
+    obj->model[index] = D_800CBB60_main[spr].model;
+    work->unk21[index] = spr;
+    func_8001C2FC_main(D_800CBB60_main[spr].model, 0x70000000, 0x70000000);
+    func_800146DC_main(spr, 4, 4);
+}
+
 
 void func_800E17D4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->trans.x = x;
@@ -504,7 +520,23 @@ void func_800E1BA8_minigame(omObjData *arg0, u32 arg1, s32 arg2, u16 arg3, s32 a
     D_800EB784_minigame[temp_s0->unk59][13] = var_a0 + 0xB8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E210C_minigame);
+extern s32 D_800A178C_main[][6];
+
+s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
+s32 func_80017B6C_main(s16, s16, s16);
+
+void func_800E210C_minigame(omObjData *obj, s32 model, s32 motion) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+    s32 chr;
+    s32 base;
+
+    work->unk5A = model;
+    work->unk5B = motion;
+    chr = GwPlayer[work->unk59].chr;
+    base = D_800A178C_main[chr][0];
+    func_80017790_main(model, motion, chr, base | func_80017B6C_main(chr, motion, 0));
+}
+
 
 extern s32 D_800EB820_minigame[][7];
 extern s32 D_800A178C_main[][6];
@@ -670,7 +702,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E30B8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E317C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E341C_minigame);
+void func_800E341C_minigame(MinigameSeWork *work, f32 x, f32 z) {
+    if (func_800E2ED4_minigame(sindf(work->rotY), cosdf(work->rotY), x, z) >= 0.0f) {
+        work->speed = D_800EB764_minigame;
+    } else {
+        work->speed = -D_800EB764_minigame;
+    }
+    work->flags |= 8;
+    func_800E19FC_minigame(work, 7);
+}
+
 
 void func_800E34D8_minigame(omObjData *a, omObjData *b) {
     void *bData = b->data;
