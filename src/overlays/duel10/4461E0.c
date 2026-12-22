@@ -373,6 +373,12 @@ extern Process *D_80114CD8_duel10;
 void func_8010F070_duel10(void);
 void func_8010EF98_duel10(void);
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+void func_800E14B0_minigame(s8, s32);
+void func_800EA788_name_81(s16, s8);
+void func_800EAFC4_name_81(s32);
+s32 func_800FD498_name_81(void);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -3019,7 +3025,81 @@ void func_8010E8D4_duel10(void) {
     func_8010E4B4_duel10(-1, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E8F4_duel10);
+void func_8010E8F4_duel10(void) {
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    Process *process = HuPrcCurrentGet();
+    s16 spaceIndex = MBDMasuLinkMasuIdGet(player->clink, player->cidx);
+    SpaceData *space = MBDMasuGet(spaceIndex);
+    Vec dir;
+    Vec pos;
+    Object *partner;
+    s32 coins;
+
+    switch (space->space_type) {
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+            coins = func_800FD498_name_81();
+            if (space->space_type - 11 == GwPlayer[system->current_player_index].chr) {
+                func_800E14D8_name_81(system->current_player_index, coins);
+                func_800F7378_name_81(system->current_player_index, coins);
+                HuPrcSleep(30);
+                break;
+            }
+            if (player->stats.prize.gamblePrize == 2 || player->stats.prize.duelNo == 2) {
+                if (player->stats.prize.duelNo == 2) {
+                    partner = MBDGetPlayerPartnerRef(system->current_player_index, 1);
+                } else {
+                    partner = MBDGetPlayerPartnerRef(system->current_player_index, 0);
+                }
+                HuPrcChildLink(process, MBDCameraZoomMotStart(2.0f));
+                HuPrcChildWait();
+                HuVecCopy3F(&pos, &player->player_obj->coords);
+                func_800FC888_name_81(4);
+                func_800FC8C4_name_81(&pos);
+                HuPrcChildLink(process, func_800EC1E4_name_81(&pos, &partner->coords, &pos, 2.0f));
+                HuPrcChildWait();
+                func_800EB7BC_name_81(&dir);
+                func_800EBC60_name_81(&partner->rot, &dir, &partner->rot, 8);
+                HuPrcSleep(8);
+                func_800FAD04_name_81(2);
+                func_800FAE18_name_81(partner, 1, 0);
+                func_800EFABC_name_81(partner);
+                func_800D90D0_name_81(partner, -1, 2);
+                func_800FADB4_name_81();
+                func_800EAFC4_name_81(0x1F1C);
+                break;
+            }
+            if (GwPlayer[system->current_player_index].coin == 0) {
+                coins = 0;
+                func_800EAFC4_name_81(0x1F1B);
+            } else if (GwPlayer[system->current_player_index].coin < coins) {
+                coins = GwPlayer[system->current_player_index].coin;
+            }
+            if (coins != 0) {
+                func_800E14D8_name_81(system->current_player_index, -coins);
+                func_800F7378_name_81(system->current_player_index, -coins);
+                HuPrcSleep(30);
+                func_800E14B0_minigame(system->current_player_index ^ 1, coins);
+                func_800F7378_name_81((s8)(system->current_player_index ^ 1), coins);
+                HuPrcSleep(30);
+            }
+            break;
+        case 6:
+            HuPrcSleep(8);
+            func_800EA788_name_81(spaceIndex, system->current_player_index);
+            func_800EA7D4_name_81();
+            func_800EA97C_name_81();
+            HuAudFXPlay(0x201);
+            break;
+    }
+}
 
 void func_8010EC1C_duel10(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
