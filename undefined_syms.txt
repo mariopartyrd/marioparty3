@@ -93,3 +93,4 @@ D_801112B0_rockin_raceway = 0x801112B0;
 D_8010DCB2_aces_high = 0x8010DCB2;
 D_8010C404_hide_and_sneak = 0x8010C404;
 D_80101100_name_81 = 0x80101100;
+D_8010BEEA_swing_n_swipe = 0x8010BEEA;
