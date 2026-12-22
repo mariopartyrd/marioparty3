@@ -70,3 +70,4 @@ D_8010CC26_game_guys_sweet_surprise = 0x8010CC26;
 D_8010E172_hide_and_sneak = 0x8010E172;
 D_8010D1C2_game_guys_lucky_7 = 0x8010D1C2;
 D_8010D1D2_game_guys_lucky_7 = 0x8010D1D2;
+D_8010D1C6_game_guys_lucky_7 = 0x8010D1C6;
