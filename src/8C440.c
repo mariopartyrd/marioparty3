@@ -85,4 +85,25 @@ void func_8008B840_main(Mtx *m, f32 angle, Mtx *out) {
     out->m[3][1] = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/8C440", func_8008BD90_main);
+// Rotate a float matrix about the Y axis: dst = RotY(angle) * src
+void func_8008BD90_main(const f32 src[4][4], f32 angle, f32 dst[4][4]) {
+    f32 s, c;
+
+    sincosdf(angle, &s, &c);
+    dst[0][0] = src[0][0] * c - src[2][0] * s;
+    dst[0][1] = src[0][1] * c - src[2][1] * s;
+    dst[0][2] = src[0][2] * c - src[2][2] * s;
+    dst[0][3] = src[0][3] * c - src[2][3] * s;
+    dst[1][0] = src[1][0];
+    dst[1][1] = src[1][1];
+    dst[1][2] = src[1][2];
+    dst[1][3] = src[1][3];
+    dst[2][0] = src[0][0] * s + src[2][0] * c;
+    dst[2][1] = src[0][1] * s + src[2][1] * c;
+    dst[2][2] = src[0][2] * s + src[2][2] * c;
+    dst[2][3] = src[0][3] * s + src[2][3] * c;
+    dst[3][0] = src[3][0];
+    dst[3][1] = src[3][1];
+    dst[3][2] = src[3][2];
+    dst[3][3] = src[3][3];
+}

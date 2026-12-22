@@ -173,7 +173,9 @@ build/src/2.0L/audio/%.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_MIPS_SZLONG=32 
 build/src/2.0L/audio/%.c.o: CPPFLAGS = -I include -I include/PR -I include/gcc -I $(BUILD_DIR)/include -I src -DNDEBUG -D_MIPS_SZLONG=32 -DF3DEX_GBI_2
 build/src/8A6B0.c.o: OPTFLAGS = -O2 #Could also be -O3?
 build/src/8ACD0.c.o: OPTFLAGS = -O2
+build/src/8ADB0.c.o: OPTFLAGS = -O2
 build/src/8AA90.c.o: OPTFLAGS = -O2
+build/src/8AF30.c.o: OPTFLAGS = -O2
 build/src/8DEC0.c.o: OPTFLAGS = -O2
 build/src/8B0C0.c.o: OPTFLAGS = -O2
 build/src/8B1C0.c.o: OPTFLAGS = -O2
@@ -187,7 +189,9 @@ build/src/2.0L/io/sptask.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/pimgr.c.o: OPTFLAGS = -O2
 build/src/8B560.c.o: OPTFLAGS = -O2
 build/src/8BF00.c.o: OPTFLAGS = -O2
+build/src/8C2B0.c.o: OPTFLAGS = -O2
 build/src/89FB0.c.o: OPTFLAGS = -O2
+build/src/8B960.c.o: OPTFLAGS = -O2
 build/src/89510.c.o: OPTFLAGS = -O2
 build/src/898B0.c.o: OPTFLAGS = -O2
 build/src/6E960.c.o: OPTFLAGS = -O2
@@ -249,6 +253,7 @@ build/src/70420.c.o: OPTFLAGS = -O2
 build/src/6C9F0.c.o: OPTFLAGS = -O2
 build/src/6DF70.c.o: OPTFLAGS = -O2
 build/src/89120.c.o: OPTFLAGS = -O2
+build/src/88E10.c.o: OPTFLAGS = -O2
 build/src/8D790.c.o: OPTFLAGS = -O2
 build/src/8D860.c.o: OPTFLAGS = -O2
 build/src/8E1D0.c.o: OPTFLAGS = -O2
@@ -349,6 +354,7 @@ build/src/overlays/ovl_80_shared_board/ECA50.c.o: CFLAGS = -G0 -mips3 -mgp32 -mf
 #
 # by stripping the blank newline, this will cause functions with nop issues to match
 NOP_OBJECTS := \
+	build/src/89170.c.o \
 	build/src/14EA0.c.o \
 	build/src/13F90.c.o \
 	build/src/hmfman.c.o \
