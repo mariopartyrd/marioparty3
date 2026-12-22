@@ -7457,7 +7457,126 @@ void func_801191C0_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119610_w05);
+typedef struct W05MasuEventWork {
+    /* 0x00 */ s32 player;
+    /* 0x04 */ s32 arg;
+    /* 0x08 */ s32 order;
+    /* 0x0C */ s32 kind;
+    /* 0x10 */ char unk10[0x10];
+} W05MasuEventWork;
+extern Object *D_801207CC_w05;
+Process *func_800ED75C_shared_board(Vec *, Vec *, Vec *, f32);
+Process *func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
+extern Vec2f D_8011EF50_w05;
+extern Vec2f D_8011EF70_w05;
+extern u8 D_8011EE48_w05[];
+
+void func_80119610_w05(void) {
+    Vec pos;
+    W05MasuEventWork *work;
+    Object *target;
+    Object *obj;
+    GW_PLAYER *player;
+    Process *proc;
+    SpaceData *from;
+    SpaceData *to;
+    Vec2f *offset;
+    s32 order;
+    s32 type;
+    s32 mess;
+
+    work = HuPrcCurrentGet()->user_data;
+    target = D_801207CC_w05;
+    player = MBPlayerGet(work->player);
+    obj = player->player_obj;
+    order = work->order;
+    type = work->kind;
+    proc = HuPrcCurrentGet();
+    switch (type) {
+        case 0:
+            mess = 0x92;
+            break;
+        case 1:
+            mess = 0x91;
+            break;
+        case 2:
+            mess = 0x90;
+            break;
+        default:
+            mess = 0x8F;
+            break;
+    }
+    func_800ED20C_shared_board((s16)work->player, 8, mess);
+    while (HuVecDistance(&obj->coords, &target->coords) > order * 20.0f + 30.0f) {
+        HuPrcVSleep();
+    }
+    func_8004ACE0_main(0x286, work->player);
+    if (work->player == GwSystem.current_player_index) {
+        MBPlayerMotionSet(-1, 1, 2);
+    } else {
+        MBMotionSet(obj, 1, 2);
+    }
+    switch (type) {
+        case 0:
+            from = MBMasuGet(0x35);
+            to = MBMasuGet(0x36);
+            break;
+        case 1:
+            from = MBMasuGet(0x1A);
+            to = MBMasuGet(0x1B);
+            break;
+        case 2:
+            from = MBMasuGet(0x40);
+            to = MBMasuGet(0x43);
+            break;
+        default:
+            from = MBMasuGet(0x10);
+            to = MBMasuGet(0x11);
+            break;
+    }
+    HuVecCopy3F(&pos, &from->coords);
+    MBVecDirGet(&obj->coords, &pos, &obj->rot);
+    HuPrcChildLink(proc, func_800ED75C_shared_board(&obj->coords, &pos, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    HuVecCopy3F(&pos, &from->coords);
+    if (type == 2) {
+        pos.z += -30.0f;
+    } else {
+        pos.z += 30.0f;
+    }
+    MBVecDirGet(&obj->coords, &pos, &obj->rot);
+    HuPrcChildLink(proc, func_800ED5E0_shared_board(&obj->coords, &pos, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    MBPlayerMotionSet(-1, -1, 2);
+    if (type == 2) {
+        HuVecCopyXYZ(&pos, -1.0f, 0.0f, 0.5f);
+    } else {
+        HuVecCopyXYZ(&pos, 1.0f, 0.0f, -0.5f);
+    }
+    func_800ED128_shared_board(&player->player_obj->rot, &pos, &player->player_obj->rot, 5);
+    HuPrcSleep(0x1E);
+    MBPlayerMotionSet(-1, 0, 2);
+    HuVecCopy3F(&pos, &to->coords);
+    if (type == 2) {
+        pos.x += D_8011EF50_w05.x;
+        pos.z += D_8011EF50_w05.y;
+    } else {
+        pos.x += D_8011EF70_w05.x;
+        pos.z += D_8011EF70_w05.y;
+    }
+    MBVecDirGet(&obj->coords, &pos, &obj->rot);
+    HuPrcChildLink(proc, func_800ED5E0_shared_board(&obj->coords, &pos, &obj->coords, 1.5f));
+    HuPrcChildWait();
+    if (work->player == GwSystem.current_player_index) {
+        MBPlayerMotionSet(-1, -1, 2);
+    } else {
+        MBMotionSet(obj, -1, 2);
+    }
+    HuVecCopyXYZ(&pos, 0.0f, 0.0f, 1.0f);
+    func_800ED128_shared_board(&player->player_obj->rot, &pos, &player->player_obj->rot, 5);
+    func_801178B4_w05((u8 *)player, type, D_8011EE48_w05);
+    omDelPrcObj(NULL);
+}
 
 void func_80119A4C_w05(void) {
     Object *obj;
@@ -7950,13 +8069,6 @@ void func_8011A8D8_w05(void) {
     omDelPrcObj(NULL);
 }
 
-typedef struct W05MasuEventWork {
-    /* 0x00 */ s32 player;
-    /* 0x04 */ s32 arg;
-    /* 0x08 */ s32 order;
-    /* 0x0C */ s32 kind;
-    /* 0x10 */ char unk10[0x10];
-} W05MasuEventWork;
 void func_801192AC_w05(void);
 void func_80119610_w05(void);
 
