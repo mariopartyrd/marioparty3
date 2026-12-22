@@ -191,6 +191,8 @@ extern f32 D_8010C670_end_of_the_line[][5];
 extern f32 D_8010C698_end_of_the_line[][5];
 extern Vec D_8010C6C0_end_of_the_line[];
 
+extern f32 D_8010C66C_end_of_the_line;
+
 void func_801059A0_end_of_the_line(void) {
     omObjData *obj;
     s32 i;
@@ -1964,7 +1966,23 @@ void func_8010B640_end_of_the_line(omObjData *obj) {
     Hu3DCamSetPerspective(idx, 33.0f, 80.0f, 20000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010BE24_end_of_the_line);
+void func_8010BE24_end_of_the_line(omObjData *obj) {
+    omObjData *parent = (omObjData *)obj->work[0];
+    EndOfTheLineWork *work = parent->data;
+    s32 idx = work->index;
+    EotlMainWork *main = D_8010C738_end_of_the_line->data;
+
+    if (D_8010C66C_end_of_the_line > 0.9f) {
+        D_8010C66C_end_of_the_line -= 0.01f;
+    }
+    D_8010C7A0_end_of_the_line[idx].x = 400.0f;
+    D_8010C7A0_end_of_the_line[idx].y = 400.0f;
+    D_8010C7A0_end_of_the_line[idx].z = 0.0f;
+    D_8010C788_end_of_the_line[idx].x = D_8010C66C_end_of_the_line * 1660.0f;
+    D_8010C788_end_of_the_line[idx].y = D_8010C66C_end_of_the_line * 1030.0f;
+    D_8010C788_end_of_the_line[idx].z = D_8010C66C_end_of_the_line * 810.0f;
+    func_8000BE5C_main(main->sprA[idx], 1.0f - D_8010C66C_end_of_the_line + 1.0f, 1.0f - D_8010C66C_end_of_the_line + 1.0f);
+}
 
 void func_8010BF64_end_of_the_line(omObjData *obj) {
     omObjData *parent = (omObjData *)obj->work[0];

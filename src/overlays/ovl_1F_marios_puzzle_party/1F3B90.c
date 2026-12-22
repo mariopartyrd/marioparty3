@@ -1075,7 +1075,31 @@ void func_801088F4_marios_puzzle_party(s32 board, MpDropPair *pair) {
     func_80108568_marios_puzzle_party(board, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108A50_marios_puzzle_party);
+s32 func_80108A50_marios_puzzle_party(s32 board, s32 vertical, s32 type, s32 row, s32 col) {
+    s32 count = 0;
+    MarioPuzzleCell *cell;
+
+    if (type != 6) {
+        cell = &D_801102E0_marios_puzzle_party[board][row - 1][col];
+        count = cell->unk0C == type;
+        cell = &D_801102E0_marios_puzzle_party[board][row + 1][col];
+        count += cell->unk0C == type;
+        cell = &D_801102E0_marios_puzzle_party[board][row][col - 1];
+        count += cell->unk0C == type;
+        if (vertical == 1) {
+            cell = &D_801102E0_marios_puzzle_party[board][row - 1][col + 1];
+            count += cell->unk0C == type;
+            cell = &D_801102E0_marios_puzzle_party[board][row + 1][col + 1];
+            count += cell->unk0C == type;
+            cell = &D_801102E0_marios_puzzle_party[board][row][col + 2];
+            count += cell->unk0C == type;
+        } else {
+            cell = &D_801102E0_marios_puzzle_party[board][row][col + 1];
+            count += cell->unk0C == type;
+        }
+    }
+    return count;
+}
 
 extern s32 D_801160E4_marios_puzzle_party;
 void func_8010D290_marios_puzzle_party(s32 board, s32 x, s32 y);
