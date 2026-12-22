@@ -30,7 +30,86 @@ extern u16 D_800EB914_minigame;
 extern u16 D_800EB916_minigame;
 extern u16 D_800EB918_minigame;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
+extern u8 D_800CE20A_main;
+extern s32 omovl;
+extern s32 D_800EB92C_minigame;
+void func_800E6268_minigame(void);
+void func_800E62A8_minigame(void);
+void func_800E6300_minigame(s32, s32);
+void func_800E64B8_minigame(s32, s32);
+void func_800E9C20_minigame(s32, s32);
+void func_800EA0FC_minigame(s32, s32, f32);
+void func_800E9F40_minigame(s32, s32, s32, s32);
+void func_800EA2A8_minigame(s32);
+
+void func_800E5EA0_minigame(D_80111B50_vine_with_me_Struct *arg0) {
+    arg0->unk00 = 0;
+    D_800EBDE0_minigame = arg0;
+    if ((u8)arg0->unk03 == 1) {
+        func_800E62A8_minigame();
+        func_800E6268_minigame();
+        func_800E64B8_minigame(D_800EB91C_minigame, D_800EB920_minigame);
+        func_800E6300_minigame(D_800EB91C_minigame, D_800EB920_minigame + 12);
+        switch ((u32)omovl) {
+            case 0x10:
+                D_800EB92C_minigame = 1;
+                D_800EB92A_minigame = GWMgRecordGet(D_800EB92E_minigame);
+                break;
+            case 0x23:
+                D_800EB92C_minigame = 2;
+                D_800EB92A_minigame = GWMgRecordGet(D_800EB92E_minigame);
+                break;
+            case 0x46:
+                D_800EB92C_minigame = D_800CE20A_main + 5;
+                D_800EB92A_minigame = GWMgRecordGet(D_800EB92E_minigame);
+                break;
+        }
+        func_800E6670_minigame(1, D_800EB92A_minigame);
+        func_800E6670_minigame(0, 0);
+    }
+    switch ((u8)D_800EBDE0_minigame->unk05 & 0xF0) {
+        case 0x80:
+            func_800E9C20_minigame(4, (u8)D_800EBDE0_minigame->unk05 & 0xF);
+            func_800EA0FC_minigame(0, 0, 100.0f);
+            func_800E9F40_minigame(0, 0x18, 0x10, 0);
+            func_800EA2A8_minigame(0);
+            func_800EA0FC_minigame(1, 0, 100.0f);
+            func_800E9F40_minigame(1, 0x128 - ((u8)D_800EBDE0_minigame->unk05 & 0xF) * 10, 0x10, 0);
+            func_800EA2A8_minigame(1);
+            func_800EA0FC_minigame(2, 0, 100.0f);
+            func_800E9F40_minigame(2, 0x18, 0xC8, 0);
+            func_800EA2A8_minigame(2);
+            func_800EA0FC_minigame(3, 0, 100.0f);
+            func_800E9F40_minigame(3, 0x128 - ((u8)D_800EBDE0_minigame->unk05 & 0xF) * 10, 0xC8, 0);
+            func_800EA2A8_minigame(3);
+            break;
+        case 0x40:
+            func_800E9C20_minigame(2, (u8)D_800EBDE0_minigame->unk05 & 0xF);
+            func_800EA0FC_minigame(0, 0, 100.0f);
+            func_800E9F40_minigame(0, 0x18, 0x10, 0);
+            func_800EA2A8_minigame(0);
+            func_800EA0FC_minigame(1, 0, 100.0f);
+            func_800E9F40_minigame(1, 0x128 - ((u8)D_800EBDE0_minigame->unk05 & 0xF) * 10, 0x10, 0);
+            func_800EA2A8_minigame(1);
+            break;
+        case 0x20:
+            func_800E9C20_minigame(2, (u8)D_800EBDE0_minigame->unk05 & 0xF);
+            func_800EA0FC_minigame(0, 0, 100.0f);
+            func_800E9F40_minigame(0, 0x128 - ((u8)D_800EBDE0_minigame->unk05 & 0xF) * 10, 0x10, 0);
+            func_800EA2A8_minigame(0);
+            func_800EA0FC_minigame(1, 0, 100.0f);
+            func_800E9F40_minigame(1, 0x128 - ((u8)D_800EBDE0_minigame->unk05 & 0xF) * 10, 0x82, 0);
+            func_800EA2A8_minigame(1);
+            break;
+    }
+    D_800EB910_minigame = 0;
+    D_800EB912_minigame = 0;
+    D_800EB914_minigame = 0;
+    D_800EB916_minigame = 0;
+    D_800EB918_minigame = 0;
+    D_800EB91A_minigame = 0;
+    D_800EB934_minigame = 0;
+}
 
 void func_800E6248_minigame(s32 arg0, s32 arg1) {
     D_800EB91C_minigame = arg0;

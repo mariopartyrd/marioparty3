@@ -148,7 +148,7 @@ extern u8 D_801116B0_messy_memory[];
 extern u8 D_801116E0_messy_memory[];
 extern MessyMemoryObjSlot D_80111700_messy_memory[];
 extern MessyMemoryObjSlot D_80112FC0_messy_memory[];
-extern MessyMemoryVec2 D_80115D20_messy_memory[];
+extern f32 D_80115D20_messy_memory[][2];
 extern u8 D_80115D76_messy_memory[];
 extern u8 D_80115D90_messy_memory[];
 extern u8 D_80115D9A_messy_memory;
@@ -351,7 +351,6 @@ Gfx **func_801067D0_messy_memory(Gfx **gfx, u8 alpha) {
     *gfx = g;
     return gfx;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106800_messy_memory);
 
@@ -1519,12 +1518,12 @@ void func_8010C478_messy_memory(omObjData *obj) {
                 slot = &D_80111700_messy_memory[idx5];
                 for (i = 0; i < 20; i++) {
                     if (slot->x == D_80110FF4_messy_memory[i].x && slot->y == D_80110FF4_messy_memory[i].y) {
-                        D_80115D20_messy_memory[obj->work[0]].x = D_801110A4_messy_memory[i].x * 2;
-                        D_80115D20_messy_memory[obj->work[0]].y = D_801110A4_messy_memory[i].y * 2;
+                        D_80115D20_messy_memory[obj->work[0]][0] = D_801110A4_messy_memory[i].x * 2;
+                        D_80115D20_messy_memory[obj->work[0]][1] = D_801110A4_messy_memory[i].y * 2;
                     }
                 }
-                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
-                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                slot->x += D_80115D20_messy_memory[obj->work[0]][0];
+                slot->y += D_80115D20_messy_memory[obj->work[0]][1];
                 func_8000BBD4_main(slot->unk42, slot->x, slot->y);
                 slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
                 func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
@@ -1538,8 +1537,8 @@ void func_8010C478_messy_memory(omObjData *obj) {
                     }
                     for (i = 0; i < 20; i++) {
                         if (slot->x == D_80110FF4_messy_memory[i].x && slot->y == D_80110FF4_messy_memory[i].y) {
-                            D_80115D20_messy_memory[obj->work[0]].x = -D_801110A4_messy_memory[i].x;
-                            D_80115D20_messy_memory[obj->work[0]].y = -D_801110A4_messy_memory[i].y;
+                            D_80115D20_messy_memory[obj->work[0]][0] = -D_801110A4_messy_memory[i].x;
+                            D_80115D20_messy_memory[obj->work[0]][1] = -D_801110A4_messy_memory[i].y;
                             slot->x = 160.0f;
                             slot->y = 120.0f;
                         }
@@ -1629,8 +1628,8 @@ void func_8010C478_messy_memory(omObjData *obj) {
             if (obj->work[1] == 4) {
                 idx = obj->work[0] + 48;
                 slot = &D_80111700_messy_memory[idx];
-                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
-                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                slot->x += D_80115D20_messy_memory[obj->work[0]][0];
+                slot->y += D_80115D20_messy_memory[obj->work[0]][1];
                 func_8000BBD4_main(slot->unk42, slot->x, slot->y);
                 slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
                 func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
@@ -1736,12 +1735,12 @@ void func_8010DA64_messy_memory(omObjData *obj) {
             if (obj->work[1] == 4) {
                 for (i = 0; i < 20; i++) {
                     if (cell->x == D_80110FF4_messy_memory[i].x && cell->y == D_80110FF4_messy_memory[i].y) {
-                        D_80115D20_messy_memory[obj->work[0]].x = D_801110A4_messy_memory[i].x * 2.0f;
-                        D_80115D20_messy_memory[obj->work[0]].y = D_801110A4_messy_memory[i].y * 2.0f;
+                        D_80115D20_messy_memory[obj->work[0]][0] = D_801110A4_messy_memory[i].x * 2.0f;
+                        D_80115D20_messy_memory[obj->work[0]][1] = D_801110A4_messy_memory[i].y * 2.0f;
                     }
                 }
-                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
-                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                slot->x += D_80115D20_messy_memory[obj->work[0]][0];
+                slot->y += D_80115D20_messy_memory[obj->work[0]][1];
                 func_8000BBD4_main(slot->unk42, slot->x, slot->y + 2.0f);
                 slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
                 func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
@@ -2281,7 +2280,85 @@ void func_8010FDF0_messy_memory(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801109BC_messy_memory);
+extern s32 D_80111600_messy_memory;
+extern s32 D_80111608_messy_memory[];
+extern s32 D_80111634_messy_memory;
+extern s32 D_8011163C_messy_memory;
+
+void func_801109BC_messy_memory(omObjData *obj) {
+    u8 i;
+    u8 j;
+
+    D_80115D8E_messy_memory = 0x67;
+    D_80115D8C_messy_memory = 0;
+    D_80115D9A_messy_memory = 50;
+    D_80111638_messy_memory = 0;
+    D_801116A0_messy_memory = D_8011165C_messy_memory = 1.0f;
+    D_80111639_messy_memory = 0;
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 2; j++) {
+            D_80115D20_messy_memory[i][j] = 0.0f;
+        }
+    }
+    for (i = 0; i < 10; i++) {
+        D_801116A4_messy_memory[i] = 10;
+    }
+    for (i = 0; i < 20; i++) {
+        D_801116E0_messy_memory[i] = 10;
+    }
+    for (i = 0; i < 4; i++) {
+        D_80115D76_messy_memory[i] = 0;
+    }
+    for (i = 0; i < 10; i++) {
+        D_80115D90_messy_memory[i] = 10;
+    }
+    for (i = 0; i < 4; i++) {
+        D_80111670_messy_memory[i] = 0;
+    }
+    for (i = 0; i < 40; i++) {
+        D_801116B0_messy_memory[i] = 0;
+    }
+    D_8011163A_messy_memory = 0;
+    for (i = 0; i < 4; i++) {
+        D_80115D80_messy_memory[i] = 0;
+    }
+    D_80111600_messy_memory = 0;
+    for (i = 0; i < 4; i++) {
+        D_80111630_messy_memory[i] = 0;
+    }
+    D_8011163B_messy_memory = 0;
+    D_80111675_messy_memory = 0;
+    D_80111674_messy_memory = 0;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 10; j++) {
+            D_80111678_messy_memory[i][j] = 0;
+        }
+    }
+    D_80115D7C_messy_memory = 0.1f;
+    for (i = 0; i < 10; i++) {
+        D_80111608_messy_memory[i] = 0;
+    }
+    D_80111634_messy_memory = 0;
+    D_8011163C_messy_memory = 0;
+    for (i = 0; i < 4; i++) {
+        D_80115D84_messy_memory[i] = -1;
+    }
+    D_80115D70_messy_memory = 0;
+    D_80111650_messy_memory = 0;
+    func_8010FC90_messy_memory();
+    func_80106588_messy_memory();
+    func_801061AC_messy_memory();
+    func_8010B4CC_messy_memory();
+    func_8010D910_messy_memory();
+    func_8010EE6C_messy_memory();
+    func_8010F644_messy_memory();
+    func_8010F15C_messy_memory();
+    func_8010C37C_messy_memory();
+    func_8010FBB0_messy_memory();
+    func_8010E500_messy_memory();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010FDF0_messy_memory;
+}
 
 void func_80110D48_messy_memory(void) {
 }
