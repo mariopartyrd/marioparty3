@@ -2078,7 +2078,27 @@ s32 func_8010BD5C_spotlight_swim(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BDE0_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BFD0_spotlight_swim);
+void func_8010BFD0_spotlight_swim(u32 *buf, s32 w, s32 h) {
+    s32 x;
+    s32 y;
+    s32 col;
+    s32 row;
+    u32 light;
+    s32 offset;
+
+    w /= 2;
+    h /= 2;
+    for (y = h, row = 0; y < h + 32; y++, row++) {
+        offset = y * 160;
+        for (x = w, col = 0; x < w + 32; x++, col++) {
+            light = D_8010CDC8_spotlight_swim[row][col] << 4;
+            if (light > D_8010D47C_spotlight_swim) {
+                light = D_8010D47C_spotlight_swim;
+            }
+            *(buf + x + offset) = light + D_8010D448_spotlight_swim;
+        }
+    }
+}
 
 void func_8010C094_spotlight_swim(omObjData *obj) {
     SpotSwimLight *light;

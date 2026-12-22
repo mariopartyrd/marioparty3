@@ -1565,7 +1565,36 @@ s16 func_8010B8EC_swing_n_swipe(s32 id) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B920_swing_n_swipe);
+s16 func_8010B920_swing_n_swipe(void) {
+    omObjData *obj = D_8010C140_swing_n_swipe;
+    f32 x;
+    f32 z;
+    f32 postX;
+    f32 postZ;
+    f32 dx;
+    f32 dz;
+    s16 i;
+
+    x = obj->trans.x + cosdf(obj->rot.y - 90.0f) * 50.0f;
+    z = obj->trans.z - sindf(obj->rot.y - 90.0f) * 50.0f;
+    for (i = 0; i < 5; i++) {
+        postX = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x;
+        postZ = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z;
+        dx = x - postX;
+        dz = z - postZ;
+        // Both arms are the same: the target loads an unused 3 before the loop, left over from a test like this one.
+        if (D_8010C170_swing_n_swipe[i].model == 3) {
+            if (HuSqrtf(dx * dx + dz * dz) < 100.0f) {
+                return 1;
+            }
+        } else {
+            if (HuSqrtf(dx * dx + dz * dz) < 100.0f) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 s16 func_8010BA40_swing_n_swipe(s16 index) {
     omObjData *obj = D_8010C140_swing_n_swipe;

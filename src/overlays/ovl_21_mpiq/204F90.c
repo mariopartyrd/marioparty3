@@ -1909,7 +1909,35 @@ s32 func_8010AEDC_mpiq(s32 index) {
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AFAC_mpiq);
+s32 func_8010AFAC_mpiq(s32 index, s32 count, s32 offset, s32 step) {
+    s32 tries = 0;
+    s32 base;
+    s32 value;
+    s32 found;
+    s32 i;
+    s32 done;
+
+    for (;;) {
+        base = ((u8)rand8() % count + offset) * step;
+        found = 0;
+        for (i = 0; i < 3; i++) {
+            value = base + D_8010D010_mpiq;
+            if (value == D_8010CB00_mpiq[index][i] || value == D_8010D010_mpiq || value <= 0) {
+                found++;
+                break;
+            }
+        }
+        if (found == 0) {
+            break;
+        }
+        done = D_8010C9F8_mpiq != 0 && tries == 100;
+        tries++;
+        if (done) {
+            break;
+        }
+    }
+    return value;
+}
 
 typedef struct {
     char unk00[0xC];

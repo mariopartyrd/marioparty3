@@ -125,7 +125,6 @@ void func_801082E0_motor_rooter(FuncContext *ctx);
 void func_80108BF0_motor_rooter(FuncContext *ctx);
 void func_8010CD84_motor_rooter(Vec *, s16);
 s16 func_8010D03C_motor_rooter(f32);
-void func_8010D0AC_motor_rooter(f32 *, s16, f32);
 void func_8010D2E4_motor_rooter(s32);
 
 // BSS
@@ -136,6 +135,12 @@ typedef struct MotorPathPoint {
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 dist;
 } MotorPathPoint; // sizeof 0x24
+typedef struct MotorPathPose {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ Vec rot;
+} MotorPathPose; // sizeof 0x1C
+MotorPathPose func_8010D0AC_motor_rooter(s16, f32);
 extern MotorPathPoint *D_801137C0_motor_rooter;
 extern MinigameData *m254_minigame; // D_801137C4_motor_rooter
 extern D_801137C8_motor_rooter_Struct *D_801137C8_motor_rooter;
@@ -873,7 +878,7 @@ void m254_InitCamera(FuncContext *ctx) {
 void func_801082E0_motor_rooter(FuncContext *ctx) {
     PlayerView *view;
     D_801137C8_motor_rooter_Struct *var_s1;
-    f32 sp10[7];
+    MotorPathPose pose;
     s16 temp_v0;
     s16 i;
 
@@ -884,13 +889,13 @@ void func_801082E0_motor_rooter(FuncContext *ctx) {
             continue;
         }
         temp_v0 = func_8010D03C_motor_rooter(var_s1->unk0C);
-        func_8010D0AC_motor_rooter(sp10, temp_v0, var_s1->unk0C);
-        CenterM[i].x = sp10[1];
-        CenterM[i].y = sp10[2];
-        CenterM[i].z = sp10[3];
-        CRotM[i].x = sp10[4] - 180.0f;
-        CRotM[i].y = sp10[5];
-        CRotM[i].z = sp10[6];
+        pose = func_8010D0AC_motor_rooter(temp_v0, var_s1->unk0C);
+        CenterM[i].x = pose.pos.x;
+        CenterM[i].y = pose.pos.y;
+        CenterM[i].z = pose.pos.z;
+        CRotM[i].x = pose.rot.x - 180.0f;
+        CRotM[i].y = pose.rot.y;
+        CRotM[i].z = pose.rot.z;
         if (CRotM[i].x > 360.0f) {
             CRotM[i].x -= 360.0f;
         } else if (CRotM[i].x < 0.0f) {
@@ -910,15 +915,15 @@ void func_80108514_motor_rooter(FuncContext *ctx) {
     D_801137C8_motor_rooter_Struct *player = ctx->data;
     omObjData *object = player->unk00;
     s16 view = object->work[0];
-    f32 pos[7];
+    MotorPathPose pose;
     f32 t;
     s32 motion;
 
     if (ctx->state == 0) {
-        func_8010D0AC_motor_rooter(pos, func_8010D03C_motor_rooter(player->unk0C + D_80113658_motor_rooter), player->unk0C + D_80113658_motor_rooter);
-        ctx->work.f32[0] = pos[1];
-        ctx->work.f32[1] = pos[2] - 30.0;
-        ctx->work.f32[2] = pos[3];
+        pose = func_8010D0AC_motor_rooter(func_8010D03C_motor_rooter(player->unk0C + D_80113658_motor_rooter), player->unk0C + D_80113658_motor_rooter);
+        ctx->work.f32[0] = pose.pos.x;
+        ctx->work.f32[1] = pose.pos.y - 30.0;
+        ctx->work.f32[2] = pose.pos.z;
         player->unk58.x = CenterM[view].x;
         player->unk58.y = CenterM[view].y;
         player->unk58.z = CenterM[view].z;
@@ -2012,14 +2017,14 @@ void func_80108514_motor_rooter(FuncContext *ctx);
 void func_8010C44C_motor_rooter(FuncContext *ctx) {
     D_801137C8_motor_rooter_Struct *player = ctx->data;
     omObjData *obj = player->unk00;
-    f32 pos[8];
+    MotorPathPose pose;
     f32 t;
 
     if (ctx->state == 0) {
-        func_8010D0AC_motor_rooter(pos, func_8010D03C_motor_rooter(player->unk0C + 60.0), player->unk0C + 60.0);
-        ctx->work.f32[0] = pos[1];
-        ctx->work.f32[1] = pos[2];
-        ctx->work.f32[2] = pos[3];
+        pose = func_8010D0AC_motor_rooter(func_8010D03C_motor_rooter(player->unk0C + 60.0), player->unk0C + 60.0);
+        ctx->work.f32[0] = pose.pos.x;
+        ctx->work.f32[1] = pose.pos.y;
+        ctx->work.f32[2] = pose.pos.z;
         ctx->work.f32[3] = D_800D6AE4_main[obj->work[0]].x;
         if (ctx->work.f32[3] <= -360.0f) {
             ctx->work.f32[3] += 360.0f;
@@ -2224,7 +2229,21 @@ s16 func_8010D03C_motor_rooter(f32 dist) {
     return i - 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D0AC_motor_rooter);
+MotorPathPose func_8010D0AC_motor_rooter(s16 index, f32 dist) {
+    MotorPathPoint *point = &D_801137C0_motor_rooter[index];
+    MotorPathPose pose;
+    f32 t;
+
+    dist -= point->dist;
+    t = dist * point->unk1C;
+    pose.pos.x = (point[1].center.x - point->center.x) * t + point->center.x;
+    pose.pos.y = (point[1].center.y - point->center.y) * t + point->center.y;
+    pose.pos.z = (point[1].center.z - point->center.z) * t + point->center.z;
+    pose.rot.x = (point[1].rot.x - point->rot.x) * t + point->rot.x;
+    pose.rot.y = (point[1].rot.y - point->rot.y) * t + point->rot.y;
+    pose.rot.z = 0.0f;
+    return pose;
+}
 
 void func_8010D1A8_motor_rooter(s16 x, s32 lane) {
     u16 n = D_801137D2_motor_rooter;
