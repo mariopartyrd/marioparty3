@@ -80,7 +80,11 @@ typedef struct ParasolWork5C {
     s8 unk10;
     char pad11[3];
     s32 flags;
-    char pad18[0x30];
+    char pad18[0xE];
+    s16 player;
+    char pad28[0x18];
+    s32 unk40;
+    char pad44[4];
     s32 unk48;
 } ParasolWork5C;
 
@@ -428,7 +432,21 @@ void func_8010687C_parasol_plummet(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010693C_parasol_plummet);
+void func_8010693C_parasol_plummet(omObjData *obj) {
+    ParasolWork5C *work = obj->data;
+
+    if (!(work->flags & 0x40)) {
+        work->unk40 = 30;
+        work->flags = (work->flags & ~1) | 2;
+        func_8010687C_parasol_plummet(obj);
+        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8004ACE0_main(0x286, work->player);
+        HuAudFXPlay(0x3E6);
+        omVibrate(work->player, 2, 2, 20);
+    }
+}
+
 
 void func_801069E4_parasol_plummet(omObjData *obj) {
     ParasolSpin5C *work = obj->data;
@@ -1059,7 +1077,28 @@ void func_80108F6C_parasol_plummet(void) {
     D_8010AC9C_parasol_plummet = rand8() & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108FFC_parasol_plummet);
+void func_801090A8_parasol_plummet(s32);
+
+void func_80108FFC_parasol_plummet(void) {
+    s32 i;
+    s32 j;
+
+    HuPrcSleep(270);
+    for (i = 0; i < 29; i++) {
+        for (j = 0; j < 5; j++) {
+            if (D_8010AC75_parasol_plummet[j] == 0) {
+                func_801090A8_parasol_plummet(j);
+                break;
+            }
+        }
+        HuPrcSleep(30);
+    }
+    while (D_8010AC66_parasol_plummet != 4) {
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
+
 
 void func_801090A8_parasol_plummet(s32 index) {
     omObjData *obj = D_8010AC80_parasol_plummet[index];

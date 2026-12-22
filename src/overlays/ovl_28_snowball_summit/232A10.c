@@ -805,7 +805,13 @@ void func_80107CA4_snowball_summit(omObjData *obj, s32 motion) {
     slot->unk_04 = motion;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107D30_snowball_summit);
+void func_80107D30_snowball_summit(omObjData *obj, s32 motion, s32 start, s32 end) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, 2);
+    slot->unk_04 = motion;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107DD4_snowball_summit);
 
