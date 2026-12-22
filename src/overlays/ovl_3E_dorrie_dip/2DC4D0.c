@@ -65,13 +65,17 @@ extern s32 D_8010A200_dorrie_dip;
 void func_80107EE0_dorrie_dip(omObjData *);
 
 typedef struct DorrieDipFishWork {
-    /* 0x00 */ char unk00[0x14];
+    /* 0x00 */ f32 x[5];
     /* 0x14 */ f32 dist[5];
-    /* 0x28 */ char unk28[0x14];
+    /* 0x28 */ f32 z[5];
     /* 0x3C */ s32 timer[5];
-    /* 0x50 */ char unk50[0x50];
+    /* 0x50 */ char unk50[0x14];
+    /* 0x64 */ f32 unk64[5];
+    /* 0x78 */ s32 unk78[5];
+    /* 0x8C */ s32 unk8C[5];
     /* 0xA0 */ u32 flags[5];
-} DorrieDipFishWork;
+    /* 0xB4 */ s32 slot[5];
+} DorrieDipFishWork; // sizeof 0xC8
 extern omObjData *D_8010A23C_dorrie_dip;
 
 extern s32 D_8010A1FC_dorrie_dip;
@@ -183,7 +187,104 @@ void func_80105B44_dorrie_dip(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32
     Hu3DCamSetPerspective((s16)D_8010A1F4_dorrie_dip, 41.5f, 80.0f, 8000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105C7C_dorrie_dip);
+extern u16 D_800D530C_main;
+extern s8 D_8010A046_dorrie_dip;
+extern s32 D_8010A068_dorrie_dip;
+extern s32 D_8010A06C_dorrie_dip;
+extern s32 D_8010A208_dorrie_dip[6];
+void func_8004AD70_main(void);
+u8 func_800E6F40_minigame(omObjData *);
+u16 func_800E6E9C_minigame(void);
+void func_80105FD0_dorrie_dip(void);
+void func_80106D50_dorrie_dip(void);
+void func_801074CC_dorrie_dip(void);
+void func_80108148_dorrie_dip(void);
+void func_801081A8_dorrie_dip(void);
+void func_80108458_dorrie_dip(void);
+void func_80108678_dorrie_dip(void);
+void func_80108700_dorrie_dip(void);
+void func_80108EA0_dorrie_dip(s32);
+void func_801090C4_dorrie_dip(void);
+void func_801092E0_dorrie_dip(void);
+
+void func_80105C7C_dorrie_dip(omObjData *obj) {
+    s32 i;
+
+    if (D_800D530C_main != 0) {
+        func_8004AD70_main();
+        HuAudSeqFadeOut(30);
+        WipeCreateOut(0, 20);
+    }
+    switch (func_800E6F40_minigame(obj)) {
+        case 0:
+            if (func_800E6E9C_minigame() == 30) {
+                func_801074CC_dorrie_dip();
+            }
+            if (func_800E6E9C_minigame() == 60) {
+                func_80108148_dorrie_dip();
+            }
+            if (func_800E6E9C_minigame() == 120) {
+                func_80106D50_dorrie_dip();
+            }
+            if (D_8010A068_dorrie_dip == func_800E6E9C_minigame()) {
+                if (D_8010A068_dorrie_dip == 1) {
+                    HuAudSeqPlay(0x44);
+                }
+                HuAudFXPlay(0x4E7);
+                D_8010A068_dorrie_dip += 30 + (rand8() >> 3);
+            }
+            if (D_8010A06C_dorrie_dip == func_800E6E9C_minigame()) {
+                HuAudFXPlay(0x4E8);
+                D_8010A06C_dorrie_dip += 30 + (rand8() >> 3);
+            }
+            break;
+        case 1:
+            break;
+        case 2:
+            if (func_800E6E9C_minigame() == 0) {
+                func_80108700_dorrie_dip();
+                func_80108678_dorrie_dip();
+            }
+            break;
+        case 3:
+            if (func_800E6E9C_minigame() == 1) {
+                if (D_8010A1F8_dorrie_dip == 2) {
+                    func_80108458_dorrie_dip();
+                } else {
+                    func_801081A8_dorrie_dip();
+                    for (i = 0; i < 6; i++) {
+                        if (i != D_8010A220_dorrie_dip) {
+                            func_80108EA0_dorrie_dip(i);
+                        }
+                    }
+                }
+                if (D_8010A220_dorrie_dip != -1 && D_8010A208_dorrie_dip[D_8010A220_dorrie_dip] != 17) {
+                    D_8010A046_dorrie_dip = 5;
+                } else {
+                    D_8010A046_dorrie_dip = 7;
+                }
+            }
+            if (func_800E6E9C_minigame() == 15 && D_8010A220_dorrie_dip != -1 && D_8010A208_dorrie_dip[D_8010A220_dorrie_dip] != 17) {
+                func_80108EA0_dorrie_dip(D_8010A220_dorrie_dip);
+                func_801092E0_dorrie_dip();
+            }
+            break;
+        case 4:
+            if (func_800E6E9C_minigame() == 1) {
+                func_801090C4_dorrie_dip();
+            }
+            break;
+        case 5:
+            if (D_8010A220_dorrie_dip != -1 && D_8010A208_dorrie_dip[D_8010A220_dorrie_dip] != 17) {
+                GwPlayer[D_8010A1FC_dorrie_dip].bonusCoin = D_8010A208_dorrie_dip[D_8010A220_dorrie_dip];
+            } else {
+                GwPlayer[D_8010A1FC_dorrie_dip].bonusCoin = -1;
+            }
+            WipeCreateOut(0, 20);
+            obj->func = (omObjFunc)func_80105FD0_dorrie_dip;
+            break;
+    }
+}
 
 void func_80105FD0_dorrie_dip(void) {
     func_8004AB0C_main(30);
@@ -375,7 +476,75 @@ void func_801074CC_dorrie_dip(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801074F8_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107690_dorrie_dip);
+typedef struct DorrieDipFileTable {
+    /* 0x00 */ s32 file[16];
+} DorrieDipFileTable;
+
+typedef struct DorrieDipSprModel {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[0x22];
+} DorrieDipSprModel; // sizeof 0x24
+
+extern u16 D_800A11D0_main[];
+extern DorrieDipSprModel *D_800CBB60_main;
+extern const DorrieDipFileTable D_8010A194_dorrie_dip;
+extern s32 D_8010A208_dorrie_dip[6];
+void func_801079D4_dorrie_dip(omObjData *);
+
+void func_80107690_dorrie_dip(void) {
+    s32 unused[16];
+    DorrieDipFileTable files = D_8010A194_dorrie_dip;
+    omObjData *obj;
+    DorrieDipFishWork *work;
+    DorrieDipAngleData *angles;
+    void *data;
+    s32 spr;
+    s32 n;
+    s32 i;
+
+    obj = omAddObj(0xFE, 10, 0, -1, func_801079D4_dorrie_dip);
+    obj->data = HuMemAllocTag(sizeof(DorrieDipFishWork), 31000);
+    D_8010A23C_dorrie_dip = obj;
+    work = obj->data;
+    angles = D_8010A230_dorrie_dip->data;
+    for (i = 0; i < 16; i++) {
+        unused[i] = 0;
+    }
+    D_8010A200_dorrie_dip = (u8)(rand8() % 6);
+    D_8010A208_dorrie_dip[D_8010A200_dorrie_dip] = 17;
+    n = 0;
+    for (i = 0; i < 6; i++) {
+        if (i != D_8010A200_dorrie_dip) {
+            D_8010A208_dorrie_dip[i] = D_800A11D0_main[n];
+            data = DataRead(files.file[D_8010A208_dorrie_dip[i]] | 0x210000);
+            spr = HmfSprModelCreate(data, 0xA99, 8);
+            DataClose(data);
+            obj->model[n] = D_800CBB60_main[(s16)spr].model;
+            func_8001C2FC_main(obj->model[n], 0x70000000, 0x70000000);
+            work->x[n] = sindf(angles->angle[i]) * 450.0f;
+            work->dist[n] = 1500.0f;
+            work->z[n] = cosdf(angles->angle[i]) * 450.0f;
+            work->slot[n] = i;
+            work->unk64[n] = 30.0f;
+            work->unk8C[n] = 0;
+            work->unk78[n] = 0;
+            if (n == 0) {
+                omSetTra(obj, work->x[0], work->dist[0], work->z[0]);
+                omSetSca(obj, 3.0f, 3.0f, 3.0f);
+            } else {
+                Hu3DModelPosSet(obj->model[n], work->x[n], work->dist[n], work->z[n]);
+                Hu3DModelScaleSet(obj->model[n], 3.0f, 3.0f, 3.0f);
+            }
+            work->flags[n] = 0;
+            if (n == 0) {
+                obj->model[5] = func_8000B108_main(9, 0x4A9);
+            } else {
+                obj->model[n + 5] = Hu3DModelLink(obj->model[5]);
+            }
+            n++;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801079D4_dorrie_dip);
 

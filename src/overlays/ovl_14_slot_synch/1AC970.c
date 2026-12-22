@@ -5,8 +5,20 @@ extern s16 D_800CDD6A_main;
 extern u8 D_800D1FF0_main;
 extern Gfx D_8010DB60_slot_synch[];
 
+typedef struct SlotSynchMember {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 win;
+    /* 0x06 */ char unk06[0x16];
+    /* 0x1C */ s16 player;
+    /* 0x1E */ char unk1E[2];
+    /* 0x20 */ s16 name;
+} SlotSynchMember;
+
 typedef struct UnkSlotSynch20 {
-    /* 0x00 */ char unk_00[0x12];
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ SlotSynchMember *a;
+    /* 0x0C */ SlotSynchMember *b;
+    /* 0x10 */ char unk_10[2];
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ char unk_14[2];
     /* 0x16 */ u16 unk_16;
@@ -154,7 +166,113 @@ void func_80105B98_slot_synch(omObjData *obj) {
     WipeCreateIn(0xFF, 16);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105C08_slot_synch);
+void func_800E6F0C_minigame(s32);
+void func_8003F578_main(s16);
+void func_8003F5C0_main(void);
+void func_8004AD70_main(void);
+s16 func_80106CF0_slot_synch(s16);
+void func_80106080_slot_synch(void);
+void func_801060A4_slot_synch(omObjData *);
+void func_8010A1D0_slot_synch(void);
+
+void func_80105C08_slot_synch(omObjData *obj) {
+    UnkSlotSynch20 *team1 = &D_8010DF5C_slot_synch[0];
+    UnkSlotSynch20 *team2 = &D_8010DF5C_slot_synch[1];
+
+    switch (D_8010DF54_slot_synch) {
+        case 0:
+            if (WipeStatGet() == 0) {
+                GMesCreate(5);
+                HuAudFXPlay(0xE);
+                D_8010DF54_slot_synch++;
+                D_8010DF4C_slot_synch = 0;
+            }
+            break;
+        case 1:
+            if (D_8010DF4C_slot_synch == 30) {
+                HuAudSeqPlay(0x2E);
+            }
+            if (GMesStatGet() == 0) {
+                GMesCreate(0x1A, (D_8010DF50_slot_synch + 29) / 30, 0x9C, 0x20);
+                func_800E6F0C_minigame(2);
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        case 2:
+            func_8003F578_main((D_8010DF50_slot_synch-- + 28) / 30);
+            if (D_8010DF50_slot_synch <= 0) {
+                func_8004AD70_main();
+                func_8003F5C0_main();
+                GMesCreate(0x10);
+                func_800E6F0C_minigame(3);
+                HuAudSeqFadeOut(120);
+                D_8010DF50_slot_synch = 0;
+                D_8010DF4C_slot_synch = 0;
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        case 3:
+            if (GMesStatGet() == 0 && func_80106CF0_slot_synch(0) == 0 && func_80106CF0_slot_synch(1) == 0) {
+                func_800E6F0C_minigame(4);
+                func_8010A1D0_slot_synch();
+                D_8010DF4C_slot_synch = 0;
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        case 4:
+            if (D_8010DF4C_slot_synch >= 15) {
+                if ((s16)team1->unk_16 > (s16)team2->unk_16) {
+                    GMesCreate(0x1E, team1->a->name, team1->b->name);
+                    GwPlayer[team1->a->player].bonusCoin += 10;
+                    GwPlayer[team1->b->player].bonusCoin += 10;
+                    team1->a->win = team1->b->win = 0;
+                    team2->a->win = team2->b->win = 1;
+                    HuAudSeqPlay(0x66);
+                    D_8010DF58_slot_synch = 140;
+                } else if ((s16)team1->unk_16 < (s16)team2->unk_16) {
+                    GMesCreate(0x1E, team2->a->name, team2->b->name);
+                    GwPlayer[team2->a->player].bonusCoin += 10;
+                    GwPlayer[team2->b->player].bonusCoin += 10;
+                    team1->a->win = team1->b->win = 1;
+                    team2->a->win = team2->b->win = 0;
+                    HuAudSeqPlay(0x66);
+                    D_8010DF58_slot_synch = 140;
+                } else {
+                    GMesCreate(0x20);
+                    team1->a->win = team1->b->win = 1;
+                    team2->a->win = team2->b->win = 1;
+                    HuAudSeqPlay(0x6C);
+                    D_8010DF58_slot_synch = 144;
+                }
+                D_8010DF4C_slot_synch = 0;
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        case 5:
+            if (GMesStatGet() == 0) {
+                D_8010DF4C_slot_synch = 0;
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        case 6:
+            if (D_8010DF4C_slot_synch >= 15) {
+                WipeCreateOut(0, 16);
+                HuAudSeqFadeOut(16);
+                func_8004AB0C_main(16);
+                D_8010DF4C_slot_synch = 0;
+                D_8010DF54_slot_synch++;
+            }
+            break;
+        default:
+            if (WipeStatGet() == 0) {
+                obj->func = (omObjFunc)func_80106080_slot_synch;
+            }
+            break;
+    }
+    func_801060A4_slot_synch(obj);
+    D_8010DF48_slot_synch++;
+    D_8010DF4C_slot_synch++;
+}
 
 void func_80106080_slot_synch(void) {
     func_8004A950_main();

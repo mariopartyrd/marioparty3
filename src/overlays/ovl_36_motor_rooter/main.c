@@ -44,7 +44,13 @@ typedef struct {
     /* 0x8C */ omObjData *unk8C;
     /* 0x90 */ s16 unk90[15];
     /* 0xAE */ s16 unkAE;
-    /* 0xB0 */ char unkB0[0x44];
+    /* 0xB0 */ s16 unkB0[5];
+    /* 0xBA */ s16 unkBA[5];
+    /* 0xC4 */ s8 unkC4[4];
+    /* 0xC8 */ s8 unkC8[4];
+    /* 0xCC */ char unkCC[8];
+    /* 0xD4 */ s16 unkD4;
+    /* 0xD6 */ char unkD6[0x1E];
 } PlayerView; // Size 0xF4
 
 typedef struct {
@@ -534,7 +540,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80107210_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801076AC_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801079E8_motor_rooter);
+extern u8 D_80113470_motor_rooter[];
+s16 func_8000B838_main(s32);
+void *func_80055194_main(s16);
+void func_80107D50_motor_rooter(omObjData *);
+s16 func_8010EFF8_motor_rooter(void *, f32);
+s16 func_8010FC10_motor_rooter(void *, void *);
+
+void func_801079E8_motor_rooter(omObjData *object) {
+    s16 cam;
+    s16 spr;
+    s16 i;
+
+    object->work[0] = m254_minigame->unk1A4.unk00[6];
+    for (i = 0; i < 4; i++) {
+        m254_minigame->views[object->work[0]].unkB0[i] = spr = func_8000B838_main(0x570010);
+        object->model[i] = func_8010FC10_motor_rooter(func_80055194_main(spr), D_80113470_motor_rooter);
+        Hu3DModelScaleSet(object->model[i], 2.0f, 2.0f, 1.0f);
+        func_8001C258_main(object->model[i], 4, 4);
+        m254_minigame->views[object->work[0]].unkBA[i] = 0;
+        m254_minigame->views[object->work[0]].unkC4[i] = ((rand8() << 8) | rand8()) % 11;
+        m254_minigame->views[object->work[0]].unkC8[i] = 0;
+    }
+    m254_minigame->views[object->work[0]].unkD4 = 0;
+    m254_minigame->views[object->work[0]].unkB0[i] = spr = func_8000B838_main(0x57000F);
+    object->model[i] = func_8010EFF8_motor_rooter(func_80055194_main(spr), 1.0f);
+    Hu3DModelScaleSet(object->model[i], 1.5f, 1.5f, 1.0f);
+    func_8001C258_main(object->model[i], 4, 4);
+    m254_minigame->views[object->work[0]].unkBA[i] = 0;
+    m254_SyncWithModel(object);
+    cam = 2;
+    if (object->work[0] == 0) {
+        cam = 1;
+    }
+    for (i = 0; i < 5; i++) {
+        func_8001C8A8_main(object->model[i], cam);
+    }
+    m254_minigame->unk1A4.unk00[6]++;
+    object->func = func_80107D50_motor_rooter;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80107D50_motor_rooter);
 
@@ -817,7 +861,95 @@ void func_8010A174_motor_rooter(FuncContext *ctx) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010A440_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010ABC4_motor_rooter);
+extern s8 D_800CBB6E_main[];
+extern u16 D_800CDA7C_main[];
+extern s16 D_80113458_motor_rooter;
+void func_8010B970_motor_rooter(FuncContext *ctx);
+
+void func_8010ABC4_motor_rooter(FuncContext *ctx) {
+    D_801137C8_motor_rooter_Struct *player = ctx->data;
+    omObjData *object = player->unk00;
+
+    if (player->unk08 & 0x13) {
+        return;
+    }
+    switch (D_80113458_motor_rooter) {
+        case 0:
+        case 1:
+            if (D_800CBB6E_main[player->unk04] > 10) {
+                if (ctx->work.s8[0] == 0) {
+                    if (D_80113458_motor_rooter == 0) {
+                        ctx->work.s8[0] = 1;
+                    }
+                    ctx->work.s8[1] = 0;
+                    if (!(player->unk08 & 0xC)) {
+                        player->unk08 |= 4;
+                        m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 0);
+                    } else {
+                        ctx->work.s8[2] = 4;
+                    }
+                }
+            } else if (D_800CBB6E_main[player->unk04] < -10) {
+                if (ctx->work.s8[1] == 0) {
+                    ctx->work.s8[0] = 0;
+                    if (D_80113458_motor_rooter == 0) {
+                        ctx->work.s8[1] = 1;
+                    }
+                    if (!(player->unk08 & 0xC)) {
+                        player->unk08 |= 8;
+                        m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 1);
+                    } else {
+                        ctx->work.s8[2] = 8;
+                    }
+                }
+            } else {
+                ctx->work.s8[1] = 0;
+                ctx->work.s8[0] = 0;
+            }
+            break;
+        case 2:
+            if (D_800CDA7C_main[player->unk04] & 0x8000) {
+                if (ctx->work.s8[0] == 0) {
+                    ctx->work.s8[0] = 1;
+                    ctx->work.s8[1] = 0;
+                    if (!(player->unk08 & 0xC)) {
+                        player->unk08 |= 4;
+                        m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 0);
+                    } else {
+                        ctx->work.s8[2] = 4;
+                    }
+                }
+            } else if (D_800CDA7C_main[player->unk04] & 0x4000) {
+                if (ctx->work.s8[1] == 0) {
+                    ctx->work.s8[0] = 0;
+                    ctx->work.s8[1] = 1;
+                    if (!(player->unk08 & 0xC)) {
+                        player->unk08 |= 8;
+                        m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 1);
+                    } else {
+                        ctx->work.s8[2] = 8;
+                    }
+                }
+            } else {
+                ctx->work.s8[1] = 0;
+                ctx->work.s8[0] = 0;
+            }
+            break;
+    }
+    if (D_80113458_motor_rooter != 1 && !(GwPlayer[m254_playerId[object->work[0]]].stat & 1) && !(player->unk08 & 0xC)) {
+        switch (ctx->work.s8[2]) {
+            case 4:
+                player->unk08 |= 4;
+                m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 0);
+                break;
+            case 8:
+                player->unk08 |= 8;
+                m254_SetFunc(object->work[0] + 4, 4, -1, player, func_8010B970_motor_rooter, 0, 1);
+                break;
+        }
+        ctx->work.s8[2] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010AF0C_motor_rooter);
 
