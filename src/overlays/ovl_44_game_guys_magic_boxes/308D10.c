@@ -161,7 +161,39 @@ void func_80105B44_game_guys_magic_boxes(void) {
     func_8005A6B0_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105B60_game_guys_magic_boxes);
+extern omObjData *D_8010C758_game_guys_magic_boxes;
+extern omObjData *D_8010C75C_game_guys_magic_boxes;
+extern omObjData *D_8010C760_game_guys_magic_boxes;
+extern omObjData *D_8010C764_game_guys_magic_boxes;
+extern omObjData *D_8010C768_game_guys_magic_boxes;
+extern omObjData *D_8010C76C_game_guys_magic_boxes;
+extern omObjData *D_8010C770_game_guys_magic_boxes;
+void func_80105CCC_game_guys_magic_boxes(void);
+void func_80105FB4_game_guys_magic_boxes(omObjData *);
+void func_80106558_game_guys_magic_boxes(omObjData *);
+void func_801066F8_game_guys_magic_boxes(omObjData *);
+void func_80106828_game_guys_magic_boxes(omObjData *);
+void func_80106A2C_game_guys_magic_boxes(omObjData *);
+void func_80106B50_game_guys_magic_boxes(omObjData *);
+void func_80106CB8_game_guys_magic_boxes(omObjData *);
+void func_80106DC4_game_guys_magic_boxes(omObjData *);
+void func_8010A000_game_guys_magic_boxes(void);
+void func_8010A8C0_game_guys_magic_boxes(s16, s16);
+
+void func_80105B60_game_guys_magic_boxes(omObjData *obj) {
+    func_8010A8C0_game_guys_magic_boxes(160, 190);
+    func_80105CCC_game_guys_magic_boxes();
+    func_8010A000_game_guys_magic_boxes();
+    D_8010C758_game_guys_magic_boxes = omAddObj(1, 10, 10, -1, func_80105FB4_game_guys_magic_boxes);
+    D_8010C75C_game_guys_magic_boxes = omAddObj(2, 10, 10, -1, func_80106558_game_guys_magic_boxes);
+    D_8010C760_game_guys_magic_boxes = omAddObj(3, 10, 10, -1, func_801066F8_game_guys_magic_boxes);
+    D_8010C764_game_guys_magic_boxes = omAddObj(4, 10, 10, -1, func_80106828_game_guys_magic_boxes);
+    D_8010C768_game_guys_magic_boxes = omAddObj(5, 10, 10, -1, func_80106A2C_game_guys_magic_boxes);
+    D_8010C76C_game_guys_magic_boxes = omAddObj(6, 10, 10, -1, func_80106B50_game_guys_magic_boxes);
+    D_8010C770_game_guys_magic_boxes = omAddObj(7, 10, 10, -1, func_80106CB8_game_guys_magic_boxes);
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_80106DC4_game_guys_magic_boxes;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105CCC_game_guys_magic_boxes);
 

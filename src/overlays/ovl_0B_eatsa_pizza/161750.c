@@ -171,14 +171,39 @@ typedef struct PizzaSetupCursor {
     /* 0x37 */ u8 unk37;
 } PizzaSetupCursor;
 
+typedef struct PizzaMotion {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[8];
+} PizzaMotion; // sizeof 0xC
+
 typedef struct PizzaSetupWork {
     /* 0x000 */ char unk00[0x3C];
     /* 0x03C */ f32 angle;
-    /* 0x040 */ char unk40[0x6C];
+    /* 0x040 */ char unk40[0xC];
+    /* 0x04C */ f32 unk4C;
+    /* 0x050 */ char unk50[2];
+    /* 0x052 */ u8 unk52;
+    /* 0x053 */ char unk53[4];
+    /* 0x057 */ u8 pad;
+    /* 0x058 */ char unk58;
+    /* 0x059 */ s8 player;
+    /* 0x05A */ char unk5A[0x42];
+    /* 0x09C */ f32 unk9C;
+    /* 0x0A0 */ f32 unkA0;
+    /* 0x0A4 */ f32 unkA4;
+    /* 0x0A8 */ char unkA8[4];
     /* 0x0AC */ f32 unkAC;
-    /* 0x0B0 */ char unkB0[0xA8];
+    /* 0x0B0 */ char unkB0[4];
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ char unkB8[0x14];
+    /* 0x0CC */ f32 unkCC;
+    /* 0x0D0 */ u16 unkD0;
+    /* 0x0D2 */ char unkD2[0x16];
+    /* 0x0E8 */ PizzaMotion *motion;
+    /* 0x0EC */ char unkEC[0x6C];
     /* 0x158 */ PizzaSetupCursor *cursor;
-} PizzaSetupWork;
+} PizzaSetupWork; // sizeof 0x15C
 
 typedef struct PizzaPos {
     s16 x;
@@ -193,7 +218,7 @@ extern u8 D_8010910C_eatsa_pizza[];
 extern PizzaPos D_80109110_eatsa_pizza[];
 extern f32 D_80109128_eatsa_pizza[];
 extern PizzaSetupCursor *D_80109268_eatsa_pizza[][2];
-void func_80106504_eatsa_pizza(omObjData *, s32, s32, s32, s32);
+void func_80106504_eatsa_pizza(omObjData *obj, u32 file, s32 index, u16 player, u16 attr);
 void func_8010679C_eatsa_pizza(omObjData *obj);
 
 void func_80106084_eatsa_pizza(omObjData *obj) {
@@ -258,7 +283,58 @@ void func_80106084_eatsa_pizza(omObjData *obj) {
     D_8010910C_eatsa_pizza[group]++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106504_eatsa_pizza);
+void func_800E1328_minigame(omObjData *, f32);
+void func_800E1334_minigame(omObjData *, f32);
+void func_800E1340_minigame(omObjData *, f32);
+void func_800E12EC_minigame(omObjData *, f32);
+
+void func_80106504_eatsa_pizza(omObjData *obj, u32 file, s32 index, u16 player, u16 attr) {
+    PizzaSetupWork *work;
+    s32 i;
+
+    for (i = 0; i < obj->mdlcnt; i++) {
+        obj->model[i] = 0;
+    }
+    obj->data = HuMemAllocTag(sizeof(PizzaSetupWork), 31000);
+    memset(obj->data, 0, sizeof(PizzaSetupWork));
+    work = obj->data;
+    work->motion = HuMemAllocTag(obj->mtncnt * sizeof(PizzaMotion), 31000);
+    memset(work->motion, 0, obj->mtncnt * sizeof(PizzaMotion));
+    work->cursor = HuMemAllocTag(sizeof(PizzaSetupCursor), 31000);
+    memset(work->cursor, 0, sizeof(PizzaSetupCursor));
+    obj->model[0] = func_8000B108_main(file | index, attr);
+    for (i = 0; i < obj->mtncnt; i++) {
+        obj->motion[i] = -1;
+    }
+    for (i = 0; i < obj->mtncnt; i++) {
+        work->motion[i].unk00 = work->motion[i].unk02 = 0;
+    }
+    work->pad = GwPlayer[player].pad;
+    work->unk52 = 0;
+    work->unkB4 = 1.0f;
+    work->unkD0 = 0xFFFF;
+    work->unk4C = 0.5f;
+    work->unkCC = 1.0f;
+    work->unkA0 = work->unk9C = work->unkA4 = 0.0f;
+    work->player = player;
+    work->angle = atan2df(-obj->trans.x, -obj->trans.z);
+    func_800E1328_minigame(obj, 60.0f);
+    func_800E1334_minigame(obj, 150.0f);
+    func_800E1340_minigame(obj, 20.0f);
+    func_800E12EC_minigame(obj, 1000.0f);
+    switch (file >> 16) {
+        case 6:
+            work->unkAC = 0.8f;
+            break;
+        case 5:
+            work->unkAC = 0.9f;
+            break;
+        case 4:
+        default:
+            work->unkAC = 1.0f;
+            break;
+    }
+}
 
 typedef struct PizzaCursor {
     /* 0x00 */ f32 x;

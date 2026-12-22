@@ -491,16 +491,6 @@ void func_801093F0_river_raiders(s32 arg0) {
     func_80108F40_river_raiders(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010940C_river_raiders);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010957C_river_raiders);
-
-extern f32 D_8010D9D0_river_raiders[];
-extern s16 D_8010D9E4_river_raiders;
-extern s16 D_80110DBE_river_raiders;
-extern s16 D_80110DE2_river_raiders;
-void func_8010940C_river_raiders(omObjData *);
-void func_8010957C_river_raiders(omObjData *);
 typedef struct RRBoat {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk4;
@@ -519,6 +509,40 @@ typedef struct RRBoatData {
     /* 0x210 */ RRBoat b[30];
 } RRBoatData;
 extern RRBoatData D_8010DD08_river_raiders;
+
+void func_8010940C_river_raiders(omObjData *obj) {
+    RRBoat *boat = &D_8010DD08_river_raiders.a[obj->work[1]];
+    u16 player = obj->work[0];
+
+    boat->unk4 = 0;
+    boat->unk6--;
+    if (boat->unk6 <= 0) {
+        boat->unk6 = 0;
+    }
+    if ((u16)(boat->unk6 % 3) < 2) {
+        func_8001C258_main(obj->model[0], 4, 0);
+        func_8001C258_main(obj->model[1], 4, 0);
+    } else {
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    }
+    if (boat->unk6 == 0) {
+        if (D_800CBB6E_main[GwPlayer[player].pad] < -29) {
+            boat->unk4 = 1;
+        }
+        if (D_800CBB6E_main[GwPlayer[player].pad] >= 30) {
+            boat->unk4 = 2;
+        }
+    }
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010957C_river_raiders);
+
+extern f32 D_8010D9D0_river_raiders[];
+extern s16 D_8010D9E4_river_raiders;
+extern s16 D_80110DBE_river_raiders;
+extern s16 D_80110DE2_river_raiders;
+void func_8010957C_river_raiders(omObjData *);
 extern u8 D_80110DBD_river_raiders;
 
 void func_80109C08_river_raiders(omObjData *obj) {

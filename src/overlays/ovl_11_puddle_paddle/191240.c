@@ -88,14 +88,29 @@ typedef struct PuddlePaddleF410Arg {
     /* 0x00 */ char unk00[5];
     /* 0x05 */ s8 index;
 } PuddlePaddleF410Arg;
-void func_8010BAA8_puddle_paddle();
+void func_8010BAA8_puddle_paddle(s8 id, void *entry);
 
 typedef struct PuddleExitWork {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s8 state;
 } PuddleExitWork;
 
-extern void *D_80111660_puddle_paddle;
+typedef struct PuddleModelEntry {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s8 unk08;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 id;
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 speed;
+    /* 0x1C */ Vec rot;
+} PuddleModelEntry; // sizeof 0x28
+
+extern PuddleModelEntry *D_80111660_puddle_paddle;
 
 typedef struct PuddleTrail {
     /* 0x00 */ char unk00[4];
@@ -269,7 +284,7 @@ void func_80106064_puddle_paddle(omObjData *obj);
 void func_80106988_puddle_paddle(omObjData *obj);
 void func_80106CE4_puddle_paddle(omObjData *obj);
 void func_801073E4_puddle_paddle(omObjData *obj);
-void func_801075B8_puddle_paddle(void);
+void func_801075B8_puddle_paddle(void *arg0, void *entry);
 void func_801079D4_puddle_paddle();
 void func_80107638_puddle_paddle(void);
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s16 arg2, s16 arg3);
@@ -664,7 +679,7 @@ void func_80107588_puddle_paddle(omObjData *obj) {
     func_80110714_puddle_paddle((s32)obj);
 }
 
-void func_801075B8_puddle_paddle(void) {
+void func_801075B8_puddle_paddle(void *arg0, void *entry) {
     Center.x = 0.0f;
     Center.y = 280.0f;
     Center.z = 102.0f;
@@ -672,7 +687,7 @@ void func_801075B8_puddle_paddle(void) {
     CRot.y = 0.0f;
     CRot.z = 0.0f;
     CZoom = 2970.0f;
-    func_8010BAA8_puddle_paddle(0);
+    func_8010BAA8_puddle_paddle(0, entry);
 }
 
 void func_80107638_puddle_paddle(void) {
@@ -976,7 +991,7 @@ void func_80108368_puddle_paddle(PuddleObjModelRef *ref) {
 
 void func_80108D10_puddle_paddle(void);
 s16 func_8010C42C_puddle_paddle(s16 id);
-s32 func_8010C4D0_puddle_paddle(s32 index, f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 scale, f32 speed);
+s32 func_8010C4D0_puddle_paddle(s16 index, f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 scale, f32 speed);
 void func_80088910_main(f32 *, f32, f32, f32);
 
 void func_801087DC_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
@@ -1864,7 +1879,10 @@ s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BAA8_puddle_paddle);
+void func_8010BAA8_puddle_paddle(s8 id, void *entry) {
+    memset(entry, 0, sizeof(PuddleBufEntry));
+    D_8011166C_puddle_paddle[id].dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BB00_puddle_paddle);
 
@@ -2012,21 +2030,6 @@ void func_8010C16C_puddle_paddle(void) {
     }
 }
 
-typedef struct PuddleModelEntry {
-    /* 0x00 */ s8 active;
-    /* 0x01 */ char unk01[3];
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s8 unk08;
-    /* 0x09 */ char unk09;
-    /* 0x0A */ s16 id;
-    /* 0x0C */ s16 model;
-    /* 0x0E */ char unk0E[2];
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 speed;
-    /* 0x1C */ Vec rot;
-} PuddleModelEntry; // sizeof 0x28
-
 s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s32 arg5) {
     PuddleModelEntry *entry = D_80111660_puddle_paddle;
     HmfModel *model;
@@ -2094,7 +2097,39 @@ s16 func_8010C42C_puddle_paddle(s16 id) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C4D0_puddle_paddle);
+s32 func_8010C4D0_puddle_paddle(s16 index, f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 scale, f32 speed) {
+    PuddleModelEntry *entry;
+    HmfModel *model;
+
+    if (index >= 16) {
+        return 0;
+    }
+    if (D_80111660_puddle_paddle[index].active == 0) {
+        return 0;
+    }
+    entry = &D_80111660_puddle_paddle[index];
+    model = &HmfModelData[entry->model];
+    if ((model->unk18 & 4) && entry->unk08 == -1) {
+        Hu3DModelPosSet(entry->model, x, y, z);
+        Hu3DModelScaleSet(entry->model, scale, scale, scale);
+        entry->rot.x = rx;
+        entry->rot.y = ry;
+        entry->rot.z = rz;
+        if (speed == 0.0f) {
+            func_8001C258_main(entry->model, 4, 0);
+            entry->unk08 = 1;
+            entry->speed = 0.0f;
+            entry->unk14 = 0.0f;
+            model->unk44 = entry->unk10;
+        } else {
+            entry->unk08 = 0;
+            entry->speed = speed;
+            entry->unk14 = 0.0f;
+        }
+        return 1;
+    }
+    return 0;
+}
 
 void func_80088910_main(f32 *, f32, f32, f32);
 
@@ -2676,7 +2711,7 @@ s16 func_8010EFEC_puddle_paddle(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 
 }
 
 void func_8010F410_puddle_paddle(s32 unused, PuddlePaddleF410Arg *arg) {
-    func_8010BAA8_puddle_paddle(arg->index);
+    func_8010BAA8_puddle_paddle(arg->index, arg);
 }
 
 s32 func_8010F42C_puddle_paddle(void) {

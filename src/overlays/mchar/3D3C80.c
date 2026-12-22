@@ -520,7 +520,66 @@ void func_80106764_mchar(s16 arg0) {
     func_8001C624_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], D_80107AA0_mchar[D_80107114_mchar][0], 0, 10, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106898_mchar);
+void func_80106898_mchar(omObjData *obj) {
+    f32 rx;
+    f32 ry;
+    f32 spd;
+    f32 len;
+    f32 s;
+
+    if (D_800CDA7C_main[0] & 0x1000) {
+        func_80106D7C_mchar();
+    }
+    if (D_800CDA7C_main[0] & 0x20) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom + 30.0f : CZoom + 10.0f;
+    }
+    if ((D_800CDA7C_main[0] & 0x10) && CZoom - 10.0f != 0.0f) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom - 30.0f : CZoom - 10.0f;
+    }
+    rx = D_80107A50_mchar.x;
+    ry = D_80107A50_mchar.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800CBB6E_main[0] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    D_80107A50_mchar.y = ry;
+    rx += (s8)(D_800D20A1_main[0] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    D_80107A50_mchar.x = rx;
+    CRot.x = (s16)D_80107A50_mchar.x;
+    CRot.y = (s16)D_80107A50_mchar.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800CDA7C_main[0] & 0x800) {
+        Center.x += sindf(ry) * sindf(rx) * -spd;
+        Center.y += cosdf(rx) * -spd;
+        Center.z += cosdf(ry) * sindf(rx) * -spd;
+    } else if (D_800CDA7C_main[0] & 0x400) {
+        Center.x += sindf(ry) * sindf(rx) * spd;
+        Center.y += cosdf(rx) * spd;
+        Center.z += cosdf(ry) * sindf(rx) * spd;
+    } else if (D_800CDA7C_main[0] & 0x200) {
+        rx = gCameraList->pos.z - Center.z;
+        s = -(gCameraList->pos.x - Center.x);
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    } else if (D_800CDA7C_main[0] & 0x100) {
+        rx = -(gCameraList->pos.z - Center.z);
+        s = gCameraList->pos.x - Center.x;
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    }
+}
 
 void func_80106D7C_mchar(void) {
     D_80107A50_mchar.x = D_80107A50_mchar.y = D_80107A50_mchar.z = 0.0f;

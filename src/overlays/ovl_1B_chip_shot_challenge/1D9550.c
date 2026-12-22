@@ -275,7 +275,30 @@ void func_801071A8_chip_shot_challenge(void) {
     D_8010AAE8_chip_shot_challenge++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107238_chip_shot_challenge);
+extern f32 D_8010AAA8_chip_shot_challenge;
+
+void func_80107238_chip_shot_challenge(s16 model) {
+    FallParticle *p;
+    HmfData *hmf;
+    s16 count;
+    s16 i;
+
+    hmf = HmfModelData[model].hmf;
+    p = ((FallParticleOwner *)HmfModelData[model].unkBC)->list;
+    count = hmf->unk1A;
+    for (i = 0; i < count; i++, p++) {
+        if (p->pos.y <= 0.0f) {
+            p->pos.x = (rand8() - 127.0f) * 2.0f;
+            p->pos.y = D_8010AAA8_chip_shot_challenge + 700.0f;
+            p->pos.z = (rand8() * 125 >> 5) - 500;
+            p->vel.x = ((s32)((u32)(rand8() * 5) >> 7) - 5) / 2.0f;
+            p->vel.y = 0.0f;
+            p->vel.z = ((s32)((u32)(rand8() * 5) >> 7) - 5) / 2.0f;
+            p->life = 5.0f;
+            return;
+        }
+    }
+}
 
 void func_801073D4_chip_shot_challenge(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
