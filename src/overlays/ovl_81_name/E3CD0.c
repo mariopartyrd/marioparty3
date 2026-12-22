@@ -1561,7 +1561,65 @@ void func_800FF420_name_81(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FF480_name_81);
+extern u8 D_800CC0BA_main;
+s16 MBDGetCurrentPlayerIndex(void);
+void func_800DC3AC_name_81(s32 arg0);
+void func_800DC410_name_81(s32 arg0);
+void func_800F3500_name_81(s32 arg0);
+void func_800FB524_name_81(s32 player);
+void func_80100CEC_name_81(s32 padIdx);
+
+void func_800FF480_name_81(void) {
+    Vec2f pos;
+    s32 curPlayerNo;
+    s32 i;
+    s32 pad;
+
+    while (TRUE) {
+        HuPrcVSleep();
+        if (WipeStatGet() != 0) {
+            continue;
+        }
+        if (mbItemBtnF == 0) {
+            continue;
+        }
+        if (D_800CC0BA_main == 3) {
+            continue;
+        }
+        curPlayerNo = MBDGetCurrentPlayerIndex();
+        for (i = 0; i < 4; i++) {
+            if (D_800C9520_main[i] & START_BUTTON) {
+                func_800DC3AC_name_81(curPlayerNo);
+                MBDCameraPos2DGet(&pos);
+                MBDCameraPos2DSet(&pos);
+                func_800F3500_name_81(i);
+                func_800DC410_name_81(curPlayerNo);
+                break;
+            }
+            if (i < 2 && func_800F37B8_name_81(i) == 0) {
+                pad = GwPlayer[i].pad;
+                if (i == curPlayerNo) {
+                    if (D_800D51F8_main != 0 && (D_800C9520_main[pad] & B_BUTTON)) {
+                        func_800DC3AC_name_81(i);
+                        D_800CB99C_main = 1;
+                        func_80049FB8_main();
+                        func_800FB524_name_81(i);
+                        func_8004A0E0_main();
+                        D_800CB99C_main = 0;
+                        func_800DC410_name_81(i);
+                        break;
+                    }
+                    if (mbCameraBtnF != 0 && (D_800C9520_main[pad] & R_TRIG)) {
+                        func_800DC3AC_name_81(curPlayerNo);
+                        func_80100CEC_name_81(pad);
+                        func_800DC410_name_81(curPlayerNo);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_800EB6C4_name_81(s16, s16);
 void func_800FD6F4_name_81(void);
