@@ -1266,7 +1266,61 @@ void func_80109154_fridged_bridges(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801091F8_fridged_bridges);
+s32 func_8010AE98_fridged_bridges(f32);
+extern s32 D_8010D1A0_fridged_bridges;
+
+void func_801091F8_fridged_bridges(omObjData *obj) {
+    omObjData *player;
+    omObjData **list;
+    omObjData **slot = NULL; // unused start value, needed to match
+    s32 i;
+
+    switch ((u16)D_8010D364_fridged_bridges) {
+        case 0:
+            if (D_8010D1A0_fridged_bridges == 0) {
+                for (i = 0; i < 4; i++) {
+                    list = D_8010DA64_fridged_bridges;
+                    slot = (omObjData **)(i * 4);
+                    slot = (omObjData **)((s32)slot + (s32)list);
+                    player = *slot;
+                    if (((FridgedPlayerData *)player->data)->unk28 == 0) {
+                        // does nothing: both arms are the same, but it is needed to match
+                        if (slot != NULL) {
+                            func_801082D0_fridged_bridges(player);
+                        } else {
+                            func_801082D0_fridged_bridges(player);
+                        }
+                    }
+                }
+                D_8010D1A0_fridged_bridges = 1;
+                func_8010AE0C_fridged_bridges();
+            }
+            WipeCreateIn(0xFF, 16);
+            D_8010D364_fridged_bridges = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                D_8010D364_fridged_bridges = 2;
+                HuAudFXPlay(0x42E);
+            }
+            break;
+        case 2:
+            if (D_8010DA70_fridged_bridges->work[0] == 1) {
+                D_8010D364_fridged_bridges = 3;
+            }
+            break;
+        case 3:
+            if ((u16)func_8010AE98_fridged_bridges(40.0f) == 1) {
+                for (i = 0; i < 4; i++) {
+                    ((FridgedPlayerData *)D_8010DA64_fridged_bridges[i]->data)->unk2C->work[0] = 1;
+                }
+                omDelObj(obj);
+                D_8010D35C_fridged_bridges = 0;
+                func_800E6F0C_minigame(1);
+            }
+            break;
+    }
+}
 
 void func_80109390_fridged_bridges(omObjData *obj) {
     omObjData *winner;
