@@ -127,7 +127,7 @@ extern s16 D_8010F586_toadstool_titan;
 extern s8 D_8010F58A_toadstool_titan;
 extern u16 D_8010F5BC_toadstool_titan;
 extern s16 D_8010F5FC_toadstool_titan;
-extern s32 D_8010F61C_toadstool_titan;
+extern u32 D_8010F61C_toadstool_titan;
 extern TitanPlayerEntry *D_8010F568_toadstool_titan[];
 extern TitanPlayerEntry D_8010F528_toadstool_titan[4];
 extern s8 D_8010F60E_toadstool_titan;
@@ -215,7 +215,7 @@ extern s16 D_8010F5B2_toadstool_titan;
 extern u16 D_8010F5BC_toadstool_titan;
 extern s16 D_8010F5FC_toadstool_titan;
 extern TitanMusic D_8010F614_toadstool_titan;
-extern s32 D_8010F61C_toadstool_titan;
+extern u32 D_8010F61C_toadstool_titan;
 extern TitanPlayerEntry *D_8010F568_toadstool_titan[];
 typedef struct TitanChrTbl {
     s32 v[8];
@@ -543,7 +543,866 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF88_toadstool_titan);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80107360_toadstool_titan);
+typedef struct TitanPlWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char unk40[0x10];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[4];
+    /* 0x56 */ u8 unk56;
+    /* 0x57 */ char unk57[2];
+    /* 0x59 */ s8 unk59;
+    /* 0x5A */ char unk5A[0x6A];
+    /* 0xC4 */ s8 unkC4;
+    /* 0xC5 */ s8 unkC5;
+} TitanPlWork;
+typedef struct TitanBytes8 {
+    u8 v[8];
+} TitanBytes8;
+extern u8 D_800D6A90_main;
+extern s16 D_800D418E_main;
+extern s16 D_800CDBC8_main;
+extern f32 D_8010EDA4_toadstool_titan;
+extern f32 D_8010EDA8_toadstool_titan;
+extern f32 D_8010EDAC_toadstool_titan;
+extern f32 D_8010EDB0_toadstool_titan;
+extern u8 D_8010EDB4_toadstool_titan[];
+extern u8 D_8010EDC4_toadstool_titan[];
+extern u8 D_8010EDCD_toadstool_titan;
+extern s16 D_8010EDCE_toadstool_titan;
+extern s16 D_8010EDD0_toadstool_titan;
+extern f32 D_8010EDD4_toadstool_titan;
+extern f32 D_8010EDD8_toadstool_titan;
+extern f32 D_8010EDDC_toadstool_titan;
+extern f32 D_8010EDE0_toadstool_titan;
+extern u16 D_8010EDE4_toadstool_titan;
+extern s16 D_8010EDE8_toadstool_titan[];
+extern const TitanBytes8 D_8010EF80_toadstool_titan;
+extern const TitanBytes8 D_8010EF88_toadstool_titan;
+extern f32 D_8010F3D0_toadstool_titan[];
+extern f32 D_8010F408_toadstool_titan[];
+extern f32 D_8010F440_toadstool_titan[];
+extern f32 D_8010F478_toadstool_titan[];
+extern f32 D_8010F4B0_toadstool_titan[];
+extern f32 D_8010F4E8_toadstool_titan[];
+extern f32 D_8010F58C_toadstool_titan;
+extern f32 D_8010F5B8_toadstool_titan;
+extern f32 D_8010F604_toadstool_titan;
+extern f32 D_8010F608_toadstool_titan;
+extern f32 D_8010F610_toadstool_titan;
+extern s8 D_8010F615_toadstool_titan;
+extern u8 D_8010F620_toadstool_titan;
+extern u8 D_8010F659_toadstool_titan[];
+extern f32 D_8010F664_toadstool_titan;
+extern f32 D_8010F670_toadstool_titan;
+void func_80012B14_main(s32, Vec *, f32 *);
+void func_8002367C_main(f32 (*)[4], f32 (*)[4]);
+void func_800E5138_minigame(omObjData *);
+void func_800E149C_minigame(omObjData *, u8, s32);
+void func_8010AD8C_toadstool_titan(s16 x0, s16 y0, s16 x1, s16 y1);
+void func_8010B4D4_toadstool_titan(s16 arg0, s16 arg1);
+void func_80107360_toadstool_titan(omObjData *obj) {
+    TitanPlWork *work;
+    omObjData *pl;
+    f32 rate;
+    f32 k;
+    f32 kb;
+    f32 kc;
+    f32 kd;
+    f32 kt;
+    f32 ke;
+    f32 an;
+    f32 ang;
+    f32 d;
+    f32 best;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 cnt;
+    s32 loops;
+    u8 v;
+    s32 slot;
+    s32 deg;
+    s16 cyc;
+    s16 q;
+
+    i = 0;
+    if (D_8010F5FC_toadstool_titan == 4 && D_8010F580_toadstool_titan - 30 < 20) {
+        f32 scr[4];
+        f32 ctr[2];
+        Vec a;
+        Vec b;
+        Vec t;
+
+        {
+            omObjData *o = D_8010F640_toadstool_titan[D_8010F58A_toadstool_titan];
+
+            b.x = o->trans.x;
+            b.y = o->trans.y + 75.0f;
+            b.z = o->trans.z;
+            a = b;
+            t.x = o->trans.x + 25.0f;
+            t.y = o->trans.y + 75.0f;
+            t.z = o->trans.z;
+            b = t;
+        }
+        ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+        func_80012B14_main(0, &a, &scr[0]);
+        func_80012B14_main(0, &b, &scr[2]);
+        {
+            f32 w = (scr[2] - scr[0]) * 12.0f;
+
+            scr[2] = w + scr[0];
+            scr[0] = scr[0] - w;
+        }
+        scr[1] -= (scr[2] - scr[0]) * 0.75 * 0.5;
+        scr[3] += (scr[2] - scr[0]) * 0.75 * 0.5;
+        {
+            f32 p = 1.0f - (D_8010F580_toadstool_titan - 30) / 20.0f;
+            f32 q;
+
+            p = 1.0f - p * p * p * p;
+            q = 1.0f - p;
+            scr[0] = p * scr[0] + q * 0.0f;
+            scr[1] = p * scr[1] + q * 0.0f;
+            scr[2] = p * scr[2] + q * 320.0f;
+            scr[3] = p * scr[3] + q * 240.0f;
+        }
+        rate = 320.0f / (scr[2] - scr[0]);
+        if (scr[0] < 0.0f) {
+            scr[2] -= scr[0];
+            scr[0] -= scr[0];
+        }
+        if (scr[1] < 0.0f) {
+            scr[3] -= scr[1];
+            scr[1] -= scr[1];
+        }
+        if (scr[2] > 320.0f) {
+            f32 w = scr[2] - 320.0f;
+
+            scr[0] -= w;
+            scr[2] -= w;
+        }
+        if (scr[3] > 240.0f) {
+            f32 w = scr[3] - 240.0f;
+
+            scr[1] -= w;
+            scr[3] -= w;
+        }
+        ctr[0] = (scr[0] + scr[2]) * 0.5;
+        ctr[1] = (scr[1] + scr[3]) * 0.5;
+        D_8010EDA4_toadstool_titan = (s32)((0.0f - ctr[0]) / (scr[0] - ctr[0]) * (0.0f - ctr[0]) + ctr[0]);
+        D_8010EDA8_toadstool_titan = (s32)((0.0f - ctr[1]) / (scr[1] - ctr[1]) * (0.0f - ctr[1]) + ctr[1]);
+        D_8010EDAC_toadstool_titan = (s32)((320.0f - ctr[0]) / (scr[2] - ctr[0]) * (320.0f - ctr[0]) + ctr[0]);
+        D_8010EDB0_toadstool_titan = (s32)((240.0f - ctr[1]) / (scr[3] - ctr[1]) * (240.0f - ctr[1]) + ctr[1]);
+        {
+            f32 w0;
+            f32 w1;
+            f32 w2;
+            f32 w3;
+
+            w0 = 0.0f;
+            if (scr[0] != 0.0f) {
+                w0 = 0.0f - (scr[0] - 0.0f) * rate;
+            }
+            D_8010EDA4_toadstool_titan = w0;
+            w1 = 0.0f;
+            if (scr[1] != 0.0f) {
+                w1 = 0.0f - (scr[1] - 0.0f) * rate;
+            }
+            D_8010EDA8_toadstool_titan = w1;
+            w2 = 320.0f;
+            if (scr[2] != 320.0f) {
+                w2 = 320.0f - (scr[2] - 320.0f) * rate;
+            }
+            D_8010EDAC_toadstool_titan = w2;
+            w3 = 240.0f;
+            if (scr[3] != 240.0f) {
+                w3 = 240.0f - (scr[3] - 240.0f) * rate;
+            }
+            D_8010EDB0_toadstool_titan = w3;
+        }
+        ViewportSet(0, (s32)(rate * 640.0f), (s32)(rate * 480.0f), 511.0f,
+                    (s32)((D_8010EDA4_toadstool_titan + D_8010EDAC_toadstool_titan) / 2.0 * 4.0),
+                    (s32)((D_8010EDA8_toadstool_titan + D_8010EDB0_toadstool_titan) / 2.0 * 4.0), 511.0f);
+    } else if (D_8010F5F4_toadstool_titan != 0 && D_8010F5F4_toadstool_titan < 13) {
+        if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+            ang = D_8010F670_toadstool_titan + (rand8() / 255.0) * 30.0 - 15.0;
+        } else {
+            ang = D_8010F670_toadstool_titan;
+        }
+        D_8010EDA4_toadstool_titan = (s16)(sindf(ang) * 0.5 * ((D_8010F5F4_toadstool_titan % 2) == 0 ? D_8010F5F4_toadstool_titan : -D_8010F5F4_toadstool_titan));
+        D_8010EDAC_toadstool_titan = D_8010EDA4_toadstool_titan + 320.0f;
+        D_8010EDA8_toadstool_titan = (s16)(cosdf(ang) * 0.5 * ((D_8010F5F4_toadstool_titan % 2) == 0 ? D_8010F5F4_toadstool_titan : -D_8010F5F4_toadstool_titan));
+        D_8010EDB0_toadstool_titan = D_8010EDA8_toadstool_titan + 240.0f;
+        v = D_8010F5F4_toadstool_titan;
+        D_8010F5F4_toadstool_titan = ((u16)func_80049F98_main() + D_800D6A90_main == 0) ? v - 1 : v;
+        ViewportSet(0, 640.0f, 480.0f, 511.0f,
+                    (s32)((D_8010EDA4_toadstool_titan + D_8010EDAC_toadstool_titan) / 2.0 * 4.0),
+                    (s32)((D_8010EDA8_toadstool_titan + D_8010EDB0_toadstool_titan) / 2.0 * 4.0), 511.0f);
+    } else if (D_8010F5F4_toadstool_titan == 13) {
+        D_8010F5F4_toadstool_titan -= ((u16)func_80049F98_main() + D_800D6A90_main == 0) ? 1 : 0;
+    }
+    func_8010AD8C_toadstool_titan(D_8010EDA4_toadstool_titan, D_8010EDA8_toadstool_titan, D_8010EDAC_toadstool_titan, D_8010EDB0_toadstool_titan);
+    if ((u16)func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    D_8010F61C_toadstool_titan++;
+    switch (D_8010F586_toadstool_titan) {
+        case 0:
+            if (D_8010F61C_toadstool_titan >= 47) {
+                D_8010F586_toadstool_titan = 7;
+                D_8010F61C_toadstool_titan = 0;
+                for (n = 0; n < 4; n++) {
+                    s16 chr = D_8010F568_toadstool_titan[n]->chr;
+
+                    D_8010F640_toadstool_titan[n]->model[6] = func_8000B108_main(5, 0x88D);
+                    D_8010F640_toadstool_titan[n]->model[7] = func_8000B108_main(8, 0x88D);
+                    D_8010F640_toadstool_titan[n]->model[8] = func_8000B108_main(7, 0x88D);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 1, func_80017BB8_main(chr, 1), 1, 0);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 2, func_80017BB8_main(chr, 2), 1, 0);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+                    func_800E5978_minigame(D_8010F640_toadstool_titan[n], 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+                    func_800E5978_minigame(D_8010F640_toadstool_titan[n], 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+                    func_800E5978_minigame(D_8010F640_toadstool_titan[n], 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 5, func_80017BB8_main(chr, 3), 0, 0);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 8, func_80017BB8_main(chr, 6), 1, 0x1B);
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[n], 0xC, func_80017BB8_main(chr, 0x25), 1, 0x78);
+                }
+            }
+            break;
+        case 1:
+        case 2:
+            loops = 0;
+            i = rand8() & 3;
+            for (; loops < 4; loops++) {
+                i++;
+                i %= 4;
+                work = D_8010F640_toadstool_titan[i]->data;
+                if (D_8010F586_toadstool_titan == 1 && D_8010F61C_toadstool_titan < 4) {
+                    slot = work->unk56;
+                    if (slot < 1 || slot > 9) {
+                        continue;
+                    }
+                    if (D_8010F650_toadstool_titan[(s8)slot - 1] == 2) {
+                        s32 c1 = 0;
+                        s16 v1 = rand8() % 9;
+
+                        for (; c1 < 9; c1++) {
+                            s32 k1 = (c1 + v1) % 9;
+
+                            if (D_8010F650_toadstool_titan[k1] == 1) {
+                                D_8010F650_toadstool_titan[(s8)work->unk56 - 1] = 1;
+                                D_8010F650_toadstool_titan[k1] = 2;
+                                break;
+                            }
+                        }
+                    }
+                }
+                slot = work->unk56;
+                if (slot >= 1 && slot <= 9 && D_8010F650_toadstool_titan[(s8)slot - 1] != 3) {
+                    n = (s8)slot - 1;
+                    if (D_8010F650_toadstool_titan[n] == 2) {
+                        work->unk38 += 0.5;
+                        HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk0E = HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk0C;
+                        D_8010F620_toadstool_titan = n;
+                        for (j = 0; j < 9; j++) {
+                            D_8010F650_toadstool_titan[j] = D_8010F650_toadstool_titan[j] != 0;
+                        }
+                        D_8010F650_toadstool_titan[n] = 3;
+                        D_8010F586_toadstool_titan = 2;
+                        D_8010F61C_toadstool_titan = 0;
+                        D_8010F60E_toadstool_titan = i;
+                    } else if (D_8010F650_toadstool_titan[n] != 3) {
+                        D_8010F650_toadstool_titan[n] = 0;
+                        work->unkC5 = func_8004AC98_main(0x3A5, work->unk59);
+                        work->unkC4 = -1;
+                        for (j = 0; j < 4; j++) {
+                            func_800E149C_minigame(D_8010F640_toadstool_titan[j], n + 1, 1);
+                        }
+                        func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[0], 4, 4);
+                        func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[1], 4, 4);
+                        func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 17], 4, 0);
+                        func_8010B4D4_toadstool_titan(D_8010F5F8_toadstool_titan->model[n + 17], 0);
+                        D_8010EDC4_toadstool_titan[n] = 1;
+                        for (cnt = 0, j = 0; cnt < 4 && j < 14; j++) {
+                            if (D_8010EDB4_toadstool_titan[j] != 0) {
+                                continue;
+                            }
+                            D_8010EDB4_toadstool_titan[j] = 1;
+                            D_8010F3D0_toadstool_titan[j] = (cnt & 1) ? 25.0f : -25.0f;
+                            D_8010F408_toadstool_titan[j] = (cnt / 2) ? 25.0f : -25.0f;
+                            D_8010F440_toadstool_titan[j] = rand8() / 255.0 * 50.0 - 25.0;
+                            D_8010F478_toadstool_titan[j] = rand8() / 255.0 * 15.0;
+                            D_8010F4B0_toadstool_titan[j] = 30.0 - rand8() / 255.0 * 10.0;
+                            D_8010F4B0_toadstool_titan[j] = HuSqrtf(D_8010F478_toadstool_titan[j] * D_8010F478_toadstool_titan[j] + D_8010F4B0_toadstool_titan[j] * D_8010F4B0_toadstool_titan[j]);
+                            D_8010F4E8_toadstool_titan[j] = rand8() / 255.0 * 20.0;
+                            D_8010F478_toadstool_titan[j] = (D_8010F3D0_toadstool_titan[j] < 0.0f) ? -D_8010F478_toadstool_titan[j] : D_8010F478_toadstool_titan[j];
+                            D_8010F4E8_toadstool_titan[j] = (D_8010F440_toadstool_titan[j] < 0.0f) ? -D_8010F4E8_toadstool_titan[j] : D_8010F4E8_toadstool_titan[j];
+                            D_8010F3D0_toadstool_titan[j] += D_8010F5D0_toadstool_titan[n]->trans.x;
+                            D_8010F408_toadstool_titan[j] += D_8010F5D0_toadstool_titan[n]->trans.y;
+                            D_8010F440_toadstool_titan[j] += D_8010F5D0_toadstool_titan[n]->trans.z;
+                            func_8001C258_main(obj->model[j + 29], 4, 0);
+                            func_8001C258_main(obj->model[j + 43], 4, 0);
+                            cnt++;
+                        }
+                    }
+                }
+            }
+            if (D_8010F586_toadstool_titan == 1) {
+                break;
+            }
+            if (D_8010F61C_toadstool_titan >= 55) {
+                D_8010F586_toadstool_titan = 3;
+                D_8010F61C_toadstool_titan = 0;
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[1], 4, 4);
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[56], 4, 4);
+                func_800036E8_main(D_800CDBC8_main, D_8010F600_toadstool_titan);
+                break;
+            }
+            if (D_8010F61C_toadstool_titan == 35) {
+                d = 0.0f;
+                for (n = 0; n < 9; n++) {
+                    if (D_8010F650_toadstool_titan[n] != 0) {
+                        d += 1.0f;
+                        func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 8], 4, 0);
+                        func_8010B4D4_toadstool_titan(D_8010F5F8_toadstool_titan->model[n + 8], 0);
+                    }
+                }
+                D_8010EDCD_toadstool_titan = 1;
+                if (d > 0.0f) {
+                    HuAudFXPlay(0x3A9);
+                }
+            } else if (D_8010F61C_toadstool_titan == 42) {
+                for (n = 0; n < 9; n++) {
+                    D_8010F650_toadstool_titan[n] = 0;
+                    for (j = 0; j < 4; j++) {
+                        func_800E149C_minigame(D_8010F640_toadstool_titan[j], n + 1, 1);
+                    }
+                }
+            } else if (D_8010F61C_toadstool_titan == 45) {
+                for (n = 0; n < 9; n++) {
+                    func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[0], 4, 4);
+                    func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[1], 4, 4);
+                }
+            }
+            if (D_8010F61C_toadstool_titan < 7) {
+                f32 y = 2.0f * (f32)((D_8010F61C_toadstool_titan + 1) / 7.0) - 1.0f;
+
+                y = -(y * y - 1.0f);
+                D_8010F5D0_toadstool_titan[D_8010F620_toadstool_titan]->trans.y = y * 25.0f + 375.0f;
+                HmfModelData[D_8010F5D0_toadstool_titan[D_8010F620_toadstool_titan]->model[0]].pos.y = y * 25.0f + 375.0f;
+            } else if (D_8010F61C_toadstool_titan - 12 < 33) {
+                if (D_8010F61C_toadstool_titan < 35) {
+                    k = (D_8010F61C_toadstool_titan - 12) / 23.0;
+                } else {
+                    k = 1.0f;
+                }
+                func_8001C258_main(obj->model[1], 4, 0);
+                Hu3DModelPosSet(obj->model[1], D_8010F5D0_toadstool_titan[D_8010F620_toadstool_titan]->trans.x, k * 75.0f + D_8010F5D0_toadstool_titan[D_8010F620_toadstool_titan]->trans.y + 12.5, D_8010F5D0_toadstool_titan[D_8010F620_toadstool_titan]->trans.z - 25.0f);
+                if (D_8010F61C_toadstool_titan == 12) {
+                    HuAudFXPlay(0x3A8);
+                    {
+                        s32 jj;
+
+                        for (jj = 0; jj < 4; jj++) {
+                            TitanPlWork *w2 = D_8010F640_toadstool_titan[i]->data;
+
+                            w2->unkC4 = -1;
+                            w2->unkC5 = -1;
+                        }
+                    }
+                }
+            } else if (D_8010F61C_toadstool_titan >= 45) {
+                best = 32767.0f;
+                j = -1;
+                if (D_8010F61C_toadstool_titan == 45) {
+                    deg = rand8() / 256.0 * 360.0;
+                    D_8010F610_toadstool_titan = HmfModelData[obj->model[1]].pos.x;
+                    D_8010F664_toadstool_titan = HmfModelData[obj->model[1]].pos.y;
+                    D_8010F604_toadstool_titan = HmfModelData[obj->model[1]].pos.z;
+                    D_8010F5B8_toadstool_titan = cosdf(deg) * 7.0f;
+                    D_8010F608_toadstool_titan = -sindf(deg) * 7.0f;
+                    D_8010F58C_toadstool_titan = 0.0f;
+                }
+                D_8010F610_toadstool_titan += D_8010F5B8_toadstool_titan;
+                D_8010F664_toadstool_titan += D_8010F58C_toadstool_titan;
+                D_8010F604_toadstool_titan += D_8010F608_toadstool_titan;
+                D_8010F58C_toadstool_titan -= 3.0f;
+                if (D_8010F664_toadstool_titan < 50.0f) {
+                    D_8010F664_toadstool_titan = 50.0f;
+                    D_8010F58C_toadstool_titan = 0.0f;
+                }
+                if (D_8010F610_toadstool_titan < -450.0f) {
+                    D_8010F610_toadstool_titan = -D_8010F610_toadstool_titan - 900.0f;
+                    D_8010F5B8_toadstool_titan = -D_8010F5B8_toadstool_titan;
+                }
+                if (D_8010F610_toadstool_titan > 450.0f) {
+                    D_8010F610_toadstool_titan = -D_8010F610_toadstool_titan + 900.0f;
+                    D_8010F5B8_toadstool_titan = -D_8010F5B8_toadstool_titan;
+                }
+                if (D_8010F604_toadstool_titan < -400.0f) {
+                    D_8010F604_toadstool_titan = -D_8010F604_toadstool_titan - 800.0f;
+                    D_8010F608_toadstool_titan = -D_8010F608_toadstool_titan;
+                }
+                if (D_8010F604_toadstool_titan > 400.0f) {
+                    D_8010F604_toadstool_titan = -D_8010F604_toadstool_titan + 800.0f;
+                    D_8010F608_toadstool_titan = -D_8010F608_toadstool_titan;
+                }
+                Hu3DModelPosSet(obj->model[1], D_8010F610_toadstool_titan, D_8010F664_toadstool_titan, D_8010F604_toadstool_titan);
+                Hu3DModelPosSet(obj->model[56], D_8010F610_toadstool_titan, 0.0f, D_8010F604_toadstool_titan);
+                func_8001C258_main(obj->model[56], 4, 0);
+                for (n = 0; n < 4; n++) {
+                    f32 ex;
+                    f32 ey;
+                    f32 ez;
+
+                    ex = D_8010F640_toadstool_titan[n]->trans.x - D_8010F610_toadstool_titan;
+                    ey = (D_8010F640_toadstool_titan[n]->trans.y + 75.0f - D_8010F664_toadstool_titan) / 1.75;
+                    ez = D_8010F640_toadstool_titan[n]->trans.z - D_8010F604_toadstool_titan;
+                    {
+                        f32 dist = HuSqrtf(ex * ex + ey * ey + ez * ez);
+
+                        if (dist <= 100.0f && dist < best) {
+                            j = n;
+                            best = dist;
+                        }
+                    }
+                }
+                if (j != -1) {
+                    D_8010F60E_toadstool_titan = j;
+                    D_8010F61C_toadstool_titan = 54;
+                } else {
+                    D_8010F61C_toadstool_titan = 46;
+                }
+                if ((u16)D_8010F5FC_toadstool_titan - 5 < 2u) {
+                    D_8010F586_toadstool_titan = 9;
+                    D_8010F61C_toadstool_titan = 0;
+                    func_8001C258_main(obj->model[1], 4, 4);
+                    func_8001C258_main(obj->model[56], 4, 4);
+                    func_8001C258_main(obj->model[57], 4, 0);
+                    Hu3DModelPosSet(obj->model[57], D_8010F610_toadstool_titan, D_8010F664_toadstool_titan, D_8010F604_toadstool_titan);
+                    func_8010B4D4_toadstool_titan(obj->model[57], 6);
+                }
+            }
+            break;
+        case 3:
+            if ((u16)D_8010F5FC_toadstool_titan - 5 < 2u && D_8010F61C_toadstool_titan >= 2 && D_8010EDD0_toadstool_titan == 0) {
+                D_8010F586_toadstool_titan = 9;
+                D_8010F61C_toadstool_titan = 0;
+                func_800E5690_minigame(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 0);
+                D_8010EDD0_toadstool_titan = 1;
+            }
+            if (D_8010F61C_toadstool_titan == 1) {
+                D_8010EDCE_toadstool_titan = 1;
+                if (D_8010F5BC_toadstool_titan == 0 && D_800D530C_main == 0) {
+                    func_8004A670_main(0x5A);
+                    D_8010F614_toadstool_titan.unk00 = 0;
+                }
+                HuAudFXPlay(0x3AB);
+                omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 1.0f, 1.0f, 1.0f);
+                if ((u16)D_8010F5FC_toadstool_titan - 5 >= 2u) {
+                    func_800E5690_minigame(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 0xC);
+                }
+                func_8001C8E4_main(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->model[0], 0x800);
+                for (n = 0; n < 5; n++) {
+                    func_8001C8E4_main(D_8010F5F8_toadstool_titan->model[n + 3], 0x800);
+                }
+            } else if (D_8010F61C_toadstool_titan == 46) {
+                func_800E5690_minigame(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 0);
+            } else if (D_8010F61C_toadstool_titan >= 55) {
+                D_8010F586_toadstool_titan = 4;
+                D_8010F61C_toadstool_titan = 0;
+                for (n = 0; n < 5; n++) {
+                    func_8001C8E4_main(D_8010F5F8_toadstool_titan->model[n + 3], 0x400);
+                }
+            }
+            break;
+        case 4:
+            if (D_8010F61C_toadstool_titan == 3) {
+                TitanPlWork *w4 = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->data;
+
+                w4->unkC5 = func_8004AC98_main(0x3A7, w4->unk59);
+                w4->unkC4 = -1;
+                omVibrate(D_8010F568_toadstool_titan[D_8010F60E_toadstool_titan]->player, 10, 0, 10);
+            }
+            Hu3DModelScaleSet(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->model[1], D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.x, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.y, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.z);
+            if (D_8010F61C_toadstool_titan < 24) {
+                TitanBytes8 tbl = D_8010EF80_toadstool_titan;
+
+                kb = tbl.v[D_8010F61C_toadstool_titan & 7];
+                kb = (D_8010F61C_toadstool_titan < 12) ? kb * 0.5 + 1.0 : 2.0 - kb * 0.5;
+                omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], kb, kb, kb);
+            } else {
+                omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 2.0f, 2.0f, 2.0f);
+            }
+            if (D_8010F61C_toadstool_titan >= 35) {
+                TitanPlWork *w3 = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->data;
+
+                if (D_8010F5FC_toadstool_titan == 2) {
+                    w3->unk50 |= 0x400;
+                }
+                D_8010F586_toadstool_titan = 5;
+                D_8010F61C_toadstool_titan = (D_8010F5FC_toadstool_titan != 2) ? 150 : 0;
+                func_8001C8E4_main(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->model[0], 0x400);
+                if (D_8010F5FC_toadstool_titan == 2 && D_8010F5BC_toadstool_titan == 0 && D_800D530C_main == 0) {
+                    func_80003A70_main(D_800CDBC8_main);
+                    func_8004A5C4_main(0x45);
+                    D_8010F615_toadstool_titan = 1;
+                }
+            }
+            break;
+        case 5:
+            omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 2.0f, 2.0f, 2.0f);
+            if (D_8010F61C_toadstool_titan >= 150) {
+                ((TitanPlWork *)D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->data)->unk50 &= ~0x400;
+                D_8010F586_toadstool_titan = 6;
+                D_8010F61C_toadstool_titan = 0;
+                if (D_8010F5FC_toadstool_titan == 2 && D_8010F5BC_toadstool_titan == 0 && D_800D530C_main == 0) {
+                    func_8004A7C4_main(0x28);
+                    D_8010F615_toadstool_titan = 0;
+                }
+            } else {
+                for (i = 0; i < 4; i++) {
+                    if (D_8010F616_toadstool_titan[i] != 0) {
+                        continue;
+                    }
+                    if (D_8010F60E_toadstool_titan == i) {
+                        continue;
+                    }
+                    if (D_8010F5FC_toadstool_titan != 2) {
+                        continue;
+                    }
+                    {
+                        f32 dx;
+                        f32 dy;
+                        f32 dz;
+
+                        pl = D_8010F640_toadstool_titan[i];
+                        dx = pl->trans.x - D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.x;
+                        dx = dx * dx;
+                        dy = pl->trans.y - D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.y;
+                        dy = dy * 0.5;
+                        dy = dy * dy;
+                        dz = pl->trans.z - D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.z;
+                        dz = dz * dz;
+                        if (dx + dy + dz < 22500.0f && pl->trans.y < 270.0f) {
+                            TitanPlWork *w5 = pl->data;
+
+                            w5->unk50 |= 0x400;
+                            w5->unkC5 = func_8004AC98_main(0x3A6, w5->unk59);
+                            w5->unkC4 = -1;
+                            omVibrate(D_8010F568_toadstool_titan[i]->player, 20, 0, 20);
+                            D_8010F616_toadstool_titan[i] = 1;
+                            D_8010F659_toadstool_titan[i] = (D_8010F640_toadstool_titan[i]->trans.x < D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.x) ? 0 : 1;
+                            {
+                                u8 v5 = D_8010F66C_toadstool_titan;
+
+                                D_8010F66C_toadstool_titan = (D_8010F568_toadstool_titan[i]->difficulty == -1) ? v5 - 1 : v5;
+                            }
+                            for (n = 0, j = 0; n < 4; n++) {
+                                j += D_8010F616_toadstool_titan[n] != 0;
+                            }
+                            if (j == 3) {
+                                D_8010F58A_toadstool_titan = D_8010F60E_toadstool_titan;
+                                D_8010F61C_toadstool_titan = 120;
+                            }
+                        }
+                    }
+                }
+                i = 0;
+            }
+            break;
+        case 6:
+            if (D_8010F61C_toadstool_titan < 24) {
+                TitanBytes8 tbl2 = D_8010EF88_toadstool_titan;
+
+                kc = tbl2.v[D_8010F61C_toadstool_titan & 7];
+                kc = (D_8010F61C_toadstool_titan < 6) ? kc * 0.5 + 1.5 : 1.5 - kc * 0.5;
+                omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], kc, kc, kc);
+                if (D_8010F61C_toadstool_titan == 1) {
+                    TitanPlWork *w6 = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->data;
+
+                    w6->unkC5 = func_8004AC98_main(0x3A4, w6->unk59);
+                    w6->unkC4 = -1;
+                }
+            } else {
+                omSetSca(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 1.0f, 1.0f, 1.0f);
+            }
+            Hu3DModelScaleSet(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->model[1], D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.x, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.y, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->scale.z);
+            if (D_8010F61C_toadstool_titan == 13) {
+                if (D_8010F5FC_toadstool_titan == 2) {
+                    D_8010F586_toadstool_titan = 7;
+                    D_8010F61C_toadstool_titan = 0;
+                } else {
+                    D_8010F586_toadstool_titan = 9;
+                    D_8010F61C_toadstool_titan = 0;
+                    func_800E5A00_minigame(D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan], 0xD,
+                                           func_80017BB8_main(D_8010F568_toadstool_titan[D_8010F60E_toadstool_titan]->chr, D_8010F568_toadstool_titan[i]->unk0C), 1, 0x78);
+                }
+            }
+            break;
+        case 7:
+            if (D_8010F61C_toadstool_titan == 1) {
+                for (n = 0; n < 9; n++) {
+                    func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 8], 4, 0);
+                    func_8010B4D4_toadstool_titan(D_8010F5F8_toadstool_titan->model[n + 8], 0);
+                }
+                D_8010EDCD_toadstool_titan = 1;
+                HuAudFXPlay(0x3A9);
+                if (D_8010F5FC_toadstool_titan == 2 && D_8010F5BC_toadstool_titan == 0 && D_800D530C_main == 0 && D_8010F614_toadstool_titan.unk00 == 0) {
+                    func_800035E8_main(D_800D037E_main);
+                    func_80003B70_main(D_800CDBC8_main, 0);
+                    func_8004A72C_main(0x23);
+                    D_8010F614_toadstool_titan.unk00 = 1;
+                }
+            }
+            if (D_8010F61C_toadstool_titan == 10) {
+                D_8010F586_toadstool_titan = 1;
+                D_8010F61C_toadstool_titan = 0;
+                for (n = 0; n < 9; n++) {
+                    D_8010F650_toadstool_titan[n] = 1;
+                    func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[0], 4, 0);
+                    func_8001C258_main(D_8010F5D0_toadstool_titan[n]->model[1], 4, 0);
+                    for (j = 0; j < 4; j++) {
+                        func_800E149C_minigame(D_8010F640_toadstool_titan[j], n + 1, 2);
+                    }
+                }
+                n = rand8() % 9;
+                j = rand8() % 9;
+                while (n == j) {
+                    j = rand8() % 9;
+                }
+                D_8010F650_toadstool_titan[j] = 2;
+                D_8010F650_toadstool_titan[n] = 2;
+            }
+            break;
+        case 9:
+            if (D_8010F5FC_toadstool_titan >= 3 && D_8010F58A_toadstool_titan < 4 && D_8010F61C_toadstool_titan >= 7) {
+                TitanPlWork *w9 = D_8010F640_toadstool_titan[D_8010F58A_toadstool_titan]->data;
+
+                w9->unk3C = (w9->unk3C < -10.0f)  ? w9->unk3C + 9.0f - w9->unk3C * 0.1
+                            : (w9->unk3C > 10.0f) ? w9->unk3C - 9.0f - w9->unk3C * 0.1
+                                                  : 0.0f;
+            }
+            break;
+    }
+    for (i = 0; i < 4; i++) {
+        work = D_8010F640_toadstool_titan[i]->data;
+        work->unk56 = 0;
+        if (D_8010F616_toadstool_titan[i] != 0 && D_8010F616_toadstool_titan[i] < 60) {
+            func_800E5690_minigame(D_8010F640_toadstool_titan[i], 0x12);
+            HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk40 = 0.0f;
+            HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk44 = 0.0f;
+            func_800E4E30_minigame(D_8010F640_toadstool_titan[i]);
+            HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk0E = HmfModelData[D_8010F640_toadstool_titan[i]->model[0]].unk0C;
+            func_800E5138_minigame(D_8010F640_toadstool_titan[i]);
+            D_8010F640_toadstool_titan[i]->trans.x += sindf(D_8010F640_toadstool_titan[i]->rot.z) * -50.0f;
+            D_8010F640_toadstool_titan[i]->trans.y += cosdf(D_8010F640_toadstool_titan[i]->rot.z) * 50.0f;
+            D_8010F640_toadstool_titan[i]->rot.y += 33.0f;
+            D_8010F640_toadstool_titan[i]->rot.z += 33.0f;
+            D_8010F640_toadstool_titan[i]->rot.x = 0.0f;
+            D_8010F640_toadstool_titan[i]->trans.x += D_8010F659_toadstool_titan[i] ? 30.0f : -30.0f;
+            D_8010F640_toadstool_titan[i]->trans.y += (D_8010F616_toadstool_titan[i] < 14) ? (1.0 - D_8010F616_toadstool_titan[i] / 13.0) * 65.0 + 15.0 : 15.0;
+            D_8010F640_toadstool_titan[i]->trans.x -= sindf(D_8010F640_toadstool_titan[i]->rot.z) * -50.0f;
+            D_8010F640_toadstool_titan[i]->trans.y -= cosdf(D_8010F640_toadstool_titan[i]->rot.z) * 50.0f;
+            D_8010F616_toadstool_titan[i]++;
+            if (D_8010F616_toadstool_titan[i] == 15) {
+                work->unkC5 = func_8004ACE0_main(0x286, work->unk59);
+                work->unkC4 = -1;
+            }
+        }
+    }
+    for (n = 0; n < 9; n++) {
+        if (D_8010EDC4_toadstool_titan[n] != 0) {
+            if (D_8010EDC4_toadstool_titan[n] >= 61) {
+                D_8010EDC4_toadstool_titan[n] = 0;
+                func_8001C258_main(obj->model[n + 17], 4, 4);
+            } else {
+                D_8010EDC4_toadstool_titan[n]++;
+            }
+        }
+    }
+    if (D_8010EDCD_toadstool_titan != 0) {
+        if (D_8010EDCD_toadstool_titan >= 19) {
+            D_8010EDCD_toadstool_titan = 0;
+            for (n = 0; n < 9; n++) {
+                func_8001C258_main(obj->model[n + 8], 4, 4);
+            }
+        } else {
+            D_8010EDCD_toadstool_titan++;
+        }
+    }
+    for (n = 0; n < 14; n++) {
+        if (D_8010EDB4_toadstool_titan[n] != 0) {
+            if (D_8010EDB4_toadstool_titan[n] >= 13) {
+                D_8010EDB4_toadstool_titan[n] = 0;
+                func_8001C258_main(obj->model[n + 29], 4, 4);
+                func_8001C258_main(obj->model[n + 43], 4, 4);
+            } else {
+                D_8010EDB4_toadstool_titan[n]++;
+                D_8010F4B0_toadstool_titan[n] -= 5.0f;
+                D_8010F3D0_toadstool_titan[n] += D_8010F478_toadstool_titan[n];
+                D_8010F408_toadstool_titan[n] += D_8010F4B0_toadstool_titan[n];
+                D_8010F440_toadstool_titan[n] += D_8010F4E8_toadstool_titan[n];
+                if (D_8010F408_toadstool_titan[n] < 0.0f) {
+                    D_8010F408_toadstool_titan[n] = 0.0f;
+                    D_8010F4B0_toadstool_titan[n] = -D_8010F4B0_toadstool_titan[n] * 0.3;
+                }
+                Hu3DModelPosSet(obj->model[n + 29], D_8010F3D0_toadstool_titan[n], D_8010F408_toadstool_titan[n], D_8010F440_toadstool_titan[n]);
+                Hu3DModelPosSet(obj->model[n + 43], D_8010F3D0_toadstool_titan[n], 0.0f, D_8010F440_toadstool_titan[n]);
+            }
+        }
+    }
+    if (D_8010EDCE_toadstool_titan != 0 && D_8010EDD0_toadstool_titan == 0) {
+        HuCamera *camera = gCameraList;
+        HuCamMtxs *cam = &camera->mtxs[D_800D418E_main];
+        f32 mtx[4][4];
+
+        D_8010EDD4_toadstool_titan = D_8010EDDC_toadstool_titan = 0.0f;
+        if (D_8010EDCE_toadstool_titan == 1) {
+            func_8001F9E4_main(obj->model[3], 0xFF);
+            for (n = 0; n < 5; n++) {
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 3], 4, 0);
+            }
+        } else if (D_8010EDCE_toadstool_titan == 55) {
+            for (n = 0; n < 5; n++) {
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 3], 4, 4);
+            }
+        }
+        if (D_8010EDCE_toadstool_titan >= 1 && D_8010EDCE_toadstool_titan <= 54) {
+            if (D_8010EDCE_toadstool_titan < 15) {
+                kd = 1.0 - D_8010EDCE_toadstool_titan / 15.0;
+                kt = 1.0f - kd * kd * kd;
+                D_8010EDD4_toadstool_titan = kt * 100.0f;
+            } else {
+                D_8010EDD4_toadstool_titan = 90.0f;
+            }
+            if (D_8010EDCE_toadstool_titan < 45) {
+                D_8010EDD4_toadstool_titan += D_8010EDCE_toadstool_titan / 45.0 * 125.0;
+            }
+            if (D_8010EDCE_toadstool_titan >= 45 && D_8010EDCE_toadstool_titan <= 55) {
+                kd = 1.0 - (D_8010EDCE_toadstool_titan - 45) / 10.0;
+                kt = 1.0 - (kd * kd * 0.75 + kd * 0.25);
+                D_8010EDD4_toadstool_titan = 215.0f - kt * 180.0f;
+            }
+            if (D_8010EDCE_toadstool_titan < 55) {
+                kt = D_8010EDCE_toadstool_titan / 45.0;
+                D_8010EDD8_toadstool_titan += kt * 7.0f + 8.0f;
+            }
+            if (D_8010EDCE_toadstool_titan >= 45 && D_8010EDCE_toadstool_titan <= 54) {
+                kd = 1.0 - (D_8010EDCE_toadstool_titan - 45) / 10.0;
+                kt = 1.0 - (kd * kd * 0.75 + kd * 0.25);
+                D_8010EDD8_toadstool_titan += kt * 12.0f;
+            }
+        }
+        if (D_8010EDCE_toadstool_titan == 55) {
+            for (n = 0; n < 5; n++) {
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[2], 4, 0);
+            }
+        } else if (D_8010EDCE_toadstool_titan == 85) {
+            for (n = 0; n < 5; n++) {
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[2], 4, 4);
+            }
+        }
+        if (D_8010EDCE_toadstool_titan >= 55 && D_8010EDCE_toadstool_titan <= 84) {
+            kd = 1.0 - (D_8010EDCE_toadstool_titan - 55) / 30.0;
+            kt = kd * kd * 0.75 + kd * 0.25;
+            D_8010EDDC_toadstool_titan = 2.0 * (1.0f - kt) + 1.0;
+            if (D_8010EDCE_toadstool_titan >= 75) {
+                D_8010EDD8_toadstool_titan += 5.0f;
+            } else {
+                D_8010EDD8_toadstool_titan += (1.0 - (D_8010EDCE_toadstool_titan - 55) / 30.0) * 15.0;
+            }
+            D_8010EDE0_toadstool_titan = 1.0 - (D_8010EDCE_toadstool_titan - 55) / 30.0;
+        }
+        if (D_8010EDD4_toadstool_titan > 0.0f) {
+            for (n = 0; n < 5; n++) {
+                f32 w;
+                f32 iw;
+
+                if (D_8010EDCE_toadstool_titan >= 45) {
+                    w = (D_8010EDCE_toadstool_titan - 45) / 10.0;
+                } else {
+                    w = 0.0f;
+                }
+                iw = 1.0f - w;
+                cx = w * D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.x + iw * HmfModelData[obj->model[1]].pos.x;
+                cy = (D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.y + 175.0f) * w + iw * HmfModelData[obj->model[1]].pos.y;
+                cz = (D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.z + 85.0f) * w + iw * HmfModelData[obj->model[1]].pos.z;
+                guMtxL2F(mtx, &cam->lookAtMtx);
+                an = n * 72;
+                func_80017C10_main((Mtx *)mtx, cosdf(an + D_8010EDD8_toadstool_titan) * D_8010EDD4_toadstool_titan + cx,
+                                   sindf(an + D_8010EDD8_toadstool_titan) * D_8010EDD4_toadstool_titan + cy, cz);
+                mtx[0][0] = 0.45f;
+                mtx[0][1] = 0.0f;
+                mtx[0][2] = 0.0f;
+                mtx[1][0] = 0.0f;
+                mtx[1][1] = 0.45f;
+                mtx[1][2] = 0.0f;
+                mtx[2][0] = 0.0f;
+                mtx[2][1] = 0.0f;
+                mtx[2][2] = 0.45f;
+                func_8002367C_main(HmfModelData[D_8010F5F8_toadstool_titan->model[n + 3]].mtx, mtx);
+            }
+        }
+        if (D_8010EDDC_toadstool_titan > 0.0f) {
+            cx = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.x;
+            cy = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.y + 175.0f;
+            cz = D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.z + 85.0f;
+            guMtxL2F(mtx, &cam->lookAtMtx);
+            func_80017C10_main((Mtx *)mtx, cx, cy, cz);
+            mtx[0][0] = -sindf(D_8010EDD8_toadstool_titan) * D_8010EDDC_toadstool_titan;
+            mtx[0][1] = cosdf(D_8010EDD8_toadstool_titan) * D_8010EDDC_toadstool_titan;
+            mtx[0][2] = 0.0f;
+            mtx[1][0] = cosdf(D_8010EDD8_toadstool_titan) * D_8010EDDC_toadstool_titan;
+            mtx[1][1] = sindf(D_8010EDD8_toadstool_titan) * D_8010EDDC_toadstool_titan;
+            mtx[1][2] = 0.0f;
+            mtx[2][0] = 0.0f;
+            mtx[2][1] = 0.0f;
+            mtx[2][2] = D_8010EDDC_toadstool_titan;
+            func_8002367C_main(HmfModelData[D_8010F5F8_toadstool_titan->model[2]].mtx, mtx);
+            func_8001F9E4_main(obj->model[2], (u32)(D_8010EDE0_toadstool_titan * 255.0f));
+        }
+        if (++D_8010EDCE_toadstool_titan == 90) {
+            D_8010EDCE_toadstool_titan = 0;
+        }
+    } else if (D_8010EDD0_toadstool_titan != 0) {
+        ke = 1.0 - D_8010EDD0_toadstool_titan / 20.0;
+        func_8001F9E4_main(obj->model[3], (s32)(ke * ke * 255.0f));
+        if (++D_8010EDD0_toadstool_titan == 20) {
+            D_8010EDD0_toadstool_titan = 0;
+            D_8010EDCE_toadstool_titan = 0;
+            for (n = 0; n < 5; n++) {
+                func_8001C258_main(D_8010F5F8_toadstool_titan->model[n + 3], 4, 4);
+            }
+        }
+    }
+    if (D_8010F586_toadstool_titan == 5) {
+        D_8010EDE4_toadstool_titan = cyc = (s16)(D_8010EDE4_toadstool_titan + 1) % 51;
+        if ((s16)(cyc % 17) == 0) {
+            q = cyc / 17;
+            D_8010EDE8_toadstool_titan[q] = 0;
+            func_8010B4D4_toadstool_titan(obj->model[q + 26], 0);
+            func_8001C258_main(obj->model[q + 26], 4, 0);
+            Hu3DModelPosSet(obj->model[q + 26], D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.x * 0.9, 300.0f, D_8010F640_toadstool_titan[D_8010F60E_toadstool_titan]->trans.z - 15.0f);
+        }
+    } else {
+        D_8010EDE4_toadstool_titan = 0;
+    }
+    for (n = 0; n < 3; n++) {
+        D_8010EDE8_toadstool_titan[n] += (D_8010EDE8_toadstool_titan[n] < 55) ? 1 : 0;
+        if (D_8010EDE8_toadstool_titan[n] >= 55) {
+            D_8010EDE8_toadstool_titan[n] = 55;
+            func_8001C258_main(obj->model[n + 26], 4, 4);
+        }
+    }
+}
 
 typedef struct TitanSprGrp {
     /* 0x00 */ char unk00[4];
@@ -653,7 +1512,7 @@ extern TitanChrTbl D_8010F218_toadstool_titan;
 extern TitanMotTbl D_8010F238_toadstool_titan;
 void func_800E18D8_minigame(void);
 void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
-void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E149C_minigame(omObjData *, u8, s32);
 void func_80033910_main(void *);
 
 void func_8010B658_toadstool_titan(omObjData *obj, s32 a, s32 b, u16 n, f32 x, f32 y, f32 z) {
