@@ -59,10 +59,13 @@ typedef struct CheepChaseWork40 {
     /* 0x0D */ s8 unk0D;
     /* 0x0E */ s8 unk0E;
     /* 0x0F */ s8 unk0F;
-    /* 0x10 */ char unk10[0xC];
+    /* 0x10 */ s8 unk10;
+    /* 0x11 */ char unk11[0xB];
     /* 0x1C */ s16 timer;
     /* 0x1E */ s16 unk1E;
-    /* 0x20 */ char unk20[0xC];
+    /* 0x20 */ char unk20[4];
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ char unk26[6];
     /* 0x2C */ f32 endFrame;
     /* 0x30 */ f32 unk30;
     /* 0x34 */ f32 unk34;
@@ -227,6 +230,17 @@ void func_8010B33C_cheep_cheep_chase(CheepChaseWork40 *);
 void func_8010C440_cheep_cheep_chase(CheepChaseWork40 *);
 
 extern CheepSpeedTbl D_8010E1B8_cheep_cheep_chase;
+
+void func_8010B648_cheep_cheep_chase(CheepChaseWork40 *);
+
+extern s32 D_8010E028_cheep_cheep_chase[];
+s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
+void func_80107E3C_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010896C_cheep_cheep_chase(CheepChaseWork40 *);
+
+void func_8010ACD8_cheep_cheep_chase(s32 arg0);
+
+void func_8010ACD8_cheep_cheep_chase(s32 arg0);
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -1309,13 +1323,274 @@ void func_80109750_cheep_cheep_chase(CheepChaseWork40 *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80109CAC_cheep_cheep_chase);
+void func_80109CAC_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[work->timer];
+    f32 scale = 0.0f;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010A08C_cheep_cheep_chase);
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->unk0D = 0;
+            work->unk0E = 0;
+            work->unk0F = 0;
+            work->unk01 = 1;
+            break;
+        case 1:
+            switch (work->counter) {
+                case 0:
+                    func_800E5690_minigame(obj, 0x2B);
+                    work->counter = 1;
+                    break;
+                case 1:
+                    if (++work->unk0D > 7.0f) {
+                        if (work->unk24 == 0) {
+                            omVibrate(work->timer, 10, 0, 10);
+                            work->unk24 = 1;
+                        }
+                        switch (work->unk0F) {
+                            case 0:
+                                if (func_8010DF48_cheep_cheep_chase(&scale, (u8 *)&work->unk0E, 1.2f, 2.5f, 3.0f)) {
+                                    work->unk0E = 0;
+                                    work->unk0F = 1;
+                                }
+                                func_8001C258_main(obj->model[9], 4, 0);
+                                break;
+                            case 1:
+                                if (func_8010DF48_cheep_cheep_chase(&scale, (u8 *)&work->unk0E, 2.5f, 0.8f, 3.0f)) {
+                                    HmfModelData[obj->model[0]].unk44 = 0.75f;
+                                    work->unk0E = 0;
+                                    work->unk0F = 2;
+                                    func_8001C258_main(obj->model[9], 4, 4);
+                                    D_8010E01C_cheep_cheep_chase++;
+                                }
+                                break;
+                        }
+                        Hu3DModelPosSet(obj->model[9], obj->trans.x - 10.0, obj->trans.y + 200.0, obj->trans.z - 30.0);
+                        Hu3DModelScaleSet(obj->model[9], scale, scale, scale);
+                        HmfModelData[obj->model[9]].rot.y = CRot.y - 90.0f;
+                    }
+                    break;
+            }
+            if (work->unk0D++ > 40.0f) {
+                work->counter = 2;
+            }
+            if (work->counter == 2) {
+                func_8010B63C_cheep_cheep_chase((UnkCheepCheepChase *)&D_8010E364_cheep_cheep_chase[obj->work[0]], 0x26, 1);
+                HmfModelData[obj->model[0]].unk44 = 1.0f;
+                HmfModelData[obj->model[9]].rot.y = 0.0f;
+                func_8010D7F4_cheep_cheep_chase(work->timer + 4, work);
+                func_8010D6F4_cheep_cheep_chase(obj->work[0] + 4, 4, obj->model[0], 0, 0, func_8010B648_cheep_cheep_chase, 0, 0);
+            }
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010A57C_cheep_cheep_chase);
+void func_8010A08C_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[work->timer];
+    CheepPlayerAnim *anim = &D_8010E364_cheep_cheep_chase[work->timer];
+    s32 player;
+    s32 motion;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010A938_cheep_cheep_chase);
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->unk0D = 0;
+            work->unk0E = 0;
+            work->unk0F = 0;
+            work->unk10 = 0;
+            work->endFrame = obj->trans.z;
+            work->unk30 = obj->trans.x;
+            func_8001C258_main(obj->model[9], 4, 4);
+            work->unk01 = 1;
+            break;
+        case 1:
+            switch (anim->mode) {
+                case 7:
+                    func_800E5690_minigame(obj, 0x2A);
+                    obj->trans.z += 5.0;
+                    work->counter += 0.5;
+                    if (work->counter >= 180.0f) {
+                        work->counter -= 180.0f;
+                    }
+                    obj->trans.y = sindf(work->counter) * 20.0f * 5.0f * 0.05f + 80.0;
+                    break;
+                case 6:
+                    if (++work->unk0F >= 5) {
+                        func_800E5690_minigame(obj, 1);
+                        if (HmfModelData[obj->model[0]].unk40 == 0.0f) {
+                            CharFXPlay(0x1F, GwPlayer[obj->work[0]].chr);
+                        }
+                        if (work->unk0E == 0 && func_8010DF48_cheep_cheep_chase(&obj->trans.y, (u8 *)&work->counter, anim->baseY + 60.0, 210.0f, 20.0f)) {
+                            work->unk0E = 1;
+                        }
+                        if (func_8010DF48_cheep_cheep_chase(&obj->trans.z, (u8 *)&work->unk0D, work->endFrame, D_8010E360_cheep_cheep_chase->unk28 - 700.0, 70.0f)) {
+                            work->unk0D = 70;
+                        }
+                        if (func_8010DF48_cheep_cheep_chase(&obj->trans.x, (u8 *)&work->unk10, work->unk30, 0.0f, 70.0f)) {
+                            func_800E5690_minigame(obj, 0);
+                            work->unk01 = 2;
+                            func_8010D6F4_cheep_cheep_chase(0, 0, -1, 0, 0, func_80107E3C_cheep_cheep_chase, 0, 0);
+                            work->unk0D = 0;
+                        }
+                    }
+                    func_8001C258_main(obj->model[1], 4, 0);
+                    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 5.0f, obj->trans.z);
+                    break;
+            }
+            break;
+        case 2:
+            if (func_8010DF48_cheep_cheep_chase(&obj->rot.y, (u8 *)&work->unk0D, 180.0f, 121.0f, 40.0f)) {
+                work->unk01 = 3;
+                work->unk0D = 0;
+            }
+            break;
+        case 3:
+            if (++work->unk0D >= 6) {
+                player = work->timer;
+                motion = D_8010E028_cheep_cheep_chase[GwPlayer[player].chr];
+                func_80017790_main(obj->model[0], 2, GwPlayer[player].chr, motion);
+                func_8010D7F4_cheep_cheep_chase(work->timer + 4, work);
+                func_800E5690_minigame(obj, 0xD);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[player].chr][0] | 0x2F);
+                func_8010D6F4_cheep_cheep_chase(1, 0, -1, 0, 0, func_8010896C_cheep_cheep_chase, 0, 0);
+            }
+            break;
+    }
+}
+
+void func_8010A57C_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[work->timer];
+    CheepPlayerAnim *anim = &D_8010E364_cheep_cheep_chase[work->timer];
+    CheepModelSlot10 *slot;
+    s32 found = 0;
+    s16 i;
+
+    switch (work->unk01) {
+        case 0:
+            switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+                case 0:
+                    work->counter = 2;
+                    work->unk0E = 3;
+                    break;
+                case 1:
+                    work->counter = 1;
+                    work->unk0E = 3;
+                    break;
+                case 2:
+                    work->counter = 0;
+                    work->unk0E = 3;
+                    break;
+                case 3:
+                    work->counter = 0;
+                    work->unk0E = 2;
+                    break;
+            }
+            work->unk0D = 0;
+            work->unk0F = ((rand8() << 8) | rand8()) % (work->unk0E + 1);
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (anim->mode == 3) {
+                break;
+            }
+            func_8010ACD8_cheep_cheep_chase(anim->unk00);
+            for (i = 0; i < 2; i++) {
+                slot = &D_8010E360_cheep_cheep_chase->models[i * 4 + (s16)D_8010E370_cheep_cheep_chase[work->timer]];
+                if (slot->unk05 == 0 && !(HmfModelData[slot->model].unk18 & 4)) {
+                    if (work->counter == 0) {
+                        if (-(D_8010E360_cheep_cheep_chase->unk0C[slot->unk04] * 100) + slot->offset + 140.0 > obj->trans.z) {
+                            found = 1;
+                            slot->unk05 = 1;
+                        }
+                    } else {
+                        if (-(D_8010E360_cheep_cheep_chase->unk0C[slot->unk04] * 100) + 140.0 > obj->trans.z) {
+                            found = 1;
+                            slot->unk05 = 1;
+                        }
+                    }
+                }
+            }
+            if ((s8)found) {
+                D_800CDA7C_main[anim->unk00] = 0x4000;
+            } else if (work->unk0D++ > work->counter + work->unk0F) {
+                work->unk0D = 0;
+                work->unk0F = ((rand8() << 8) | rand8()) % (work->unk0E + 1);
+                ((u16 *)D_800CDA7C_main)[anim->unk00] = 0x8000;
+            } else {
+                D_800CDA7C_main[anim->unk00] = 0;
+            }
+            break;
+        case 2:
+            break;
+    }
+}
+
+void func_8010A938_cheep_cheep_chase(CheepChaseWork40 *work) {
+    omObjData *obj = D_800EC598_minigame[work->timer];
+    CheepPlayerAnim *anim = &D_8010E364_cheep_cheep_chase[work->timer];
+    CheepModelSlot10 *slot;
+    s32 found = 0;
+    s16 i;
+
+    switch (work->unk01) {
+        case 0:
+            switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+                case 0:
+                    work->counter = 3;
+                    work->unk0E = 3;
+                    break;
+                case 1:
+                    work->counter = 2;
+                    work->unk0E = 3;
+                    break;
+                case 2:
+                    work->counter = 1;
+                    work->unk0E = 3;
+                    break;
+                case 3:
+                    work->counter = 0;
+                    work->unk0E = 3;
+                    break;
+            }
+            work->unk0D = 0;
+            work->unk0F = ((rand8() << 8) | rand8()) % (work->unk0E + 1);
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (anim->mode == 3) {
+                break;
+            }
+            func_8010ACD8_cheep_cheep_chase(anim->unk00);
+            for (i = 0; i < 2; i++) {
+                slot = &D_8010E360_cheep_cheep_chase->models[i * 4 + (s16)D_8010E370_cheep_cheep_chase[work->timer]];
+                if (slot->unk05 == 0 && !(HmfModelData[slot->model].unk18 & 4)) {
+                    if (work->counter == 0) {
+                        if (-(D_8010E360_cheep_cheep_chase->unk0C[slot->unk04] * 100) + slot->offset + 100.0f > obj->trans.z) {
+                            found = 1;
+                            slot->unk05 = 1;
+                        }
+                    } else {
+                        if (-(D_8010E360_cheep_cheep_chase->unk0C[slot->unk04] * 100) + 100 > obj->trans.z) {
+                            found = 1;
+                            slot->unk05 = 1;
+                        }
+                    }
+                }
+            }
+            if ((s8)found) {
+                D_800D5558_main[anim->unk00] = 0x2000;
+            } else if (work->unk0D++ > work->counter + work->unk0F) {
+                work->unk0D = 0;
+                work->unk0F = ((rand8() << 8) | rand8()) % (work->unk0E + 1);
+                ((u16 *)D_800CDA7C_main)[anim->unk00] = 0x8000;
+            } else {
+                D_800CDA7C_main[anim->unk00] = 0x4000;
+            }
+            break;
+        case 2:
+            break;
+    }
+}
 
 void func_8010ACD8_cheep_cheep_chase(s32 arg0) {
     s32 temp_a0;
