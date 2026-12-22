@@ -66,6 +66,10 @@ extern s32 D_801015E0_name_81[];
 void func_800F628C_name_81(s32);
 void func_800F4F20_name_81(void);
 
+extern s8 D_80101660_name_81[][3];
+
+extern s8 D_80101660_name_81[][3];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 void func_800F4E90_name_81(void) {
@@ -473,7 +477,6 @@ s32 func_800F73AC_name_81(void) {
     return TRUE;
 }
 
-
 void func_800F73C0_name_81(void) {
     s32 i;
 
@@ -539,7 +542,42 @@ void func_800F75EC_name_81(s32 player) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F76F8_name_81);
+void func_800F76F8_name_81(s32 playerNo, s16 x, s16 y, s32 type) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    s32 base = 18;
+    s32 i;
+    s32 digit;
+    s16 group;
+
+    if (type == 0) {
+        base = 7;
+    }
+    group = D_80105630_name_81[playerNo].group;
+    for (i = base; i < base + 11; i++) {
+        func_80054904_main(group, i, x + D_801015BC_name_81[playerNo][i].x, y + D_801015BC_name_81[playerNo][i].y);
+    }
+    if (type == 0) {
+        if (player->stats.prize.kupaPrize >= 10) {
+            for (i = 0; i < 3; i++) {
+                func_80054904_main(group, base + (s16)(i + 7), x + D_801015A4_name_81[i].x, y - D_801015A4_name_81[i].y);
+            }
+        } else {
+            for (i = 0; i < 3; i++) {
+                func_80054904_main(group, base + (s16)(i + 7), x + D_801015B0_name_81[i].x, y - D_801015B0_name_81[i].y);
+            }
+        }
+    } else {
+        if (player->stats.prize.battlePrize >= 10) {
+            for (i = 0; i < 3; i++) {
+                func_80054904_main(group, base + (s16)(i + 7), x + D_801015A4_name_81[i].x, y + D_801015A4_name_81[i].y);
+            }
+        } else {
+            for (i = 0; i < 3; i++) {
+                func_80054904_main(group, base + (s16)(i + 7), x + D_801015B0_name_81[i].x, y + D_801015B0_name_81[i].y);
+            }
+        }
+    }
+}
 
 void func_800F79D0_name_81(s32 arg0) {
     D_801014E0_name_81 = arg0;
@@ -587,6 +625,74 @@ void func_800F79E8_name_81(s32 player) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7BB4_name_81);
+void func_800F7BB4_name_81(s32 player, s32 type) {
+    s32 mask;
+    s32 size;
+    s32 i;
+    s32 j;
+    f32 scale;
+    s8 *ids;
+    Name81Panel *panel;
+    Name81Point *pos;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7D94_name_81);
+    if (player == -1) {
+        mask = 3;
+    } else {
+        mask = 1 << player;
+    }
+    for (size = 10; size <= 30; size += 10) {
+        for (i = 0; i < 2; i++) {
+            if (mask & (1 << i)) {
+                panel = &D_80105630_name_81[i];
+                ids = D_80101660_name_81[type];
+                for (j = 0; j < 29; j++) {
+                    if (j == *ids) {
+                        ids++;
+                        scale = size / 10.0f;
+                        HuSprScaleSet(panel->group, j, scale, scale);
+                        func_80054904_main(panel->group, j, D_801015BC_name_81[player][j].x / scale, D_801015BC_name_81[player][j].y / scale);
+                        HuSprPriSet(panel->group, j, 1);
+                    }
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
+
+void func_800F7D94_name_81(s32 player, s32 type) {
+    s32 mask;
+    s32 size;
+    s32 i;
+    s32 j;
+    f32 scale;
+    s8 *ids;
+    Name81Panel *panel;
+    Name81Point *pos;
+
+    if (player == -1) {
+        mask = 3;
+    } else {
+        mask = 1 << player;
+    }
+    for (size = 30; size >= 10; size -= 2) {
+        for (i = 0; i < 2; i++) {
+            if (mask & (1 << i)) {
+                panel = &D_80105630_name_81[i];
+                ids = D_80101660_name_81[type];
+                for (j = 0; j < 29; j++) {
+                    if (j == *ids) {
+                        ids++;
+                        scale = size / 10.0f;
+                        HuSprScaleSet(panel->group, j, scale, scale);
+                        func_80054904_main(panel->group, j, D_801015BC_name_81[player][j].x / scale, D_801015BC_name_81[player][j].y / scale);
+                        if (size == 10) {
+                            HuSprPriSet(panel->group, j, i * 5 + 0x4792);
+                        }
+                    }
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
