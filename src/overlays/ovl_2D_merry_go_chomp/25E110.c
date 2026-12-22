@@ -132,7 +132,7 @@ typedef struct MerryGoChompPathPoint {
     /* 0x04 */ f32 z;
     /* 0x08 */ f32 rotY;
     /* 0x0C */ f32 angle;
-    /* 0x10 */ char unk10[4];
+    /* 0x10 */ f32 speed;
     /* 0x14 */ f32 posX;
     /* 0x18 */ f32 posZ;
     /* 0x1C */ s8 state;
@@ -475,13 +475,16 @@ typedef struct MerryGoChompEntry84 {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
-    /* 0x08 */ char unk08[2];
+    /* 0x08 */ s16 unk8;
     /* 0x0A */ s16 unkA;
-    /* 0x0C */ char unk0C[2];
+    /* 0x0C */ s16 unkC;
     /* 0x0E */ s16 unkE;
     /* 0x10 */ char unk10[4];
     /* 0x14 */ s16 se;
-    /* 0x16 */ char unk16[0xE];
+    /* 0x16 */ char unk16[2];
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radius;
+    /* 0x20 */ f32 shadowY;
     /* 0x24 */ f32 scale;
     /* 0x28 */ char unk28[0x5C];
 } MerryGoChompEntry84; // sizeof 0x84
@@ -806,11 +809,279 @@ s8 func_80107980_merry_go_chomp(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107E34_merry_go_chomp);
+extern f32 D_8010C174_merry_go_chomp[];
+extern f32 D_8010C1B8_merry_go_chomp[];
+extern f32 D_8010C1C8_merry_go_chomp[];
+extern s8 D_8010C4BD_merry_go_chomp;
+
+void func_80107E34_merry_go_chomp(omObjData *obj) {
+    s8 index = obj->work[0];
+    MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[index];
+    MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[index];
+
+    if (entry->unk4 != 0) {
+        return;
+    }
+    switch (point->state) {
+        case 0:
+            point->unk1D = 0;
+            point->pushed = 0;
+            point->posX = obj->trans.x;
+            point->posZ = obj->trans.z;
+            point->speed = 18.0f;
+            point->angle = func_801059BC_merry_go_chomp(atan2df(obj->trans.x, obj->trans.z), 0.0f);
+            func_80106B9C_merry_go_chomp(obj, 1);
+            point->state++;
+            D_8010C4BD_merry_go_chomp = 0;
+            break;
+        case 1:
+            point->posX += sindf(point->angle) * point->speed;
+            point->posZ += cosdf(point->angle) * point->speed;
+            if (sqrtf(point->posX * point->posX + point->posZ * point->posZ) > 350.0f) {
+                point->state++;
+            }
+            break;
+        case 2:
+            if (point->pushed != 0) {
+                func_80106B9C_merry_go_chomp(obj, 0);
+                point->pushed++;
+                if (point->pushed < 16) {
+                    break;
+                }
+                func_80106B9C_merry_go_chomp(obj, 1);
+                point->pushed = 0;
+            }
+            point->angle = func_801059BC_merry_go_chomp(atan2df(410.0f - point->posX, 100.0f - point->posZ), 0.0f);
+            point->posX += sindf(point->angle) * point->speed;
+            point->posZ += cosdf(point->angle) * point->speed;
+            if (point->speed == 0.0f) {
+                func_80106B9C_merry_go_chomp(obj, 0);
+            } else {
+                func_80106B9C_merry_go_chomp(obj, 1);
+            }
+            if (point->posX > 390.0f && point->posX < 430.0f && point->posZ > 80.0f && point->posZ < 120.0f) {
+                point->state++;
+            }
+            break;
+        case 3:
+            if (point->pushed != 0) {
+                func_80106B9C_merry_go_chomp(obj, 0);
+                point->pushed++;
+                if (point->pushed < 16) {
+                    break;
+                }
+                func_80106B9C_merry_go_chomp(obj, 1);
+                point->pushed = 0;
+            }
+            point->angle = func_801059BC_merry_go_chomp(atan2df(490.0f - point->posX, -20.0f - point->posZ), 0.0f);
+            point->posX += sindf(point->angle) * point->speed;
+            point->posZ += cosdf(point->angle) * point->speed;
+            if (point->speed == 0.0f) {
+                func_80106B9C_merry_go_chomp(obj, 0);
+            } else {
+                func_80106B9C_merry_go_chomp(obj, 1);
+            }
+            if (point->posX > 470.0f && point->posX < 510.0f && point->posZ > -40.0f && point->posZ < 0.0f) {
+                point->state++;
+                obj->work[1] = D_8010C4BD_merry_go_chomp;
+                D_8010C4BD_merry_go_chomp++;
+            }
+            break;
+        case 4:
+            func_80106B9C_merry_go_chomp(obj, 2);
+            func_8001C258_main(obj->model[1], 4, 4);
+            obj->rot.y = 210.0f;
+            if (obj->trans.y < 630.0f) {
+                obj->trans.y += 10.0f;
+            } else {
+                obj->trans.y = 630.0f;
+                func_80106B9C_merry_go_chomp(obj, 6);
+                point->x = (D_8010C1B8_merry_go_chomp[obj->work[1]] - point->posX) / 17.0f;
+                point->z = (D_8010C1C8_merry_go_chomp[obj->work[1]] - point->posZ) / 17.0f;
+                point->rotY = atan2df(point->x, point->z);
+                point->unk1D = 0;
+                point->state++;
+            }
+            break;
+        case 5:
+            if (point->unk1D == 0) {
+                func_8004ACE0_main(0x3A, obj->work[0]);
+            }
+            func_8001C258_main(obj->model[1], 4, 0);
+            func_801077D0_merry_go_chomp(obj);
+            point->unk1F = 1;
+            obj->trans.y += D_8010C160_merry_go_chomp[point->unk1D];
+            entry->scale = D_8010C174_merry_go_chomp[point->unk1D];
+            point->unk1D++;
+            if (point->unk1D > 16) {
+                point->unk1F = 0;
+                func_80106B9C_merry_go_chomp(obj, 0);
+                point->state++;
+                func_8004ACE0_main(0x31, obj->work[0]);
+            }
+            break;
+        case 6:
+            if (func_80105F40_merry_go_chomp(obj, 330.0f) != 0) {
+                func_80106B9C_merry_go_chomp(obj, 1);
+            } else {
+                func_80106B9C_merry_go_chomp(obj, 0);
+                D_8010DEDC_merry_go_chomp |= 1 << obj->work[1];
+                point->state++;
+            }
+            break;
+        case 7:
+            break;
+    }
+    if (entry->unk6 == 1) {
+        func_80106AF4_merry_go_chomp(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801084C8_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80108A88_merry_go_chomp);
+extern f32 D_8010C174_merry_go_chomp[];
+
+void func_80108A88_merry_go_chomp(omObjData *obj) {
+    s8 index = obj->work[0];
+    MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[index];
+    MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[index];
+    s8 pool[5];
+    s8 count;
+    s8 i;
+
+    if (entry->unk4 != 0) {
+        if (entry->unk4 == 2) {
+            func_8001C92C_main(obj->model[0], 1.0f);
+            entry->unk4 = 3;
+        }
+        return;
+    }
+    switch (D_8010C4B0_merry_go_chomp) {
+        case 0:
+            point->state = 0;
+            point->unk1D = 0;
+            entry->unkC = -1;
+            func_80106B9C_merry_go_chomp(obj, 0);
+            break;
+        case 1:
+            if (D_8010C4B2_merry_go_chomp < 144 && obj->work[1] == D_8010DEDD_merry_go_chomp) {
+                if (D_8010C4B2_merry_go_chomp > 0) {
+                    if (GwPlayer[index].stat & 1) {
+                        if (entry->unkC < 0) {
+                            for (i = 0, count = 0; i < 5 - D_8010C4CE_merry_go_chomp; i++) {
+                                if (D_8010C4BE_merry_go_chomp[i] != 0) {
+                                    pool[count] = i;
+                                    count++;
+                                }
+                            }
+                            entry->unkC = pool[func_80105CE4_merry_go_chomp(count)];
+                        }
+                    } else if (!(D_800D5558_main[obj->work[3]] & 0x8000)) {
+                        break;
+                    }
+                }
+                if ((s8)func_80106CC4_merry_go_chomp(obj) != 0) {
+                    D_8010DEDC_merry_go_chomp = 1;
+                    func_80107664_merry_go_chomp(obj);
+                }
+            }
+            break;
+        case 2:
+            if (obj->work[1] == D_8010DEDD_merry_go_chomp) {
+                if (D_8010C4B2_merry_go_chomp == 0) {
+                    func_8004ACE0_main(0x3A, obj->work[0]);
+                }
+                if (D_8010C4B2_merry_go_chomp < 15) {
+                    point->unk1F = 1;
+                    obj->trans.x += point->x;
+                    obj->trans.z += point->z;
+                    obj->trans.y += D_8010C160_merry_go_chomp[D_8010C4B2_merry_go_chomp];
+                    obj->rot.y = point->rotY;
+                    entry->scale = D_8010C174_merry_go_chomp[D_8010C4B2_merry_go_chomp];
+                }
+                if (D_8010C4B2_merry_go_chomp == 10) {
+                    func_80106B9C_merry_go_chomp(obj, 0);
+                }
+                if (D_8010C4B2_merry_go_chomp == 15) {
+                    func_8004ACE0_main(0x31, obj->work[0]);
+                    point->unk1F = 0;
+                    entry->angle = func_801059BC_merry_go_chomp(atan2df(obj->trans.x, obj->trans.z), 0.0f);
+                    entry->radius = sqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z);
+                    entry->unk8++;
+                }
+            } else if (entry->unk8 == 0) {
+                func_80106B9C_merry_go_chomp(obj, 1);
+                func_80106AF4_merry_go_chomp(obj);
+                obj->trans.x -= 7.0f;
+                obj->trans.z += 4.0f;
+            }
+            break;
+        case 3:
+            func_80106B9C_merry_go_chomp(obj, 0);
+            break;
+        case 4:
+            if (D_8010C4B2_merry_go_chomp < 50) {
+                func_80106B9C_merry_go_chomp(obj, 5);
+                if (obj->trans.y > 5.0f) {
+                    obj->trans.y -= 10.0f;
+                } else {
+                    obj->trans.y = 5.0f;
+                }
+            }
+            break;
+        case 5:
+            if (D_8010C4B2_merry_go_chomp < 30) {
+                entry->unk8 = 0;
+                if (point->zone == -1) {
+                    entry->unkE = 3 - D_8010C4CE_merry_go_chomp;
+                }
+            } else if (point->zone == -1) {
+                if (func_80105F40_merry_go_chomp(obj, 270.0f) == 0) {
+                    func_80106B9C_merry_go_chomp(obj, 7);
+                    func_8004ACE0_main(0x286, obj->work[0]);
+                    entry->unk4 = 1;
+                }
+            } else if (func_80105F40_merry_go_chomp(obj, 0.0f) == 0) {
+                if (D_8010C4CE_merry_go_chomp == 2) {
+                    D_8010C4C8_merry_go_chomp = obj;
+                    func_80106B9C_merry_go_chomp(obj, 0);
+                } else {
+                    func_80106B9C_merry_go_chomp(obj, 8);
+                }
+            }
+            break;
+        case 9:
+            func_80107E34_merry_go_chomp(obj);
+            break;
+        case 6:
+            if (func_80105F40_merry_go_chomp(obj, 0.0f) == 0) {
+                func_80106B9C_merry_go_chomp(obj, 8);
+            }
+            break;
+        case 7:
+            func_80106B9C_merry_go_chomp(obj, 5);
+            break;
+        case 8:
+            break;
+    }
+    if (entry->unk8 != 0) {
+        entry->angle = func_801059BC_merry_go_chomp(entry->angle, -D_8010DED4_merry_go_chomp);
+        obj->trans.x = sindf(entry->angle) * entry->radius;
+        obj->trans.z = cosdf(entry->angle) * entry->radius;
+        obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -D_8010DED4_merry_go_chomp);
+    }
+    if (point->unk1F == 0) {
+        entry->shadowY = obj->trans.y;
+    }
+    if (obj->trans.y > 505.0f) {
+        entry->shadowY = 505.0f;
+    }
+    if (obj->trans.y <= 5.0f) {
+        entry->shadowY = 5.0f;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, entry->shadowY, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], entry->scale, 1.0f, entry->scale);
+}
 
 void func_80088800_main(f32 (*)[4], f32, f32, f32);
 void func_80108A88_merry_go_chomp(omObjData *);
