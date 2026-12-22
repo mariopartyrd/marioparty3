@@ -13,7 +13,7 @@ extern s32 D_80110008_chancetime;
 
 void func_8010DFA4_chancetime();
 
-void func_8010D320_chancetime(s32);
+void func_8010D320_chancetime(omObjData *);
 void func_8010E280_chancetime();
 void func_8010F1F8_chancetime();
 
@@ -25,14 +25,14 @@ extern omObjData *D_801100C8_chancetime;
 extern u16 D_8010FE94_chancetime[];
 
 extern s8 D_8010FB80_chancetime;
-extern void (*D_801100CC_chancetime)(void);
+extern void (*D_801100CC_chancetime)();
 void func_8010C610_chancetime(void);
 
 typedef struct ChFlag28 {
-    /* 0x00 */ u8 flag;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ char unk08[4];
-    /* 0x0C */ f32 unk0C;
+    /* 0x00 */ s8 flag;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 pos;
+    /* 0x0C */ f32 stopPos;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;
     /* 0x14 */ s16 unk14[3];
@@ -87,11 +87,138 @@ void func_8010DF70_chancetime(void);
 void func_8010E4D0_chancetime(omObjData *);
 void func_8010F984_chancetime(omObjData *);
 extern s32 D_8010FAE4_chancetime;
+extern const Vec D_8010FD38_chancetime[];
+extern const s32 D_8010FE1C_chancetime[];
+extern const s32 D_8010FDF8_chancetime[];
+extern const s32 D_8010FDD4_chancetime[];
+extern const s32 D_8010FDB0_chancetime[];
+extern const s32 D_8010FD8C_chancetime[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
+typedef struct ChanceReelSpeed {
+    /* 0x00 */ f32 accel;
+    /* 0x04 */ f32 max;
+} ChanceReelSpeed;
 
-void func_8010C5F4_chancetime(s32 arg0) {
-    func_8010D320_chancetime(arg0);
+extern s8 D_801100DF_chancetime;
+
+typedef struct ChanceTimeSize {
+    /* 0x00 */ s16 w;
+    /* 0x02 */ s16 h;
+} ChanceTimeSize;
+extern char *D_8010FBD8_chancetime[];
+extern s16 D_8010FE90_chancetime;
+extern s16 D_8010FE92_chancetime;
+extern HuSprite *D_8010FE9C_chancetime;
+extern void *D_8010FEA0_chancetime;
+extern void *D_8010FEA4_chancetime;
+extern ChanceTimeSize D_8010FEA8_chancetime;
+extern s16 D_8010FEB0_chancetime[][3];
+extern s8 D_801100DC_chancetime;
+void func_80032FC0_main(s16, s32, s32);
+s16 func_8000B838_main(s32);
+void func_8010C994_chancetime(Gfx **, s32, s32);
+void func_8010C98C_chancetime(void);
+void func_8010CF78_chancetime(s8);
+void func_8010DAB0_chancetime(void);
+void func_8010C5F4_chancetime(omObjData *);
+
+void func_8010BF80_chancetime(void) {
+    omObjData *obj;
+    void *data;
+    HuSprite *sprite;
+    s32 anim;
+    s16 group;
+    s8 i;
+
+    D_801100C8_chancetime = obj = omAddObj(20, 16, 0, -1, NULL);
+
+    obj->model[1] = func_8000B108_main(0x1C0009, 0x229);
+    data = DataRead(0x1C0002);
+    D_8010FEB0_chancetime[0][0] =
+        HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8010FBD8_chancetime[0]);
+    func_80032FC0_main(D_8010FEB0_chancetime[0][0], 1, 1);
+    func_80032FF8_main(D_8010FEB0_chancetime[0][0], 0);
+    HuMemMemoryFreePerm(data);
+    for (i = 1; i < 3; i++) {
+        D_8010FEB0_chancetime[0][i] = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8010FEB0_chancetime[0][0],
+                                                         0, D_8010FBD8_chancetime[i]);
+        func_80032FC0_main(D_8010FEB0_chancetime[0][i], 1, 1);
+        func_80032FF8_main(D_8010FEB0_chancetime[0][i], 0);
+    }
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_8001C814_main(obj->model[1], 2, 0);
+    func_8001C8A8_main(obj->model[1], 1);
+
+    obj->model[2] = func_8000B108_main(0x1C0009, 0x229);
+    for (i = 0; i < 3; i++) {
+        D_8010FEB0_chancetime[1][i] = func_80032694_main(HmfModelData[obj->model[2]].hmf, D_8010FEB0_chancetime[0][0],
+                                                         0, D_8010FBD8_chancetime[i]);
+        func_80032FC0_main(D_8010FEB0_chancetime[1][i], 1, 1);
+        func_80032FF8_main(D_8010FEB0_chancetime[1][i], 0);
+    }
+    func_8001C448_main(obj->model[2]);
+    func_8001C514_main(obj->model[2]);
+    func_8001C814_main(obj->model[2], 2, 0);
+    func_8001C8A8_main(obj->model[2], 1);
+
+    obj->model[3] = func_8000B108_main(0x1C0009, 0x229);
+    data = DataRead(0x1C0003);
+    D_8010FEB0_chancetime[2][0] =
+        HmfAnimCreate(HmfModelData[obj->model[3]].hmf, data, 0, D_8010FBD8_chancetime[0]);
+    func_80032FC0_main(D_8010FEB0_chancetime[2][0], 1, 1);
+    func_80032FF8_main(D_8010FEB0_chancetime[2][0], 0);
+    HuMemMemoryFreePerm(data);
+    for (i = 1; i < 3; i++) {
+        D_8010FEB0_chancetime[2][i] = func_80032694_main(HmfModelData[obj->model[3]].hmf, D_8010FEB0_chancetime[2][0],
+                                                         0, D_8010FBD8_chancetime[i]);
+        func_80032FC0_main(D_8010FEB0_chancetime[2][i], 1, 1);
+        func_80032FF8_main(D_8010FEB0_chancetime[2][i], 0);
+    }
+    func_8001C448_main(obj->model[3]);
+    func_8001C514_main(obj->model[3]);
+    func_8001C814_main(obj->model[3], 2, 0);
+    func_8001C8A8_main(obj->model[3], 1);
+
+    D_8010FE92_chancetime = anim = func_8000B838_main(0x1C0000);
+    group = HuSprGrpCreate(1, 0);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_80055024_main(group, 0, anim, 0);
+    D_8010FE9C_chancetime = sprite = HuSprGet(group, 0);
+    D_8010FEA0_chancetime = sprite->unk_84->unk08;
+    D_8010FEA4_chancetime = sprite->unk_84->unk0C;
+    D_8010FEA8_chancetime.w = sprite->unk_84->unk14;
+    D_8010FEA8_chancetime.h = sprite->unk_84->unk16;
+    D_8010FE90_chancetime = func_8001AC8C_main(0, func_8010C994_chancetime, 2);
+    func_8001C8A8_main(D_8010FE90_chancetime, 1);
+
+    data = DataRead(0x1C0007);
+    for (i = 0; i < 3; i++) {
+        D_8010FE94_chancetime[i] = InitEspriteSlot(func_80055810_main(data), 0, 0);
+        func_8000BB94_main(D_8010FE94_chancetime[i]);
+    }
+    HuMemMemoryFreePerm(data);
+    anim = func_8000B838_main(0x1C0004);
+    D_8010FE9A_chancetime = InitEspriteSlot(anim, 0, 0);
+    func_8000BB94_main(D_8010FE9A_chancetime);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[1], -111.0f, 486.0f, -541.0f);
+    Hu3DModelPosSet(obj->model[2], 119.0f, 486.0f, -541.0f);
+    Hu3DModelPosSet(obj->model[3], 3.0f, 265.0f, -541.0f);
+    func_8010CF78_chancetime(D_801100DC_chancetime);
+    func_8010DAB0_chancetime();
+    omPrcSetDestructor(0, func_8010C98C_chancetime);
+    D_801100CC_chancetime = func_8010C5F4_chancetime;
+    while (TRUE) {
+        D_801100CC_chancetime(obj);
+        HuPrcVSleep();
+    }
+}
+
+void func_8010C5F4_chancetime(omObjData *obj) {
+    func_8010D320_chancetime(obj);
 }
 
 void func_8010C610_chancetime(void) {
@@ -139,14 +266,90 @@ void func_8010C870_chancetime(void) {
         D_8010FB8C_chancetime = 0.0f;
         D_8010FB80_chancetime = 0;
         D_8010FB81_chancetime = 1;
-        D_801100CC_chancetime = (void (*)(void))func_8010C5F4_chancetime;
+        D_801100CC_chancetime = func_8010C5F4_chancetime;
     }
 }
 
 void func_8010C98C_chancetime(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C994_chancetime);
+void func_8010C994_chancetime(Gfx **gfxPtr, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s16 spanX[2];
+    s16 spanY[2];
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    s16 screenX;
+    s16 screenY;
+    s16 drawW;
+    s16 row;
+    s16 rows;
+    s16 drawn;
+
+    w = D_8010FEA8_chancetime.w;
+    h = D_8010FEA8_chancetime.h;
+    x = D_8010FB84_chancetime.x;
+    y = D_8010FB84_chancetime.y;
+    if (x + w < 0 || x >= 320) {
+        return;
+    }
+    if (y + h < 0 || y >= 240) {
+        return;
+    }
+
+    spanX[0] = x >= 0 ? 0 : -x;
+    spanX[1] = x + w <= 320 ? w : 320 - x;
+    if (x < 0) {
+        screenX = 0;
+    } else if (x >= 319) {
+        screenX = 319;
+    } else {
+        screenX = x;
+    }
+    drawW = spanX[1] - spanX[0];
+    spanY[0] = y >= 0 ? 0 : -y;
+    spanY[1] = y + h <= 240 ? h : 240 - y;
+    if (y < 0) {
+        screenY = 0;
+    } else if (y >= 319) {
+        screenY = 319;
+    } else {
+        screenY = y;
+    }
+
+    gfx = *gfxPtr;
+    gDPPipeSync(gfx++);
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR |
+                                    G_LOD | G_SHADING_SMOOTH);
+    gSPSetGeometryMode(gfx++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 255, 255, 255, 255);
+    gDPSetRenderMode(gfx++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
+    gDPSetCombineMode(gfx++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010FEA4_chancetime);
+
+    rows = 4;
+    drawn = 0;
+    for (row = spanY[0]; row < spanY[1]; row += rows) {
+        if (row + rows > spanY[1]) {
+            rows = spanY[1] - row;
+        }
+        gDPLoadTextureTile(gfx++, D_8010FEA0_chancetime, G_IM_FMT_CI, G_IM_SIZ_8b, w, h, spanX[0], row, spanX[1] - 1,
+                           row + rows - 1, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
+                           G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, drawW << 2, rows << 2);
+        gSPTextureRectangle(gfx++, screenX << 2, (drawn + screenY) << 2, (drawW + screenX) << 2,
+                            (drawn + rows + screenY) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        drawn += rows;
+    }
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 104, 52, 215, 163);
+    *gfxPtr = gfx;
+}
 
 void func_8003302C_main(s32, u8);
 extern s8 D_8010FC98_chancetime[][13];
@@ -166,8 +369,8 @@ void func_8010CF78_chancetime(s8 type) {
         D_8010FED0_chancetime[i].flag = 0;
         D_8010FED0_chancetime[i].unk10 = 2;
         D_8010FED0_chancetime[i].unk12 = 4;
-        D_8010FED0_chancetime[i].unk04 = 0;
-        D_8010FED0_chancetime[i].unk0C = -1.0f;
+        D_8010FED0_chancetime[i].speed = 0.0f;
+        D_8010FED0_chancetime[i].stopPos = -1.0f;
     }
     for (i = 0; i < 2; i++) {
         pos = rand8() & 3;
@@ -213,7 +416,61 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCE8_chancet
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCF8_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D320_chancetime);
+const ChanceReelSpeed D_8010FD08_chancetime[3] = { { 10.0f, 10.0f }, { 20.0f, 20.0f }, { 40.0f, 40.0f } };
+
+void func_8010D320_chancetime(omObjData *obj) {
+    ChFlag28 *reel;
+    s16 pos;
+    s16 next;
+    s8 i;
+    s8 j;
+
+    for (i = 0; i < 3; i++) {
+        reel = &D_8010FED0_chancetime[i];
+        if (reel->flag == 4) {
+            reel->speed += D_8010FD08_chancetime[D_8010FBF0_chancetime - 1].accel;
+            reel->speed = reel->speed > D_8010FD08_chancetime[D_8010FBF0_chancetime - 1].max
+                              ? D_8010FD08_chancetime[D_8010FBF0_chancetime - 1].max
+                              : reel->speed;
+        }
+        if (reel->flag == 1) {
+            reel->stopPos = ((s32)(reel->pos / 100.0f) + 1) * 100.0f;
+            reel->flag = 2;
+        }
+        reel->pos += reel->speed;
+        reel->speed *= 0.98f;
+        if (reel->flag == 2) {
+            if (reel->pos >= reel->stopPos) {
+                reel->pos = reel->stopPos;
+                reel->speed = 0.0f;
+                reel->flag = 3;
+            }
+        }
+        if (reel->pos >= 200.0f) {
+            reel->pos -= 200.0f;
+            reel->unk12 = reel->unk12 >= reel->count ? reel->unk12 - reel->count : reel->unk12;
+            pos = reel->unk12;
+            reel->unk10 = pos;
+            for (j = 0; j < 3; j++) {
+                func_8003302C_main(reel->unk14[j], reel->item[pos]);
+                next = pos - 1;
+                next = next < 0 ? reel->count + next : next;
+                pos = next;
+            }
+            reel->unk12 += 2;
+            reel->unk12 = reel->unk12 >= reel->count ? reel->unk12 - reel->count : reel->unk12;
+        }
+        if (reel->flag == 3) {
+            next = reel->unk10 + (s32)(reel->pos / 100.0f) - 2;
+            next = next < 0 ? reel->count + next : next;
+            next = next >= reel->count ? next - reel->count : next;
+            D_801100DD_chancetime[i] = reel->item[next];
+            reel->flag = 0;
+        }
+        Hu3DModelPosSet(obj->model[i + 1], D_8010FD38_chancetime[i].x, D_8010FD38_chancetime[i].y - reel->pos,
+                        D_8010FD38_chancetime[i].z);
+    }
+}
 
 void func_8010D6A4_chancetime(s8 index) {
     s8 i;
@@ -553,19 +810,88 @@ void func_8010F42C_chancetime(void) {
     D_80110084_chancetime = func_8010DF70_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F44C_chancetime);
+void func_8010F44C_chancetime(s32 result, s32 total, s32 taken) {
+    s32 i;
+    s32 mess;
+
+    for (i = 0; i < 2; i++) {
+        func_8005B6BC_main(D_80110004_chancetime, D_8010FE1C_chancetime[D_801100DD_chancetime[i]], i);
+    }
+    if (D_801100DF_chancetime < 5) {
+        if (D_8010FDF8_chancetime[D_801100DF_chancetime] != 0) {
+            func_8005B6BC_main(D_80110004_chancetime, D_8010FDF8_chancetime[D_801100DF_chancetime], 2);
+        }
+    } else {
+        if (D_8010FDF8_chancetime[D_801100DF_chancetime] != 0) {
+            func_8005B6BC_main(D_80110004_chancetime, D_8010FDF8_chancetime[D_801100DF_chancetime], 3);
+        }
+    }
+    func_8005D294_main(D_80110004_chancetime);
+    if (GwPlayer[D_801100D0_chancetime[0]].stat & 1) {
+        func_8005B63C_main(D_80110004_chancetime, 2, 2);
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+    }
+    func_80108B50_chancetime();
+    func_8005B43C_main(D_80110004_chancetime, D_8010FD8C_chancetime[result], -1, -1);
+    func_80060C14_main(D_80110004_chancetime, 1);
+    while (func_8005E0C0_main(D_80110004_chancetime) != 0) {
+        HuPrcVSleep();
+    }
+    if (GwPlayer[D_801100D0_chancetime[0]].stat & 1) {
+        func_8005B63C_main(D_80110004_chancetime, 2, 2);
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+        func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, func_800EDC40_shared_board());
+    }
+    if (taken < total) {
+        if (taken > 0) {
+            mess = D_8010FDB0_chancetime[result];
+            if (mess != 0) {
+                func_80060EA8_main(D_80110004_chancetime, 1);
+                func_8005B43C_main(D_80110004_chancetime, mess, -1, -1);
+                HuAudFXPlay(0x29A);
+                func_80060C14_main(D_80110004_chancetime, 1);
+                while (func_8005E0C0_main(D_80110004_chancetime) != 0) {
+                    HuPrcVSleep();
+                }
+            }
+        } else {
+            func_80060EA8_main(D_80110004_chancetime, 1);
+            func_8005B43C_main(D_80110004_chancetime, D_8010FDD4_chancetime[result], -1, -1);
+            HuAudFXPlay(0x29A);
+            func_80060C14_main(D_80110004_chancetime, 1);
+            while (func_8005E0C0_main(D_80110004_chancetime) != 0) {
+                HuPrcVSleep();
+            }
+        }
+    }
+    func_80060EA8_main(D_80110004_chancetime, 1);
+    func_80108A88_chancetime();
+    if (GwPlayer[D_801100D0_chancetime[0]].stat & 1) {
+        func_8005F904_main();
+    }
+    D_80110084_chancetime = func_8010E1E0_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F984_chancetime);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD0C_chancetime);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD20_chancetime);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD38_chancetime);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD3C_chancetime);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD40_chancetime);
+const Vec D_8010FD38_chancetime[3] = {
+    { -111.0f, 486.0f, -541.0f },
+    { 119.0f, 486.0f, -541.0f },
+    { 3.0f, 265.0f, -541.0f },
+};
 
 const s32 D_8010FD5C_chancetime[3] = { 0x1B01, 0x1B02, 0x1B03 };
 
