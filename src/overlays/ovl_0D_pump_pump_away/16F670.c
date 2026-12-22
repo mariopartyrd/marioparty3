@@ -1404,7 +1404,34 @@ void func_801094CC_pump_pump_away(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801098E0_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801099D4_pump_pump_away);
+void func_801094CC_pump_pump_away(omObjData *obj);
+void func_801098E0_pump_pump_away(omObjData *obj);
+
+void func_801099D4_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayResult *result = &D_80113518_pump_pump_away;
+
+    if (result->state != -1) {
+        switch (D_801116F4_pump_pump_away) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                if (result->state < 4) {
+                    func_801094CC_pump_pump_away(obj);
+                    break;
+                }
+            case 8:
+                func_801098E0_pump_pump_away(obj);
+                break;
+        }
+    }
+}
+
 
 void func_80109A50_pump_pump_away(omObjData *obj) {
     PumpPumpAwayResult *result = &D_80113518_pump_pump_away;
@@ -2718,7 +2745,26 @@ void func_8010FA64_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FAA8_pump_pump_away);
+typedef struct PumpTimer {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u16 unk1C;
+} PumpTimer;
+extern PumpTimer D_801135B0_pump_pump_away;
+
+s32 func_8010FAA8_pump_pump_away(void) {
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+    PumpTimer *timer = &D_801135B0_pump_pump_away;
+    u32 v;
+
+    if (first->unk_18 > second->unk_18) {
+        v = (u16)(first->unk_18 * 0.01);
+    } else {
+        v = (u16)(second->unk_18 * 0.01);
+    }
+    return timer->unk1C < v;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FB70_pump_pump_away);
 
