@@ -1225,4 +1225,13 @@ void func_8010F33C_msetup(s16 mdl, Vec *out, f32 (*hook)[4]) {
     out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F43C_msetup);
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+
+void func_8010F43C_msetup(s16 mdl, char *name, Vec2f *out) {
+    f32 mtx[4][4];
+    Vec pos;
+
+    func_80016B00_main(mdl, HmfModelData[mdl].unk40, name, mtx);
+    func_8010F33C_msetup(mdl, &pos, mtx);
+    Hu3DCam3DToScreen(0, &pos, out);
+}
