@@ -951,7 +951,18 @@ void func_80108FF8_storm_chasers(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801090A4_storm_chasers);
+
+void func_801090A4_storm_chasers(omObjData *obj) {
+    StormChasersSlot58 *player = &D_8010CD80_storm_chasers[obj->work[0]];
+    StormLink28 *link = (StormLink28 *)&D_8010CCE0_storm_chasers[obj->work[0]];
+
+    func_8001C258_main(obj->model[0], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[0], player->unk44->model[0], D_8010CC30_storm_chasers);
+    func_8001EED8_main(player->unk44->model[0], player->unk44->motion[22], 1);
+    player->unk44->work[1] = 1;
+    link->active = 1;
+}
+
 
 #define SC_RAND3() ((u8)(rand8() % 3))
 #define SC_WRAP(a) (((a) >= 360.0f) ? ((a) - 360.0f) : (((a) < 0.0f) ? ((a) + 360.0f) : (a)))

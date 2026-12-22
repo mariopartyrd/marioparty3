@@ -753,7 +753,22 @@ void func_801088F4_marios_puzzle_party(s32 board, MpDropPair *pair) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108A50_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108BB0_marios_puzzle_party);
+extern s32 D_801160E4_marios_puzzle_party;
+void func_8010D290_marios_puzzle_party(s32 board, s32 x, s32 y);
+void func_80110000_marios_puzzle_party(s32 id);
+
+void func_80108BB0_marios_puzzle_party(void) {
+    MpPieceArgs *args = HuPrcCurrentGet()->user_data;
+
+    if (D_801160E4_marios_puzzle_party == args->board && D_80116178_marios_puzzle_party[D_801160E4_marios_puzzle_party] != 0) {
+        func_8010D290_marios_puzzle_party(D_801160E4_marios_puzzle_party,
+                                          (args->unk8 - D_80110080_marios_puzzle_party[D_801160E4_marios_puzzle_party][0]) / 14,
+                                          (D_80110080_marios_puzzle_party[D_801160E4_marios_puzzle_party][1] - args->unkC) / 7);
+        func_80110000_marios_puzzle_party((s16)args->unk4);
+    }
+    func_80019C00_main(HuPrcCurrentGet()->user_data);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108C80_marios_puzzle_party);
 

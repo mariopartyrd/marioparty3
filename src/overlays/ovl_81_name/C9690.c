@@ -36,7 +36,28 @@ void func_800E18E8_name_81(s16 arg0, s16 arg1) {
     D_80102BF2_name_81 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1960_name_81);
+s32 func_800E1960_name_81(void) {
+    s16 order[2];
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 i;
+    s32 other;
+
+    for (i = 0; i < 2; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < 2; i++) {
+        other = order[i];
+        if (player->turn != other && func_800E18D8_name_81(player->turn, other) != 0) {
+            break;
+        }
+    }
+    if (i == 2) {
+        return 0;
+    }
+    func_800E18E8_name_81(player->turn, other);
+    return 1;
+}
+
 
 void func_800F3B94_name_81(s16, Vec *);
 void func_800E890C_name_81(Vec *, s32);

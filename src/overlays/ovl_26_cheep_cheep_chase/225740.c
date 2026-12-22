@@ -833,7 +833,24 @@ void func_801090E0_cheep_cheep_chase(CheepChaseWork40 *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801091FC_cheep_cheep_chase);
+void func_801091FC_cheep_cheep_chase(u8 count) {
+    CheepModelSlot10 *slot;
+    f32 z = 0.0f;
+    s16 i;
+
+    if (count != 0) {
+        for (i = 0; i < count; i++) {
+            slot = &D_8010E360_cheep_cheep_chase->slots[D_8010E360_cheep_cheep_chase->unk08[i]];
+            z -= slot->unk0C;
+        }
+    }
+    slot = &D_8010E360_cheep_cheep_chase->slots[D_8010E360_cheep_cheep_chase->unk08[count]];
+    if (D_8010E360_cheep_cheep_chase->unk08[count] == 1) {
+        D_8010E360_cheep_cheep_chase->unk28 = z;
+    }
+    Hu3DModelPosSet(slot->model, 0.0f, 0.0f, z);
+}
+
 
 void func_801092B8_cheep_cheep_chase(CheepChaseWork40 *work) {
     HmfModel *m = &HmfModelData[work->model];

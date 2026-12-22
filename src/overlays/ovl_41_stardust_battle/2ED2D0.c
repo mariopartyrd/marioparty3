@@ -66,7 +66,7 @@ typedef struct StardustUnk {
     /* 0x40 */ char unk_40[8];
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ char unk_4C[0x20];
-    /* 0x6C */ void (*unk_6C)(void);
+    /* 0x6C */ void (*unk_6C)(omObjData *);
     /* 0x70 */ void (*unk_70)(omObjData *);
     /* 0x74 */ void (*unk_74)(omObjData *);
     /* 0x78 */ void (*unk_78)(omObjData *);
@@ -82,13 +82,13 @@ f32 func_80111C2C_stardust_battle(f32, f32, f32);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
-void func_801081FC_stardust_battle(void);
+void func_801081FC_stardust_battle(omObjData *obj);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_801082C4_stardust_battle(omObjData *obj);
 
-void func_80108120_stardust_battle(void);
+void func_80108120_stardust_battle(omObjData *obj);
 
 typedef struct StardustLight {
     /* 0x00 */ s16 on;
@@ -722,7 +722,23 @@ void func_801080EC_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108120_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801081FC_stardust_battle);
+void func_801117E4_stardust_battle(f32, f32, f32, f32, f32, f32, f32, s32);
+
+void func_801081FC_stardust_battle(omObjData *obj) {
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    if (x > 200.0) {
+        x = 200.0f;
+    } else if (x < -200.0) {
+        x = -200.0f;
+    }
+    if (z > 300.0) {
+        z = 300.0f;
+    }
+    func_801117E4_stardust_battle(x, 65535.0f, z, 65535.0f, 65535.0f, 65535.0f, 65535.0f, 1);
+}
+
 
 void func_801082C4_stardust_battle(omObjData *obj) {
     StardustUnk *unk = func_80111FEC_stardust_battle(D_800EC598_minigame[0]);
