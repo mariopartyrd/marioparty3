@@ -583,7 +583,79 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80108C5C_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80108F44_hand_line_sinker);
+void func_80108F44_hand_line_sinker(omObjData *obj) {
+    f32 angle;
+    f32 x;
+    f32 z;
+    f32 d;
+    f32 diff;
+    f32 step;
+    f32 vx;
+    f32 vz;
+    s32 i;
+    s32 hit;
+    s32 near;
+
+    angle = atan2df(-obj->trans.x, -obj->trans.z);
+    if (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    if (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    if (angle != obj->rot.y) {
+        if (obj->rot.y != angle) {
+            diff = angle - obj->rot.y;
+            if (diff < 0.0f) {
+                diff += 360.0f;
+            }
+            if (diff < 180.0f) {
+                if (diff > 4.0f) {
+                    obj->rot.y += 4.0f;
+                } else {
+                    obj->rot.y += diff;
+                }
+            } else {
+                if (360.0f - diff > 4.0f) {
+                    obj->rot.y -= 4.0f;
+                } else {
+                    obj->rot.y -= 360.0f - diff;
+                }
+            }
+            if (obj->rot.y < 0.0f) {
+                obj->rot.y += 360.0f;
+            }
+            if (obj->rot.y >= 360.0f) {
+                obj->rot.y -= 360.0f;
+            }
+        }
+    } else {
+        vx = sindf(angle) * 20.0f;
+        vz = cosdf(angle) * 20.0f;
+        x = vx + obj->trans.x;
+        z = vz + obj->trans.z;
+        hit = 0;
+        for (i = 0; i < 3; i++) {
+            if (obj != D_8010C100_hand_line_sinker[i] && obj->work[0] != 2) {
+                d = HuSqrtf((D_8010C100_hand_line_sinker[i]->trans.x - x) * (D_8010C100_hand_line_sinker[i]->trans.x - x) + (D_8010C100_hand_line_sinker[i]->trans.z - z) * (D_8010C100_hand_line_sinker[i]->trans.z - z));
+                if (d < 270.0f) {
+                    x -= sindf(obj->rot.y) * (270.0f - d);
+                    z -= cosdf(obj->rot.y) * (270.0f - d);
+                    if (D_8010C100_hand_line_sinker[i]->work[3] == 1) {
+                        hit = 1;
+                    }
+                    break;
+                }
+            }
+        }
+        omSetTra(obj, x, obj->trans.y, z);
+        near = HuSqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z) < 300.0f;
+        if (near | hit) {
+            obj->func = NULL;
+            obj->work[3] = 1;
+        }
+    }
+}
 
 f32 func_801092B8_hand_line_sinker(s8 x, s8 y) {
     f32 fx;

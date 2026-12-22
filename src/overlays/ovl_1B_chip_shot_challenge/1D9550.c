@@ -41,9 +41,20 @@ void func_8010A454_chip_shot_challenge(omObjData *, s32 *, s32 *, s32 *);
 double fabs(double);
 
 typedef struct ChipShotWork53 {
-    /* 0x00 */ char unk00[0x53];
-    /* 0x53 */ u8 unk53;
-} ChipShotWork53;
+    /* 0x000 */ char unk00[0x40];
+    /* 0x040 */ f32 unk40;
+    /* 0x044 */ char unk44[0xC];
+    /* 0x050 */ u16 unk50;
+    /* 0x052 */ char unk52;
+    /* 0x053 */ u8 unk53;
+    /* 0x054 */ char unk54[3];
+    /* 0x057 */ u8 pad;
+    /* 0x058 */ char unk58;
+    /* 0x059 */ s8 player;
+    /* 0x05A */ char unk5A[0x8E];
+    /* 0x0E8 */ void *motion;
+    /* 0x0EC */ char unkEC[0x70];
+} ChipShotWork53; // sizeof 0x15C
 ChipShotWork53 *func_80108274_chip_shot_challenge(omObjData *, s32);
 extern s32 D_8010A928_chip_shot_challenge;
 
@@ -386,7 +397,61 @@ void func_80108108_chip_shot_challenge(omObjData *obj) {
     obj->func = func_801094D8_chip_shot_challenge;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108274_chip_shot_challenge);
+extern s32 D_800A178C_main[][6];
+s16 func_80017790_main(s16, s16, s16, s32);
+s16 func_80017AD8_main(s32);
+s32 func_80017B6C_main(s16, s16, s16);
+void func_8001C5B4_main(s16, s16);
+void func_8001EF6C_main(s16, s16, char *);
+void func_8001F9E4_main(s16, u8);
+void func_8001FA68_main(s16);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_801087AC_chip_shot_challenge(omObjData *obj);
+
+ChipShotWork53 *func_80108274_chip_shot_challenge(omObjData *obj, s32 player) {
+    ChipShotWork53 *work;
+    s32 chr;
+    s32 file;
+    s32 dir;
+    s32 attr;
+    s32 i;
+
+    file = D_800A178C_main[GwPlayer[player].chr][2];
+    dir = D_800A178C_main[GwPlayer[player].chr][0];
+    attr = 0xAA9;
+    chr = GwPlayer[player].chr;
+    for (i = 0; i < obj->mdlcnt; i++) {
+        obj->model[i] = 0;
+    }
+    work = obj->data = HuMemAllocTag(sizeof(ChipShotWork53), 31000);
+    memset(work, 0, sizeof(ChipShotWork53));
+    work->motion = HuMemAllocTag(obj->mtncnt * 0xC, 31000);
+    obj->model[0] = func_8000B0A0_main(dir | file, attr);
+    obj->model[1] = func_8000B0A0_main(9, attr);
+    func_80017790_main(obj->model[0], 2, chr, func_80017B6C_main(chr, 2, 0));
+    obj->model[4] = func_80017AD8_main(func_80017B6C_main(chr, 2, 1));
+    func_800E5978_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5978_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5978_minigame(obj, 2, func_80017BB8_main(chr, 0x5E), 1, 0);
+    func_800E5978_minigame(obj, 3, func_80017BB8_main(chr, 0x5F), 0, 0);
+    func_800E5978_minigame(obj, 5, func_80017BB8_main(chr, 0x2F), 0, 0);
+    func_800E5978_minigame(obj, 6, func_80017BB8_main(chr, 0x36), 0, 0);
+    obj->model[2] = func_8000B0A0_main((chr + 10) | 0x3C0000, attr);
+    obj->model[3] = func_8000B0A0_main((chr + 18) | 0x3C0000, 0x4AD);
+    func_8001EF6C_main(obj->model[2], obj->model[0], "item_hook");
+    func_8001C258_main(obj->model[2], 0x4000, 0x4000);
+    func_8001FA68_main(obj->model[3]);
+    func_8001F9E4_main(obj->model[3], 0x80);
+    work->unk40 = 50.0f;
+    obj->func = func_801087AC_chip_shot_challenge;
+    work->unk50 = 0;
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    obj->rot.y = 90.0f;
+    work->player = player;
+    work->pad = GwPlayer[player].pad;
+    return work;
+}
 
 void func_801085C0_chip_shot_challenge(omObjData *obj) {
     ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A928_chip_shot_challenge);
