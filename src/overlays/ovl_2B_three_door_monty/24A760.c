@@ -1220,7 +1220,57 @@ void func_80109C84_three_door_monty(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109F0C_three_door_monty);
+typedef struct ThreeDoorMontyPlayer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 motion;
+    /* 0x06 */ s16 door;
+    /* 0x08 */ char unk08[0xA];
+    /* 0x12 */ s16 time;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 score;
+    /* 0x18 */ char unk18[0x6C];
+} ThreeDoorMontyPlayer; // sizeof 0x84
+extern ThreeDoorMontyPlayer D_8010D2E4_three_door_monty[];
+
+void func_80109F0C_three_door_monty(omObjData *obj) {
+    ThreeDoorMontyPlayer *player = &D_8010D2E4_three_door_monty[obj->work[0]];
+
+    if (player->unk14 == 0) {
+        return;
+    }
+    if (GwPlayer[obj->work[0]].stat & 1) {
+        func_80105B3C_three_door_monty(obj->work[0]);
+        if ((s16)D_8010D254_three_door_monty >= 165) {
+            func_80109C84_three_door_monty(obj);
+        }
+    }
+    if (player->door == -1) {
+        if (D_800D5558_main[obj->work[3]] & 0x8000) {
+            player->time = (s16)D_8010D254_three_door_monty >= 34 ? D_8010D254_three_door_monty - (u8)(rand8() % 3) * 10 : D_8010D254_three_door_monty;
+            func_801062F4_three_door_monty(obj, 4, 0, 3, 0, &player->motion);
+            func_8001C258_main(obj->model[2], 4, 0);
+            func_8001C258_main(obj->model[3], 4, 4);
+            func_8001C258_main(obj->model[4], 4, 4);
+            player->door = 2;
+        }
+        if (D_800D5558_main[obj->work[3]] & 0x4000) {
+            player->time = (s16)D_8010D254_three_door_monty >= 34 ? D_8010D254_three_door_monty - (u8)(rand8() % 3) * 10 : D_8010D254_three_door_monty;
+            func_801062F4_three_door_monty(obj, 4, 0, 3, 0, &player->motion);
+            func_8001C258_main(obj->model[2], 4, 4);
+            func_8001C258_main(obj->model[3], 4, 0);
+            func_8001C258_main(obj->model[4], 4, 4);
+            player->door = 1;
+        }
+        if (D_800D5558_main[obj->work[3]] & 0x2000) {
+            player->time = (s16)D_8010D254_three_door_monty >= 34 ? D_8010D254_three_door_monty - (u8)(rand8() % 3) * 10 : D_8010D254_three_door_monty;
+            func_801062F4_three_door_monty(obj, 4, 0, 3, 0, &player->motion);
+            func_8001C258_main(obj->model[2], 4, 4);
+            func_8001C258_main(obj->model[3], 4, 4);
+            func_8001C258_main(obj->model[4], 4, 0);
+            player->door = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010A27C_three_door_monty);
 
@@ -1416,11 +1466,6 @@ void func_8010A678_three_door_monty(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B138_three_door_monty);
 
-typedef struct ThreeDoorMontyPlayer {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
-} ThreeDoorMontyPlayer; // sizeof 0x84
-
 extern ThreeDoorMontyPlayer D_8010D2E4_three_door_monty[];
 void func_8010B138_three_door_monty(omObjData *);
 
@@ -1494,7 +1539,62 @@ void func_8010BD88_three_door_monty(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010BE64_three_door_monty);
+void func_8010BE64_three_door_monty(void) {
+    ThreeDoorMontyPlayer *player[4];
+    omObjData *obj[4];
+    s16 score[4];
+    s16 rank[4];
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        score[i] = 4;
+        rank[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        player[i] = &D_8010D2E4_three_door_monty[i];
+        obj[i] = player[i]->obj;
+        if (score[0] > player[i]->score) {
+            score[0] = player[i]->score;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (score[0] < player[i]->score && score[1] > player[i]->score) {
+            score[1] = player[i]->score;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (score[1] < player[i]->score && score[2] > player[i]->score) {
+            score[2] = player[i]->score;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (score[2] < player[i]->score && score[3] > player[i]->score) {
+            score[3] = player[i]->score;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (score[0] == player[i]->score) {
+            rank[i] = 0;
+        }
+        if (score[1] == player[i]->score) {
+            rank[i] = 1;
+        }
+        if (score[2] == player[i]->score) {
+            rank[i] = 2;
+        }
+        if (score[3] == player[i]->score) {
+            rank[i] = 3;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (player[i]->score == 99) {
+            rank[i] = 3;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[obj[i]->work[0]].bonusCoin = rank[i];
+    }
+}
 
 extern s32 D_8010CDCC_three_door_monty;
 

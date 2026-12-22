@@ -506,7 +506,6 @@ void func_80106EB0_winners_wheel(s32 arg0) {
     func_80105E78_winners_wheel(arg0);
 }
 
-
 void func_80106F54_winners_wheel(void) {
     u8 chr = GwPlayer[D_8010A48C_winners_wheel].chr;
 
@@ -523,7 +522,6 @@ void func_8010701C_winners_wheel(void) {
     func_8001C624_main(D_8010A4B4_winners_wheel->model[0], HmfModelData[D_8010A4B4_winners_wheel->motion[3]].unk02, 0, 10, 0);
     func_80017954_main(D_8010A4B4_winners_wheel->model[0], 1, D_8010A2AE_winners_wheel[chr * 2], D_8010A4B0_winners_wheel);
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801070CC_winners_wheel);
 
@@ -656,7 +654,86 @@ void func_80107D50_winners_wheel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107F4C_winners_wheel);
+void func_800E6F0C_minigame(s32);
+extern s16 D_8010A288_winners_wheel;
+
+void func_80107F4C_winners_wheel(omObjData *obj) {
+    WinnersWheelSpinWork *work = obj->data;
+    WwWheelWork *wheel = D_8010A49C_winners_wheel->data;
+    f32 limit;
+    f32 angle;
+    s32 i;
+
+    for (i = 0; i < 18; i++) {
+        if (i == 0) {
+            omSetRot(obj, 0.0f, 0.0f, -work->rotY[0]);
+        } else {
+            Hu3DModelRotSet(obj->model[i], 0.0f, 0.0f, -work->rotY[i]);
+        }
+    }
+    if (work->flags & 1) {
+        work->unk4C[0] -= work->speed;
+        work->rotY[0] = (s32)((work->unk4C[0] + 0.5f) / 20.0f) * 20.0f;
+        if (work->unk4C[0] <= 0.0f) {
+            work->unk4C[0] += 360.0f;
+        }
+        angle = work->rotY[0] + 10.0f;
+        D_8010A480_winners_wheel = (s32)((360.0f - wheel->angle + angle) / 60.0f) % 6;
+    }
+    if (work->flags & 8) {
+        angle = work->rotY[0] + 10.0f;
+        D_8010A480_winners_wheel = (s32)((360.0f - wheel->angle + angle) / 60.0f) % 6;
+        D_8010A484_winners_wheel = 5 - D_8010A480_winners_wheel;
+    }
+    if (work->flags & 2) {
+        work->speed += 0.29f;
+        if (work->speed >= 20.0f) {
+            work->speed = 20.0f;
+            work->flags &= ~2;
+        }
+    }
+    if (work->flags & 4) {
+        if (work->rotY[1] != work->rotY[0]) {
+            HuAudFXPlay(0x4C8);
+        }
+        limit = work->result != 2 ? 1.0f : 2.0f;
+        if (work->speed >= limit) {
+            work->speed -= 0.02f;
+            D_8010A288_winners_wheel -= 9;
+            if (D_8010A288_winners_wheel < -900) {
+                D_8010A288_winners_wheel = -900;
+            }
+            HuAudFXPitchSet(D_8010A494_winners_wheel, D_8010A288_winners_wheel);
+        }
+        if (work->result != 2) {
+            if (work->rotY[0] == work->target && work->rotY[1] != work->rotY[0]) {
+                work->laps--;
+            }
+            if (work->laps == 0) {
+                work->speed = 0.0f;
+                work->flags &= ~4;
+                work->flags &= ~1;
+                HuAudFXStop(D_8010A494_winners_wheel);
+                HuAudFXPlay(0x4CD);
+                if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] == 17) {
+                    omVibrate(D_8010A48E_winners_wheel, 10, 0, 10);
+                } else {
+                    omVibrate(D_8010A48E_winners_wheel, 2, 3, 10);
+                }
+                func_800E6F0C_minigame(3);
+            }
+        } else if (work->speed <= limit && D_8010A468_winners_wheel[D_8010A480_winners_wheel] == 17) {
+            work->speed = 0.0f;
+            work->flags &= ~4;
+            work->flags &= ~1;
+            omVibrate(D_8010A48E_winners_wheel, 10, 0, 10);
+            func_800E6F0C_minigame(3);
+            HuAudFXStop(D_8010A494_winners_wheel);
+            HuAudFXPlay(0x4CD);
+        }
+        work->rotY[1] = work->rotY[0];
+    }
+}
 
 void func_8010842C_winners_wheel(void) {
     omAddPrcObj(func_80108458_winners_wheel, 80, 0, 0);
