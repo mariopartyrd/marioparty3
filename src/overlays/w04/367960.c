@@ -486,6 +486,8 @@ extern s32 D_8011BF6C_w04[];
 extern s32 D_8011BF9C_w04[];
 void func_80119FCC_w04(s32, s32);
 
+extern omObjData *D_8011E09C_w04[];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -7225,7 +7227,89 @@ void func_801191B8_w04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80119FCC_w04);
+void func_80119FCC_w04(s32 index, s32 mode) {
+    s16 spaces[3] = { 0x81, 0x83, 0x82 };
+    Object *effect;
+    Object *switchObj;
+    omObjData *arrow;
+    SpaceData *space;
+    f32 base;
+    f32 angle;
+    s32 played = 0;
+    s32 i;
+
+    effect = MBModelFileCreate(0x130178, -1, 1.0f, 0.0f, NULL);
+    func_8001C8E4_main(effect->omObj1->model[0], 0);
+    func_8001C258_main(effect->omObj1->model[0], 0x80000, 0x80000);
+    func_8001C448_main(effect->omObj1->model[0]);
+    MBModelTempAllocFree(effect);
+    if (index == -1) {
+        space = MBMasuGet(spaces[0]);
+        arrow = D_8011E09C_w04[0];
+    } else {
+        space = MBMasuGet(spaces[index]);
+        arrow = D_8011E09C_w04[index];
+    }
+    HuVecCopy3F(&effect->coords, &space->coords);
+    switchObj = MBModelFileCreate(0xA0156, -1, 0.9f, 0.0f, NULL);
+    HuVecCopyXYZ(&switchObj->scale, 1.8f, 1.8f, 1.8f);
+    MBModelTempAllocFree(switchObj);
+    HuVecCopy3F(&switchObj->coords, &space->coords);
+    switchObj->velocity.x = -30.0f;
+    HuAudFXPlay(0x1A2);
+    for (angle = 0.0f; angle <= 135.0f; angle += 15.0f) {
+        switchObj->velocity.x = sindf(angle) * 35.0f - 30.0f;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(10);
+    angle = base = MBVecAngleGet(&arrow->trans);
+    for (i = 0; i <= 360; i += 20) {
+        sincosdf(i, &HmfModelData[switchObj->omObj1->model[0]].mtx[8], &HmfModelData[switchObj->omObj1->model[0]].mtx[10]);
+        HmfModelData[switchObj->omObj1->model[0]].mtx[2] = -HmfModelData[switchObj->omObj1->model[0]].mtx[8];
+        HmfModelData[switchObj->omObj1->model[0]].mtx[0] = HmfModelData[switchObj->omObj1->model[0]].mtx[10];
+        HmfModelData[switchObj->omObj1->model[0]].mtx[1] = HmfModelData[switchObj->omObj1->model[0]].mtx[3] = HmfModelData[switchObj->omObj1->model[0]].mtx[4] = HmfModelData[switchObj->omObj1->model[0]].mtx[6] = HmfModelData[switchObj->omObj1->model[0]].mtx[7] = HmfModelData[switchObj->omObj1->model[0]].mtx[9] = HmfModelData[switchObj->omObj1->model[0]].mtx[11] = HmfModelData[switchObj->omObj1->model[0]].mtx[12] = HmfModelData[switchObj->omObj1->model[0]].mtx[13] = HmfModelData[switchObj->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[switchObj->omObj1->model[0]].mtx[5] = HmfModelData[switchObj->omObj1->model[0]].mtx[15] = 1.0f;
+        if (i > 180) {
+            angle -= 20.0f;
+            if (played == 0) {
+                HuAudFXPlay(0x1A4);
+                played = 1;
+            }
+        }
+        arrow->trans.x = sindf(angle);
+        arrow->trans.z = cosdf(angle);
+        HuPrcVSleep();
+    }
+    while (angle >= base - 180.0f) {
+        arrow->trans.x = sindf(angle);
+        arrow->trans.z = cosdf(angle);
+        HuPrcVSleep();
+        angle -= 20.0f;
+    }
+    HuAudFXPlay(0x1A3);
+    for (angle = 135.0f; angle >= 0.0f; angle -= 20.0f) {
+        switchObj->velocity.x = sindf(angle) * 25.0f - 20.0f;
+        HuPrcVSleep();
+    }
+    MBModelKill(switchObj);
+    MBModelKill(effect);
+    HuPrcSleep(5);
+    if (index == -1) {
+        for (i = 0; i < 3; i++) {
+            GwSystem.boardData.halfWordBytes[D_8011B9C4_w04[i]] ^= 1;
+        }
+        func_8010873C_w04();
+        if (mode == 0) {
+            MBDlgResultWinExec(0xB03);
+        } else {
+            func_800EC5B4_shared_board(-1, 0xB05);
+        }
+    } else {
+        GwSystem.boardData.halfWordBytes[D_8011B9C4_w04[index]] ^= 1;
+        func_8010873C_w04();
+        MBDlgResultWinExec(0xA00);
+    }
+}
 
 void func_80119FCC_w04(s32, s32);
 
@@ -7311,8 +7395,6 @@ void func_8011A5DC_w04(void) {
     func_800DB884_shared_board(system->current_player_index);
     HuPrcSleep(10);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DE80_w04);
 
 // main func for reroll event in woody woods
 void func_8011A858_w04(void) {
