@@ -298,7 +298,7 @@ void func_800EA0C0_name_81(void) {
     }
 }
 
-void func_800EA1FC_name_81(s16 arg0, u8 arg1) {
+void func_800EA1FC_name_81(s16 arg0, u16 arg1) {
     MBDMasuGet(arg0)->space_type = arg1;
 }
 
@@ -482,7 +482,16 @@ void func_800EA788_name_81(s32 id, s32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA7D4_name_81);
+void func_800EA7D4_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 19; i++) {
+        if (GwSystem.unk_17[i + 0x13] != 0) {
+            func_800EA1FC_name_81((u8)GwSystem.unk_17[i], (u16)(GwPlayer[GwSystem.unk_17[i + 0x13] - 1].chr + 11));
+        }
+    }
+}
+
 
 s32 func_800EA848_name_81(s16 id) {
     s32 i;

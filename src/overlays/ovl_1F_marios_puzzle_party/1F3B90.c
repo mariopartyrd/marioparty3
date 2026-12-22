@@ -449,7 +449,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80106E40_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107000_marios_puzzle_party);
+s32 func_80107000_marios_puzzle_party(s32 board, s32 row) {
+    s32 i = 1;
+    MarioPuzzleCell *cells = D_801102E0_marios_puzzle_party[board][row];
+    MarioPuzzleCell *cell;
+
+    for (; i < 40; i++) {
+        cell = &cells[i];
+        if (cell->state == 0) {
+            break;
+        }
+    }
+    return i;
+}
+
 
 s32 func_80107070_marios_puzzle_party(s32 board, s32 row) {
     s32 i;

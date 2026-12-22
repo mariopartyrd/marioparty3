@@ -1,3 +1,4 @@
+#include "common.h"
 #include "overlays/minigame.h"
 #include "game/data.h"
 #include "game/hmfman.h"
@@ -20,6 +21,9 @@ s32 func_800E5798_minigame(omObjData *, u16);
 void func_800E58F8_minigame(omObjData *, s32, s32);
 
 s16 func_8000B13C_main(s32);
+s16 func_80017AD8_main(s32);
+
+extern D_800CCF58_main_Struct *D_800CCF58_main;
 
 s32 func_800E4A80_minigame(omObjData *arg0) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
@@ -29,7 +33,17 @@ s32 func_800E4A80_minigame(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4A90_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4BA4_minigame);
+void func_800E4BA4_minigame(u8 mdl) {
+    f32 frame;
+
+    if (mdl != 0) {
+        frame = HmfModelData[mdl].unk40;
+        if (frame >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02) {
+            func_8001C258_main(mdl, 4, 4);
+        }
+    }
+}
+
 
 void func_800E4C2C_minigame(omObjData *obj) {
     s32 i;
@@ -157,7 +171,18 @@ void func_800E5A00_minigame(omObjData *arg0, u16 arg1, s32 arg2, s32 arg3, u16 a
     temp_v0_2->unk02 = arg4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5A98_minigame);
+s16 func_800E5A98_minigame(omObjData *obj, s32 dataNum) {
+    func_800E1BA8_minigame_ObjData *data = obj->data;
+    s32 i;
+
+    for (i = 0; i < obj->mtncnt; i++) {
+        if (data->unkE8[i].unk08 == dataNum) {
+            return data->unkE8[i].unk04;
+        }
+    }
+    return func_80017AD8_main(dataNum);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5B08_minigame);
 
