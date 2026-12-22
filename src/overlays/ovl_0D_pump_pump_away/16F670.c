@@ -1094,9 +1094,71 @@ void func_80108504_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80108560_pump_pump_away);
+void func_80108560_pump_pump_away(Gfx **gfxp) {
+    PumpPumpAwayMeter *meter = &D_80111758_pump_pump_away[0];
+    Gfx *gfx;
+    s32 i;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80108810_pump_pump_away);
+    if (meter->unk00 != -1) {
+        if (meter->unk30 < 255) {
+            gfxp = func_80105AA0_pump_pump_away(gfxp);
+            gfxp = func_80105B6C_pump_pump_away(gfxp, meter->unk30);
+        } else {
+            gfxp = func_801059BC_pump_pump_away(gfxp);
+        }
+        gfx = *gfxp;
+        gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+        gDPLoadTLUT_pal16(gfx++, 0, meter->unk0C->palette);
+        for (i = 0; i < 2; i++) {
+            gDPLoadTextureTile_4b(gfx++, meter->unk0C->pixels, G_IM_FMT_CI, 64, 16, 0, 0, 64, 16, 0, 0, 0, 0, 0, 0, 0);
+            gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 64 << 2, 16 << 2);
+            x = D_80110FDC_pump_pump_away[i][0];
+            y = D_80110FDC_pump_pump_away[i][1];
+            x2 = x + 64;
+            y2 = y + 16;
+            gSPTextureRectangle(gfx++, x << 2, y << 2, x2 << 2, y2 << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+        *gfxp = gfx;
+    }
+}
+
+void func_80108810_pump_pump_away(Gfx **gfxp) {
+    PumpPumpAwayMeter *meter = &D_80111758_pump_pump_away[1];
+    Gfx *gfx;
+    s32 i;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s16 y2;
+
+    if (meter->unk00 != -1) {
+        if (meter->unk30 < 255) {
+            gfxp = func_80105AA0_pump_pump_away(gfxp);
+            gfxp = func_80105B6C_pump_pump_away(gfxp, meter->unk30);
+        } else {
+            gfxp = func_801059BC_pump_pump_away(gfxp);
+        }
+        gfx = *gfxp;
+        gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+        gDPLoadTLUT_pal16(gfx++, 0, meter->unk0C->palette);
+        for (i = 0; i < 8; i++) {
+            if ((i != 0) & (i != 4)) {
+                gDPLoadTextureTile_4b(gfx++, meter->unk0C->pixels, G_IM_FMT_CI, 8, 0, 0, meter->unk10[i], 8, meter->unk10[i] + 10, 0, 0, 0, 0, 0, 0, 0);
+                gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 8 << 2, 10 << 2);
+                x = D_80110FE4_pump_pump_away[i][0];
+                y = D_80110FE4_pump_pump_away[i][1];
+                x2 = x + 8;
+                y2 = y + 10;
+                gSPTextureRectangle(gfx++, x << 2, y << 2, x2 << 2, y2 << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+            }
+        }
+        *gfxp = gfx;
+    }
+}
 
 void func_80108B0C_pump_pump_away(void) {
     s32 digit[4];
@@ -1909,7 +1971,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CDF4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CEE8_pump_pump_away);
+void func_8010CEE8_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayTimer *timer = &D_801135B0_pump_pump_away;
+    s32 i;
+
+    if (D_801116F4_pump_pump_away == 9 && func_8010CCBC_pump_pump_away() != 0) {
+        func_8010CDF4_pump_pump_away(obj);
+        if (timer->shrink == 0) {
+            if (timer->size > 12) {
+                timer->shrink = 1;
+            } else {
+                timer->size += 2;
+            }
+        } else if (timer->size > 0) {
+            timer->size -= 2;
+        }
+        HuSprScaleSet(timer->group, 0, timer->size / 12.0f + 1.0f, timer->size / 12.0f + 1.0f);
+        func_80054904_main(timer->group, 0, timer->size / 4 + 0x20, timer->size / 4 + 0x16);
+        func_80055024_main(timer->group, 0, timer->digitSprite, 0);
+        func_800550F4_main(timer->group, 0, 0);
+        func_80054FF8_main(timer->group, 0, (s16)timer->digit[0]);
+        HuSprAttrSet(timer->group, 0, 0x1000);
+        HuSprAttrSet(timer->group, 0, 0);
+        for (i = 1; i < 3; i++) {
+            HuSprScaleSet(timer->group, i, timer->size / 12.0f + 1.0f, timer->size / 12.0f + 1.0f);
+            func_80054904_main(timer->group, i, i * 12, 0);
+            func_80055024_main(timer->group, i, timer->digitSprite, 0);
+            func_800550F4_main(timer->group, i, 0);
+            func_80054FF8_main(timer->group, i, (s16)timer->digit[i]);
+            HuSprAttrSet(timer->group, i, 0x1000);
+            HuSprAttrSet(timer->group, i, 0);
+        }
+        func_8000BE5C_main(timer->icon, timer->size / 12.0f + 1.0f, timer->size / 12.0f + 1.0f);
+        func_8000BBD4_main(timer->icon, timer->size * 4 + 0x4E, timer->size / 4 + 0x16);
+    }
+}
 
 void func_8010D1B8_pump_pump_away(omObjData *obj) {
     PumpPumpAwayTimer *timer;
@@ -2103,7 +2199,51 @@ void func_8010E65C_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010E6B8_pump_pump_away);
+void func_8010E6B8_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayDrop *drop = &D_801135E8_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+    f32 height;
+    f64 offset;
+
+    if (drop->unk_00 != -1) {
+        if (drop->unk_04 == 0) {
+            if (first->unk_18 > second->unk_18) {
+                height = first->unk_18;
+            } else {
+                height = second->unk_18;
+            }
+            offset = height;
+            if (D_8011102C_pump_pump_away[obj->work[0]] - offset * 0.1 + 400.0 < 1000.0) {
+                func_8001C258_main(obj->model[0], 4, 0);
+                obj->trans.y = D_8011102C_pump_pump_away[obj->work[0]] - offset * 0.1 + 400.0;
+                if (obj->trans.y < -1000.0f) {
+                    func_8001C258_main(obj->model[0], 4, 4);
+                    drop->unk_04 = 1;
+                }
+            }
+        }
+        obj->rot.y = drop->unk_08 * 180 + 90;
+        if (drop->unk_08 == 0) {
+            obj->trans.x += drop->unk_0C;
+        } else {
+            obj->trans.x -= drop->unk_0C;
+        }
+        if ((obj->trans.x < 0.0f ? -obj->trans.x : obj->trans.x) >= 700.0f) {
+            if (drop->unk_08 == 0) {
+                obj->trans.x = 700.0f;
+            } else {
+                obj->trans.x = -700.0f;
+            }
+            drop->unk_0C = (u8)(rand8() % 10) + 10;
+            drop->unk_08 ^= 1;
+        }
+        if (D_80113530_pump_pump_away >= 2 && drop->unk_00 < 10) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            drop->unk_00 = 10;
+        }
+    }
+}
 
 void func_8010E98C_pump_pump_away(omObjData *obj) {
     PumpPumpAwayDrop *slot;
