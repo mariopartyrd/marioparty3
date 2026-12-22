@@ -84,7 +84,7 @@ typedef struct CoconutConkWork {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -158,7 +158,7 @@ void func_80105A74_three_door_monty(void) {
         work->unk_12 = 0;
         work->unk_14 = 0;
         work->unk_16 = 0;
-        work->unk_18 = 0;
+        work->unk_18 = 0.0f;
         work->unk_1C = 0;
         work->unk_20 = 0;
         work->unk_24 = 0;
@@ -1009,7 +1009,93 @@ void func_801090C8_three_door_monty(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010916C_three_door_monty);
+typedef struct ThreeDoorMontyObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ s16 open;
+    /* 0x08 */ char unk08[0x7C];
+} ThreeDoorMontyObjSlot84; // sizeof 0x84
+extern ThreeDoorMontyObjSlot84 D_8010D704_three_door_monty[];
+extern s16 D_8010EC50_three_door_monty;
+
+void func_8010916C_three_door_monty(omObjData *obj) {
+    ThreeDoorMontyObjSlot84 *slot[3];
+    CoconutConkWork *work = &D_8010D260_three_door_monty[8];
+    s16 closed;
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        slot[i] = &D_8010D704_three_door_monty[i];
+    }
+    switch (D_8010EC30_three_door_monty) {
+        case 1:
+        case 2:
+        case 3:
+            break;
+        case 4:
+            closed = 0;
+            for (i = 0; i < 3; i++) {
+                if (slot[i]->open != 1) {
+                    closed = 1;
+                }
+            }
+            if (closed == 0) {
+                func_8001C258_main(obj->model[0], 4, 0);
+                work->unk_18 += 0.1f;
+                if (work->unk_18 > 1.0f) {
+                    work->unk_18 = 1.0f;
+                    D_8010D250_three_door_monty = (u8)(rand8() % 3);
+                    func_801067E0_three_door_monty(obj, D_8010D250_three_door_monty);
+                    D_8010EC42_three_door_monty = 4;
+                    HuAudFXPlay(0x453);
+                    D_8010EC50_three_door_monty = 0;
+                }
+            }
+            break;
+        case 5:
+            func_8001C92C_main(obj->model[0], 1.0f);
+            if (HmfModelData[obj->model[0]].unk40 >= 60.0f && D_8010EC50_three_door_monty == 0) {
+                HuAudFXPlay(0x453);
+                D_8010EC50_three_door_monty = 1;
+            }
+            if (HmfModelData[obj->model[0]].unk40 >= 120.0f && D_8010EC50_three_door_monty == 1) {
+                HuAudFXPlay(0x453);
+                D_8010EC50_three_door_monty = 2;
+            }
+            if (HmfModelData[obj->model[0]].unk40 >= 180.0f && D_8010EC50_three_door_monty == 2) {
+                switch (D_8010D250_three_door_monty) {
+                    case 0:
+                        HuAudFXPlay(0x455);
+                        break;
+                    case 1:
+                        HuAudFXPlay(0x457);
+                        break;
+                    case 2:
+                        HuAudFXPlay(0x456);
+                        break;
+                }
+                D_8010EC50_three_door_monty = 3;
+            }
+            if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+                D_8010EC42_three_door_monty = 5;
+            }
+            break;
+        case 8:
+        case 10:
+        case 11:
+        case 13:
+            if (work->unk_18 > 0.1f) {
+                work->unk_18 -= 0.1f;
+            } else {
+                work->unk_18 = 0.1f;
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C92C_main(obj->model[0], 0.0f);
+            }
+            break;
+    }
+    obj->scale.x = obj->scale.y = work->unk_18;
+}
 
 extern volatile f32 D_8010D698_three_door_monty;
 void func_8010916C_three_door_monty(omObjData *);
@@ -1043,12 +1129,6 @@ void func_801096FC_three_door_monty(void) {
     D_8010D260_three_door_monty[8].obj = obj;
 }
 
-typedef struct ThreeDoorMontyObjSlot84 {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ s16 state;
-    /* 0x06 */ s16 open;
-    /* 0x08 */ char unk08[0x7C];
-} ThreeDoorMontyObjSlot84; // sizeof 0x84
 extern ThreeDoorMontyObjSlot84 D_8010D704_three_door_monty[];
 
 void func_8010973C_three_door_monty(omObjData *obj) {
