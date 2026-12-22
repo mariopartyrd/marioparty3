@@ -235,14 +235,7 @@ void func_80107888_mgresultdealer(omObjData *obj) {
 void func_80107E3C_mgresultdealer(void) {
 }
 
-extern s8 D_80109910_mgresultdealer;
-extern s32 D_80109914_mgresultdealer;
-extern s32 D_80109918_mgresultdealer;
-extern s32 D_8010991C_mgresultdealer;
-extern s32 D_80109920_mgresultdealer;
-extern s32 D_80109924_mgresultdealer;
 extern MrdlCoinFall D_80109A78_mgresultdealer[];
-extern omObjData *D_8010A274_mgresultdealer;
 
 void func_80107E44_mgresultdealer(s32 coins) {
     omObjData *obj;
@@ -492,11 +485,6 @@ void func_80108570_mgresultdealer(void) {
 }
 
 extern s32 D_80109948_mgresultdealer;
-extern u16 D_8010A210_mgresultdealer[];
-extern s16 D_8010A258_mgresultdealer;
-extern s16 D_8010A264_mgresultdealer;
-void func_8000BD94_main(u16, s32, s32);
-void func_8000BDDC_main(u16, s32);
 void func_80108BD4_mgresultdealer(void);
 
 void func_80108AEC_mgresultdealer(void) {

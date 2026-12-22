@@ -218,9 +218,6 @@ ALMicroTime func_800701AC_main(void *node) {
 }
 
 void func_800717E0_main(ALSeq *seq, N_ALEvent *event);
-void func_8007071C_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
-void func_80070F20_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
-void func_8007170C_main(N_ALSeqPlayer *seqp);
 
 void func_80070660_main(N_ALSeqPlayer *seqp) {
     N_ALEvent evt;
@@ -672,7 +669,6 @@ ALPan func_800713F4_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
     return (ALPan)tmp;
 }
 
-void func_800715C8_main(N_ALSeqPlayer *seqp, ALInstrument *inst, s32 chan);
 
 void func_80071438_main(N_ALSeqPlayer *seqp, ALBank *b) {
     s32 i;

@@ -9,7 +9,6 @@ void func_800D6D2C_name_81(UnkEA790Struct *arg0, UnkBoard2 *arg1, u16 arg2);
 UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
 
 s16 func_800EBA50_name_81(s16 arg0, f32 arg1);
-UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
 f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
 
 static void func_800D6EE0_name_81(void);

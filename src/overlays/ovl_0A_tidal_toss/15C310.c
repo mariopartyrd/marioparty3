@@ -587,8 +587,6 @@ extern f32 D_8010AAAC_tidal_toss;
 extern Mtx D_8010ADE8_tidal_toss[];
 extern TidalNode *D_8010AEA8_tidal_toss;
 extern TidalVtx *D_8010AEAC_tidal_toss;
-extern s16 D_8010AF38_tidal_toss;
-extern s16 D_8010AF3A_tidal_toss;
 extern s8 HmfPauseF;
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80017D24_main(f32 (*)[4], f32, f32, f32);
@@ -1214,7 +1212,6 @@ s32 func_800E4A90_minigame(omObjData *);
 void func_800DDD94_minigame(omObjData *);
 void func_80045ED0_main(s32);
 u16 func_8010A11C_tidal_toss(omObjData *obj);
-u32 func_8010A7F8_tidal_toss(void);
 
 void func_80109180_tidal_toss(omObjData *obj) {
     func_800E1BA8_minigame_ObjData *work = obj->data;
@@ -1539,9 +1536,7 @@ void func_8010961C_tidal_toss(omObjData *obj) {
     }
 }
 
-s32 func_800E4A90_minigame(omObjData *);
 void func_8010A7E4_tidal_toss(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, TidalTossAi **arg2);
-u32 func_8010A7F8_tidal_toss(void);
 
 u16 func_8010A11C_tidal_toss(omObjData *obj) {
     func_800E1BA8_minigame_ObjData *work;

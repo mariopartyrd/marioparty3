@@ -1676,7 +1676,6 @@ void func_80109E44_hyper_hydrants(omObjData *obj) {
 }
 
 extern s8 D_8010BE10_hyper_hydrants[];
-extern s8 D_8010BE38_hyper_hydrants[][16];
 
 void func_8010A2D4_hyper_hydrants(omObjData *obj) {
     HhPlayerWork *work;
@@ -1715,8 +1714,6 @@ void func_8010A2D4_hyper_hydrants(omObjData *obj) {
     }
 }
 
-extern u8 D_8010BE24_hyper_hydrants;
-extern u8 D_8010BE25_hyper_hydrants;
 
 void func_8010A458_hyper_hydrants(omObjData *obj) {
     HhPlayerWork *work = obj->data;

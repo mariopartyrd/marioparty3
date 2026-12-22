@@ -122,11 +122,9 @@ void func_801081D8_mstory1(void);
 
 extern Vec D_80114E4C_mstory1;
 extern void (*D_801158F4_mstory1)(void);
-void func_801081D8_mstory1(void);
 
 extern Vec D_80115050_mstory1;
 extern void (*D_80115984_mstory1)(void);
-void func_801081D8_mstory1(void);
 
 extern Vec D_80114F00_mstory1;
 extern Vec D_80114F0C_mstory1;
@@ -169,7 +167,6 @@ extern Vec D_80114A8C_mstory1;
 extern Vec D_80114A98_mstory1;
 extern Vec D_80114AA4_mstory1;
 
-extern s32 D_801158B4_mstory1;
 
 extern s8 D_80114A88_mstory1;
 void func_80050064_main(s32);
@@ -263,8 +260,6 @@ void func_80105FB8_mstory1(s32 arg0) {
     omAddPrcObj(func_80105FF4_mstory1, 0x1000, 0x800, 0);
 }
 
-extern s32 D_801158E4_mstory1;
-extern s32 D_80114AB0_mstory1;
 void func_80105EC0_mstory1(void);
 void func_80105EF4_mstory1(void);
 extern s32 D_80114C6C_mstory1[];

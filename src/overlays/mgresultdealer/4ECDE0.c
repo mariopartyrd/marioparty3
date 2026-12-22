@@ -33,7 +33,6 @@ extern s8 D_80109940_mgresultdealer;
 extern s32 D_80109944_mgresultdealer;
 void func_80109100_mgresultdealer(void);
 
-extern s8 D_8010A266_mgresultdealer[];
 extern s16 D_80109A68_mgresultdealer;
 
 void func_8000BC48_main(u16, u16);
@@ -163,10 +162,6 @@ void func_80106B94_mgresultdealer(omObjData *obj) {
     Hu3DModelRotSet(obj->model[2], D_801098F0_mgresultdealer.x, D_801098F0_mgresultdealer.y, D_801098F0_mgresultdealer.z);
 }
 
-extern s8 D_801098E0_mgresultdealer;
-extern Vec D_801098E4_mgresultdealer;
-extern Vec D_801098F0_mgresultdealer;
-extern f32 D_80109A60_mgresultdealer;
 
 void func_80106CC8_mgresultdealer(omObjData *obj) {
     D_801098E4_mgresultdealer.y -= D_80109A60_mgresultdealer;

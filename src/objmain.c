@@ -708,7 +708,6 @@ void omOvlKill(void) {
 
 extern s32 fontcolor;
 extern u16 omdispinfo;
-extern s32 omovl;
 extern u16 D_800A1906_main;
 extern s16 D_800A1786_main;
 extern u8 D_800A1783_main;
@@ -730,9 +729,6 @@ extern void (*D_800CC3B8_main)(omObjData *);
 void func_8004A950_main(void);
 void func_8001BF14_main(void);
 
-extern u8 D_800A1762_main;
-extern u8 D_800A176C_main;
-extern u16 D_800D0A3A_main;
 
 u16 func_8004B2C0_main(void);
 void func_8000F024_main(void *, u8, s32);
@@ -1241,18 +1237,10 @@ void func_80048EE8_main(omObjData *obj) {
 }
 
 extern u8 D_800D2132_main;
-extern s8 HmfPauseF;
-extern u16 D_800CDD5C_main[];
-extern u8 D_800A1752_main[];
-extern u16 D_800CE214_main;
-extern s8 D_800A1785_main;
 extern s16 D_800A1894_main[];
 extern u8 D_800A2150_main;
 void func_80045A90_main(void);
-void func_8004B0D4_main(void);
 void func_800453BC_main(void);
-s32 func_800034D8_main(s16);
-void func_8004AFBC_main(s16 arg0);
 
 void func_800499B0_main(omObjData *obj) {
     s32 i;

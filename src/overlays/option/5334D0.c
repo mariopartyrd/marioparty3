@@ -136,10 +136,8 @@ void func_80111DAC_option(s32);
 void func_801059D0_option(void);
 void func_80108A68_option(void);
 
-void func_801059D0_option(void);
 void func_80108AAC_option(void);
 
-void func_801059D0_option(void);
 void func_80108AF0_option(void);
 
 void func_8010F94C_option(void);
@@ -183,7 +181,6 @@ void func_8000BBFC_main(u16, s16);
 
 void func_8000BBD4_main(u16, s16, s16);
 
-void func_8000BE5C_main(u16, f32, f32);
 
 u16 func_8000B108_main(s32, s32);
 void Hu3DModelPosSet(s16, f32, f32, f32);
@@ -215,10 +212,8 @@ void func_8010FF88_option(omObjData *);
 extern Process *D_80114770_option;
 void func_80108B58_option(void);
 
-extern Process *D_80114770_option;
 void func_8010A66C_option(void);
 
-extern Process *D_80114770_option;
 void func_8010C224_option(void);
 
 extern Vec D_801146F4_option[3];

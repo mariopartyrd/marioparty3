@@ -65,7 +65,6 @@ s32 D_80101F10_shared_board[] = {
     0x001300CE
 };
 
-extern UnkBoard8* D_801056C4_shared_board;
 extern s16 D_801056C8_shared_board[][2];
 extern Vec2f D_801056EC_shared_board;
 

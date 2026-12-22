@@ -206,17 +206,8 @@ typedef struct TitanPlayerWork {
     /* 0x5C */ s32 unk5C;
 } TitanPlayerWork;
 
-extern u32 D_8010F580_toadstool_titan;
-extern u8 D_8010F584_toadstool_titan;
-extern s16 D_8010F586_toadstool_titan;
-extern s8 D_8010F58A_toadstool_titan;
 extern TitanHud D_8010F596_toadstool_titan;
 extern s16 D_8010F5B2_toadstool_titan;
-extern u16 D_8010F5BC_toadstool_titan;
-extern s16 D_8010F5FC_toadstool_titan;
-extern TitanMusic D_8010F614_toadstool_titan;
-extern u32 D_8010F61C_toadstool_titan;
-extern TitanPlayerEntry *D_8010F568_toadstool_titan[];
 typedef struct TitanChrTbl {
     s32 v[8];
 } TitanChrTbl;
@@ -1412,7 +1403,6 @@ typedef struct TitanSprGrp {
 extern TitanSprGrp *D_800CD1DC_main;
 extern Gfx *gMainGfxPos;
 extern Gfx D_8010EDF0_toadstool_titan[];
-extern s16 D_8010F588_toadstool_titan[];
 
 void func_8010AD8C_toadstool_titan(s16 x0, s16 y0, s16 x1, s16 y1) {
     HuSprite *spr;
@@ -1512,7 +1502,6 @@ extern TitanChrTbl D_8010F218_toadstool_titan;
 extern TitanMotTbl D_8010F238_toadstool_titan;
 void func_800E18D8_minigame(void);
 void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
-void func_800E149C_minigame(omObjData *, u8, s32);
 void func_80033910_main(void *);
 
 void func_8010B658_toadstool_titan(omObjData *obj, s32 a, s32 b, u16 n, f32 x, f32 y, f32 z) {
@@ -1560,11 +1549,8 @@ void func_8010B99C_toadstool_titan(omObjData *obj) {
     obj->func = func_8010BD2C_toadstool_titan;
 }
 
-extern s32 D_800A178C_main[][6];
 extern s8 *D_8010F56C_toadstool_titan;
 extern u8 D_8010F669_toadstool_titan;
-void func_8010B658_toadstool_titan(omObjData *, s32, s32, u16, f32, f32, f32);
-void func_8010BD2C_toadstool_titan(omObjData *);
 
 void func_8010BA80_toadstool_titan(omObjData *obj) {
     s32 a;
@@ -1635,7 +1621,6 @@ extern f32 D_8010EE54_toadstool_titan[];
 extern f32 D_8010EE64_toadstool_titan[];
 extern f32 D_8010F520_toadstool_titan;
 extern s16 D_8010F634_toadstool_titan[];
-extern f32 D_8010F670_toadstool_titan;
 extern f32 D_800EB75C_minigame;
 extern s16 D_800D1244_main[];
 extern s16 D_800D056A_main[];

@@ -57,12 +57,10 @@ extern s32* D_80101240_shared_board;
 extern u32 D_80102DB0_shared_board;
 extern s32 D_80102DB4_shared_board;
 extern u32* D_80101244_shared_board;
-extern u16 D_80102DC0_shared_board;
 extern f32 D_8010341C_shared_board;
 extern Vec2f D_801049F0_shared_board;
 extern f32 D_80101250_shared_board;
 extern f32 D_801049F8_shared_board[];
-extern OSMesgQueue D_80103468_shared_board;
 extern void* D_80103480_shared_board;
 extern OSThread D_80103510_shared_board;
 extern OSThread D_80103EC0_shared_board;
@@ -70,13 +68,10 @@ extern s32 D_80104070_shared_board;
 extern void* D_80104898_shared_board;
 extern void* D_80104940_shared_board;
 extern void* D_801049E8_shared_board;
-extern OSThread D_80103EC0_shared_board;
-extern s32 D_80104070_shared_board;
 extern s16 D_80102DC2_shared_board;
 extern s16 D_80102DC4_shared_board;
 extern s16 D_80102DC6_shared_board;
 extern s16 D_80102DC8_shared_board;
-extern f32 D_80101250_shared_board;
 extern Process* D_80103414_shared_board;
 extern Process* D_80103410_shared_board;
 extern f32 D_80103418_shared_board;
@@ -1460,7 +1455,6 @@ void MBMasuStarSet(s32 arg0, s16 arg1) {
     D_80105540_shared_board[arg0] = arg1;
 }
 
-extern s16 D_80105260_shared_board;
 extern u16 D_80105262_shared_board;
 extern u8 (*D_801012C4_shared_board)[SPACES_MAX];
 extern Gfx D_801013D8_shared_board[];

@@ -387,7 +387,6 @@ void func_80112F98_mgmode(void) {
     }
 }
 
-extern s16 D_8011B8B0_mgmode[];
 extern s16 D_801194C4_mgmode;
 extern s16 D_8011B78E_mgmode;
 void func_80116024_mgmode(void);
@@ -473,29 +472,13 @@ void func_801134C0_mgmode(void) {
     }
 }
 
-extern s16 D_800D1F2C_main;
-extern s32 D_800CE298_main;
 extern s32 D_800D1FDC_main;
-extern s16 D_800CE29C_main;
 #define MGQ_MG D_800CE29C_main
-extern s16 D_800D1FE0_main;
-extern s16 D_800CB894_main;
 #define MGQ_COIN D_800D1FE0_main
 extern u16 D_800A6D46_main[];
-extern s16 D_8011B8B0_mgmode[];
-extern s8 D_80118EB1_mgmode;
-extern s16 D_80118EB4_mgmode;
-extern s16 D_801194C4_mgmode;
 extern s32 D_801194C8_mgmode;
-extern s32 D_801194CC_mgmode;
-extern s16 D_8011B6A8_mgmode;
 extern s16 D_8011B790_mgmode;
 extern s16 D_8011B79A_mgmode;
-extern s16 D_8011B800_mgmode;
-extern s16 D_8011B808_mgmode;
-extern s16 D_8011B950_mgmode;
-extern s16 D_8011B95A_mgmode;
-extern u16 D_800D5558_main[4];
 void func_8000BC48_main(u16, s32);
 void func_8000BBD4_main(u16 spriteId, s16 x, s16 y);
 void func_8000BCC8_main(u16, s32);
@@ -504,28 +487,18 @@ void func_801141EC_mgmode(s32);
 void func_80114404_mgmode(void);
 void func_80114614_mgmode(s16);
 void func_801146D8_mgmode(void);
-s16 func_801149F4_mgmode(void);
-s16 func_80114C80_mgmode(void);
 void func_80114EBC_mgmode(void);
 void func_80114FA0_mgmode(void);
 void func_801152C0_mgmode(void);
-void func_80115848_mgmode(void);
-void func_80115C5C_mgmode(s32);
-void func_80115E20_mgmode(void);
 void func_80115E9C_mgmode(s32, s32, s32);
 u16 func_80116B20_mgmode(void);
 void func_80116C18_mgmode(s32);
-void func_80116E24_mgmode(s32);
 void func_80118CD8_mgmode(void);
 void func_8001C258_main(s16 arg0, s32 arg1, s32 arg2);
 void func_8001C624_main(s16, s16, s16, s16, s16);
 s32 func_8004AC5C_main(s16 arg0, s16 arg1);
 s32 func_8005B68C_main(s16);
 void func_8005B6BC_main(s16 win_id, u32 arg1, s8 arg2);
-s16 func_8005E0C0_main(s16);
-s32 func_8005E1D8_main(s16, s16, s32);
-void func_80061388_main(s16);
-void func_80061A5C_main(s16, s16);
 
 s32 func_801136EC_mgmode(void) {
     s16 first = 0;
@@ -760,7 +733,6 @@ void func_801141EC_mgmode(s32 anim) {
     }
 }
 
-void func_80116A48_mgmode(s32, s32, f32, f32);
 
 void func_80114344_mgmode(void) {
     f32 s;
@@ -923,8 +895,6 @@ s16 func_801149F4_mgmode(void) {
     return mg;
 }
 
-void func_80115BB8_mgmode(s16);
-void func_80115A9C_mgmode(s16, s16, s16);
 
 s16 func_80114C80_mgmode(void) {
     s16 n;
@@ -993,8 +963,6 @@ void func_80114EBC_mgmode(void) {
     D_801194C4_mgmode = -1;
 }
 
-extern s16 D_8011B8B8_mgmode[];
-extern s16 D_8011B794_mgmode;
 extern s16 D_8011B79C_mgmode;
 void func_80088800_main(f32 (*)[4], f32, f32, f32);
 
@@ -1124,8 +1092,6 @@ void func_80115590_mgmode(void) {
     }
 }
 
-extern s16 D_8011B792_mgmode;
-void func_80118624_mgmode(s16, s16);
 
 void func_80115848_mgmode(void) {
     u16 shadow;
@@ -1286,8 +1252,6 @@ void func_801160A0_mgmode(u16 attr) {
 }
 
 extern s16 D_8011B61C_mgmode;
-extern s16 D_8011B61E_mgmode;
-void func_80116260_mgmode(void);
 void *HuMemAllocTag(s32 size, s16 tag);
 void HuMemFree(void *data);
 

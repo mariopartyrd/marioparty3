@@ -76,8 +76,6 @@ void func_8000BD94_main(u16, u16, u16);
 extern s32 D_8010D5B4_inst;
 extern s32 D_8010D5B8_inst;
 
-extern s32 D_8010D5B4_inst;
-extern s32 D_8010D5B8_inst;
 s32 func_80060DEC_main(s16);
 
 void func_8010B990_inst(void) {
@@ -216,10 +214,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB24_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB30_inst);
 
-extern InstPageInfo *D_8010DCD0_inst;
-extern s32 D_8010DCCC_inst;
-extern s8 D_8010D411_inst;
-extern s8 D_8010DCD4_inst;
 void func_8010CBB8_inst(u8 arg0);
 void func_8010D1D4_inst(void);
 void func_8010C5C4_inst(void);
@@ -346,10 +340,7 @@ s32 func_8010C55C_inst(void) {
     return result;
 }
 
-extern InstPageInfo *D_8010DCD0_inst;
 extern s8 D_8010D406_inst;
-extern s8 D_8010D40B_inst;
-extern s8 D_8010D411_inst;
 extern s16 D_8010DB04_inst[];
 extern s16 D_8010DB0A_inst[];
 extern s16 D_8010DB10_inst[];
@@ -452,7 +443,6 @@ void func_8010C8D0_inst(void) {
 }
 
 extern s8 D_8010D400_inst[7];
-extern s8 D_8010D40A_inst;
 
 u16 func_8010C8E0_inst(s32 mask) {
     u16 ret = 0;
@@ -587,7 +577,6 @@ void func_8010CED0_inst(s16 x, s16 y) {
 }
 
 extern u8 D_8010DD50_inst[];
-s16 func_8003A37C_main(void *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
 
 void func_8010CF14_inst(void) {
     D_8010DD58_inst.index = func_8003A37C_main(D_8010DD50_inst, "PRACTICE", 0, -1, -1);
@@ -608,10 +597,6 @@ void func_8010CFF4_inst(void) {
     func_80054904_main(D_8010DD58_inst.groups[D_8010DD58_inst.index], 0, 512, 512);
 }
 
-extern InstPageInfo *D_8010DCD0_inst;
-extern s32 D_8010DCCC_inst;
-extern s8 D_8010D411_inst;
-extern s8 D_8010DCD4_inst;
 extern s8 D_8010D5B1_inst;
 
 void func_8010D044_inst(void) {
@@ -640,15 +625,6 @@ void func_8010D044_inst(void) {
     }
 }
 
-extern s16 D_8010DB04_inst[];
-extern s16 D_8010DB0A_inst[];
-extern s16 D_8010DB10_inst[];
-extern s16 D_8010DB16_inst[];
-extern s16 D_8010DB1C_inst[];
-extern s16 D_8010DB24_inst[];
-extern s16 D_8010DB2A_inst[];
-extern s16 D_8010DB30_inst[];
-extern s8 D_8010D40B_inst;
 
 void func_8010D1D4_inst(void) {
     TextWindow *window = &D_800CC69C_main[D_8010DCA8_inst.window];

@@ -76,7 +76,6 @@ typedef struct SplinePath {
     Vec *pos;
     f32 (*time)[2];
 } SplinePath;
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct MotionLinkWork {
     /* 0x00 */ s16 unk_00;
@@ -130,11 +129,9 @@ void func_801085D8_mstory5(void);
 
 extern Vec D_80114C44_mstory5;
 extern void (*D_8011529C_mstory5)(void);
-void func_801085D8_mstory5(void);
 
 extern Vec D_80114C84_mstory5;
 extern void (*D_8011529C_mstory5)(void);
-void func_801085D8_mstory5(void);
 
 extern Vec D_80114EB8_mstory5;
 extern void (*D_801153A4_mstory5)(void);
@@ -142,11 +139,9 @@ void func_80110200_mstory5(void);
 
 extern Vec D_80114EC4_mstory5;
 extern void (*D_801153A4_mstory5)(void);
-void func_80110200_mstory5(void);
 
 extern Vec D_80115134_mstory5;
 extern void (*D_80115434_mstory5)(void);
-void func_80110200_mstory5(void);
 
 extern void (*D_8011520C_mstory5)();
 
@@ -1112,8 +1107,6 @@ extern s32 D_8011498C_mstory5[];
 extern s32 D_801149AC_mstory5[];
 extern s32 D_801149CC_mstory5[];
 extern s32 D_801149EC_mstory5[];
-extern s16 D_80115364_mstory5;
-extern s16 D_80115368_mstory5;
 extern s16 D_80115382_mstory5[4];
 extern Vec D_801152F8_mstory5;
 extern Vec D_80114900_mstory5;
@@ -1430,7 +1423,6 @@ extern Vec D_8011490C_mstory5;
 extern s32 D_80115370_mstory5[4];
 extern s16 D_80115372_mstory5;
 extern s16 D_80115380_mstory5;
-extern s16 D_80115364_mstory5;
 s16 func_800329B4_main(void *);
 void func_80032FC0_main(s16, s32, s32);
 void func_80109B28_mstory5(void);
@@ -1492,9 +1484,7 @@ void func_80109B28_mstory5(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114AA0_mstory5);
 
-extern s16 D_80115380_mstory5;
 extern s16 D_80115376_mstory5;
-extern s16 D_80115372_mstory5;
 void func_8010DE84_mstory5(omObjData *);
 extern Vec D_80114B0C_mstory5;
 extern Vec D_80114ADC_mstory5;
@@ -1566,7 +1556,6 @@ void func_80109E70_mstory5(omObjData *obj) {
     D_8011520C_mstory5 = func_801085D8_mstory5;
 }
 
-extern s16 D_80115380_mstory5;
 extern s16 D_8011537A_mstory5;
 
 void func_80109F48_mstory5(omObjData *obj) {
@@ -1602,10 +1591,7 @@ extern Vec D_80114BCC_mstory5;
 extern Vec D_80114BD8_mstory5;
 extern Vec D_80114BE4_mstory5;
 extern Vec D_80114BF0_mstory5;
-extern s16 D_80115372_mstory5;
-extern s16 D_80115376_mstory5;
 extern s16 D_8011537E_mstory5;
-extern s16 D_80115380_mstory5;
 void func_8010E1A0_mstory5();
 void func_8010E6B4_mstory5();
 void func_8010EBCC_mstory5(void);
@@ -1752,7 +1738,6 @@ extern struct {
 } D_80115220_mstory5;
 extern Vec D_80115310_mstory5;
 extern Vec D_80114918_mstory5;
-extern s16 D_80115364_mstory5;
 void func_8010AE0C_mstory5();
 void func_8010AE14_mstory5();
 
@@ -1987,7 +1972,6 @@ extern struct {
 } D_80115250_mstory5;
 extern Vec D_80115328_mstory5;
 extern Vec D_80114930_mstory5;
-extern s16 D_80115364_mstory5;
 void func_8010B9CC_mstory5();
 
 void func_8010B77C_mstory5(void) {
@@ -2034,7 +2018,6 @@ void func_8010D594_mstory5();
 void func_8010D7D8_mstory5();
 void func_8010E648_mstory5();
 void func_8010B6F8_mstory5();
-extern s16 D_8011537A_mstory5;
 
 #define M5MOT(o, m, t, l) func_8001C624_main((o)->model[1], HmfModelData[(o)->motion[m]].unk02, 0, t, l)
 
@@ -2526,7 +2509,6 @@ void func_8010DADC_mstory5(omObjData *obj) {
     D_8011529C_mstory5 = func_801085D8_mstory5;
 }
 
-extern s32 D_80114774_mstory5;
 
 void func_8010DB30_mstory5(void) {
     f32 angle = 0.0f;
@@ -2791,7 +2773,6 @@ void func_8010E870_mstory5(omObjData *arg0) {
 }
 
 extern s16 D_80115384_mstory5;
-extern s16 D_8011538A_mstory5[4];
 void func_80017954_main(s16, s16, s16, s16);
 
 void func_8010E8C0_mstory5(void) {
@@ -2834,7 +2815,6 @@ void func_8010EA34_mstory5(omObjData *obj) {
 }
 
 extern Vec D_80114C9C_mstory5;
-extern s16 D_80115386_mstory5[];
 
 void func_8010EBCC_mstory5(void) {
     Vec end = D_80114C9C_mstory5;

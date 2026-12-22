@@ -53,10 +53,8 @@ extern void (*D_801158F4_mstory1)(void);
 void func_801081D8_mstory1(void);
 extern Vec D_80114E4C_mstory1;
 extern void (*D_801158F4_mstory1)(void);
-void func_801081D8_mstory1(void);
 extern Vec D_80115050_mstory1;
 extern void (*D_80115984_mstory1)(void);
-void func_801081D8_mstory1(void);
 extern Vec D_80114F00_mstory1;
 extern Vec D_80114F0C_mstory1;
 extern void (*D_8011590C_mstory1)(void);
@@ -90,7 +88,6 @@ extern f32 D_800CB890_main;
 extern Vec D_80114A8C_mstory1;
 extern Vec D_80114A98_mstory1;
 extern Vec D_80114AA4_mstory1;
-extern s32 D_801158B4_mstory1;
 extern s8 D_80114A88_mstory1;
 void func_80050064_main(s32);
 void func_80105C90_mstory1(omObjData *obj);
@@ -101,10 +98,6 @@ void func_80105EF4_mstory1(void);
 void func_80105F28_mstory1(void);
 void func_80105FA8_mstory1(void);
 void func_80105FB8_mstory1(s32 arg0);
-extern s32 D_801158E4_mstory1;
-extern s32 D_80114AB0_mstory1;
-void func_80105EC0_mstory1(void);
-void func_80105EF4_mstory1(void);
 extern s32 D_80114C6C_mstory1[];
 extern s16 D_80114C88_mstory1[][2];
 extern s16 D_801158C0_mstory1[];
@@ -116,12 +109,9 @@ void func_8000BE5C_main(u16, f32, f32);
 void func_8000BEAC_main(u16, s32, s32, s32);
 void func_8000BD94_main(u16, s32, s32);
 void func_8000BDDC_main(u16, s32);
-void func_80105FF4_mstory1(void);
 s32 func_80106894_mstory1(void);
-void func_801068A0_mstory1(void);
 void func_801068A8_mstory1(void);
 void func_801068B0_mstory1(s16 model, s16 index, s16 motion);
-void func_80106984_mstory1(void);
 void func_801069EC_mstory1(void);
 void func_80106A1C_mstory1(void);
 void func_80106A40_mstory1(s32 mesNo);
@@ -139,7 +129,6 @@ void func_8010701C_mstory1(omObjData *obj, f32 x, f32 y, f32 z, s32 arg4, s32 ar
 void func_8010704C_mstory1(omObjData *obj, Vec *rot, s32 frames);
 void func_801071F4_mstory1(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4);
 void func_80107220_mstory1(s16 model);
-s32 func_8010726C_mstory1(s16 model);
 typedef struct PathSeg {
     f32 start;
     f32 end;
@@ -856,7 +845,6 @@ extern struct {
 } D_80115920_mstory1;
 extern Vec D_801159C8_mstory1;
 extern Vec D_80114CC8_mstory1;
-extern s16 D_80115A10_mstory1;
 void func_80109C20_mstory1();
 void func_80109C28_mstory1();
 
@@ -963,7 +951,6 @@ extern struct {
 } D_80115938_mstory1;
 extern Vec D_801159D4_mstory1;
 extern Vec D_80114CD4_mstory1;
-extern s16 D_80115A10_mstory1;
 void func_80109FD0_mstory1();
 
 void func_80109DC0_mstory1(void) {
@@ -1012,7 +999,6 @@ extern Vec D_80114F6C_mstory1;
 extern Vec D_80114F78_mstory1;
 void func_8010A610_mstory1(omObjData *obj);
 void func_8010AC40_mstory1(omObjData *obj);
-void func_80105FA8_mstory1(void);
 
 void func_80109FD8_mstory1(omObjData *obj) {
     static const Vec D_80114F3C_mstory1 = { 800.0f, 0.0f, 480.0f };

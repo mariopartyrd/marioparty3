@@ -169,10 +169,8 @@ typedef struct MsetupSlotWork {
 s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E58_msetup[];
 
-s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E64_msetup[];
 
-s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E70_msetup[];
 
 typedef struct MsetupEntry14 {
@@ -260,7 +258,6 @@ typedef struct MsetupMdlSlot {
     /* 0x02 */ s16 attr;
 } MsetupMdlSlot;
 
-extern omObjData *D_80119AF0_msetup;
 s16 func_8010E00C_msetup(omObjData *obj, s16 value);
 void func_8010ACC0_msetup(s16, s16);
 void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion);
@@ -302,7 +299,6 @@ void func_8010AF40_msetup(MsetupMdlSlot *, MsetupAnimSlot *, s16 *);
 void func_8010B5D0_msetup(void);
 void func_8001F304_main(s16, s16);
 s16 func_8010B388_msetup(s16 model, MsetupAnimSlot *slot, s32 dataNum, char *name);
-void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion);
 
 void func_8010B1F4_msetup(void) {
     s16 *state;

@@ -20,7 +20,6 @@ extern s16 D_800D1FE0_main;
 extern s16 D_80109B74_mgenter;
 extern s16 D_80109B2A_mgenter;
 extern u16 D_800A6D46_main[][10];
-extern s16 D_80109B74_mgenter;
 extern s16 D_80109B2E_mgenter;
 s16 func_800341C0_main(s32);
 void func_80105CD8_mgenter(void);
@@ -99,10 +98,6 @@ void func_80105C60_mgenter(void) {
 
 extern s16 D_80109B24_mgenter;
 extern s16 D_800A11E6_main;
-extern s16 D_80109B76_mgenter;
-extern s16 D_80109B7C_mgenter;
-extern s16 D_80109B98_mgenter;
-s16 func_800341C0_main(s32);
 extern s16 D_80109B2C_mgenter;
 extern s16 D_80109B30_mgenter;
 extern s16 D_80109B28_mgenter;
@@ -247,16 +242,9 @@ void func_80105CD8_mgenter(void) {
     }
 }
 
-extern s16 D_80109B24_mgenter;
-extern s16 D_800A11E6_main;
-extern s16 D_80109B76_mgenter;
-extern s16 D_80109B7C_mgenter;
-extern s16 D_80109B98_mgenter;
-void func_80106568_mgenter(void);
 u16 func_801095F4_mgenter(void);
 void func_801096EC_mgenter(s32);
 void func_801087C0_mgenter(void);
-s16 func_800341C0_main(s32);
 
 void func_80106294_mgenter(void) {
     s16 size[2];
@@ -363,8 +351,6 @@ void func_80106710_mgenter(u8 *str) {
 }
 
 s32 strlen(char *);
-extern s16 D_80109B2C_mgenter;
-extern s16 D_80109B30_mgenter;
 
 void func_8010677C_mgenter(void) {
     MgEnterMes mes[3];
@@ -442,11 +428,8 @@ typedef struct MgEnterIds {
 } MgEnterIds;
 extern MgEnterIds D_80109AC0_mgenter;
 extern MgEnterIds D_80109AC4_mgenter;
-extern s16 D_80109B28_mgenter;
-extern u16 D_80109B32_mgenter;
 s16 func_8002C834_main(HmfData *, char *);
 s32 func_80089750_main(f32);
-s32 strlen(char *);
 
 void func_80106BD0_mgenter(void) {
     s16 models[3];
@@ -596,7 +579,6 @@ void func_80106BD0_mgenter(void) {
     }
 }
 
-extern s16 D_800CB890_main[];
 
 void func_801079B4_mgenter(void) {
     s16 size[2];
@@ -790,7 +772,6 @@ void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_80109B20_mgenter = 1;
 }
 
-extern s16 D_80109B22_mgenter;
 
 void func_80108590_mgenter(void) {
     s8 cur = 0;

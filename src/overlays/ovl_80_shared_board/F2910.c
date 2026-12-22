@@ -93,7 +93,6 @@ extern s16 D_80102C0E_shared_board;
 extern s16 D_80102C10_shared_board;
 extern s16 D_80102C14_shared_board;
 extern u8 D_800CC3E0_main[];
-extern u8 D_80100E18_shared_board[];
 extern u8 D_80100E20_shared_board[];
 extern u8 D_80100E28_shared_board[];
 extern u8 D_80100E84_shared_board[];

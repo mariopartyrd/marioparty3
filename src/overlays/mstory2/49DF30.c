@@ -24,7 +24,6 @@ void func_801103E4_mstory2(void);
 void func_80110C64_mstory2(void);
 void func_80110E10_mstory2(void);
 void func_80111024_mstory2(void);
-void func_80105FBC_mstory2(void);
 extern s16 D_8011C91A_mstory2;
 extern s16 D_8011C91C_mstory2;
 extern u16 D_8011C91E_mstory2;
@@ -36,12 +35,10 @@ void func_8011509C_mstory2(void);
 void func_8011591C_mstory2(void);
 void func_80115AC8_mstory2(void);
 void func_80115CDC_mstory2(void);
-void func_80105FBC_mstory2(void);
 typedef struct MStoryVec4 {
     Vec v[4];
 } MStoryVec4;
 extern MStoryVec4 D_8011BEB0_mstory2;
-extern s16 D_8011C75C_mstory2;
 void func_801060A4_mstory2(void);
 void func_801060D4_mstory2(void);
 void func_801060F8_mstory2(s32);
@@ -51,7 +48,6 @@ void func_80111EAC_mstory2();
 void func_8010D21C_mstory2();
 void func_8010889C_mstory2();
 f32 func_80018ACC_main(f32 *, f32 *, f32);
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 typedef struct SplinePath {
     s16 n;
     s16 flags;
@@ -59,7 +55,6 @@ typedef struct SplinePath {
     Vec *pos;
     f32 (*time)[2];
 } SplinePath;
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 extern Vec D_8011BB90_mstory2[];
 extern Vec D_8011BBC0_mstory2[];
 extern Vec D_8011BC08_mstory2;
@@ -72,8 +67,6 @@ extern Vec D_8011BC74_mstory2;
 extern s16 D_8011C900_mstory2[];
 extern s16 D_8011C904_mstory2;
 extern s16 D_8011C906_mstory2;
-extern s16 D_8011C91C_mstory2;
-extern u16 D_8011C91E_mstory2;
 extern u8 D_8011C91F_mstory2;
 void func_800138EC_main(s16, s32, s32);
 void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
@@ -83,9 +76,6 @@ void func_80111D4C_mstory2(struct UnkBufferHeader *);
 void func_80106D58_mstory2(s16, s16, s16);
 void func_80106E2C_mstory2(omObjData *, Vec *, s32);
 void func_801072AC_mstory2(s16);
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
-void func_801060F8_mstory2(s32);
 void func_8010622C_mstory2(void);
 void func_80105EA4_mstory2(void);
 void func_80113C04_mstory2();
@@ -122,22 +112,10 @@ extern Vec D_8011BB54_mstory2;
 extern s16 D_8011C820_mstory2[];
 extern s16 D_8011C824_mstory2;
 extern s16 D_8011C826_mstory2;
-extern s16 D_8011C83C_mstory2;
-extern u16 D_8011C83E_mstory2;
 extern u8 D_8011C83F_mstory2;
-void func_800138EC_main(s16, s32, s32);
-void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
 struct UnkBufferHeader *func_8010C510_mstory2(Vec *, s16);
 void func_8010C814_mstory2(struct UnkBufferHeader *, f32, Vec *);
 void func_8010D0BC_mstory2(struct UnkBufferHeader *);
-void func_80106D58_mstory2(s16, s16, s16);
-void func_80106E2C_mstory2(omObjData *, Vec *, s32);
-void func_801072AC_mstory2(s16);
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
-void func_801060F8_mstory2(s32);
-void func_8010622C_mstory2(void);
-void func_80105EA4_mstory2(void);
 void func_8010EF74_mstory2();
 void func_8010F090_mstory2();
 void func_801106F8_mstory2();
@@ -263,11 +241,8 @@ extern Vec D_8011C600_mstory2;
 extern MStory2Actor D_8011C948_mstory2;
 extern void (*D_8011C698_mstory2)(void);
 extern void (*D_8011C778_mstory2)(void);
-void func_8010D21C_mstory2(void);
 extern void (*D_8011C858_mstory2)(void);
-void func_80111EAC_mstory2(void);
 extern void (*D_8011C938_mstory2)(void);
-void func_80116B6C_mstory2(void);
 typedef struct MStory2ObjCtl {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ void (*func)(omObjData *);
@@ -290,20 +265,13 @@ void func_80105B60_mstory2(void);
 extern s32 D_8011BDF4_mstory2[];
 extern void (*D_8011BDE0_mstory2[])(void);
 extern s16 D_8011B944_mstory2;
-extern s16 D_8011C640_mstory2;
 extern s16 D_8011C642_mstory2;
 void func_80105DB4_mstory2(omObjData *obj);
 void func_80105F94_mstory2();
-void func_80105C1C_mstory2(void);
-extern s16 D_8011B944_mstory2;
-extern s16 D_8011C642_mstory2;
-void func_80105DB4_mstory2(omObjData *obj);
-void func_80105EA4_mstory2(void);
 void func_80105EB4_mstory2(void);
 void func_80105EC4_mstory2(void);
 void func_80105F4C_mstory2(omObjData *obj);
 void func_80105F94_mstory2(omObjData *arg0);
-extern s16 D_8011C642_mstory2;
 typedef struct {
     s16 v[4];
 } func_80105FBC_mstory2S4;
@@ -313,23 +281,15 @@ typedef struct {
 } func_80105FBC_mstory2S8;
 extern func_80105FBC_mstory2S4 D_8011BE1C_mstory2;
 extern func_80105FBC_mstory2S4 D_8011BE24_mstory2;
-void func_80105FBC_mstory2(void);
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
 void func_801060F8_mstory2(s32 mesNo);
 void func_8010614C_mstory2(s32 mess);
 s16 func_801061BC_mstory2(void);
 void func_801061EC_mstory2(void);
 void func_8010620C_mstory2(void);
-void func_8010622C_mstory2(void);
 void func_80106290_mstory2(void);
 void func_801062F4_mstory2(void);
 void func_801063B0_mstory2(void);
 void func_80106470_mstory2(s32 arg0);
-extern s32 D_8011C674_mstory2;
-extern s32 D_8011B94C_mstory2;
-void func_8010620C_mstory2(void);
-void func_801061EC_mstory2(void);
 extern s32 D_8011BE2C_mstory2[];
 extern s16 D_8011BE48_mstory2[][2];
 extern s16 D_8011C650_mstory2[];
@@ -341,9 +301,7 @@ void func_8000BE5C_main(u16, f32, f32);
 void func_8000BEAC_main(u16, s32, s32, s32);
 void func_8000BD94_main(u16, s32, s32);
 void func_8000BDDC_main(u16, s32);
-void func_801064AC_mstory2(void);
 s32 func_80106D44_mstory2(void);
-void func_80106D50_mstory2(void);
 void func_80106D58_mstory2(s16 model, s16 index, s16 motion);
 void func_80106E2C_mstory2(omObjData *arg0, Vec *arg1, s32 arg2);
 void func_80106E48_mstory2(omObjData *obj, Vec *dest, s32 frames, s32 turn);
@@ -352,10 +310,8 @@ void func_801070A8_mstory2(omObjData *obj, f32 x, f32 y, f32 z, s32 arg4, s32 ar
 void func_801070D8_mstory2(omObjData *obj, Vec *rot, s32 frames);
 void func_80107280_mstory2(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4);
 void func_801072AC_mstory2(s16 model);
-s32 func_801072F8_mstory2(s16 model);
 void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
 void func_80107540_mstory2(omObjData *obj, f32 speed, s16 frames);
-void func_801076DC_mstory2(omObjData *arg0, omObjData *arg1);
 typedef struct PathSeg {
     f32 start;
     f32 end;
@@ -715,9 +671,6 @@ extern Vec D_8011BA34_mstory2;
 extern s16 D_8011C740_mstory2[];
 extern s16 D_8011C744_mstory2;
 extern s16 D_8011C746_mstory2;
-extern s16 D_8011C75C_mstory2;
-extern u16 D_8011C75E_mstory2;
-extern u8 D_8011C75F_mstory2;
 struct SplinePath *func_80107B90_mstory2(Vec *, s16);
 void func_8010A298_mstory2();
 void func_8010A3B4_mstory2();
@@ -1095,12 +1048,8 @@ void func_8010A5FC_mstory2(s32 arg0) {
 }
 
 extern s16 D_8011C74E_mstory2;
-extern s16 D_8011C750_mstory2;
 extern s16 D_8011C756_mstory2;
 extern s16 D_8011C758_mstory2;
-void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
-void func_80106D58_mstory2(s16, s16, s16);
-void func_8010889C_mstory2(void);
 
 void func_8010A61C_mstory2(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
@@ -1242,7 +1191,6 @@ void func_8010AC1C_mstory2(void) {
 void func_8010B108_mstory2(void) {
 }
 
-void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
 void func_8010A61C_mstory2(omObjData *obj);
 
 void func_8010B110_mstory2(omObjData *obj) {
@@ -1256,7 +1204,6 @@ void func_8010B110_mstory2(omObjData *obj) {
     D_8011C680_mstory2[0].func = func_8010A61C_mstory2;
 }
 
-extern s16 D_8011C752_mstory2[];
 extern Vec D_8011C00C_mstory2;
 void func_8010B200_mstory2(omObjData *obj) {
     Vec end = D_8011C00C_mstory2;
@@ -1448,9 +1395,6 @@ void func_8010BDC4_mstory2(omObjData *obj) {
 }
 
 extern Vec D_8011C03C_mstory2;
-extern s16 D_8011C740_mstory2[];
-extern s16 D_8011C746_mstory2;
-extern MStory2Cast D_8011C680_mstory2[];
 void func_8010BF7C_mstory2(omObjData *obj) {
     Vec pos = D_8011C03C_mstory2;
 
@@ -1468,7 +1412,6 @@ void func_8010C018_mstory2(s32 arg0) {
 
 extern Vec D_8011C71C_mstory2;
 extern Vec D_8011BE8C_mstory2;
-extern s16 D_8011C75A_mstory2;
 void func_8010C1DC_mstory2();
 
 void func_8010C038_mstory2(void) {
@@ -1838,7 +1781,6 @@ void func_8010D21C_mstory2(void) {
 }
 
 extern u8 D_8011C83D_mstory2;
-extern u8 D_8011C83F_mstory2;
 void func_8010D224_mstory2(void) {
     s16 se;
     f32 z;
@@ -1891,11 +1833,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49DF30", D_8011C078_mstory2);
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49DF30", D_8011C090_mstory2);
 
 extern MStoryVec4 D_8011C090_mstory2;
-extern s16 D_8011C83C_mstory2;
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
-void func_801060F8_mstory2(s32);
-void func_8010614C_mstory2(s32);
 void func_8010D5C0_mstory2(void);
 
 void func_8010D430_mstory2(omObjData *obj) {
@@ -2286,12 +2223,8 @@ void func_8010F2D8_mstory2(s32 arg0) {
 }
 
 extern s16 D_8011C82E_mstory2;
-extern s16 D_8011C830_mstory2;
 extern s16 D_8011C836_mstory2;
 extern s16 D_8011C838_mstory2;
-void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
-void func_80106D58_mstory2(s16, s16, s16);
-void func_8010D21C_mstory2(void);
 
 void func_8010F2F8_mstory2(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
@@ -2433,7 +2366,6 @@ void func_8010F8F8_mstory2(void) {
 void func_8010FDE4_mstory2(void) {
 }
 
-void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
 void func_8010F2F8_mstory2(omObjData *obj);
 
 void func_8010FDEC_mstory2(omObjData *obj) {
@@ -2447,7 +2379,6 @@ void func_8010FDEC_mstory2(omObjData *obj) {
     D_8011C760_mstory2[0].func = func_8010F2F8_mstory2;
 }
 
-extern s16 D_8011C832_mstory2[];
 extern Vec D_8011C1EC_mstory2;
 void func_8010FEDC_mstory2(omObjData *obj) {
     Vec end = D_8011C1EC_mstory2;
@@ -2631,9 +2562,6 @@ void func_801109F0_mstory2(omObjData *obj) {
 }
 
 extern Vec D_8011C21C_mstory2;
-extern s16 D_8011C820_mstory2[];
-extern s16 D_8011C826_mstory2;
-extern MStory2Cast D_8011C760_mstory2[];
 void func_80110BA8_mstory2(omObjData *obj) {
     Vec pos = D_8011C21C_mstory2;
 
@@ -2651,7 +2579,6 @@ void func_80110C44_mstory2(s32 arg0) {
 
 extern Vec D_8011C7FC_mstory2;
 extern Vec D_8011C06C_mstory2;
-extern s16 D_8011C83A_mstory2;
 void func_80110E08_mstory2();
 
 void func_80110C64_mstory2(void) {

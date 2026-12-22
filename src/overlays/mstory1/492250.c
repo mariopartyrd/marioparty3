@@ -35,13 +35,9 @@ void func_8010CAD8_mstory1(void);
 
 extern Vec D_8011525C_mstory1;
 extern void (*D_80115A34_mstory1)(void);
-void func_8010704C_mstory1(omObjData *, Vec *, s32);
-void func_8010CAD8_mstory1(void);
 
 extern Vec D_80115460_mstory1;
 extern void (*D_80115AC4_mstory1)(void);
-void func_8010704C_mstory1(omObjData *, Vec *, s32);
-void func_8010CAD8_mstory1(void);
 
 extern Vec D_8011531C_mstory1;
 void func_80106B14_mstory1(omObjData *arg0, Vec *arg1, s32 arg2);
@@ -448,7 +444,6 @@ void func_801069EC_mstory1(void);
 void func_80106A1C_mstory1(void);
 void func_80106A40_mstory1(s32 mesNo);
 s32 func_80106AFC_mstory1(s32 arg0);
-void func_80106B14_mstory1(omObjData *arg0, Vec *arg1, s32 arg2);
 void func_80106B30_mstory1(omObjData *arg0, Vec *arg1, s32 arg2, s32 arg3);
 void func_8010704C_mstory1(omObjData *obj, Vec *rot, s32 frames);
 void func_801071F4_mstory1(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4);
@@ -459,7 +454,6 @@ void func_8010FA48_mstory1(omObjData *obj);
 void func_8010E814_mstory1(omObjData *obj);
 void func_80110248_mstory1(s32, s32);
 void func_8011032C_mstory1(s32);
-void func_8010CAD8_mstory1(void);
 extern s16 D_80115B52_mstory1;
 extern s16 D_80115B58_mstory1[];
 
@@ -785,7 +779,6 @@ extern struct {
 } D_80115A60_mstory1;
 extern Vec D_80115B08_mstory1;
 extern Vec D_801150D8_mstory1;
-extern s16 D_80115B50_mstory1;
 void func_8010E4C4_mstory1();
 void func_8010E4CC_mstory1();
 
@@ -855,9 +848,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_8011531C_mstory1);
 const Vec D_80115334_mstory1 = { 200.0f, 0.0f, 1200.0f };
 extern void (*D_80115A64_mstory1)(void);
 void func_8010DD70_mstory1();
-void func_8010CAD8_mstory1(void);
-void func_80110248_mstory1(s32, s32);
-void func_8011032C_mstory1(s32);
 
 void func_8010E4CC_mstory1(omObjData *obj) {
     HuPrcSleep(10);
@@ -891,7 +881,6 @@ extern struct {
 } D_80115A78_mstory1;
 extern Vec D_80115B14_mstory1;
 extern Vec D_801150E4_mstory1;
-extern s16 D_80115B50_mstory1;
 void func_8010E80C_mstory1();
 
 void func_8010E5FC_mstory1(void) {

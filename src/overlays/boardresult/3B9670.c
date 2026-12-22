@@ -772,8 +772,6 @@ void func_80107F84_boardresult(u8 *flags) {
     }
 }
 
-extern Object *D_8010EBA0_boardresult[4];
-extern s16 D_8010EBB0_boardresult[4];
 extern Vec *D_8010E8F8_boardresult[];
 extern Vec D_8010E414_boardresult;
 extern Vec D_8010E534_boardresult[4];
@@ -1038,7 +1036,6 @@ void func_8010935C_boardresult(void *arg0, s32 arg1) {
 extern s32 D_8010E928_boardresult[];
 void *func_8010BD30_boardresult(s32);
 void func_8010BDBC_boardresult(void *, u32);
-void func_8010BDC4_boardresult(void *, f32, f32, f32);
 void func_8010BDEC_boardresult(void *, s32, s32);
 s16 func_8010BE04_boardresult(void *);
 void func_8010BE0C_boardresult(void *, s16);

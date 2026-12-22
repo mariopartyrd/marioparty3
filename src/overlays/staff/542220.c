@@ -167,11 +167,7 @@ void func_801059A0_staff(void) {
 }
 
 extern s16 D_80111510_staff;
-extern s16 D_80111512_staff;
-extern s16 D_8011155C_staff;
 extern u16 D_80110530_staff;
-extern s16 D_80111530_staff;
-extern s16 D_8011154C_staff;
 void func_80105CB4_staff(omObjData *);
 
 void func_80105BD4_staff(omObjData *obj) {

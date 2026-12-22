@@ -148,7 +148,6 @@ void func_80105CE8_hey_batter_batter(omObjData *obj) {
 }
 
 extern u16 D_800A11DC_main[5];
-extern s16 D_80109ED6_hey_batter_batter;
 extern s16 D_80109EE0_hey_batter_batter;
 extern s16 D_80109EE2_hey_batter_batter;
 extern s16 D_80109EE4_hey_batter_batter;
@@ -198,7 +197,6 @@ extern s16 D_80109B60_hey_batter_batter;
 extern s16 D_80109C30_hey_batter_batter;
 extern s16 D_80109C32_hey_batter_batter;
 extern s16 D_80109C34_hey_batter_batter;
-extern s16 D_80109EF0_hey_batter_batter;
 extern s16 D_80109EFA_hey_batter_batter;
 extern u16 D_800A11D0_main[];
 void func_800370D0_main(s16, s32);
@@ -276,7 +274,6 @@ extern s16 D_80109C38_hey_batter_batter;
 extern f32 D_80109C3C_hey_batter_batter;
 extern Vec D_80109B64_hey_batter_batter[];
 extern Vec D_80109B94_hey_batter_batter[];
-extern s16 D_80109ED2_hey_batter_batter;
 void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time);
 
 void func_801062E0_hey_batter_batter(omObjData *obj) {
@@ -352,10 +349,6 @@ extern s16 D_80109C40_hey_batter_batter;
 extern s16 D_80109C42_hey_batter_batter;
 extern s16 D_80109C44_hey_batter_batter;
 extern s16 D_80109C46_hey_batter_batter;
-extern s16 D_80109ED4_hey_batter_batter;
-extern s16 D_80109ED8_hey_batter_batter;
-extern s16 D_80109EDA_hey_batter_batter;
-extern s16 D_80109EDE_hey_batter_batter;
 void func_80037114_main(s16, f32, f32);
 
 void func_80106744_hey_batter_batter(omObjData *obj) {
@@ -410,11 +403,6 @@ extern Vec D_80109BC4_hey_batter_batter;
 extern Vec D_80109BDC_hey_batter_batter;
 extern s16 D_80109EFC_hey_batter_batter;
 extern s16 D_80109EFE_hey_batter_batter;
-extern s16 D_80109ED4_hey_batter_batter;
-extern s16 D_80109EDA_hey_batter_batter;
-extern s16 D_80109EEE_hey_batter_batter;
-void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time);
-void func_80106048_hey_batter_batter(omObjData *obj);
 
 void func_80106928_hey_batter_batter(omObjData *obj) {
     switch (D_80109C48_hey_batter_batter) {
@@ -570,7 +558,6 @@ void func_80107144_hey_batter_batter(omObjData *obj) {
     obj->func = func_80107464_hey_batter_batter;
 }
 
-extern s32 D_800A178C_main[][6];
 extern s16 D_80109C88_hey_batter_batter;
 extern s16 D_80109C8A_hey_batter_batter;
 extern s16 D_80109C8C_hey_batter_batter;
@@ -891,7 +878,6 @@ extern HbbSpr24 *D_800CBB60_main;
 extern Vec D_80109D04_hey_batter_batter[];
 extern HbbBaseModels D_80109F18_hey_batter_batter[];
 extern s16 D_80109F2C_hey_batter_batter[];
-extern s16 D_80109EEE_hey_batter_batter;
 s16 SprModelRead(s32 arg0, s32 arg1, s32 arg2);
 void func_8001473C_main(s16, u16);
 void func_800138EC_main(s16, s32, s32);

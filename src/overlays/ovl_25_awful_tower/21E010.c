@@ -108,14 +108,8 @@ typedef struct AwfulWorkB4 {
     u8 unk4;
     char pad5[0xAF];
 } AwfulWorkB4;
-void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
-void func_800E1304_minigame(omObjData *, f32);
-void func_800E1310_minigame(omObjData *, f32);
 
 extern s16 D_8010CB62_awful_tower[][2];
-extern u32 D_8010D3DC_awful_tower;
-extern s16 D_8010D3E4_awful_tower;
-extern s8 D_8010D3FC_awful_tower;
 
 void func_801059A0_awful_tower(void) {
     AwfulTowerI4 left;
@@ -282,15 +276,9 @@ typedef struct AwtMot {
 extern AwtTblA D_8010CD2C_awful_tower;
 extern AwtTblB D_8010CD34_awful_tower;
 extern AwtTblC D_8010CD54_awful_tower;
-extern AwtEntry *D_8010D308_awful_tower[];
 extern AwtHud D_8010CB76_awful_tower;
 extern s16 D_8010CB92_awful_tower;
-extern s16 D_8010CB62_awful_tower[][2];
-extern u16 D_8010D3D8_awful_tower;
 extern AwtMot D_8010D3EC_awful_tower;
-extern u8 D_8010D3FD_awful_tower;
-extern u8 D_8010D3FE_awful_tower;
-extern s32 D_800A178C_main[][6];
 void func_80045ED0_main(s32);
 void func_80017954_main(s16, s16, s16, s16);
 
@@ -825,7 +813,6 @@ typedef struct AwtObjData {
     /* 0xB4 */ f32 unkB4;
 } AwtObjData;
 
-extern s16 D_8010CB60_awful_tower[][2];
 void func_800E149C_minigame(omObjData *, u8, s32);
 
 void func_80108880_awful_tower(omObjData *obj, s32 arg1, s32 arg2, u16 idx, f32 x, f32 y, f32 z) {

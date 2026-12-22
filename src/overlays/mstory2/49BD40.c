@@ -26,7 +26,6 @@ void func_801103E4_mstory2(void);
 void func_80110C64_mstory2(void);
 void func_80110E10_mstory2(void);
 void func_80111024_mstory2(void);
-void func_80105FBC_mstory2(void);
 
 extern s16 D_8011C91A_mstory2;
 extern s16 D_8011C91C_mstory2;
@@ -39,13 +38,11 @@ void func_8011509C_mstory2(void);
 void func_8011591C_mstory2(void);
 void func_80115AC8_mstory2(void);
 void func_80115CDC_mstory2(void);
-void func_80105FBC_mstory2(void);
 
 typedef struct MStoryVec4 {
     Vec v[4];
 } MStoryVec4;
 extern MStoryVec4 D_8011BEB0_mstory2;
-extern s16 D_8011C75C_mstory2;
 void func_801060A4_mstory2(void);
 void func_801060D4_mstory2(void);
 void func_801060F8_mstory2(s32);
@@ -60,7 +57,6 @@ void func_8010889C_mstory2();
 
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct SplinePath {
     s16 n;
@@ -69,7 +65,6 @@ typedef struct SplinePath {
     Vec *pos;
     f32 (*time)[2];
 } SplinePath;
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 struct UnkBufferHeader;
 extern Vec D_8011BB90_mstory2[];
@@ -84,8 +79,6 @@ extern Vec D_8011BC74_mstory2;
 extern s16 D_8011C900_mstory2[];
 extern s16 D_8011C904_mstory2;
 extern s16 D_8011C906_mstory2;
-extern s16 D_8011C91C_mstory2;
-extern u16 D_8011C91E_mstory2;
 extern u8 D_8011C91F_mstory2;
 void func_800138EC_main(s16, s32, s32);
 void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
@@ -95,9 +88,6 @@ void func_80111D4C_mstory2(struct UnkBufferHeader *);
 void func_80106D58_mstory2(s16, s16, s16);
 void func_80106E2C_mstory2(omObjData *, Vec *, s32);
 void func_801072AC_mstory2(s16);
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
-void func_801060F8_mstory2(s32);
 void func_8010622C_mstory2(void);
 void func_80105EA4_mstory2(void);
 void func_80113C04_mstory2();
@@ -136,22 +126,10 @@ extern Vec D_8011BB54_mstory2;
 extern s16 D_8011C820_mstory2[];
 extern s16 D_8011C824_mstory2;
 extern s16 D_8011C826_mstory2;
-extern s16 D_8011C83C_mstory2;
-extern u16 D_8011C83E_mstory2;
 extern u8 D_8011C83F_mstory2;
-void func_800138EC_main(s16, s32, s32);
-void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
 struct UnkBufferHeader *func_8010C510_mstory2(Vec *, s16);
 void func_8010C814_mstory2(struct UnkBufferHeader *, f32, Vec *);
 void func_8010D0BC_mstory2(struct UnkBufferHeader *);
-void func_80106D58_mstory2(s16, s16, s16);
-void func_80106E2C_mstory2(omObjData *, Vec *, s32);
-void func_801072AC_mstory2(s16);
-void func_801060A4_mstory2(void);
-void func_801060D4_mstory2(void);
-void func_801060F8_mstory2(s32);
-void func_8010622C_mstory2(void);
-void func_80105EA4_mstory2(void);
 void func_8010EF74_mstory2();
 void func_8010F090_mstory2();
 void func_801106F8_mstory2();
@@ -313,13 +291,10 @@ extern MStory2Actor D_8011C948_mstory2;
 extern void (*D_8011C698_mstory2)(void);
 
 extern void (*D_8011C778_mstory2)(void);
-void func_8010D21C_mstory2(void);
 
 extern void (*D_8011C858_mstory2)(void);
-void func_80111EAC_mstory2(void);
 
 extern void (*D_8011C938_mstory2)(void);
-void func_80116B6C_mstory2(void);
 
 typedef struct MStory2ObjCtl {
     /* 0x00 */ omObjData *obj;
@@ -395,7 +370,6 @@ void func_80105B60_mstory2(void) {
 extern s32 D_8011BDF4_mstory2[];
 extern void (*D_8011BDE0_mstory2[])(void);
 extern s16 D_8011B944_mstory2;
-extern s16 D_8011C640_mstory2;
 extern s16 D_8011C642_mstory2;
 void func_80105DB4_mstory2(omObjData *obj);
 void func_80105F94_mstory2();
@@ -436,8 +410,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BDE0_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BDF4_mstory2);
 
-extern s16 D_8011B944_mstory2;
-extern s16 D_8011C642_mstory2;
 void func_80105DB4_mstory2(omObjData *obj) {
     s16 next = D_8011B946_mstory2;
 
@@ -502,7 +474,6 @@ void func_80105F94_mstory2(omObjData *arg0) {
     }
 }
 
-extern s16 D_8011C642_mstory2;
 typedef struct {
     s16 v[4];
 } func_80105FBC_mstory2S4;
@@ -601,8 +572,6 @@ void func_80106470_mstory2(s32 arg0) {
     omAddPrcObj(func_801064AC_mstory2, 0x1000, 0x800, 0);
 }
 
-extern s32 D_8011C674_mstory2;
-extern s32 D_8011B94C_mstory2;
 void func_8010620C_mstory2(void);
 void func_801061EC_mstory2(void);
 extern s32 D_8011BE2C_mstory2[];

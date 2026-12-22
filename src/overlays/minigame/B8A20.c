@@ -25,11 +25,6 @@ extern s32 D_800EB920_minigame;
 extern D_80111B50_vine_with_me_Struct *D_800EBDE0_minigame;
 extern s16 D_800EBDE4_minigame;
 
-extern u16 D_800EB910_minigame;
-extern u16 D_800EB912_minigame;
-extern u16 D_800EB914_minigame;
-extern u16 D_800EB916_minigame;
-extern u16 D_800EB918_minigame;
 
 extern u8 D_800CE20A_main;
 extern s32 omovl;
@@ -45,7 +40,6 @@ void func_800EA2A8_minigame(s32);
 
 extern u16 D_800EB926_minigame;
 
-extern u16 D_800EB926_minigame;
 
 void func_800E5EA0_minigame(D_80111B50_vine_with_me_Struct *arg0) {
     arg0->unk00 = 0;

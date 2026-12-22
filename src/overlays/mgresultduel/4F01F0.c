@@ -47,11 +47,9 @@ void func_801081D8_mstory1(void);
 
 extern Vec D_80114E4C_mstory1;
 extern void (*D_801158F4_mstory1)(void);
-void func_801081D8_mstory1(void);
 
 extern Vec D_80115050_mstory1;
 extern void (*D_80115984_mstory1)(void);
-void func_801081D8_mstory1(void);
 
 extern Vec D_80114F00_mstory1;
 extern Vec D_80114F0C_mstory1;
@@ -380,7 +378,6 @@ void func_80106850_mgresultduel(omObjData *obj, s32 motion) {
 }
 
 extern s32 D_800A178C_main[][6];
-extern s8 D_80109310_mgresultduel[];
 extern UnkOmData D_80109340_mgresultduel;
 void func_80106D04_mgresultduel(void);
 void func_80106B68_mgresultduel(void);

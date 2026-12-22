@@ -25,7 +25,6 @@ extern f32 D_80104848_name_81[2];
 extern u8 D_80100FFC_name_81;
 extern f32 D_80101000_name_81;
 extern f32 D_801031D0_name_81;
-extern f32 D_80104848_name_81[2];
 extern f32 D_80102D2C_name_81; // Camera speed
 extern u32 D_80102D20_name_81;
 extern s32 D_80102D24_name_81;

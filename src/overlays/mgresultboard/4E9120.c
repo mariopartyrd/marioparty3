@@ -166,7 +166,6 @@ s32 func_80108250_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
 }
 
 extern f32 D_8010AAF4_mgresultboard;
-extern s32 D_8010ADB0_mgresultboard[8];
 
 void func_80108330_mgresultboard(omObjData *obj) {
     s16 model;
@@ -237,11 +236,9 @@ extern Vec D_8010ABD0_mgresultboard[12];
 extern s32 D_8010ADD0_mgresultboard[40];
 extern s16 D_8010ADD2_mgresultboard;
 extern s32 D_8010AE70_mgresultboard[2];
-extern s32 D_8010AAF8_mgresultboard;
 extern omObjData *D_8010AEA0_mgresultboard;
 extern void (*D_8010AEA4_mgresultboard)(omObjData *);
 s16 func_8000B0D4_main(s32, s32);
-void func_80032FC0_main(s16, s32, s32);
 s16 func_800329B4_main(void *);
 void func_80108BBC_mgresultboard(void);
 void func_80108BC4_mgresultboard(omObjData *obj);

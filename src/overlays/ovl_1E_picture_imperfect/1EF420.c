@@ -120,18 +120,11 @@ extern s16 D_800EB932_minigame;
 
 void func_8000B710_main(u8);
 
-extern u8 D_8010A150_picture_imperfect;
-extern s16 D_8010A230_picture_imperfect;
 extern s16 D_8010A232_picture_imperfect[5];
 extern s16 D_8010A23C_picture_imperfect[5];
 extern s16 D_8010A246_picture_imperfect[5];
 extern s16 D_8010A250_picture_imperfect[5];
 extern s16 D_8010A25A_picture_imperfect[5];
-extern s16 D_8010A264_picture_imperfect;
-extern s16 D_8010A266_picture_imperfect;
-extern s16 D_8010A268_picture_imperfect;
-extern s16 D_8010A26A_picture_imperfect;
-extern s16 D_8010A26C_picture_imperfect;
 
 extern u8 D_800CE20A_main;
 extern u8 D_800EBEB0_minigame[];
@@ -274,7 +267,6 @@ void func_80105EF4_picture_imperfect(void) {
 extern s32 D_8010A010_picture_imperfect;
 extern s8 D_8010A014_picture_imperfect;
 extern s16 D_800EB930_minigame;
-extern u8 D_800D6A90_main;
 extern u16 D_800A1906_main;
 void func_8004AD70_main(void);
 void func_800E1840_minigame(void);
@@ -1089,7 +1081,6 @@ void func_80108C20_picture_imperfect(PictureImperfectWork *w, s8 player) {
 }
 
 extern s16 D_8010A11A_picture_imperfect[];
-void func_8000BD50_main(u16, s16);
 
 void func_80109284_picture_imperfect(PictureImperfectWork *w, s8 player) {
     if (D_8010A11A_picture_imperfect[player] < 30) {
@@ -1239,7 +1230,6 @@ extern u8 D_8010A054_picture_imperfect;
 extern u8 D_8010A055_picture_imperfect;
 extern u8 D_8010A056_picture_imperfect;
 extern s16 D_8010A124_picture_imperfect;
-void func_8000BE5C_main(u16, f32, f32);
 
 void func_80109AC4_picture_imperfect(omObjData *obj) {
     f32 t;

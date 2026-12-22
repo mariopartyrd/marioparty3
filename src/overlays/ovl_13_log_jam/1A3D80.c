@@ -153,12 +153,8 @@ typedef struct LogJamCpuWork {
     /* 0x30 */ s16 maxStreak;
 } LogJamCpuWork;
 
-extern u8 D_800D1FF0_main;
 extern void *HuMemAllocTag(s32 size, s16 tag);
 
-s32 func_8010DA84_log_jam(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
-extern Gfx D_8010E190_log_jam[];
-extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
 typedef struct LogJamWork10 {
@@ -759,7 +755,6 @@ void func_80106F48_log_jam(omObjData *obj) {
     func_8010C8B0_log_jam(obj);
 }
 
-extern omObjData *D_800EC598_minigame[];
 extern s32 D_8010E004_log_jam[];
 
 void func_80106FAC_log_jam(void) {
@@ -801,7 +796,6 @@ typedef struct LogJamJumpCtx {
     /* 0x08 */ s32 mode;
 } LogJamJumpCtx;
 
-extern Vec D_8010DE90_log_jam[];
 extern Vec D_8010DEF0_log_jam[];
 extern s32 D_8010DF50_log_jam[];
 extern s32 D_8010DF70_log_jam[];
@@ -818,7 +812,6 @@ void func_8010CAC0_log_jam(omObjData *obj, s32 arg1, s32 arg2);
 void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, s32);
 
 extern Vec D_8010DEC0_log_jam[];
-extern f32 D_8010DF20_log_jam[];
 extern f32 D_8010E010_log_jam[];
 void func_80108840_log_jam(omObjData *obj, LogJamCpuCtx *ctx);
 f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c);
@@ -1501,7 +1494,6 @@ void func_80108E54_log_jam(omObjData *obj) {
     }
 }
 
-s16 func_80109A7C_log_jam(s16 row, s16 col);
 
 s16 func_80109044_log_jam(s16 row, s16 col) {
     LogJamEntry78 *entry;
@@ -1602,7 +1594,6 @@ void func_8010925C_log_jam(s16 index) {
 extern LogJamColor D_8010DF48_log_jam;
 extern Vec D_8010E2C0_log_jam;
 extern Vec D_8010E2CC_log_jam;
-s32 func_8010A9D4_log_jam(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
 void func_801094E4_log_jam(LogJamEntry78 *entry);
 
 void func_80109350_log_jam(s16 index) {
@@ -1882,7 +1873,6 @@ s32 func_8010A300_log_jam(s32 arg0) {
 }
 
 extern s16 D_8010E090_log_jam[];
-s32 func_8010A300_log_jam(s32 arg0);
 void func_8010A4C0_log_jam(omObjData *obj);
 
 void func_8010A344_log_jam(void) {
@@ -1985,9 +1975,7 @@ extern LogJamFx34 *D_8010E5DC_log_jam;
 extern LogJamFx34 *D_8010E5E4_log_jam;
 void func_8010D950_log_jam(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
 
-extern LogJamColor D_8010DF48_log_jam;
 extern omObjData *D_8010E5D8_log_jam;
-s32 func_8010A300_log_jam(s32 arg0);
 s32 func_8010CB64_log_jam(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
 s32 func_8010D74C_log_jam(HuSprite_Unk84_Struct *arg0, u16 arg1, RGBA *arg2);
 void func_8010A880_log_jam(void);
@@ -2389,12 +2377,7 @@ typedef struct LogJamCamSave {
 
 extern LogJamCamSave D_8010E5E8_log_jam[];
 
-extern s32 D_8010E630_log_jam;
-extern s32 D_8010E634_log_jam;
-extern s32 D_8010E638_log_jam;
 void func_8010C084_log_jam(s32 camIndex);
-f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2);
-f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c);
 
 void func_8010B86C_log_jam(void) {
     f32 t;
@@ -2488,8 +2471,6 @@ void func_8010BCA8_log_jam(s32 index) {
     D_8010E5E8_log_jam[index].unk1C = D_8010E5E8_log_jam[index].unk20 = 0.0f;
 }
 
-extern s32 D_8010E630_log_jam;
-extern s32 D_8010E634_log_jam;
 
 void func_8010BE94_log_jam(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
     if (time > 0) {
@@ -2786,8 +2767,6 @@ void func_8010C8E0_log_jam(s16 index, s32 arg1, Mtx *mtx) {
     }
 }
 
-void func_8008A070_main(Mtx *);
-void func_80017D24_main(Mtx *, f32, f32, f32);
 void func_80017CD0_main(Mtx *, f32, f32, f32);
 void func_80018044_main(Mtx *, Mtx *, s32);
 void func_8010C8E0_log_jam(s16, s32, Mtx *);

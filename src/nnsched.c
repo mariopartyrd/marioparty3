@@ -81,7 +81,6 @@ void InitScheduler(u8 mode, u8 retrace) {
     osStartThread(&D_800BC6D0_main);
 }
 
-extern SchedClient *D_800BBAC0_main;
 
 void AddSchedulerClient(SchedClient *c, OSMesgQueue *mq, s32 mask) {
     OSIntMask prevMask = osSetIntMask(1);
@@ -130,9 +129,6 @@ void EventBroadcast(s32 event) {
     }
 }
 
-extern s32 D_800D2094_main;
-extern u32 D_800CE210_main;
-extern u32 D_800CE2C8_main;
 extern void HuProfRecordAwaitRsp(void);
 extern void func_8007EC00_main(void);
 extern void PRENMICallbackVibrator();
@@ -165,13 +161,6 @@ void EventHandler(void) {
     }
 }
 
-extern OSMesgQueue D_800BBB00_main;
-extern ScTask *D_800BCC80_main;
-extern ScTask *D_800BCC84_main;
-extern s32 D_800BCC88_main;
-extern s32 D_800BCCB0_main;
-extern OSMesgQueue D_800BCCB8_main;
-extern OSMesgQueue D_800CC3A0_main;
 
 void ScExecuteAudio(void) {
     SchedClient client;
@@ -220,8 +209,6 @@ void ScExecuteAudio(void) {
     }
 }
 
-extern OSMesgQueue D_800CC3C0_main;
-extern OSMesgQueue D_800BBB38_main;
 extern s16 func_8004D710_main(s32, s32, s32);
 extern void func_8004D788_main(s16);
 extern void func_8004D888_main(void);

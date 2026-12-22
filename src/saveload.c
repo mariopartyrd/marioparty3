@@ -237,8 +237,6 @@ s32 func_8005035C_main(s32 arg0) {
     return 0;
 }
 
-extern u16 D_800CD6A4_main;
-s32 func_8004F584_main(GW_STORY *);
 
 s32 func_80050614_main(s32 arg0) {
     s16 i;
@@ -291,7 +289,6 @@ s32 func_8005086C_main(void) {
     return 0;
 }
 
-extern u16 D_800C9944_main;
 void func_8004F90C_main(u8 *encoded, u8 *decoded);
 void func_80050E84_main(void);
 

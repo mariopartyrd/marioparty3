@@ -42,7 +42,6 @@ s32 func_80106C80_mgresultboard(s8);
 s32 func_80106D50_mgresultboard(s32, s32);
 s32 func_80106D88_mgresultboard(s32, s16);
 s32 func_80106DB8_mgresultboard(s8, s16);
-void func_80107234_mgresultboard(void);
 void func_80107650_mgresultboard(s8);
 void func_80107800_mgresultboard(s32);
 void func_801079B0_mgresultboard(s32);

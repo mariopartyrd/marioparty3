@@ -44,19 +44,9 @@ extern s16 D_80115C86_mstory3;
 extern s16 D_80115C9C_mstory3;
 extern u16 D_80115C9E_mstory3;
 extern u8 D_80115C9F_mstory3;
-void func_800138EC_main(s16, s32, s32);
-void func_80107A18_mstory3(omObjData *, Vec *, s32, s32);
 struct UnkBufferHeader *func_80107D80_mstory3(Vec *, s32);
 void func_80108084_mstory3(struct UnkBufferHeader *, f32, Vec *);
 void func_8010892C_mstory3(struct UnkBufferHeader *);
-void func_80106CF0_mstory3(s16, s16, s16);
-void func_80106DC4_mstory3(omObjData *, Vec *, s32);
-void func_80107244_mstory3(s16);
-void func_8010603C_mstory3(void);
-void func_8010606C_mstory3(void);
-void func_80106090_mstory3(s32);
-void func_801061C4_mstory3(void);
-void func_80105E8C_mstory3(void);
 void func_8010A7D0_mstory3();
 void func_8010A8EC_mstory3();
 void func_8010BF48_mstory3();
@@ -258,9 +248,6 @@ void func_80105C1C_mstory3(void) {
     WipeCreateIn(2, 0x10);
 }
 
-extern s16 D_80115284_mstory3;
-extern s16 D_80115286_mstory3;
-extern s16 D_80115B90_mstory3;
 void func_80105D98_mstory3(omObjData *obj) {
     s16 next = D_80115286_mstory3;
 
@@ -316,8 +303,6 @@ void func_80105F2C_mstory3(omObjData *arg0) {
     }
 }
 
-extern s16 D_80115B90_mstory3;
-extern s16 D_80115B92_mstory3;
 typedef struct {
     s16 v[4];
 } func_80105F54_mstory3S4;
@@ -415,8 +400,6 @@ void func_80106400_mstory3(s32 arg0) {
     omAddPrcObj(func_8010643C_mstory3, 0x1000, 0x800, 0);
 }
 
-extern s32 D_80115BBC_mstory3;
-extern s32 D_80115288_mstory3;
 void func_801061A4_mstory3(void);
 void func_80106184_mstory3(void);
 extern s32 D_80115510_mstory3[];

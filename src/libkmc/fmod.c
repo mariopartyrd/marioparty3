@@ -29,7 +29,6 @@ double fmod(double x, double y) {
     return x - __fint(x / y) * y;
 }
 
-double __fint(double x);
 
 double ceil(double x) {
     double i = __fint(x);
@@ -40,7 +39,6 @@ double ceil(double x) {
     return i;
 }
 
-double __fint(double x);
 
 double floor(double x) {
     double i = __fint(x);

@@ -312,8 +312,6 @@ void func_80106294_opduel(omObjData *obj) {
     }
 }
 
-extern UnkBoard4 *D_8010921C_opduel;
-extern UnkBoard4 *D_80109220_opduel;
 extern OpDuelS6 D_80109490_opduel;
 extern OpDuelS6 D_801094A8_opduel;
 
@@ -361,11 +359,8 @@ void func_80106350_opduel(void) {
 }
 
 extern Vec D_8010925C_opduel[2];
-extern Object *D_8010920C_opduel;
 extern Vec D_8010922C_opduel;
 extern omObjData *D_80109224_opduel;
-extern omObjData *D_80109210_opduel;
-extern s32 D_80109228_opduel;
 void func_800F3C98_name_81(s16 playerNo, u32 *arg1, s32 arg2);
 void func_801061C4_opduel(omObjData *obj);
 void func_80106294_opduel(omObjData *obj);
@@ -1011,7 +1006,6 @@ spin:
     func_800D918C_name_81(D_80109208_opduel, -1, 0, 5, 2);
 }
 
-extern Process *D_80109218_opduel;
 void func_801066B8_opduel(void);
 
 void func_80108FDC_opduel(void) {

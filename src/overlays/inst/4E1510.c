@@ -187,7 +187,6 @@ void func_80108870_inst(omObjData *obj) {
 }
 
 void func_8010C848_inst(void);
-void func_80108A10_inst(void);
 
 void func_80108954_inst(omObjData *obj) {
     s16 model = obj->model[0];

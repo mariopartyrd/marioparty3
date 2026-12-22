@@ -63,7 +63,6 @@ void opSprDispOn(s32);
 void opDemoCreate(void);
 void opObjectInit(void);
 
-void opObjectInit(void);
 void opTitleCreate(void);
 
 void func_8010621C_opening(void);
@@ -127,8 +126,6 @@ extern Process *D_80114EA0_opening;
 void opEventInit(void);
 void opDemoMain(void);
 
-extern Process *D_80114EA0_opening;
-void opEventInit(void);
 void opTitleMain(void);
 
 void opTitleSprMain(void);

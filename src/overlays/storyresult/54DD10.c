@@ -411,8 +411,6 @@ typedef struct StoryResultCamKey {
     /* 0x20 */ f32 t;
 } StoryResultCamKey; // sizeof 0x24
 f32 func_80018ACC_main(f32 *, f32 *, f32);
-extern Vec D_8010AC0C_storyresult;
-extern f32 D_8010A918_storyresult;
 
 void func_80106780_storyresult(StoryResultCamKey *keys, f32 speed, void (*cb)(s16, s16, s16)) {
     f32 out[10];

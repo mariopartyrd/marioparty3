@@ -141,10 +141,8 @@ typedef struct MsetupSlotWork {
 s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E58_msetup[];
 
-s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E64_msetup[];
 
-s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E70_msetup[];
 
 typedef struct MsetupEntry14 {

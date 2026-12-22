@@ -86,7 +86,6 @@ extern s16 D_8011B808_mgmode;
 extern u8 D_8011B8A4_mgmode;
 extern u8 D_8011B778_mgmode;
 extern s16 D_8011B928_mgmode[];
-extern s16 D_8011B884_mgmode;
 void func_8010AFEC_mgmode(void);
 void func_8010BEC0_mgmode(void);
 s32 func_80111B08_mgmode(void);
@@ -230,12 +229,8 @@ extern s8 D_800D2120_main[];
 extern s16 D_8011A700_mgmode;
 extern s16 D_8011B6A0_mgmode;
 extern s16 D_8011B6A8_mgmode;
-extern u8 D_8011B778_mgmode;
 extern s16 D_8011B7A0_mgmode[];
-extern s16 D_8011B808_mgmode;
-extern u8 D_8011B8A4_mgmode;
 extern s16 D_8011B8A8_mgmode[];
-extern s16 D_8011B928_mgmode[];
 extern s16 D_8011B950_mgmode;
 extern u8 D_8011B958_mgmode;
 extern s16 D_8011B95A_mgmode;
@@ -1000,7 +995,6 @@ void func_80108C88_mgmode(void) {
 }
 
 extern s32 D_80119190_mgmode[];
-extern s32 D_801191E4_mgmode[];
 extern s16 D_8011B940_mgmode[];
 
 void func_80108CF4_mgmode(s16 sel) {
@@ -1022,7 +1016,6 @@ void func_80108CF4_mgmode(s16);
 void func_801090C4_mgmode(s16);
 s16 func_801182DC_mgmode(s16, s8);
 void func_80118D0C_mgmode(void);
-extern s32 D_801191E4_mgmode[];
 
 void func_80108DDC_mgmode(s16 sel) {
     s16 r;
@@ -1076,23 +1069,17 @@ void func_80108DDC_mgmode(s16 sel) {
 }
 
 extern s16 D_801191E6_mgmode[][2];
-extern s16 D_8011B940_mgmode[];
 extern s16 D_8011AA18_mgmode[][2];
-extern u8 D_8011B6B0_mgmode[][25];
 extern u16 D_80119200_mgmode[];
 extern u16 D_800A6D46_main[];
 extern s32 D_800D1FDC_main;
-extern s32 D_800D20AC_main;
 void func_8000BC48_main(u16, u16);
-void func_8000BE5C_main(u16, f32, f32);
 void func_80109DBC_mgmode(s16, s16);
 s16 func_8010A148_mgmode(s16);
 s32 func_80116B20_mgmode(void);
 void func_80116C18_mgmode(s32);
 void func_80116D4C_mgmode(void);
 void func_801182C0_mgmode(s32);
-s16 func_801182DC_mgmode(s16, s8);
-void func_80118D0C_mgmode(void);
 void func_80109C10_mgmode(s16 mode, s16 slot);
 void func_8010A5F0_mgmode(void);
 
@@ -1556,9 +1543,6 @@ void func_8010AF78_mgmode(Gfx **gfx) {
 #define MG_ROT_Z(x, y, z, a, vx, vy, vz) \
     ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
 
-extern f32 D_8011B6A4_mgmode;
-extern f32 D_8011B804_mgmode;
-extern f32 D_8011B888_mgmode;
 
 void func_8010AFEC_mgmode(void) {
     Vec pos;

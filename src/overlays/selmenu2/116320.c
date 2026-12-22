@@ -339,13 +339,10 @@ void func_8010600C_selmenu2(void) {
     }
 }
 
-extern s16 D_800A12B0_main;
 extern u8 D_80109C3C_selmenu2[];
 extern s16 D_80109C78_selmenu2[4];
 extern u8 D_80109C38_selmenu2[];
 extern f32 D_80109CE8_selmenu2[];
-extern s16 D_80109B00_selmenu2;
-extern s16 D_80109B02_selmenu2;
 extern s16 D_80109B08_selmenu2[8];
 extern s32 D_80108BE4_selmenu2[][4];
 void func_801087E0_selmenu2(s32);
@@ -476,10 +473,8 @@ typedef struct Selmenu2Item {
 
 extern Selmenu2Item D_8010930C_selmenu2[];
 
-void func_80106A54_selmenu2(omObjData *);
 void func_80108A6C_selmenu2(void);
 void func_80108B38_selmenu2(void);
-void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow);
 
 void func_80106D94_selmenu2(omObjData *obj) {
     Selmenu2Item *item;
@@ -785,7 +780,6 @@ extern Selmenu2MgOvl D_800A6D40_main[];
 extern s16 D_800D1F28_main;
 extern char *D_80109384_selmenu2[];
 extern s16 gNumOfControllers;
-void func_80108718_selmenu2(u16 index);
 void func_80108A04_selmenu2(void);
 
 void func_80107DA4_selmenu2(omObjData *object) {
@@ -1006,8 +1000,6 @@ void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow) {
     print8(x, y, str);
 }
 
-extern s16 D_80109B00_selmenu2;
-extern s16 D_80109B02_selmenu2;
 extern u8 D_80108BE1_selmenu2[][16];
 extern u8 D_801090D0_selmenu2[][16];
 

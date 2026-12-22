@@ -239,9 +239,6 @@ ALMicroTime func_8006BF60_main(void *node) {
 #include "PR/n_libaudio.h"
 
 void func_8006E13C_main(void *seq, void *evt);
-void func_8006C4C8_main(N_ALCSPlayer *seqp, N_ALEvent *evt);
-void func_8006CD00_main(N_ALCSPlayer *seqp, N_ALEvent *evt);
-void func_8006CF54_main(N_ALCSPlayer *seqp);
 
 void func_8006C408_main(N_ALCSPlayer *seqp) {
     N_ALEvent evt;
@@ -515,7 +512,6 @@ void func_8006C4C8_main(N_ALCSPlayer *seqp, N_ALEvent *event) {
 }
 
 void func_8006CE90_main(ALEventQueue *evtq, ALEventListItem *item);
-void func_8006CF20_main(N_ALCSPlayer *seqp, f32 tempo);
 
 void func_8006CD00_main(N_ALCSPlayer *seqp, N_ALEvent *event) {
     ALTempoEvent *tevt = &event->msg.tempo;

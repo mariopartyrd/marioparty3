@@ -633,7 +633,6 @@ s32 func_80107090_koopa(void) {
 const char D_801094C0_koopa[] = "%d";
 const char D_801094C4_koopa[] = "";
 
-extern u8 D_8010954A_koopa[];
 void MBArrayShuffle(u8 *arr, s32 count);
 void func_80105AD8_koopa(omObjData *obj);
 s32 func_80107658_koopa(s32 arg0, s32 arg1);

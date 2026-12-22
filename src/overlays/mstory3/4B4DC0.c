@@ -39,8 +39,6 @@ void func_80107A18_mstory3(omObjData *, Vec *, s32, s32);
 void func_80106CF0_mstory3(s16, s16, s16);
 void func_80106DC4_mstory3(omObjData *, Vec *, s32);
 void func_80107244_mstory3(s16);
-void func_8010603C_mstory3(void);
-void func_8010606C_mstory3(void);
 void func_80106090_mstory3(s32);
 void func_801061C4_mstory3(void);
 void func_80105E8C_mstory3(void);
@@ -64,22 +62,10 @@ extern Vec D_80115374_mstory3;
 extern s16 D_80115C80_mstory3[];
 extern s16 D_80115C84_mstory3;
 extern s16 D_80115C86_mstory3;
-extern s16 D_80115C9C_mstory3;
-extern u16 D_80115C9E_mstory3;
 extern u8 D_80115C9F_mstory3;
-void func_800138EC_main(s16, s32, s32);
-void func_80107A18_mstory3(omObjData *, Vec *, s32, s32);
 struct UnkBufferHeader *func_80107D80_mstory3(Vec *, s16);
 void func_80108084_mstory3(struct UnkBufferHeader *, f32, Vec *);
 void func_8010892C_mstory3(struct UnkBufferHeader *);
-void func_80106CF0_mstory3(s16, s16, s16);
-void func_80106DC4_mstory3(omObjData *, Vec *, s32);
-void func_80107244_mstory3(s16);
-void func_8010603C_mstory3(void);
-void func_8010606C_mstory3(void);
-void func_80106090_mstory3(s32);
-void func_801061C4_mstory3(void);
-void func_80105E8C_mstory3(void);
 void func_8010A7D0_mstory3();
 void func_8010A8EC_mstory3();
 void func_8010BF48_mstory3();
@@ -161,8 +147,6 @@ typedef struct MStory3Actor {
 extern Vec D_80115728_mstory3;
 extern MStory3Actor D_80115BE8_mstory3;
 extern void (*D_80115BD8_mstory3)(void);
-extern s32 D_80115BBC_mstory3;
-extern s32 D_80115288_mstory3;
 void func_801061A4_mstory3(void);
 void func_80106184_mstory3(void);
 extern s32 D_80115510_mstory3[];
@@ -904,11 +888,9 @@ void func_8010AB34_mstory3(s32 arg0) {
 }
 
 extern s16 D_80115C8E_mstory3;
-extern s16 D_80115C90_mstory3;
 extern s16 D_80115C96_mstory3;
 extern s16 D_80115C98_mstory3;
 void func_8010733C_mstory3(omObjData *obj, f32 height, s32 time);
-void func_80108A94_mstory3(void);
 
 void func_8010AB54_mstory3(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
@@ -974,7 +956,6 @@ extern char *D_801153A0_mstory3[];
 extern Vec D_80115554_mstory3;
 extern Vec D_80115C44_mstory3;
 extern s16 D_80115C92_mstory3[];
-extern s16 D_80115C98_mstory3;
 void func_8010B634_mstory3(void);
 
 void func_8010B154_mstory3(void) {
@@ -1051,7 +1032,6 @@ void func_8010B154_mstory3(void) {
 void func_8010B634_mstory3(void) {
 }
 
-void func_8010733C_mstory3(omObjData *obj, f32 height, s32 time);
 void func_8010AB54_mstory3(omObjData *obj);
 
 void func_8010B63C_mstory3(omObjData *obj) {
@@ -1065,7 +1045,6 @@ void func_8010B63C_mstory3(omObjData *obj) {
     D_80115BC0_mstory3[0].func = func_8010AB54_mstory3;
 }
 
-extern s16 D_80115C92_mstory3[];
 extern Vec D_801156EC_mstory3;
 void func_8010B72C_mstory3(omObjData *obj) {
     Vec end = D_801156EC_mstory3;
@@ -1249,9 +1228,6 @@ void func_8010C23C_mstory3(omObjData *obj) {
 }
 
 extern Vec D_8011571C_mstory3;
-extern s16 D_80115C80_mstory3[];
-extern s16 D_80115C86_mstory3;
-extern MStory2Cast D_80115BC0_mstory3[];
 void func_8010C3F4_mstory3(omObjData *obj) {
     Vec pos = D_8011571C_mstory3;
 
@@ -1269,7 +1245,6 @@ void func_8010C490_mstory3(s32 arg0) {
 
 extern Vec D_80115C5C_mstory3;
 extern Vec D_8011556C_mstory3;
-extern s16 D_80115C9A_mstory3;
 void func_8010C654_mstory3();
 
 void func_8010C4B0_mstory3(void) {

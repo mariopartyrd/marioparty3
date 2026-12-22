@@ -93,7 +93,6 @@ typedef struct MRBPlayerObj {
     void (*func)();
 } MRBPlayerObj;
 extern MRBPlayerObj D_80108F50_mgresultbattle[4];
-extern Vec D_801089D0_mgresultbattle[4];
 void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
 
 void func_80107F9C_mgresultbattle(omObjData *obj) {

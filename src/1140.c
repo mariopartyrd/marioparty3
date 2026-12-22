@@ -304,7 +304,6 @@ typedef struct {
 } UnkBfHeader;
 
 extern UnkBfHeader *D_800A97AC_main;
-void *func_800010B8_main(s32 arg0);
 s32 func_80001E10_main(void *arg0, ALHeap *heap, s32 count, s32 arg3);
 s32 func_80006A8C_main(void *arg0, void *heap, s32 count, s8 arg3);
 s32 func_80000650_main(void);
@@ -3260,7 +3259,6 @@ void func_80005BAC_main(UnkSndVoice *v, f32 scale) {
     }
 }
 
-s32 func_8007B1E0_main(void);
 
 void func_80005FE4_main(UnkSndVoice *v) {
     s32 sum = 0;

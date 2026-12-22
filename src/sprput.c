@@ -390,12 +390,7 @@ void func_800579E4_main(Gfx **gdl, HuSprite *sprite, s32 arg2) {
 }
 
 
-extern s32 D_800BD83C_main;
-extern s32 D_800BD840_main;
-extern s32 D_800BD844_main;
-extern s32 D_800BD848_main;
 extern s32 D_800BD84C_main;
-extern s32 D_800BD850_main;
 void func_8005988C_main(Gfx **gdl, HuSprite *sprite, u16 height, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms,
                         u16 cmt, u16 masks, u16 maskt);
 
@@ -607,9 +602,6 @@ Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx, Mtx *mtx, s32 arg4
 }
 
 
-extern s32 D_800BD830_main;
-extern s32 D_800BD834_main;
-extern s32 D_800BD838_main;
 void func_800341D0_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
                         s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 void func_80034998_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height, s32 uls, s32 ult, s32 lrs, s32 lrt,
@@ -646,10 +638,6 @@ void func_8005988C_main(Gfx **gdl, HuSprite *sprite, u16 height, u16 uls, u16 ul
     *gdl = gfx;
 }
 
-extern s32 D_800A1EB0_main;
-extern s32 D_800BD830_main;
-extern s32 D_800BD834_main;
-extern s32 D_800BD838_main;
 void func_800343FC_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
                         s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt, s32 rtile,
                         s32 tmem);

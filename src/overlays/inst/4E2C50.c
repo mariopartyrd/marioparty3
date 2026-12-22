@@ -94,7 +94,6 @@ void func_80109A90_inst(void) {
     }
 }
 
-extern s8 D_8010D40A_inst;
 extern void (*D_8010DDD4_inst)(omObjData *);
 void func_80109F50_inst(omObjData *obj);
 
@@ -126,7 +125,6 @@ void func_80109F50_inst(omObjData *obj) {
 }
 
 extern s32 D_8010D544_inst;
-void func_8010A0E8_inst(omObjData *obj);
 
 void func_8010A000_inst(omObjData *obj) {
     D_8010D544_inst++;

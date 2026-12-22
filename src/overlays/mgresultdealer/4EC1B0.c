@@ -25,8 +25,6 @@ extern s8 D_80109940_mgresultdealer;
 extern s32 D_80109944_mgresultdealer;
 void func_80109100_mgresultdealer(void);
 
-extern omObjData *D_8010A250_mgresultdealer;
-extern s8 D_8010A266_mgresultdealer;
 extern s16 D_80109A68_mgresultdealer;
 
 void func_8000BC48_main(u16, u16);

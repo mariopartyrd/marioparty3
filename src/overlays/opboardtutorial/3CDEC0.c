@@ -283,8 +283,6 @@ void func_801062E8_opboardtutorial(omObjData *obj) {
     }
 }
 
-extern GW_PLAYER *D_80107788_opboardtutorial[4];
-extern Object *D_80107798_opboardtutorial;
 extern Vec D_80107600_opboardtutorial[4];
 extern Vec D_801075D0_opboardtutorial;
 void MBPlayerModelCreate(s16 playerNo, u32 *arg1, s32 arg2);
@@ -542,13 +540,9 @@ void func_80106990_opboardtutorial(void) {
 }
 
 void MBBackLoad(s32);
-extern Object *D_80107764_opboardtutorial;
 extern Vec D_801075C4_opboardtutorial;
-extern s16 D_80107770_opboardtutorial[7];
-extern Object *D_80107798_opboardtutorial;
 extern Vec D_801075F4_opboardtutorial;
 extern Vec D_80107630_opboardtutorial[4];
-extern GW_PLAYER *D_80107788_opboardtutorial[4];
 void func_80106990_opboardtutorial(void);
 
 void func_80106F40_opboardtutorial(void) {

@@ -296,7 +296,6 @@ void func_801061FC_opboard(omObjData *obj) {
     }
 }
 
-extern GW_PLAYER *D_80109068_opboard[4];
 void func_801062CC_opboard(omObjData *obj) {
     s32 i;
 
@@ -827,21 +826,17 @@ void func_80107E28_opboard(UnkBufferHeader *arg0) {
 }
 
 extern Object *D_80108F20_opboard;
-extern s16 D_80108F2C_opboard;
 extern Vec D_80108D98_opboard;
 extern Vec D_80108DD4_opboard[4];
 extern Vec D_80108E04_opboard[4];
 extern u32 D_80108F14_opboard;
 extern Vec D_80108F44_opboard[];
-extern GW_PLAYER *D_80109068_opboard[4];
-extern s32 mbCharNameMesTbl[];
 s32 func_80105C60_opboard(s16, f32, f32, f32);
 void func_80106CFC_opboard(void);
 SplinePath *func_8010727C_opboard(Vec *, s16);
 void func_801071F4_opboard(omObjData *obj);
 void func_80107580_opboard(SplinePath *sp, f32 t, Vec *out);
 void func_80107E28_opboard(UnkBufferHeader *arg0);
-Object *MBModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4);
 
 void func_80107E58_opboard(void) {
     s32 bg[6] = { 4, 7, 10, 13, 16, 19 };

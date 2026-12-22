@@ -67,7 +67,6 @@ void HuProfInit(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
 }
 
 extern u32 D_800B2574_main;
-extern OSMesgQueue D_800B2578_main;
 
 void HuProfRecordAwaitRsp(void) {
     D_800B2574_main = (u32)osGetTime();
@@ -167,7 +166,6 @@ extern u64 *D_800B25C0_main;
 extern s32 D_800B25C8_main;
 extern s32 D_800B25CC_main;
 extern s32 D_800B25D8_main;
-extern Gfx D_800B25F0_main[];
 extern s32 D_800B25F4_main;
 extern s32 D_800B25FC_main;
 extern s32 D_800B2604_main;

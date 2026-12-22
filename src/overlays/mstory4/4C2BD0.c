@@ -91,7 +91,6 @@ typedef struct SplinePath {
     Vec *pos;
     f32 (*time)[2];
 } SplinePath;
-f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct ParticleEntry {
     /* 0x00 */ char unk00[4];
@@ -165,11 +164,9 @@ void func_80108280_mstory4(void);
 
 extern Vec D_80111DC4_mstory4;
 extern void (*D_801121C4_mstory4)(void);
-void func_80108280_mstory4(void);
 
 extern Vec D_80111EE4_mstory4;
 extern void (*D_8011220C_mstory4)(void);
-void func_80108280_mstory4(void);
 
 extern Vec D_80111E84_mstory4;
 extern Vec D_80111E78_mstory4;
@@ -205,7 +202,6 @@ extern MStory4SeCast D_801122A0_mstory4[];
 extern s16 D_80112248_mstory4;
 extern s16 D_80112242_mstory4;
 
-extern s16 D_80112248_mstory4;
 extern s16 D_80112246_mstory4;
 
 void func_8000BC48_main(u16, u16);
@@ -396,7 +392,6 @@ void func_80105C90_mstory4(omObjData *obj) {
 }
 
 extern s8 D_80111ACC_mstory4;
-extern s32 D_80111AC4_mstory4;
 
 void func_80105DA8_mstory4(void) {
     s32 type;

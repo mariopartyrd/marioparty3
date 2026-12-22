@@ -488,9 +488,6 @@ extern BoardResultSprites *D_801099D0_boardresult2;
 extern BoardResultSprites *D_801099D4_boardresult2;
 extern BoardResultSprites *D_801099D8_boardresult2[4];
 extern BoardResultSprites *D_801099E8_boardresult2;
-extern BoardResultSprites *D_801099EC_boardresult2;
-extern BoardResultSprites *D_801099F0_boardresult2;
-extern BoardResultSprites *D_801099F4_boardresult2;
 extern BoardResult2Ani D_80109A38_boardresult2;
 UnkMBGuideData *func_800E4B64_name_81(u32 *, s32);
 void func_800E4EAC_name_81(UnkMBGuideData *, s16, s16);
@@ -677,8 +674,6 @@ void func_801085F8_boardresult2(void) {
     func_8005FE90_main(D_801099C8_boardresult2->amount);
 }
 
-extern s32 D_801097B0_boardresult2;
-extern s32 D_801097B4_boardresult2;
 void func_800D8E88_name_81(Object *);
 
 void func_8010879C_boardresult2(void) {
@@ -713,8 +708,6 @@ typedef struct BoardResult2MsgTbl {
     s32 v[13];
 } BoardResult2MsgTbl;
 extern BoardResult2MsgTbl D_8010996C_boardresult2;
-extern s32 D_801097B0_boardresult2;
-extern s32 D_801097B4_boardresult2;
 
 void func_80108958_boardresult2(void) {
     BoardResult2MsgTbl msg;

@@ -212,8 +212,6 @@ void func_80105EA4_locked_out(Vec *in, Vec2f *out) {
 }
 
 extern f32 D_8010A6B8_locked_out;
-void func_8007DFE0_main(void *, f32, f32, f32);
-void func_8007DE20_main(void *, void *, void *);
 
 void func_80105F74_locked_out(f32 x, f32 y, f32 z, Vec *out) {
     f32 mtx[4][4];
@@ -290,10 +288,6 @@ void func_80106134_locked_out(omObjData *obj) {
 }
 
 /* LockedOutWork is defined above func_80106134_locked_out */
-void func_800E131C_minigame(omObjData *, f32);
-void func_800E1304_minigame(omObjData *, f32);
-void func_800E1310_minigame(omObjData *, f32);
-void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
 
 void func_80106424_locked_out(omObjData *obj) {
     LockedOutWork *work = HuMemAllocTag(sizeof(LockedOutWork), 0x7918);

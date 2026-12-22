@@ -657,8 +657,6 @@ void func_80107BC0_duelresult(void) {
     }
 }
 
-extern void *D_8010D91C_duelresult[2];
-extern s32 D_8010D924_duelresult[2];
 void func_80033430_main(s16);
 
 void func_80107E7C_duelresult(void) {
@@ -713,7 +711,6 @@ s32 func_80108138_duelresult(void) {
 void func_8010AC74_duelresult(void *, f32, f32, f32);
 void func_8010AC84_duelresult(void *, f32, f32, f32);
 void func_8010AC94_duelresult(void *, s16);
-s32 func_800EFE20_name_81(f32);
 
 void func_80108174_duelresult(void *arg0, s32 arg1) {
     s32 x;
@@ -731,7 +728,6 @@ void func_80108174_duelresult(void *arg0, s32 arg1) {
 extern s32 D_8010D698_duelresult[];
 void *func_8010ABE0_duelresult(s32);
 void func_8010AC6C_duelresult(void *, u32);
-void func_8010AC74_duelresult(void *, f32, f32, f32);
 void func_8010AC9C_duelresult(void *, s32, s32);
 s16 func_8010ACB4_duelresult(void *);
 void func_8010ACBC_duelresult(void *, s16);

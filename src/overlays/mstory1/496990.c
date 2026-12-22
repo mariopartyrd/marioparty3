@@ -35,13 +35,9 @@ void func_80111218_mstory1(void);
 
 extern Vec D_8011566C_mstory1;
 extern void (*D_80115B74_mstory1)(void);
-void func_8010704C_mstory1(omObjData *, Vec *, s32);
-void func_80111218_mstory1(void);
 
 extern Vec D_80115840_mstory1;
 extern void (*D_80115C04_mstory1)(void);
-void func_8010704C_mstory1(omObjData *, Vec *, s32);
-void func_80111218_mstory1(void);
 
 extern s16 D_80115CA8_mstory1;
 extern s16 D_80115CA6_mstory1;
@@ -653,7 +649,6 @@ typedef struct MotionLinkWork {
     /* 0x0B */ char unk_0B;
 } MotionLinkWork; // sizeof 0xC
 extern MotionLinkWork *D_800D1714_main;
-void func_80111218_mstory1(void);
 s16 func_800329B4_main(void *);
 void func_80032FC0_main(s16, s32, s32);
 void func_8011263C_mstory1(void);
@@ -717,7 +712,6 @@ extern Vec D_801156E4_mstory1;
 extern Vec D_801156F0_mstory1;
 extern Vec D_801156FC_mstory1;
 extern Vec D_80115708_mstory1;
-extern s16 D_80115C9E_mstory1;
 extern s16 D_80115CA2_mstory1;
 void func_801068B0_mstory1(s16 model, s16 index, s16 motion);
 void func_801121E4_mstory1();
@@ -817,7 +811,6 @@ extern struct {
 } D_80115BA0_mstory1;
 extern Vec D_80115C48_mstory1;
 extern Vec D_801154E8_mstory1;
-extern s16 D_80115C90_mstory1;
 void func_80112E14_mstory1();
 void func_80112E1C_mstory1();
 
@@ -891,9 +884,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/496990", D_80115738_mstory1);
 const Vec D_80115744_mstory1 = { 200.0f, 0.0f, 1200.0f };
 extern void (*D_80115BA4_mstory1)(void);
 void func_80112644_mstory1();
-void func_80111218_mstory1(void);
-void func_801147D0_mstory1(s32, s32);
-void func_801148B4_mstory1(s32);
 
 void func_80112E1C_mstory1(omObjData *obj) {
     HuPrcSleep(10);

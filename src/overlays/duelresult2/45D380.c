@@ -284,7 +284,6 @@ void func_801068BC_duelresult2(void) {
     }
 }
 
-extern BoardResultSprites *D_80108DBC_duelresult2;
 
 void func_80106974_duelresult2(void) {
     s32 i;
@@ -581,11 +580,7 @@ extern BoardResultSprites *D_80108DC8_duelresult2;
 extern BoardResultSprites *D_80108DCC_duelresult2;
 extern BoardResultSprites *D_80108DD0_duelresult2[2];
 extern BoardResultSprites *D_80108DD8_duelresult2;
-extern BoardResultSprites *D_80108DDC_duelresult2;
-extern BoardResultSprites *D_80108DE0_duelresult2;
-extern BoardResultSprites *D_80108DE4_duelresult2;
 extern DuelResult2Ani D_80108E28_duelresult2;
-BoardResultSprites *func_800F4528_name_81(s16, s16);
 UnkMBGuideData *func_800E4B64_name_81(u32 *, s32);
 void func_800E4EAC_name_81(UnkMBGuideData *, s16, s16);
 
@@ -769,8 +764,6 @@ void func_8010809C_duelresult2(void) {
     func_8005FE90_main(D_80108DC0_duelresult2->amount);
 }
 
-extern s32 D_80108C34_duelresult2;
-extern s32 D_80108C38_duelresult2;
 void func_80106F7C_duelresult2(void);
 void func_80108240_duelresult2(void) {
     s32 j;
@@ -804,8 +797,6 @@ typedef struct DuelResult2MsgTbl {
     s32 v[10];
 } DuelResult2MsgTbl;
 extern DuelResult2MsgTbl D_80108D80_duelresult2;
-extern s32 D_80108C34_duelresult2;
-extern s32 D_80108C38_duelresult2;
 void func_801083FC_duelresult2(void) {
     DuelResult2MsgTbl msg;
 
@@ -817,13 +808,10 @@ void func_801083FC_duelresult2(void) {
 }
 
 extern BoardResultSprites *D_80108DB0_duelresult2;
-extern s32 D_80108C34_duelresult2;
-extern s32 D_80108C38_duelresult2;
 s32 func_800F37B8_name_81(s16);
 s32 func_800E172C_name_81(s32, s32, s32, s32);
 void func_800E1854_minigame(s32);
 void func_800F4584_name_81(BoardResultSprites *);
-void func_80106F7C_duelresult2(void);
 void func_80108240_duelresult2(void);
 void func_801083FC_duelresult2(void);
 void func_80105CB0_duelresult2(void);
