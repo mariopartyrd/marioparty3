@@ -318,11 +318,16 @@ typedef struct WarpBlockSwapWork {
 void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
 
 typedef struct W02ModelWork {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ char unk10[0xC];
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
-} W02ModelWork;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *unk58;
+} W02ModelWork; // sizeof 0x5C
 
 extern s32 D_8011D95C_w02;
 void func_8011946C_w02(s16);
@@ -479,12 +484,6 @@ void func_80119408_w02(s16, f32, f32);
 void func_80119680_w02();
 void func_80119360_w02(void);
 void func_80119438_w02(s16, f32, f32, f32);
-
-typedef struct W02ModelWork8 {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ f32 unk08;
-    /* 0x0C */ f32 unk0C;
-} W02ModelWork8;
 
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
@@ -6894,7 +6893,7 @@ void func_801193DC_w02(void) {
 }
 
 void func_80119408_w02(s16 model, f32 a, f32 b) {
-    W02ModelWork8 *work = (W02ModelWork8 *)HmfModelData[model].unkBC;
+    W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
 
     work->unk08 = b;
     work->unk0C = a;
@@ -6908,7 +6907,44 @@ void func_80119438_w02(s16 model, f32 a, f32 b, f32 c) {
     work->unk24 = c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011946C_w02);
+void func_8011946C_w02(s16 model) {
+    HmfData *data = HmfModelData[model].hmf;
+    W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
+    HmfModelData_UnkBC_Unk58_Struct *p = work->unk58;
+    s16 i;
+    s16 count;
+
+    i = 0;
+    count = data->unk1A;
+    for (; i < count; i++, p++) {
+        if (p->unk08 <= 0.0f) {
+            f32 radius = (u8)(rand8() / 10) + 300;
+            f32 angle = ((rand8() * 50) >> 8) + 15;
+
+            p->unk0C = sindf(angle) * radius + work->unk1C;
+            p->unk10 = 0.0f;
+            p->unk14 = cosdf(angle) * radius + work->unk24;
+            if (work->unk0C > 0.0f) {
+                p->unk18 = p->unk1C = p->unk20 = 0.0f;
+            } else {
+                f32 dx = work->unk1C - p->unk0C;
+                f32 dy = work->unk20 - p->unk10;
+                f32 dz = work->unk24 - p->unk14;
+
+                radius = HuSqrtf(dx * dx + dy * dy + dz * dz);
+
+                p->unk18 = dx / radius * work->unk0C;
+                p->unk1C = dy / radius * work->unk0C;
+                p->unk20 = dz / radius * work->unk0C;
+                p->unk0C = work->unk1C;
+                p->unk10 = work->unk20;
+                p->unk14 = work->unk24;
+            }
+            p->unk08 = 1.0f;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119680_w02);
 
