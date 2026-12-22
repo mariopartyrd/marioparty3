@@ -500,7 +500,425 @@ void func_801065AC_tidal_toss(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106D24_tidal_toss);
+typedef struct TidalFace {
+    /* 0x00 */ u8 flags;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 vtx[4];
+    /* 0x0C */ f32 u[4];
+    /* 0x1C */ f32 v[4];
+    /* 0x2C */ u8 nrm[4];
+    /* 0x30 */ char unk30[2];
+    /* 0x32 */ s16 mat;
+} TidalFace; // sizeof 0x34
+
+typedef struct TidalGrp {
+    /* 0x00 */ char unk00[0x22];
+    /* 0x22 */ s16 nface;
+    /* 0x24 */ char unk24[0x30];
+    /* 0x54 */ TidalFace *faces;
+} TidalGrp;
+
+typedef struct TidalTex {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ u16 w;
+    /* 0x26 */ u16 h;
+} TidalTex;
+
+typedef struct TidalMat {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ TidalTex *tex;
+} TidalMat; // sizeof 0x10
+
+typedef struct TidalNrm {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ s8 col[3];
+    /* 0x08 */ char unk08[3];
+} TidalNrm; // sizeof 0xB
+
+typedef struct TidalPos {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} TidalPos;
+
+typedef struct TidalHmf {
+    /* 0x00 */ char unk00[0xE];
+    /* 0x0E */ s16 tag;
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s16 nvtx;
+    /* 0x1A */ char unk1A[0x26];
+    /* 0x40 */ Vtx_t *vtx;
+    /* 0x44 */ Vtx_t *vtxbuf[3];
+    /* 0x50 */ TidalPos *pos;
+    /* 0x54 */ s8 (*col)[3];
+    /* 0x58 */ char unk58[4];
+    /* 0x5C */ s16 *remap;
+    /* 0x60 */ TidalGrp *grp;
+    /* 0x64 */ char unk64[0x20];
+    /* 0x84 */ TidalMat *mats;
+    /* 0x88 */ TidalNrm *nrm;
+} TidalHmf;
+
+typedef struct TidalVtx {
+    /* 0x00 */ s16 ob[3];
+    /* 0x06 */ s16 flag;
+    /* 0x08 */ s16 tc[2];
+    /* 0x0C */ s8 cn[3];
+    /* 0x0F */ u8 a;
+} TidalVtx; // sizeof 0x10
+
+typedef struct TidalNode {
+    /* 0x00 */ TidalFace *face;
+    /* 0x04 */ f32 key;
+    /* 0x08 */ struct TidalNode *prev;
+    /* 0x0C */ struct TidalNode *next;
+} TidalNode; // sizeof 0x10
+
+typedef struct TidalTri {
+    /* 0x00 */ s16 n;
+    /* 0x02 */ s16 v[9];
+} TidalTri; // sizeof 0x14
+
+extern u8 D_800D2008_main;
+extern u8 D_8010AA9C_tidal_toss[];
+extern s32 D_8010AAA4_tidal_toss;
+extern s32 D_8010AAA8_tidal_toss;
+extern f32 D_8010AAAC_tidal_toss;
+extern Mtx D_8010ADE8_tidal_toss[];
+extern TidalNode *D_8010AEA8_tidal_toss;
+extern TidalVtx *D_8010AEAC_tidal_toss;
+extern s16 D_8010AF38_tidal_toss;
+extern s16 D_8010AF3A_tidal_toss;
+extern s8 HmfPauseF;
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 *, f32 (*)[4], f32 (*)[4]);
+HuSprite_Unk84_Unk00_Struct *func_8010AA1C_tidal_toss(s16 sprite, s16 index);
+
+void func_80106D24_tidal_toss(Gfx **gfxp, s32 arg1, s32 arg2) {
+    f32 mf2[4][4];
+    f32 mf[4][4];
+    Vtx_t save;
+    TidalTri tris[64];
+    HmfModel *model;
+    TidalHmf *hmf;
+    TidalGrp *grp;
+    TidalNode *node;
+    TidalNode *p;
+    TidalFace *face;
+    TidalMat *mat;
+    TidalPos *pos;
+    TidalVtx *vtx;
+    TidalTri *tri;
+    TidalTossWave *wave;
+    HuSprite_Unk84_Unk00_Struct *tex;
+    HuSprite_Unk84_Struct *tlut;
+    Vtx_t *src;
+    Vtx_t *dst;
+    Gfx *gfx;
+    Gfx *buf;
+    s8 *col;
+    f64 dist;
+    f64 d;
+    f64 ad;
+    f64 t;
+    f64 c;
+    f32 r;
+    f32 x;
+    f32 z;
+    f32 min;
+    s32 i;
+    s32 j;
+    s16 flush;
+    s16 n;
+    s16 su;
+    s16 sv;
+    s16 start;
+    s16 cnt;
+    s16 num;
+    s16 flag;
+    s16 tw;
+    s16 th;
+    s16 k;
+    s16 vi;
+    s16 nf;
+    s16 maxv;
+    s16 len;
+    s16 lim;
+    s16 lim2;
+
+    model = &HmfModelData[D_8010AF38_tidal_toss];
+    hmf = (TidalHmf *)model->hmf;
+    grp = hmf->grp;
+    if (D_8010AAA4_tidal_toss == 0) {
+        switch (D_8010AAA8_tidal_toss) {
+            case 0:
+                node = HuMemAlloc((grp->nface + 2) * 16);
+                D_8010AEA8_tidal_toss = node;
+                D_8010AEAC_tidal_toss = HuMemAlloc(hmf->nvtx * 32);
+                memset(D_8010AEAC_tidal_toss, 0, hmf->nvtx * 32);
+                D_8010AEA8_tidal_toss->key = -19980.0f;
+                D_8010AEA8_tidal_toss->prev = NULL;
+                D_8010AEA8_tidal_toss->next = &D_8010AEA8_tidal_toss[grp->nface + 1];
+                D_8010AEA8_tidal_toss[grp->nface + 1].key = 19980.0f;
+                D_8010AEA8_tidal_toss[grp->nface + 1].prev = D_8010AEA8_tidal_toss;
+                D_8010AEA8_tidal_toss[grp->nface + 1].next = NULL;
+                node++;
+                for (i = 0; i < grp->nface; i++, node++) {
+                    face = &grp->faces[i];
+                    node->face = face;
+                    n = face->flags & 0x7F;
+                    min = 19980.0f;
+                    for (j = 0; j < n; j++) {
+                        vi = face->vtx[j];
+                        pos = &hmf->pos[vi];
+                        if (pos->z < min) {
+                            min = pos->z;
+                        }
+                    }
+                    node->key = min;
+                    p = D_8010AEA8_tidal_toss;
+                    p = p->next;
+                    while (p->key < node->key) {
+                        p = p->next;
+                    }
+                    p->prev->next = node;
+                    node->prev = p->prev;
+                    node->next = p;
+                    p->prev = node;
+                }
+                start = 0;
+                cnt = 0;
+                lim = D_8010AA9C_tidal_toss[((u32)model->unk18 & 0x1C00) >> 10];
+                node = D_8010AEA8_tidal_toss;
+                for (i = 0; i < grp->nface; i++) {
+                    node = node->next;
+                    if (node->face == NULL) {
+                        continue;
+                    }
+                    face = node->face;
+                    n = face->flags & 0x7F;
+                    if (face->flags < 3) {
+                        continue;
+                    }
+                    if (face->mat >= 0) {
+                        mat = &hmf->mats[face->mat];
+                    } else {
+                        mat = (TidalMat *)-1;
+                    }
+                    if (lim < cnt - start) {
+                        start = cnt;
+                    }
+                    if (mat != (TidalMat *)-1) {
+                        tw = mat->tex->w << 5;
+                        th = mat->tex->h << 5;
+                    } else {
+                        tw = th = 0;
+                    }
+                    flag = face->flags & 0x80;
+                    for (j = 0; j < n; j++) {
+                        vi = face->vtx[j];
+                        pos = &hmf->pos[vi];
+                        if (flag) {
+                            col = hmf->nrm[face->nrm[j]].col;
+                        } else {
+                            col = hmf->col[vi];
+                        }
+                        su = face->u[j] * tw;
+                        sv = th * face->v[j];
+                        vtx = &D_8010AEAC_tidal_toss[cnt - 1];
+                        for (k = cnt - 1; k >= start; k--, vtx--) {
+                            if (vtx->ob[0] == pos->x && vtx->ob[1] == pos->y && vtx->ob[2] == pos->z && vtx->cn[0] == col[0] && vtx->cn[1] == col[1] && vtx->cn[2] == col[2] && vtx->tc[0] == su && vtx->tc[1] == sv) {
+                                break;
+                            }
+                        }
+                        if (start >= k) {
+                            vtx = &D_8010AEAC_tidal_toss[cnt];
+                            vtx->ob[0] = pos->x;
+                            vtx->ob[1] = pos->y;
+                            vtx->ob[2] = pos->z;
+                            vtx->cn[0] = col[0];
+                            vtx->cn[1] = col[1];
+                            vtx->cn[2] = col[2];
+                            vtx->tc[0] = su;
+                            vtx->tc[1] = sv;
+                            vtx->a = 0xFF;
+                            hmf->remap[vi] = cnt;
+                            cnt++;
+                        } else {
+                            hmf->remap[vi] = k;
+                        }
+                    }
+                }
+                hmf->nvtx = cnt;
+                break;
+            case 1:
+                HuMemFree(hmf->vtx);
+                for (i = 0; i < 3; i++) {
+                    HuMemFree(hmf->vtxbuf[i]);
+                }
+                hmf->vtx = HuMemAllocTag(hmf->nvtx * 16, hmf->tag);
+                bcopy(D_8010AEAC_tidal_toss, hmf->vtx, hmf->nvtx * 16);
+                for (i = 0; i < 3; i++) {
+                    hmf->vtxbuf[i] = HuMemAllocTag(hmf->nvtx * 16, hmf->tag);
+                    bcopy(D_8010AEAC_tidal_toss, hmf->vtxbuf[i], hmf->nvtx * 16);
+                }
+                HuMemFree(D_8010AEAC_tidal_toss);
+                break;
+            case 2:
+                buf = gfx = HuMemAlloc(0x1400);
+                start = 0;
+                nf = 0;
+                lim2 = D_8010AA9C_tidal_toss[((u32)model->unk18 & 0x1C00) >> 10];
+                maxv = 0;
+                flush = 0;
+                node = D_8010AEA8_tidal_toss;
+                for (i = 0; i < grp->nface; i++) {
+                    node = node->next;
+                    if (node->face == NULL) {
+                        continue;
+                    }
+                    face = node->face;
+                    n = face->flags & 0x7F;
+                    tri = &tris[nf];
+                    tri->n = n;
+                    for (j = 0; j < n; j++) {
+                        cnt = hmf->remap[face->vtx[j]];
+                        if (cnt + 1 > maxv) {
+                            maxv = cnt + 1;
+                        }
+                        if (lim2 < maxv - start) {
+                            flush = 1;
+                        }
+                        tri->v[j] = cnt - start;
+                    }
+                    nf++;
+                    if (flush != 0 || i == grp->nface - 1) {
+                        num = maxv - start;
+                        if (num > 32) {
+                            gSPVertex(gfx++, start * 16 + 0x01000000, 32, 0);
+                            gSPVertex(gfx++, (start + 32) * 16 + 0x01000000, num - 32, 32);
+                        } else {
+                            gSPVertex(gfx++, start * 16 + 0x01000000, num, 0);
+                        }
+                        for (j = 0; j < nf; j++) {
+                            tri = &tris[j];
+                            if (tri->n == 3) {
+                                if (j + 1 < nf && tri[1].n == 3) {
+                                    gSP2Triangles(gfx++, tri->v[0], tri->v[1], tri->v[2], 0, tri[1].v[0], tri[1].v[1], tri[1].v[2], 0);
+                                    j++;
+                                } else {
+                                    gSP1Triangle(gfx++, tri->v[0], tri->v[1], tri->v[2], 0);
+                                }
+                            } else {
+                                gSP2Triangles(gfx++, tri->v[0], tri->v[1], tri->v[3], 0, tri->v[3], tri->v[1], tri->v[2], 0);
+                            }
+                        }
+                        flush = 0;
+                        start = maxv;
+                        nf = 0;
+                    }
+                }
+                gSPEndDisplayList(gfx++);
+                len = gfx - buf;
+                D_8010AF3C_tidal_toss = HuMemAlloc(len * 8);
+                bcopy(buf, D_8010AF3C_tidal_toss, len * 8);
+                HuMemFree(buf);
+                HuMemFree(D_8010AEA8_tidal_toss);
+                D_8010AAA4_tidal_toss++;
+                break;
+        }
+        D_8010AAA8_tidal_toss++;
+        return;
+    }
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+    gDPPipeSync(gfx++);
+    gDPSetTexturePersp(gfx++, G_TP_PERSP);
+    gSPTexture(gfx++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode(gfx++, 0xFFFFFFFF);
+    gSPSetGeometryMode(gfx++, 0x2C0405);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    gDPSetBlendColor(gfx++, 0, 0, 0, 0);
+    gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
+    guMtxL2F(mf, (Mtx *)(arg1 + 0x40));
+    func_80017C10_main((Mtx *)mf, model->pos.x, model->pos.y, model->pos.z);
+    func_80017D24_main(mf, model->rot.x, model->rot.y, model->rot.z);
+    func_80017CD0_main(mf, model->scale.x, model->scale.y, model->scale.z);
+    func_80018044_main(model->mtx, mf, mf2);
+    guMtxF2L(mf2, &D_8010ADE8_tidal_toss[D_800D2008_main]);
+    gSPMatrix(gfx++, osVirtualToPhysical(&D_8010ADE8_tidal_toss[D_800D2008_main]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    tex = func_8010AA1C_tidal_toss(D_8010AF3A_tidal_toss, 0);
+    tlut = func_80055194_main(D_8010AF3A_tidal_toss);
+    gDPLoadTLUT_pal16(gfx++, 0, tlut->unk0C);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadMultiBlock_4b(gfx++, tex->unk00, 0, G_TX_RENDERTILE, G_IM_FMT_CI, tex->unk04, tex->unk06, 0, G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+    gDPLoadMultiBlock_4b(gfx++, tex->unk00, 0, 1, G_IM_FMT_CI, tex->unk04, tex->unk06, 0, G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+    if (HmfPauseF == 0) {
+        D_8010AAAC_tidal_toss += 1.0;
+    }
+    gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, (s32)(D_8010AAAC_tidal_toss * 1.5 + 7.25) & 0x1FF, (tex->unk04 - 1) << G_TEXTURE_IMAGE_FRAC, (tex->unk06 - 1) << G_TEXTURE_IMAGE_FRAC);
+    gDPSetTileSize(gfx++, 1, 16, (s32)D_8010AAAC_tidal_toss & 0x1FF, (tex->unk04 - 1) << G_TEXTURE_IMAGE_FRAC, (tex->unk06 - 1) << G_TEXTURE_IMAGE_FRAC);
+    gDPSetRenderMode(gfx++, 0x0C1849D8, 0);
+    gDPSetCombine(gfx++, 0x11FE04, 0x2FFD79F8);
+    gDPSetPrimColor(gfx++, 0, 0, 0x80, 0x80, 0x80, 0xB0);
+    src = hmf->vtx;
+    dst = hmf->vtxbuf[D_800D2008_main];
+    for (i = 0; i < hmf->nvtx; i++, src++, dst++) {
+        dist = src->ob[0] * src->ob[0] + src->ob[2] * src->ob[2];
+        dist = sqrtf(dist);
+        *dst = *src;
+        dst->cn[0] = (s32)((f32)src->cn[0] * 0.5);
+        dst->cn[1] = (s32)((f32)src->cn[1] * 0.5);
+        dst->cn[2] = (s32)((f32)src->cn[2] * 0.5);
+        dst->cn[3] = 0x90;
+        if (dist < 140.0) {
+            continue;
+        }
+        if (dist > 710.0) {
+            continue;
+        }
+        for (wave = D_8010AF48_tidal_toss, j = 0; j < 8; j++, wave++) {
+            if (wave->type != 0) {
+                save = *dst;
+                d = wave->timer - dist;
+                ad = fabs(d);
+                r = dist;
+                if (ad >= 100.0) {
+                    dst->ob[1] = src->ob[1];
+                } else if (((d < 34.0) & (d >= 0.0) && dst->ob[2] > 0.0) || ((d > -34.0) & (d <= 0.0) && dst->ob[2] <= 0.0)) {
+                    x = src->ob[0] / r;
+                    z = src->ob[2] / r;
+                    dst->ob[0] = x * wave->timer;
+                    dst->ob[1] = src->ob[1] + wave->unk4;
+                    dst->ob[2] = z * wave->timer;
+                    dst->cn[0] = src->cn[0];
+                    dst->cn[1] = src->cn[1];
+                    dst->cn[2] = src->cn[2];
+                    dst->cn[3] = 0xFF;
+                } else {
+                    t = 1.0 - ad / 100.0;
+                    t = t * t;
+                    dst->ob[1] = src->ob[1] + wave->unk4 * t;
+                    dst->cn[0] = (s32)((f32)src->cn[0] * (t * 0.5 + 0.5));
+                    dst->cn[1] = (s32)((f32)src->cn[1] * (t * 0.5 + 0.5));
+                    dst->cn[2] = (s32)((f32)src->cn[2] * (t * 0.5 + 0.5));
+                    dst->cn[3] = (u32)(t * 112.0 + 144.0);
+                }
+                if (save.ob[1] > dst->ob[1]) {
+                    *dst = save;
+                }
+            }
+        }
+    }
+    gDPPipeSync(gfx++);
+    gSPSegment(gfx++, 1, osVirtualToPhysical(hmf->vtxbuf[D_800D2008_main]));
+    gSPDisplayList(gfx++, D_8010AF3C_tidal_toss);
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    *gfxp = gfx;
+}
 
 void func_80108460_tidal_toss(f32 power) {
     TidalTossWave *wave = D_8010AF48_tidal_toss;
