@@ -1939,7 +1939,7 @@ void func_80109D54_rockin_raceway(s32 arg0) {
     func_80110D90_rockin_raceway(&obj->model[7], func_80055194_main(D_80111B68_rockin_raceway->unk08), arg0);
 }
 
-void func_8010E994_rockin_raceway(f32, f32 *, f32 *, f32 *, Vec *);
+void func_8010E994_rockin_raceway(f32, f32 *, f32 *, f32 *, f32 *);
 void func_8010EB84_rockin_raceway(Vec *, f32 *);
 extern f32 *D_801112A0_rockin_raceway[];
 extern s32 D_801112B0_rockin_raceway[];
@@ -1991,7 +1991,7 @@ void func_80109DA8_rockin_raceway(void) {
             track->unk10[j * 3] = track->unk0C[j * 3] + dx * 0.5f;
             track->unk10[j * 3 + 1] = track->unk0C[j * 3 + 1] + dy * 0.5f;
             track->unk10[j * 3 + 2] = track->unk0C[j * 3 + 2] + dz * 0.5f;
-            func_8010E994_rockin_raceway(0.0f, &track->unk0C[j * 3], &track->unk10[j * 3], &track->unk0C[next * 3], &dir);
+            func_8010E994_rockin_raceway(0.0f, &track->unk0C[j * 3], &track->unk10[j * 3], &track->unk0C[next * 3], &dir.x);
             func_8010EB84_rockin_raceway(&dir, &track->unk1C[j * 3]);
         }
         track->unk18[j] = total;
@@ -3062,7 +3062,26 @@ f32 func_8010E93C_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return (f32)(2.0 * ((((f64)arg0 - 1.0) * (f64)arg1) + ((1.0 - (2.0 * (f64)arg0)) * (f64)arg2) + (f64)(arg0 * arg3)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E994_rockin_raceway);
+void func_8010E994_rockin_raceway(f32 t, f32 *a, f32 *b, f32 *c, f32 *out) {
+    f32 v[3];
+    f32 len;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        v[i] = func_8010E93C_rockin_raceway(t, *a++, *b++, *c++);
+    }
+    len = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    if (len != 0.0f) {
+        len = 1.0 / len;
+        for (i = 0; i < 3; i++) {
+            *out++ = len * v[i];
+        }
+    } else {
+        *out++ = 0.0f;
+        *out++ = 0.0f;
+        *out = 1.0f;
+    }
+}
 
 f32 func_8010EB04_rockin_raceway(f32 x, f32 y) {
     f32 angle = atan2df(y, x);

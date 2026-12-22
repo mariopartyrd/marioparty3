@@ -180,6 +180,7 @@ typedef struct MotorRooterReelOwner {
 void func_801107FC_motor_rooter(u16 modelId, void *arg1, u16 arg2);
 void *func_80055194_main(s16 arg0);
 
+extern s16 D_80113496_motor_rooter;
 extern s16 D_80113498_motor_rooter;
 void func_80109134_motor_rooter(MotorRooterExitWork *work);
 
@@ -865,7 +866,33 @@ void func_80108BF0_motor_rooter(FuncContext *ctx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80108E6C_motor_rooter);
+void func_80108E6C_motor_rooter(FuncContext *ctx) {
+    omObjData *object = ((D_801137C8_motor_rooter_Struct *)ctx->data)->unk00;
+    s16 count;
+
+    if (D_80113496_motor_rooter >= 2) {
+        if (GMesStatGet() == 0) {
+            D_80113496_motor_rooter = 3;
+        }
+        if (D_80113496_motor_rooter == 3) {
+            if (++ctx->work.s16[0] >= 15) {
+                m254_ResetFunc(1, ctx);
+                m254_SetFunc(1, 0, -1, NULL, (void (*)(FuncContext *))func_80109134_motor_rooter, 0, TRUE);
+            }
+        }
+    } else {
+        count = ctx->work.s16[0]++;
+        if (count == 0) {
+            HuAudSeqPlay(0x67);
+            GMesCreate(0x16, GwPlayer[m254_playerId[object->work[0]]].chr);
+            GwPlayer[m254_playerId[object->work[0]]].bonusCoin += 10;
+        }
+        if (GMesStatGet() != 0) {
+            ctx->work.s16[0] = 0;
+            D_80113496_motor_rooter = 2;
+        }
+    }
+}
 
 void func_80108FDC_motor_rooter(FuncContext *ctx) {
     s16 count;
@@ -1621,7 +1648,6 @@ void func_8010DC3C_motor_rooter(s16 x, s16 lane) {
     m254_minigame->unkDC[D_801137D0_motor_rooter++] = lane;
 }
 
-
 extern char D_800D5218_main[];
 
 extern s16 D_80113458_motor_rooter;
@@ -1636,4 +1662,3 @@ void func_8010DD10_motor_rooter(FuncContext *ctx) {
     sprintf(D_800D5218_main, "CONT TYPE %d", D_80113458_motor_rooter);
     print8(16, 80, D_800D5218_main);
 }
-

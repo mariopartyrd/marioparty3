@@ -3025,9 +3025,35 @@ void func_8010E90C_duel06(void) {
     func_8001C92C_main(D_80114D60_duel06->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010E95C_duel06);
-
 extern s16 D_80114D68_duel06[];
+extern s16 D_80114D72_duel06[];
+extern f32 D_801144FC_duel06[];
+extern s16 D_801144F0_duel06[];
+s16 func_8000B5BC_main(s32);
+void func_8001F974_main(s16, s16);
+void func_8010E95C_duel06(s16 index) {
+    SpaceData *space;
+    s16 model;
+
+    if (D_80114D68_duel06[index] == -1) {
+        if (index == 0) {
+            model = D_80114D68_duel06[index] = func_8000B108_main(0x130153, 0x4026A9);
+            D_80114D72_duel06[index] = func_8000B5BC_main(0x130154);
+            func_8001C954_main(model);
+            func_8001F974_main(model, D_80114D72_duel06[index]);
+            func_8001C814_main(model, 2, 1);
+            func_8001C8A8_main(model, 1);
+            func_8001C514_main(model);
+        } else {
+            model = D_80114D68_duel06[index] = Hu3DModelLink(D_80114D68_duel06[0]);
+        }
+        Hu3DModelScaleSet(model, 0.1f, 0.1f, 0.1f);
+        space = MBDMasuGet(D_801144F0_duel06[index]);
+        Hu3DModelPosSet(model, space->coords.x, space->coords.y, space->coords.z);
+        Hu3DModelRotSet(model, 0.0f, D_801144FC_duel06[index], 0.0f);
+    }
+}
+
 void func_8010E95C_duel06(s16 index);
 
 void func_8010EAD0_duel06(void) {
@@ -4456,7 +4482,6 @@ s32 func_80114034_duel06(void) {
     return -1;
 }
 
-extern s16 D_801144F0_duel06[];
 extern s16 D_8011471C_duel06[];
 s16 func_800EA6A4_name_81(void);
 void func_8010EBAC_duel06(void);

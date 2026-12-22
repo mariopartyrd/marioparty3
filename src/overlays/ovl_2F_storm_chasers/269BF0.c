@@ -93,7 +93,8 @@ typedef struct StormChasersSlot28 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
-    /* 0x0C */ char unk_0C[8];
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ f32 unk_10;
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
@@ -222,6 +223,10 @@ extern f32 D_8010C8E0_storm_chasers[][5];
 void func_800335BC_main(char *, void *);
 void func_801075F8_storm_chasers(omObjData *);
 extern omObjData *D_8010CCD8_storm_chasers;
+extern s16 D_8010CCDC_storm_chasers;
+extern s16 D_8010CCDE_storm_chasers;
+extern f32 D_8010CA8C_storm_chasers[][2];
+extern f32 D_8010CA90_storm_chasers[][2];
 extern u16 D_8010CF1C_storm_chasers[];
 extern omObjData *D_8010CF2C_storm_chasers;
 
@@ -721,7 +726,27 @@ void func_801070A8_storm_chasers(omObjData *obj) {
     Hu3DModelPosSet(obj->model[1], obj->trans.x, -10.0f, obj->trans.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010746C_storm_chasers);
+void func_8010746C_storm_chasers(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x500006, 0x289);
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 350.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, -10.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], 1.5f, 1.5f, 1.5f);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_801070A8_storm_chasers;
+    D_8010CCC0_storm_chasers.unk00 = 0;
+    D_8010CCDE_storm_chasers = -1;
+    D_8010CCDC_storm_chasers = -1;
+    D_8010CCD8_storm_chasers = obj;
+}
 
 void func_801075C4_storm_chasers(void) {
     omAddObj(170, 2, 1, -1, func_8010746C_storm_chasers);
@@ -892,7 +917,26 @@ void func_801083A8_storm_chasers(omObjData *obj) {
     cloud->state = 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80108478_storm_chasers);
+void func_80108478_storm_chasers(omObjData *obj) {
+    StormChasersSlot28 *link = &D_8010CCE0_storm_chasers[obj->work[0]];
+    StormChasersSlot58 *player = &D_8010CD80_storm_chasers[obj->work[0]];
+
+    if (obj->trans.y > 0.0f) {
+        obj->trans.y += link->unk_0C;
+        link->unk_0C -= link->unk_10;
+        link->unk_14++;
+        obj->trans.x = link->unk_18 - (link->unk_18 - D_8010CA8C_storm_chasers[player->unk0C][0]) * 0.05 * link->unk_14;
+        obj->trans.z = link->unk_1C - (link->unk_1C - D_8010CA90_storm_chasers[player->unk0C][0]) * 0.05 * link->unk_14;
+    } else {
+        obj->trans.y = 0.0f;
+        obj->trans.x = D_8010CA8C_storm_chasers[player->unk0C][0];
+        obj->trans.z = D_8010CA90_storm_chasers[player->unk0C][0];
+        link->unk_08 = 1;
+    }
+    if (D_8010CCA0_storm_chasers == 5) {
+        link->unk_00 = 10;
+    }
+}
 
 void func_801085E4_storm_chasers(omObjData *obj) {
     s32 index = obj->work[0];
@@ -1719,7 +1763,6 @@ void func_8010BD04_storm_chasers(void) {
         D_8010CAAC_storm_chasers = 1;
     }
 }
-
 
 void func_8010BDF4_storm_chasers(omObjData *obj) {
     s32 i = 0;

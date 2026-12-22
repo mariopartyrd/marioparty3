@@ -434,6 +434,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
 extern s16 D_8010CA38_mpiq[];
 extern s16 D_8010CA4C_mpiq;
 extern s32 D_8010CA50_mpiq[];
+extern u16 D_8010CBA0_mpiq[];
 s16 func_8005B5EC_main(u8 *str);
 
 void func_80106664_mpiq(s32 player) {
@@ -1420,7 +1421,41 @@ s32 func_801096C0_mpiq(s32 arg0, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A010_mpiq);
+void func_8010A010_mpiq(s32 index) {
+    s32 value;
+
+    switch (D_8010CA50_mpiq[index]) {
+        case 0x5300:
+            value = rand8() & 0xF;
+            D_8010CBB8_mpiq[index] = value + 0x531B;
+            D_8010CBA0_mpiq[index] |= 2;
+            break;
+        case 0x5302:
+            value = rand8() % 6;
+            D_8010CBB8_mpiq[index] = value + 0x1C60;
+            D_8010CBA0_mpiq[index] |= 2;
+            break;
+        case 0x5316:
+            value = D_8010CC04_mpiq;
+            D_8010CBB8_mpiq[index] = value + 0x532B;
+            D_8010CBA0_mpiq[index] |= 2;
+            break;
+        case 0x5318:
+            value = D_8010CC04_mpiq;
+            D_8010CBB8_mpiq[index] = value + 0x5331;
+            D_8010CBA0_mpiq[index] |= 2;
+            break;
+        case 0x541A:
+        case 0x541C:
+            value = rand8() & 3;
+            D_8010CBB8_mpiq[index] = GwPlayer[value].chr + 0x1C60;
+            D_8010CBA0_mpiq[index] |= 2;
+            break;
+        default:
+            D_8010CBB8_mpiq[index] = 0;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A184_mpiq);
 
@@ -1565,7 +1600,6 @@ extern s16 D_800EB934_minigame;
 void func_80106664_mpiq(s32);
 extern char D_8010C964_mpiq[];
 extern s16 D_8010CAFC_mpiq;
-extern u16 D_8010CBA0_mpiq[];
 s16 func_8010BB74_mpiq(void);
 s16 func_8010BD1C_mpiq(void);
 void func_8010C2F0_mpiq(void);
