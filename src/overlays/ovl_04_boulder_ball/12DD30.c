@@ -1,7 +1,8 @@
 #include "common.h"
 
 typedef struct BoulderBallWork {
-    /* 0x00 */ char unk00[0x40];
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
     /* 0x40 */ f32 speed;
     /* 0x44 */ char unk44[0x34];
     /* 0x78 */ s32 timer;
@@ -419,4 +420,32 @@ void func_801093B8_boulder_ball(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80109410_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801095A0_boulder_ball);
+extern Vec D_800EC298_minigame[];
+f32 HuVecDot3F(Vec *, Vec *);
+void func_8004AE00_main(s16, s32);
+
+s32 func_801095A0_boulder_ball(omObjData *obj) {
+    BoulderBallWork *work = obj->data;
+    Vec normal;
+    Vec dir;
+    Vec out;
+    f32 dot;
+    s32 i;
+
+    normal.x = D_800EC298_minigame[0].x;
+    normal.y = dir.y = 0.0f;
+    normal.z = D_800EC298_minigame[0].z;
+    dir.x = sindf(work->angle + 180.0f);
+    dir.z = cosdf(work->angle + 180.0f);
+    dot = HuVecDot3F(&normal, &dir);
+    normal.x = dot * normal.x;
+    normal.z = dot * normal.z;
+    HuVecSubtract(&out, &normal, &dir);
+    HuVecAdd(&out, &normal, &out);
+    work->angle = atan2df(out.x, out.z);
+    for (i = 0; i < 4; i++) {
+        omVibrate(i, 2, 3, 10);
+    }
+    func_8004AE00_main(HuAudFXPlay(0x31E), normal.x > 0.0f ? 0x20 : 0x60);
+    return 1;
+}
