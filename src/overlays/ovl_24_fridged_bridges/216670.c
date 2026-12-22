@@ -310,7 +310,7 @@ void func_80106470_fridged_bridges(s32 arg0) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010648C_fridged_bridges);
 
 typedef struct FridgedHit {
-    /* 0x00 */ char unk00[0x20];
+    /* 0x00 */ f32 dist[8];
     /* 0x20 */ f32 unk20;
     /* 0x24 */ char unk24[0x14];
     /* 0x38 */ Vec pos;
@@ -695,7 +695,40 @@ void func_80109D4C_fridged_bridges(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D6C_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109F84_fridged_bridges);
+void func_80109F84_fridged_bridges(omObjData *obj) {
+    FridgedHit hit;
+    u16 tries;
+    u16 misses;
+    u16 i;
+    u16 dir;
+    f32 angle;
+    f32 dx;
+    f32 dz;
+
+    tries = 0;
+    do {
+        hit.pos.x = obj->trans.x;
+        hit.pos.y = obj->trans.y;
+        hit.pos.z = obj->trans.z;
+        func_80109988_fridged_bridges(obj, &hit);
+        misses = 0;
+        for (i = 0; i < 8; i++) {
+            if (hit.dist[i] == -10000.0f) {
+                misses++;
+            } else {
+                dir = i + 4;
+                if (dir > 8) {
+                    dir = i - 4;
+                }
+                angle = dir * 45.0f;
+                dx = sindf(angle) * 5.0f;
+                dz = cosdf(angle) * 5.0f;
+                obj->trans.x += dx;
+                obj->trans.z += dz;
+            }
+        }
+    } while (misses != 8 && ++tries < 4);
+}
 
 u16 func_8010A0F4_fridged_bridges(omObjData *obj, f32 x, f32 y, f32 z) {
     s32 index = ((u16 *)obj->data)[1];
