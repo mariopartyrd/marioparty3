@@ -202,6 +202,7 @@ build/src/overlays/ovl_80_shared_board/ECA50.c.o: CFLAGS = -G0 -mips3 -mgp32 -mf
 NOP_OBJECTS := \
 	build/src/hmfload.c.o \
 	build/src/overlays/ovl_80_shared_board/EC3B0.c.o \
+	build/src/overlays/ovl_19_ice_rink_risk/1D1C40.c.o \
 	build/src/overlays/ovl_80_shared_board/ECA50.c.o \
 	build/src/overlays/ovl_80_shared_board/EDDB0.c.o \
 	build/src/overlays/ovl_80_shared_board/EE660.c.o \
