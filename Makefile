@@ -208,6 +208,7 @@ NOP_OBJECTS := \
 	build/src/overlays/mgmode/46CC10.c.o \
 	build/src/4BF40.c.o \
 	build/src/overlays/ovl_80_shared_board/F5E80.c.o \
+	build/src/overlays/ovl_3D_bobbing_bow_loons/2D8370.c.o \
 	build/src/overlays/ovl_80_shared_board/106A50.c.o \
 	build/src/overlays/ovl_80_shared_board/1006F0.c.o \
 	build/src/overlays/ovl_80_shared_board/10C230.c.o \
