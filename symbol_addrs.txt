@@ -155,6 +155,15 @@ mbDlgWinId = 0x80105702; //segment:shared_board type:s16
 mbWinId = 0x80105714; //segment:shared_board type:s16
 D_800CE194_main = 0x800CE194; //segment:main size:0x04
 
+//aces_high
+acesHigh_WinnerScreenGrow = 0x8010D1D8; //type:func segment:aces_high
+acesHigh_Scissors = 0x8010DB70; //segment:aces_high
+acesHigh_Viewports = 0x8010DBB0; //segment:aces_high
+acesHigh_SplitPos = 0x8010DCB4; //segment:aces_high
+acesHigh_SplitGoalTbl = 0x8010DCBC; //segment:aces_high
+acesHigh_SplitLineH = 0x8010DE92; //segment:aces_high
+acesHigh_SplitLineV = 0x8010DE94; //segment:aces_high
+
 // hmfman
 Hu3DModelCreate = 0x8001A150; //rom:0x1AD50
 Hu3DModelLink = 0x8001A61C; //rom:0x1B21C
