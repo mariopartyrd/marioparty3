@@ -211,6 +211,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_80_shared_board/106A50.c.o \
 	build/src/overlays/ovl_80_shared_board/1006F0.c.o \
 	build/src/overlays/ovl_80_shared_board/10C230.c.o \
+	build/src/overlays/w02/335610.c.o \
 	build/src/overlays/ovl_48_ChillyWaters/31B9F0.c.o \
 	build/src/overlays/w06/39AD50.c.o \
 	build/src/overlays/ovl_81_name/BF4A0.c.o

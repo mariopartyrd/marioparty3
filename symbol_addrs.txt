@@ -1248,6 +1248,21 @@ m255_ExecCameraIntro = 0x8010759C; //rom:0x2B0E4C
 m255_SetFunc = 0x8010B418; //rom:0x2B4CC8
 m255_ResetFunc = 0x8010B54C; //rom:0x2B4DFC
 
+//w02
+MB2Ev_WhirlFxCreate = 0x80119244; //type:func segment:w02
+MB2Ev_WhirlFxStart = 0x801193C0; //type:func segment:w02
+MB2Ev_WhirlFxStop = 0x801193D0; //type:func segment:w02
+MB2Ev_WhirlFxKill = 0x801193DC; //type:func segment:w02
+MB2Ev_WhirlFxSpeedSet = 0x80119408; //type:func segment:w02
+MB2Ev_ActionTimeSprStart = 0x80119D84; //type:func segment:w02
+MB2Ev_Whirlpool = 0x80119DB0; //type:func segment:w02
+mb2_WhirlDialModel = 0x8011C8DC; //segment:w02
+mb2ev_WhirlFxSpawnRate = 0x8011D95C; //segment:w02
+mb2ev_WhirlExitMasu = 0x8011D960; //segment:w02
+mb2ev_WhirlLandMasu = 0x8011D96C; //segment:w02
+mb2ev_WhirlLandOfs = 0x8011D984; //segment:w02
+mb2ev_WhirlFxModel = 0x8011ED00; //segment:w02
+
 //opening
 opObjectInit = 0x801059D0; //rom:0x524000 segment:opening
 opTitleObjectSetup = 0x80105C08; //rom:0x524238 segment:opening
