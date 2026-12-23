@@ -32,6 +32,13 @@ s16 func_8005BA54_main(s16, s16);
 void func_8005BB18_main(s16, f32, f32);
 void func_800615B8_main(s16, s32);
 
+#define SET_CHOICE(window, no)                            \
+    do {                                                  \
+        (window)->choiceNo = (window)->choiceStart = (no);       \
+    } while (0)
+
+s32 HuWinChoiceProc(s16);
+
 void func_8005A6B0_main(void) {
     Process *temp_v0_4;
     void *temp_v0_6;
@@ -149,19 +156,19 @@ s16 func_8005B7B8_main(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, u16
     void *spriteBytes;
     s16 i;
 
-    for (i = 4; i < ARRAY_COUNT(window->unk_6E); i++) {
-        if (window->unk_6E[i] != -1) {
+    for (i = 4; i < 0xC; i++) {
+        if (window->sprSlots[i] != -1) {
             continue;
         }
         break;
     }
-    if (i >= ARRAY_COUNT(window->unk_6E)) {
+    if (i >= 0xC) {
         return -1;
     }
 
     spriteBytes = DataRead(spriteMainFsPair);
     spriteId = func_80055810_main(spriteBytes);
-    window->unk_6E[i] = spriteId;
+    window->sprSlots[i] = spriteId;
     HuMemMemoryFreePerm(spriteBytes);
     func_80055024_main(window->unk_6C, i, spriteId, arg4);
     func_80054904_main(window->unk_6C, i, arg2, arg3);
@@ -171,7 +178,7 @@ s16 func_8005B7B8_main(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, u16
 
 void func_8005B8F8_main(s16 arg0, s16 arg1) {
     HuSprKill(func_8005BA54_main(arg0, arg1));
-    D_800CC69C_main[arg0].unk_6E[arg1] = -1;
+    D_800CC69C_main[arg0].sprSlots[arg1] = -1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B974_main);
@@ -274,7 +281,255 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005E1A8_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005E1D8_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005E348_main);
+// Handle input while choosing: move to the nearest choice in the pressed direction,
+// confirm or cancel. Returns 0 when finished.
+s32 HuWinChoiceProc(s16 winId) {
+    TextWindow *window = &D_800CC69C_main[winId];
+    s16 cur;
+    s16 sel;
+    s16 dir;
+    s16 btn;
+    s16 cx;
+    s16 cy;
+    s16 count;
+    s16 i;
+    s16 best;
+    s16 d;
+    s16 d2;
+    f32 dist;
+    f32 dist2;
+    f32 f;
+    s32 temp; // entry address, then flags
+
+    cur = window->choiceNo;
+    sel = cur;
+    dir = -1;
+    if (window->sprSlots[22] != 3) {
+        btn = func_8005F918_main(window);
+    } else {
+        btn = 0;
+    }
+    if (btn & 0x200) {
+        dir = 0;
+    }
+    if (btn & 0x100) {
+        dir = 2;
+    }
+    if (btn & 0x800) {
+        dir = 1;
+    }
+    if (btn & 0x400) {
+        dir = 3;
+    }
+    cx = window->choices[cur].x;
+    cy = window->choices[cur].y;
+    dist2 = dist = 100000.0f;
+    count = window->choiceNum;
+    switch (dir) {
+    case 0:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->choices[i].y == cy && window->choices[i].x < cx) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == cy && window->choices[i].x < cx) {
+                    f = cx - window->choices[i].x;
+                    if (f < dist) {
+                        dist = f;
+                        sel = i;
+                    }
+                }
+            }
+        } else {
+            best = -1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == cy && window->choices[i].x > best) {
+                    best = window->choices[i].x;
+                    sel = i;
+                }
+            }
+        }
+        break;
+    case 1:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->choices[i].y < cy) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y < cy) {
+                    d = cy - window->choices[i].y;
+                    f = d;
+                    if (f <= dist) {
+                        if (f < dist) {
+                            dist2 = 100000.0f;
+                        }
+                        d2 = cx - window->choices[i].x;
+                        f = (s16)(d2 * d2);
+                        if (f < dist2) {
+                            dist = d;
+                            dist2 = f;
+                            sel = i;
+                        }
+                    }
+                }
+            }
+        } else {
+            best = -1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y > best) {
+                    best = window->choices[i].y;
+                }
+            }
+            dist2 = 100000.0f;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == best) {
+                    d2 = cx - window->choices[i].x;
+                    f = (s16)(d2 * d2);
+                    if (f < dist2) {
+                        dist2 = f;
+                        sel = i;
+                    }
+                }
+            }
+        }
+        break;
+    case 2:
+        for (i = 0; i < count; i++) {
+            if (i != cur && window->choices[i].y == cy && cx < window->choices[i].x) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == cy && cx < window->choices[i].x) {
+                    f = window->choices[i].x - cx;
+                    if (f < dist) {
+                        dist = f;
+                        sel = i;
+                    }
+                }
+            }
+        } else {
+            best = 1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == cy && window->choices[i].x < best) {
+                    best = window->choices[i].x;
+                    sel = i;
+                }
+            }
+        }
+        break;
+    case 3:
+        for (i = 0; i < count; i++) {
+            if (i != cur && cy < window->choices[i].y) {
+                break;
+            }
+        }
+        if (i != count) {
+            for (i = 0; i < count; i++) {
+                if (i != cur && cy < window->choices[i].y) {
+                    d = window->choices[i].y - cy;
+                    f = d;
+                    if (f <= dist) {
+                        if (f < dist) {
+                            dist2 = 100000.0f;
+                        }
+                        d2 = cx - window->choices[i].x;
+                        f = (s16)(d2 * d2);
+                        if (f < dist2) {
+                            dist = d;
+                            dist2 = f;
+                            sel = i;
+                        }
+                    }
+                }
+            }
+        } else {
+            best = 1000;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y < best) {
+                    best = window->choices[i].y;
+                }
+            }
+            dist2 = 100000.0f;
+            for (i = 0; i < count; i++) {
+                if (i != cur && window->choices[i].y == best) {
+                    d2 = cx - window->choices[i].x;
+                    f = (s16)(d2 * d2);
+                    if (f < dist2) {
+                        dist2 = f;
+                        sel = i;
+                    }
+                }
+            }
+        }
+        break;
+    }
+    if (window->choiceNo != sel) {
+        temp = (s32)&window->choices[window->choiceNo];
+        SET_CHOICE(window, sel);
+        window->sprSlots[22] = 3;
+        window->sprSlots[23] = ((HuWinChoice *)temp)->x - 12;
+        window->sprSlots[24] = ((HuWinChoice *)temp)->y + 8;
+        temp = (s32)&window->choices[sel];
+        window->sprSlots[25] = ((HuWinChoice *)temp)->x - 12;
+        window->sprSlots[26] = ((HuWinChoice *)temp)->y + 8;
+        window->sprSlots[27] = 0;
+        if (window->attr & 0x20) {
+            HuAudFXPlay(0);
+        } else {
+            HuAudFXPlay(1);
+        }
+    }
+    temp = window->attr;
+    i = !(temp & 1) << 14;
+    if (btn & 0x8000) {
+        if (window->choices[window->choiceNo].stat == 2) {
+            if (window->sfxId != -1) {
+                if (window->attr & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(5);
+                }
+            }
+            return 1;
+        } else {
+            window->sprSlots[22] = 4;
+            window->sprSlots[27] = 0;
+            if (window->sfxId != -1) {
+                if (window->attr & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(3);
+                }
+            }
+            window->attr |= 0x200;
+            window->btn = btn;
+            return 0;
+        }
+    } else if ((btn & i) || (btn & window->advanceBtn)) {
+        window->sprSlots[22] = 0;
+        window->sprSlots[27] = 0;
+        window->choiceNo = -1;
+        if (btn & i) {
+            if (window->sfxId != -1) {
+                if (window->attr & 0x20) {
+                    HuAudFXPlay(0);
+                } else {
+                    HuAudFXPlay(4);
+                }
+            }
+        }
+        window->attr |= 0x200;
+        window->btn = btn;
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005EEE4_main);
 
@@ -327,9 +582,9 @@ void func_800600C0_main(s16 winId, s32 arg1) {
 
     window = &D_800CC69C_main[winId];
     if (arg1 != 0) {
-        window->unk_38 |= 0x10;
+        window->attr |= 0x10;
     } else {
-        window->unk_38 &= ~0x10;
+        window->attr &= ~0x10;
     }
 }
 
@@ -343,7 +598,7 @@ void func_80060144_main(s16 obj) {
 }
 
 s16 func_8006014C_main(s32 winId) {
-    return D_800CC69C_main[winId].unk_31;
+    return D_800CC69C_main[winId].choiceNo;
 }
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80060174_main);

@@ -943,7 +943,7 @@ static s16 func_800EFEF4_shared_board(void) {
     var_t0 = 0;
     var_a1 = D_800CC69C_main->unk64;
     while (D_800CC69C_main[var_a1].unk64 != -1) {
-        if (D_800CC69C_main[var_a1].unk_38 & 0x40) {
+        if (D_800CC69C_main[var_a1].attr & 0x40) {
             var_t0 |= (u8)D_800CC69C_main[var_a1].unk20; //TODO: why required cast?
         }
         var_a1 = D_800CC69C_main[var_a1].unk64;
