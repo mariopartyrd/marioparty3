@@ -221,6 +221,9 @@ gMainThread = 0x800A94A0;
 gThread1Stack = 0x800A8AF0; //size:0x800
 gThread3Stack = 0x800D0300;
 
+//window.c
+HuWinChoiceProc = 0x8005E348; //type:func
+
 // audio
 HuAudSeqPlay = 0x8004A520; //rom:0x4B120
 HuAudSeqFadeOut = 0x8004A994; //rom:0x4B594

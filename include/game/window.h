@@ -8,6 +8,16 @@
 #define MAKE_MESSID(bank, mess) (((bank) << 16)+(mess))
 #define MAKE_MESSID_PTR(ptr) ((u32)(ptr))
 
+typedef struct HuWinChoice {
+    /* 0x00 */ u8 stat;
+    /* 0x01 */ char pad1[1];
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 w;
+    /* 0x08 */ s16 h;
+    /* 0x0A */ char padA[6];
+} HuWinChoice; // size = 0x10
+
 typedef struct TextWindow {
     /* 0x000 */ u8 unk_00;
     /* 0x001 */ char pad1[3];                       /* maybe part of unk_00[4]? */
@@ -26,12 +36,13 @@ typedef struct TextWindow {
     /* 0x02B */ char pad2B[1];
     /* 0x02C */ s16 unk_2C;
     /* 0x02E */ s16 unk_2E;
-    /* 0x030 */ s8 unk_30;                      /* maybe part of unk_2E[3]? */
-    /* 0x031 */ s8 unk_31;
-    /* 0x032 */ s16 unk_32;
+    /* 0x030 */ s8 choiceNum;
+    /* 0x031 */ s8 choiceNo;
+    /* 0x032 */ u8 choiceStart;
+    /* 0x033 */ char pad33[1];
     /* 0x034 */ s16 unk_34;
     /* 0x036 */ char pad36[2];                      /* maybe part of unk_34[4]? */
-    /* 0x038 */ u32 unk_38;
+    /* 0x038 */ u32 attr;
     /* 0x03C */ u16 unk3C;
     /* 0x03E */ u16 unk3E;
     /* 0x040 */ char pad40[8];                      /* maybe part of unk3E[5]? */
@@ -47,12 +58,16 @@ typedef struct TextWindow {
     /* 0x064 */ s16 unk64;
     /* 0x066 */ char pad66[6];                      /* maybe part of unk64[4]? */
     /* 0x06C */ s16 unk_6C;
-    /* 0x06E */ s16 unk_6E[0xC];
-    /* 0x086 */ char pad86[0x27];                   /* maybe part of unk_6E[2]? */
+    /* 0x06E */ s16 sprSlots[0x1C];                  /* 0 to 0xB are sprites, 0x16 to 0x1B the cursor state */
+    /* 0x0A6 */ s16 advanceBtn;
+    /* 0x0A8 */ s16 btn;
+    /* 0x0AA */ s16 sfxId;
+    /* 0x0AC */ char padAC[1];
     /* 0x0AD */ s8 usingStringIDBool[5];
     /* 0x0B2 */ s8 unk_B2[6];
     /* 0x0B8 */ void *unk_B8[4];
-    /* 0x0C8 */ char padC8[0x1AC];                  /* maybe part of unk_B8[0x1B]? */
+    /* 0x0C8 */ char padC8[0x2C];
+    /* 0x0F4 */ HuWinChoice choices[0x18];
     /* 0x274 */ s16 unk274;
     /* 0x276 */ s16 unk276;
     /* 0x278 */ char pad278[4];                     /* maybe part of unk276[3]? */
