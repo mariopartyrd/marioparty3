@@ -206,6 +206,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_80_shared_board/EDDB0.c.o \
 	build/src/overlays/ovl_80_shared_board/EE660.c.o \
 	build/src/overlays/mgmode/46CC10.c.o \
+	build/src/overlays/ovl_1E_picture_imperfect/1EF420.c.o \
 	build/src/4BF40.c.o \
 	build/src/overlays/ovl_80_shared_board/F5E80.c.o \
 	build/src/overlays/ovl_80_shared_board/106A50.c.o \
