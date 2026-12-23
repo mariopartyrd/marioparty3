@@ -213,6 +213,33 @@ omovlhis = 0x800D2010; // size:0x60
 omobjfirst = 0x800D5560; // type:s16
 omnextidx = 0x800D6B40; // type:s16
 
+//toadstool_titan
+toadstoolTitan_PlayerMain = 0x8010BD2C; //type:func segment:toadstool_titan
+toadstoolTitan_GiantChargeF = 0x8010EE3C; //segment:toadstool_titan
+toadstoolTitan_ComState = 0x8010EE40; //segment:toadstool_titan
+toadstoolTitan_ComTarget = 0x8010EE44; //segment:toadstool_titan
+toadstoolTitan_ComWait = 0x8010EE4C; //segment:toadstool_titan
+toadstoolTitan_ComAimOfsX = 0x8010EE54; //segment:toadstool_titan
+toadstoolTitan_ComAimOfsZ = 0x8010EE64; //segment:toadstool_titan
+toadstoolTitan_ComParamTbl = 0x8010F278; //segment:toadstool_titan
+toadstoolTitan_GiantChargeAngle = 0x8010F520; //segment:toadstool_titan
+toadstoolTitan_Player = 0x8010F568; //segment:toadstool_titan
+toadstoolTitan_StateTime = 0x8010F580; //segment:toadstool_titan
+toadstoolTitan_ItemState = 0x8010F586; //segment:toadstool_titan
+toadstoolTitan_BlockObj = 0x8010F5D0; //segment:toadstool_titan
+toadstoolTitan_ShakeTime = 0x8010F5F4; //segment:toadstool_titan
+toadstoolTitan_StageObj = 0x8010F5F8; //segment:toadstool_titan
+toadstoolTitan_State = 0x8010F5FC; //segment:toadstool_titan
+toadstoolTitan_GiantPlayerNo = 0x8010F60E; //segment:toadstool_titan
+toadstoolTitan_PlayerStateTbl = 0x8010F616; //segment:toadstool_titan
+toadstoolTitan_ItemTime = 0x8010F61C; //segment:toadstool_titan
+toadstoolTitan_MotionTime = 0x8010F634; //segment:toadstool_titan
+toadstoolTitan_PlayerObj = 0x8010F640; //segment:toadstool_titan
+toadstoolTitan_BlockState = 0x8010F650; //segment:toadstool_titan
+toadstoolTitan_PlayerGroup = 0x8010F65D; //segment:toadstool_titan
+toadstoolTitan_HumanCount = 0x8010F66C; //segment:toadstool_titan
+toadstoolTitan_ShakeAngle = 0x8010F670; //segment:toadstool_titan
+
 //1060.c
 ultraMain = 0x80000460; //rom:0x1060
 thread1_idle = 0x800004D0; //rom:0x10D0
